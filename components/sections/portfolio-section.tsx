@@ -12,10 +12,11 @@ import data from "@/public/data/projects.json"
 export default function PortfolioSection() {
   const [showAll, setShowAll] = useState(false)
   const [filter, setFilter] = useState("All")
-  const projects = data.projects.filter(project => filter === "All" ? project.featured : project.category.toLowerCase().includes(filter.toLowerCase()) || project.technologies.some(tech => tech.toLowerCase().includes(filter.toLowerCase())))
+  const categories = ["All", ...Array.from(new Set(data.projects.map(project => project.category)))]
+  const projects = data.projects.filter(project => filter === "All" ? project.featured : project.category === filter)
   return <section id="portfolio" className="section-shell border-t border-border"><div className="section-container">
     <div className="section-heading-row"><SectionHeading title="Systems and tools." accent="Built to perform." /></div>
-    <div className="book-filters">{["All", "Web Development", "Security", "Systems"].map(category => <button key={category} aria-pressed={filter === category} onClick={() => { setFilter(category); setShowAll(false) }}>{category}</button>)}</div>
+    <div className="book-filters">{categories.map(category => <button key={category} aria-pressed={filter === category} onClick={() => { setFilter(category); setShowAll(false) }}>{category}</button>)}</div>
     <PortfolioStack key={filter} label="Selected work" entries={(showAll ? projects : projects.slice(0, 4)).map(project => ({
       id: String(project.id),
       title: project.title,
