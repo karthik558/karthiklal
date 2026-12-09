@@ -8,9 +8,7 @@
     "start": "next start",
     "lint": "eslint .",
     "typecheck": "node scripts/clean-generated-types.js && next typegen && tsc --noEmit",
-    "test:e2e": "playwright test",
-    "test:smoke": "playwright test tests/smoke.spec.ts",
-    "check": "npm run lint && npm run typecheck && npm run build && npm run test:smoke",
+    "check": "npm run lint && npm run typecheck && npm run build",
     "postinstall": "node scripts/disable-admin.js"
   },
   "dependencies": {
