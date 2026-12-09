@@ -38,7 +38,7 @@
       "id": 3,
       "title": "RustPing",
       "description": "A fast, Rust-powered network monitoring tool inspired by PRTG. Monitor network health, track live logs, and detect failures in real-time. Lightweight, efficient, and built for reliability.",
-      "image": "/project/rust-ping.webp",
+      "image": "/project/rust-ping-v2.webp",
       "category": "Software Development",
       "link": "https://rustping.samsproject.in",
       "github": "https://github.com/karthik558/RustPing",

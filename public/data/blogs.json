@@ -321,7 +321,7 @@
         },
         {
           "type": "image",
-          "src": "/project/rust-ping.webp",
+          "src": "/project/rust-ping-v2.webp",
           "alt": "RustPing Dashboard",
           "caption": "Monitoring network status in real-time with RustPing."
         }
@@ -336,7 +336,7 @@
         "performance",
         "system-programming"
       ],
-      "image": "/project/rust-ping.webp",
+      "image": "/project/rust-ping-v2.webp",
       "readTime": "6 min read",
       "featured": false
     },
