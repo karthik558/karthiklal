@@ -2,6 +2,7 @@
 
 import React, { useState, useEffect, useRef, useCallback } from "react"
 import Image from "next/image"
+import PortfolioScrollbar from "@/components/portfolio-scrollbar"
 import { createPortal } from "react-dom"
 import { motion, AnimatePresence } from "framer-motion"
 import { 
@@ -768,7 +769,7 @@ export default function StoryReader({ story, onClose }: StoryReaderProps) {
         {/* Real-time Reading Progress Bar pinned at the bottom edge of the Header */}
         <div 
           style={{ backgroundColor: currentTheme.border }}
-          className="absolute bottom-0 left-0 right-0 h-[3px] w-full overflow-hidden pointer-events-none z-40"
+          className={`absolute bottom-0 left-0 right-0 h-[3px] w-full overflow-hidden pointer-events-none z-40 ${readingMode === "scroll" ? "reader-progress" : ""}`}
         >
           <div
             style={{
@@ -925,7 +926,6 @@ export default function StoryReader({ story, onClose }: StoryReaderProps) {
       {/* Main Reading Canvas - Clean natural scroll container with zero wheel hijacking */}
       <main
         ref={contentScrollRef}
-        onScroll={readingMode === "scroll" ? updateProgress : undefined}
         data-lenis-prevent="true"
         style={{
           overscrollBehavior: "contain",
@@ -1268,6 +1268,8 @@ export default function StoryReader({ story, onClose }: StoryReaderProps) {
 
         </div>
       </main>
+
+      <PortfolioScrollbar scrollRef={contentScrollRef} />
 
       {/* Bottom Footer Page Turn Bar (in Book Mode) */}
       {readingMode === "book" && (

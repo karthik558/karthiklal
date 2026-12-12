@@ -2,6 +2,7 @@
 
 import { useCallback, useEffect, useState } from "react"
 import { usePathname } from "next/navigation"
+import PortfolioScrollbar from "@/components/portfolio-scrollbar"
 import Preloader from "@/components/preloader"
 import ContentWrapper from "@/components/content-wrapper"
 import NavBar from "@/components/nav-bar"
@@ -106,6 +107,7 @@ export default function AppWrapper({ children }: AppWrapperProps) {
         children
       ) : (
         <ContentWrapper>
+          {!pathname.startsWith("/stories/") && <PortfolioScrollbar key={pathname} home={pathname === "/"} />}
           <main id="main-content" tabIndex={-1}>{children}</main>
           <Footer />
         </ContentWrapper>

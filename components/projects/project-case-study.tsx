@@ -4,7 +4,6 @@ import PageIntro from "@/components/ui/page-intro"
 import { useEffect, useMemo, useState } from "react"
 import Image from "next/image"
 import Link from "next/link"
-import { motion } from "framer-motion"
 import { ArrowLeft, ArrowRight, ArrowUpRight, Github } from "lucide-react"
 import { getProjectEvidence } from "@/lib/project-evidence"
 import ProjectTransitionLink from "@/components/projects/project-transition-link"
@@ -36,7 +35,6 @@ const chapters = [
 
 export default function ProjectCaseStudy({ project, previousProject, nextProject }: Props) {
   const [activeChapter, setActiveChapter] = useState("brief")
-  const [progress, setProgress] = useState(0)
   const evidence = useMemo(() => getProjectEvidence(project), [project])
 
   const projectType = useMemo(() => {
@@ -45,17 +43,6 @@ export default function ProjectCaseStudy({ project, previousProject, nextProject
     if (/extension|javascript/.test(searchable)) return "product"
     return "platform"
   }, [project])
-
-  useEffect(() => {
-    const updateProgress = () => {
-      const root = document.documentElement
-      const distance = root.scrollHeight - window.innerHeight
-      setProgress(distance > 0 ? Math.min(100, (window.scrollY / distance) * 100) : 0)
-    }
-    updateProgress()
-    window.addEventListener("scroll", updateProgress, { passive: true })
-    return () => window.removeEventListener("scroll", updateProgress)
-  }, [])
 
   useEffect(() => {
     const observer = new IntersectionObserver(
@@ -88,7 +75,6 @@ export default function ProjectCaseStudy({ project, previousProject, nextProject
         ]
 
   return <article className="page-shell project-case-study">
-    <div className="reading-progress" aria-hidden="true"><motion.div style={{ width: `${progress}%` }} /></div>
     <div className="section-container">
       <Link href="/projects" className="studio-text-link page-back"><ArrowLeft size={15} /> ALL PROJECTS</Link>
       <div className="case-masthead">

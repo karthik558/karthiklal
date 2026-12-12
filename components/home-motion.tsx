@@ -3,8 +3,6 @@
 import { useEffect } from "react"
 import { useReducedMotion } from "framer-motion"
 
-import PortfolioScrollbar from "@/components/portfolio-scrollbar"
-
 const revealSelector = [
   ".about-profile-portrait",
   ".about-profile-copy",
@@ -91,7 +89,5 @@ export default function HomeMotion() {
     }
   }, [reduced])
 
-  return <>
-    <PortfolioScrollbar />
-  </>
+  return null
 }

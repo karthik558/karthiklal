@@ -3,6 +3,7 @@
 import { type CSSProperties, useState } from "react"
 import { ArrowUpRight } from "lucide-react"
 import SectionHeading from "@/components/sections/section-heading"
+import Flower from "@/components/ui/flower"
 import data from "@/public/data/testimonials.json"
 
 const previewCount = 4
@@ -31,6 +32,10 @@ export default function TestimonialsSection() {
                 {review.website && <a href={review.website} target="_blank" rel="noopener noreferrer" aria-label={`Visit ${review.company}`}><ArrowUpRight size={19} /></a>}
               </figcaption>
               <blockquote>“{review.content}”</blockquote>
+              <div className="review-detail" aria-hidden="true">
+                <svg viewBox="-24 -24 48 48"><Flower /></svg>
+                <span>{String(index + 1).padStart(2, "0")} / {reviews.length}</span>
+              </div>
             </figure>
           ))}
         </div>
