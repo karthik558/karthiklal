@@ -22,12 +22,6 @@ const path = Array.from({ length: 121 }, (_, i) => {
   return `${i ? "L" : "M"}${x.toFixed(2)},${y.toFixed(2)}`
 }).join(" ")
 
-const distances = [0]
-for (let i = 1; i <= 120; i++) {
-  const a = point((i - 1) / 120), b = point(i / 120)
-  distances.push(distances[i - 1] + Math.hypot(b.x - a.x, b.y - a.y))
-}
-
 /** One passive scroll listener; no React renders or layout reads on scroll. */
 export default function PortfolioScrollbar({ home = false, scrollRef }: {
   home?: boolean
@@ -37,8 +31,6 @@ export default function PortfolioScrollbar({ home = false, scrollRef }: {
   const rail = useRef<HTMLDivElement>(null)
   const handle = useRef<HTMLSpanElement>(null)
   const dragOffset = useRef(0)
-  const ink = useRef<SVGPathElement>(null)
-  const counter = useRef<HTMLOutputElement>(null)
   const slider = useRef<HTMLDivElement>(null)
   const positions = useRef<number[]>([0])
   const limit = useRef(1)
@@ -53,6 +45,7 @@ export default function PortfolioScrollbar({ home = false, scrollRef }: {
     const scroller = container ?? window
     const links = Array.from(root.current!.querySelectorAll<HTMLAnchorElement>(".journey-stop"))
     let frame = 0
+    let lastPercent = -1
     let lastSegment = -1
     const reduced = window.matchMedia("(prefers-reduced-motion: reduce)")
     const update = () => {
@@ -72,24 +65,17 @@ export default function PortfolioScrollbar({ home = false, scrollRef }: {
         handle.current.style.top = `${y / 400 * 100}%`
         handle.current.style.setProperty("--spin", `${reduced.matches ? 0 : progress * 540}deg`)
       }
-      const sample = Math.min(119, Math.floor(railProgress * 120))
-      const travelled = distances[sample] + (distances[sample + 1] - distances[sample]) * (railProgress * 120 - sample)
-      if (ink.current) ink.current.style.strokeDashoffset = `${1 - travelled / distances[120]}`
       const percent = Math.round(progress * 100)
-      const counterText = `${String(percent).padStart(2, "0")}%`
-      const label = homeStops[segment][1]
-      if (counter.current?.textContent !== counterText || lastSegment !== segment) {
-        if (counter.current) counter.current.textContent = counterText
+      if (percent !== lastPercent || lastSegment !== segment) {
+        lastPercent = percent
         slider.current?.setAttribute("aria-valuenow", String(percent))
-        slider.current?.setAttribute("aria-valuetext", home ? `${label}, ${percent}%` : `${percent}%`)
-        if (handle.current) handle.current.dataset.chapter = home ? label : counterText
+        slider.current?.setAttribute("aria-valuetext", home ? `${homeStops[segment][1]}, ${percent}%` : `${percent}%`)
       }
       if (segment === lastSegment) return
       lastSegment = segment
       links.forEach((link, i) => {
         if (i === segment) link.setAttribute("aria-current", "location")
         else link.removeAttribute("aria-current")
-        link.dataset.passed = String(i <= segment)
       })
     }
     const schedule = () => { if (!frame) frame = requestAnimationFrame(update) }
@@ -135,11 +121,9 @@ export default function PortfolioScrollbar({ home = false, scrollRef }: {
   }
 
   return <aside ref={root} className="portfolio-journey" aria-label="Portfolio reading progress">
-    <span className="journey-caption" aria-hidden="true">{home ? "EXPLORE" : "SCROLL"}</span>
     <div ref={rail} className="journey-rail">
       <svg viewBox="0 0 56 400" preserveAspectRatio="none" aria-hidden="true" className="journey-art">
         <path d={path} className="journey-track" />
-        <path ref={ink} d={path} pathLength="1" className="journey-ink" />
       </svg>
       <div ref={slider} className="journey-scrubber" role="slider" tabIndex={0} aria-label={home ? "Scroll through portfolio" : "Scroll through page"} aria-orientation="vertical" aria-valuemin={0} aria-valuemax={100} aria-valuenow={0}
         onPointerDown={event => {
@@ -176,11 +160,9 @@ export default function PortfolioScrollbar({ home = false, scrollRef }: {
             style={{ left: `${point(i / homeStops.length).x / 56 * 100}%`, top: `${point(i / homeStops.length).y / 400 * 100}%` }}
             onClick={event => { event.preventDefault(); go(positions.current[i] ?? 0) }}>
             <span className="journey-dot" />
-            <span className="journey-label"><b>{String(i + 1).padStart(2, "0")}</b>{label}</span>
           </a>
         ))}
       </nav>}
     </div>
-    <output ref={counter} className="journey-counter" aria-label="Page read" aria-live="off">00%</output>
   </aside>
 }
