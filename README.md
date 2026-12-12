@@ -1,5 +1,4 @@
-![Preview](https://raw.githubusercontent.com/FoORK-Lab/portfolio-image-import/refs/heads/main/portfolio_2025.jpg)
-> Portfolio website for Karthik Lal — IT Manager, Certified Ethical Hacker, Full-Stack Developer, and AI Engineer.
+![Karthik Lal Portfolio Showcase](public/showcase.webp)
 
 ## KARTHIK LAL - Personal Portfolio & Editorial Web Platform
 
