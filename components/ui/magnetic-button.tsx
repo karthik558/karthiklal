@@ -1,7 +1,7 @@
 "use client"
 
 import { useRef } from "react"
-import { motion, useSpring, useMotionValue } from "framer-motion"
+import { motion, useSpring, useMotionValue, useReducedMotion } from "framer-motion"
 
 interface MagneticButtonProps {
   children: React.ReactNode
@@ -12,8 +12,9 @@ interface MagneticButtonProps {
 export function MagneticButton({
   children,
   className = "",
-  strength = 0.35,
+  strength = 0.1,
 }: MagneticButtonProps) {
+  const reduced = useReducedMotion()
   const ref = useRef<HTMLDivElement>(null)
 
   const x = useMotionValue(0)
@@ -24,7 +25,7 @@ export function MagneticButton({
   const springY = useSpring(y, springConfig)
 
   const handleMouseMove = (e: React.MouseEvent<HTMLDivElement>) => {
-    if (!ref.current) return
+    if (!ref.current || reduced || !window.matchMedia("(pointer: fine)").matches) return
     const { left, top, width, height } = ref.current.getBoundingClientRect()
     const centerX = left + width / 2
     const centerY = top + height / 2

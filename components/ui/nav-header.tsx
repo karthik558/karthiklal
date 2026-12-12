@@ -1,7 +1,7 @@
 "use client"
 
 import React, { useEffect, useRef, useState, useSyncExternalStore } from "react"
-import { motion, AnimatePresence } from "framer-motion"
+import { motion, AnimatePresence, useReducedMotion } from "framer-motion"
 import { createPortal } from "react-dom"
 import { ThemeToggleAnimated } from "@/components/theme-toggle-animated"
 import { SoundToggle } from "@/components/ui/sound-toggle"
@@ -14,6 +14,7 @@ import { useActiveSection } from "@/hooks/use-active-section"
 const subscribeToClient = () => () => undefined
 
 export default function NavHeader() {
+  const reduced = useReducedMotion()
   const [isOpen, setIsOpen] = useState(false)
   const mounted = useSyncExternalStore(subscribeToClient, () => true, () => false)
   const menuButtonRef = useRef<HTMLButtonElement>(null)
@@ -37,6 +38,8 @@ export default function NavHeader() {
       if (!activeSection && item.href === '/') return true
       return false
     }
+    if (item.sectionId === "portfolio") return /^\/projects(?:\/|$)/.test(pathname)
+    if (item.sectionId === "journal") return /^\/(blog|stories)(?:\/|$)/.test(pathname)
     return pathname === item.href
   }
 
@@ -119,12 +122,15 @@ export default function NavHeader() {
                     href={item.href}
                     aria-current={active ? "page" : undefined}
                     className={cn(
-                      "nav-item h-[30px] px-3 flex items-center justify-center font-mono text-[10px] font-bold uppercase tracking-wider transition-colors select-none",
+                      "nav-item relative isolate h-[30px] px-3 flex items-center justify-center font-mono text-[10px] font-bold uppercase tracking-wider transition-colors select-none",
                       active
-                        ? "bg-foreground text-background shadow-xs font-black"
+                        ? "text-background font-black"
                         : "text-muted-foreground hover:text-foreground hover:bg-background/80"
                     )}
                   >
+                    {active && <motion.span aria-hidden="true" layoutId="nav-selection"
+                      className="absolute inset-0 -z-10 bg-foreground"
+                      transition={{ duration: reduced ? 0 : 0.28, ease: [0.22, 1, 0.36, 1] }} />}
                     <span className="nav-item-index">{item.number}</span>
                     <span>{item.label}</span>
                   </SmoothLink>
@@ -171,14 +177,14 @@ export default function NavHeader() {
               initial={{ opacity: 0, y: "-100%" }}
               animate={{ opacity: 1, y: "0%" }}
               exit={{ opacity: 0, y: "-100%" }}
-              transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
+              transition={{ duration: reduced ? 0 : 0.32, ease: [0.22, 1, 0.36, 1] }}
               className="pointer-events-auto fixed inset-0 z-[10000] flex flex-col justify-between bg-background p-6 lg:hidden overflow-y-auto"
             >
               {/* Header inside drawer */}
               <div className="flex items-center justify-end border-b border-border/80 pb-4">
                 <button
                   onClick={() => setIsOpen(false)}
-                  className="paper-button p-1.5 border border-border bg-card text-foreground hover:border-foreground transition-colors cursor-pointer"
+                  className="paper-button p-3 border border-border bg-card text-foreground hover:border-foreground transition-colors cursor-pointer"
                   aria-label="Close menu"
                 >
                   <X className="w-4 h-4" />
@@ -193,28 +199,29 @@ export default function NavHeader() {
                   return (
                     <motion.div
                       key={item.href}
-                      initial={{ opacity: 0, x: -14 }}
-                      animate={{ opacity: 1, x: 0 }}
-                      transition={{ delay: 0.03 * index }}
+                      initial={reduced ? false : { opacity: 0, y: 12 }}
+                      animate={{ opacity: 1, y: 0 }}
+                      transition={{ duration: reduced ? 0 : 0.28, delay: reduced ? 0 : 0.08 + 0.04 * index }}
                     >
                       <SmoothLink
                         href={item.href}
+                        aria-current={active ? "page" : undefined}
                         onClick={() => setIsOpen(false)}
                         className={cn(
-                          "group flex items-center justify-between p-3.5 border transition-all",
+                          "group flex items-center justify-between py-3.5 border-b transition-colors",
                           active
-                            ? "border-foreground bg-foreground text-background font-bold shadow-xs"
-                            : "border-border/80 bg-card/80 text-foreground hover:border-foreground hover:bg-card"
+                            ? "border-primary text-primary font-bold"
+                            : "border-border text-foreground hover:border-foreground"
                         )}
                       >
                         <div className="flex items-center gap-3">
                           <span className={cn(
                             "font-mono text-[10px] font-bold tracking-widest",
-                            active ? "text-background/70" : "text-muted-foreground"
+                            active ? "text-primary" : "text-muted-foreground"
                           )}>
                             [{numStr}]
                           </span>
-                          <span className="font-display text-xl font-black uppercase tracking-tight">{item.label}</span>
+                          <span className="font-display text-3xl font-black uppercase tracking-tight">{item.label}</span>
                         </div>
                         <ArrowUpRight className="w-4 h-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
                       </SmoothLink>

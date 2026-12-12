@@ -65,7 +65,7 @@ export function ThemeToggleAnimated({ size = "default", className }: ThemeToggle
     if (!documentWithTransitions.startViewTransition) {
       root.classList.add("theme-transition-fallback")
       applyTheme()
-      window.setTimeout(() => root.classList.remove("theme-transition-fallback"), 1200)
+      window.setTimeout(() => root.classList.remove("theme-transition-fallback"), 360)
       return
     }
 
@@ -99,7 +99,7 @@ export function ThemeToggleAnimated({ size = "default", className }: ThemeToggle
         )}
         initial={false}
         animate={{ x: isDark ? (isSm ? 28 : 40) : 0 }}
-        transition={{ duration: 0.9, ease: [0.16, 1, 0.3, 1] }}
+        transition={{ duration: 0.45, ease: [0.16, 1, 0.3, 1] }}
       />
 
       <button
@@ -116,7 +116,7 @@ export function ThemeToggleAnimated({ size = "default", className }: ThemeToggle
         <motion.span
           initial={false}
           animate={{ rotate: isDark ? -55 : 0, scale: isDark ? 0.78 : 1 }}
-          transition={{ duration: 0.9, ease: [0.16, 1, 0.3, 1] }}
+          transition={{ duration: 0.45, ease: [0.16, 1, 0.3, 1] }}
         >
           <Sun className={isSm ? "h-3 w-3" : "h-4 w-4"} />
         </motion.span>
@@ -136,7 +136,7 @@ export function ThemeToggleAnimated({ size = "default", className }: ThemeToggle
         <motion.span
           initial={false}
           animate={{ rotate: isDark ? 0 : 55, scale: isDark ? 1 : 0.78 }}
-          transition={{ duration: 0.9, ease: [0.16, 1, 0.3, 1] }}
+          transition={{ duration: 0.45, ease: [0.16, 1, 0.3, 1] }}
         >
           <Moon className={isSm ? "h-3 w-3" : "h-4 w-4"} />
         </motion.span>

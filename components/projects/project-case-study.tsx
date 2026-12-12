@@ -91,8 +91,11 @@ export default function ProjectCaseStudy({ project, previousProject, nextProject
     <div className="reading-progress" aria-hidden="true"><motion.div style={{ width: `${progress}%` }} /></div>
     <div className="section-container">
       <Link href="/projects" className="studio-text-link page-back"><ArrowLeft size={15} /> ALL PROJECTS</Link>
-      <PageIntro title={project.title} accent="Behind the build." />
-      <div className="case-cover" style={{ viewTransitionName: `project-${project.id}` }}><Image src={project.image} alt={project.title} fill priority sizes="(min-width: 1280px) 1200px, 100vw" className="object-cover" /></div>
+      <div className="case-masthead">
+        <PageIntro title={project.title} accent="Behind the build." />
+        <div><p className="studio-label">{project.category}</p><p>{project.description}</p></div>
+      </div>
+      <div className="case-cover" style={{ viewTransitionName: `project-${project.id}` }}><Image src={project.image} alt={project.title} fill priority sizes="(min-width: 1280px) 1200px, 100vw" className="object-contain" /></div>
       <div className="case-summary"><span className="studio-label">{project.technologies.slice(0, 4).join(" / ")}</span><div>{project.link && <a href={project.link} target="_blank" rel="noopener noreferrer" className="studio-text-link">VIEW LIVE <ArrowUpRight size={16} /></a>}{project.github && <a href={project.github} target="_blank" rel="noopener noreferrer" className="studio-text-link">SOURCE <Github size={15} /></a>}</div></div>
       <div className="case-reading-layout">
         <aside><nav aria-label="Case study chapters" className="case-index"><p className="studio-label">IN THIS PROJECT</p>{chapters.map((chapter,index) => <a key={chapter.id} href={`#${chapter.id}`} aria-current={activeChapter === chapter.id ? "location" : undefined}><span>{String(index + 1).padStart(2,"0")}</span>{chapter.label}</a>)}</nav></aside>

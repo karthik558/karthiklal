@@ -1,0 +1,30 @@
+"use client"
+
+import Image from "next/image"
+import { Maximize2, X } from "lucide-react"
+import { useRef, useState } from "react"
+
+export default function WorkPreview({ image, title, sizes }: { image: string; title: string; sizes: string }) {
+  const dialog = useRef<HTMLDialogElement>(null)
+  const [opened, setOpened] = useState(false)
+
+  return (
+    <>
+      <button className="work-preview" aria-label={`View ${title} full screen`} aria-haspopup="dialog"
+        onClick={() => { setOpened(true); dialog.current?.showModal() }}>
+        <Image src={image} alt={title} fill sizes={sizes} className="object-contain" />
+        <span className="art-preview-label"><Maximize2 size={16} /></span>
+      </button>
+      <dialog ref={dialog} className="book-preview" aria-label={title}
+        onClick={event => { if (event.target === event.currentTarget) dialog.current?.close() }}>
+        <div className="book-controls">
+          <span>{title}</span>
+          <button onClick={() => dialog.current?.close()} aria-label="Close preview"><X size={22} /></button>
+        </div>
+        {opened && <div className="book-preview-image">
+          <Image src={image} alt={title} fill sizes="95vw" className="object-contain" />
+        </div>}
+      </dialog>
+    </>
+  )
+}

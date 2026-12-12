@@ -5,7 +5,7 @@ import { motion, useReducedMotion, useScroll, useSpring, useTransform } from "fr
 import Image from "next/image"
 import { ArrowUpRight, Download, Facebook, Github, Instagram, Linkedin } from "lucide-react"
 import { AnimatedButton } from "@/components/ui/animated-button"
-import { SOCIALS_DATA } from "@/lib/static-data"
+import { PROFILE_DATA, SOCIALS_DATA } from "@/lib/static-data"
 
 const icons = { Github, Linkedin, Instagram, Facebook }
 const orbitPoint = (angle: number) => [
@@ -21,7 +21,7 @@ export default function HeroSectionStatic() {
   const heroRef = useRef<HTMLElement>(null)
   const reducedMotion = useReducedMotion()
   const { scrollYProgress } = useScroll({ target: heroRef, offset: ["start start", "end start"] })
-  const orbitProgress = useSpring(scrollYProgress, { stiffness: 35, damping: 22, mass: 1.1 })
+  const orbitProgress = useSpring(scrollYProgress, { stiffness: 95, damping: 20 })
   const portraitScale = useTransform(orbitProgress, [0, 1], [1, 0.94])
   // The ellipse and marker share coordinates, so resizing never detaches the star.
   const starX = useTransform(orbitProgress, value => orbitPoint(145 + value * 150)[0])
@@ -55,7 +55,7 @@ export default function HeroSectionStatic() {
               />
             </svg>
             <motion.figure className="studio-portrait" style={{ scale: reducedMotion ? 1 : portraitScale }}>
-              <Image src="/user/hero.webp" alt="Karthik Lal, IT manager and ethical hacker" fill priority sizes="(min-width: 900px) 40vw, 100vw" className="object-cover" />
+              <Image src="/user/hero.webp" alt="Karthik Lal, IT manager and ethical hacker" fill priority sizes="(min-width: 601px) 40vw, 100vw" className="object-cover" />
             </motion.figure>
             <motion.svg
               className="studio-orbit-marker"
@@ -74,6 +74,7 @@ export default function HeroSectionStatic() {
           </div>
         </div>
         <div className="studio-baseline">
+          <p className="hero-availability">{PROFILE_DATA.availability}</p>
           <div className="studio-social-group">
             {SOCIALS_DATA.socials.filter(s => s.active).sort((a, b) => a.priority - b.priority).map(s => {
               const Icon = icons[s.icon as keyof typeof icons];
