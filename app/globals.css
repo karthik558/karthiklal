@@ -57,7 +57,9 @@ a :where(p, h1, h2, h3, h4, h5, h6), button :where(p, h1, h2, h3, h4, h5, h6) {
 
 @layer base {
   :root {
-    --background: 38 28% 91%;
+    --light-paper: 38 28% 91%;
+    --dark-paper: 28 10% 7%;
+    --background: var(--light-paper);
     --foreground: 24 16% 12%;
     --card: 38 32% 95%;
     --card-foreground: 24 16% 12%;
@@ -84,7 +86,7 @@ a :where(p, h1, h2, h3, h4, h5, h6), button :where(p, h1, h2, h3, h4, h5, h6) {
   }
 
   .dark {
-    --background: 28 10% 7%;
+    --background: var(--dark-paper);
     --foreground: 38 24% 92%;
     --card: 28 8% 10%;
     --card-foreground: 38 24% 92%;
@@ -154,36 +156,34 @@ a :where(p, h1, h2, h3, h4, h5, h6), button :where(p, h1, h2, h3, h4, h5, h6) {
 #main-content :is(input, textarea, [contenteditable=true]) { caret-color:hsl(var(--primary)); }
 #main-content ::selection { background:hsl(var(--primary)); color:hsl(var(--primary-foreground)); }
 
-/* Theme changes use one composited reveal instead of repainting each element. */
-::view-transition-old(root),
-::view-transition-new(root) {
-  animation: none;
-  mix-blend-mode: normal;
+/* Two blooms cover the live page before the palette switches. */
+.theme-bloom {
+  position:fixed;
+  inset:0;
+  z-index:100000001;
+  display:grid;
+  place-items:center;
+  overflow:hidden;
+  pointer-events:auto;
 }
-
-::view-transition-old(root) {
-  z-index: 1;
+.theme-bloom svg {
+  position:absolute;
+  /* Even the gaps between adjacent petals must clear the viewport corners. */
+  width:300vmax;
+  height:300vmax;
+  animation:flower-open .92s both;
 }
-
-::view-transition-new(root) {
-  z-index: 2;
-  animation: theme-reveal 680ms cubic-bezier(0.16, 1, 0.3, 1);
+.theme-bloom svg:first-child { color:hsl(var(--primary)); }
+.theme-bloom svg:last-child { animation-delay:.13s; color:hsl(var(--light-paper)); }
+.theme-bloom[data-theme=dark] svg:last-child { color:hsl(var(--dark-paper)); }
+@keyframes flower-open {
+  0% { transform:scale(0) rotate(-40deg); animation-timing-function:cubic-bezier(.18,.85,.28,1.3); }
+  26% { transform:scale(.042) rotate(-10deg); animation-timing-function:cubic-bezier(.62,0,.53,.96); }
+  100% { transform:scale(1) rotate(28deg); }
 }
-
-.theme-transitioning *,
-.theme-transitioning *::before,
-.theme-transitioning *::after {
-  transition: none !important;
-}
-
-.theme-transition-fallback,
-.theme-transition-fallback *,
-.theme-transition-fallback *::before,
-.theme-transition-fallback *::after {
-  transition-duration: 360ms !important;
-  transition-property: background-color, border-color, color, fill, stroke !important;
-  transition-timing-function: cubic-bezier(0.16, 1, 0.3, 1) !important;
-}
+.theme-bloom.is-revealing { animation:flower-reveal .48s ease-in-out both; }
+@keyframes flower-reveal { to { opacity:0; } }
+html:has(.theme-bloom) * { transition:none !important; }
 
 .testimonial-confetti {
   opacity: 0;
@@ -211,15 +211,6 @@ a :where(p, h1, h2, h3, h4, h5, h6), button :where(p, h1, h2, h3, h4, h5, h6) {
   }
 }
 
-@keyframes theme-reveal {
-  from {
-    clip-path: circle(0 at var(--theme-transition-x, calc(100% - 4rem)) var(--theme-transition-y, 2rem));
-  }
-  to {
-    clip-path: circle(150vmax at var(--theme-transition-x, calc(100% - 4rem)) var(--theme-transition-y, 2rem));
-  }
-}
-
 @media (prefers-reduced-motion: reduce) {
   .group:hover .testimonial-confetti {
     animation: none !important;
@@ -229,13 +220,6 @@ a :where(p, h1, h2, h3, h4, h5, h6), button :where(p, h1, h2, h3, h4, h5, h6) {
   ::view-transition-new(root) {
     animation: none !important;
   }
-
-  .theme-transition-fallback,
-  .theme-transition-fallback *,
-  .theme-transition-fallback *::before,
-  .theme-transition-fallback *::after {
-    transition-duration: 0.01ms !important;
-  }
 }
 
 ::view-transition-group(*) {
@@ -243,11 +227,11 @@ a :where(p, h1, h2, h3, h4, h5, h6), button :where(p, h1, h2, h3, h4, h5, h6) {
   animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-html:not(.theme-transitioning)::view-transition-old(root) {
+::view-transition-old(root) {
   animation: 260ms ease-out both portfolio-page-out;
 }
 
-html:not(.theme-transitioning)::view-transition-new(root) {
+::view-transition-new(root) {
   animation: 320ms 40ms cubic-bezier(0.22, 1, 0.36, 1) both portfolio-page-in;
 }
 
@@ -1302,6 +1286,7 @@ html:has(.credential-dialog[open], .contact-confirmation[open]) { overflow:hidde
 .hero-availability { display:flex; align-items:center; gap:10px; text-transform:uppercase; }
 .hero-availability::before { content:""; width:7px; height:7px; border-radius:50%; background:hsl(var(--primary)); box-shadow:0 0 0 4px hsl(var(--primary) / .14); }
 @media (prefers-reduced-motion:no-preference) {
+  body:has(.editorial-preloader) .studio-copy > * { opacity:0; }
   body:not(:has(.editorial-preloader)) .studio-copy > * { animation:hero-content-enter .65s cubic-bezier(.22,1,.36,1) both; }
   body:not(:has(.editorial-preloader)) .studio-copy .studio-statement { animation-delay:.08s; }
   body:not(:has(.editorial-preloader)) .studio-copy .hero-actions { animation-delay:.16s; }

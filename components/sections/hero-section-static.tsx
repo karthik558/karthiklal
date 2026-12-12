@@ -1,5 +1,6 @@
 "use client"
 
+import Flower from "@/components/ui/flower"
 import { useRef } from "react"
 import { motion, useReducedMotion, useScroll, useSpring, useTransform } from "framer-motion"
 import Image from "next/image"
@@ -65,10 +66,7 @@ export default function HeroSectionStatic() {
               style={{ zIndex: reducedMotion ? 2 : flowerZ }}
             >
               <motion.g style={{ x: reducedMotion ? 49.3 : starX, y: reducedMotion ? 454.9 : starY }}>
-                <circle cx="0" cy="0" r="6" fill="currentColor" />
-                {[0, 45, 90, 135, 180, 225, 270, 315].map(angle => (
-                  <ellipse key={angle} cx="0" cy="-14" rx="5" ry="9" fill="currentColor" transform={`rotate(${angle})`} />
-                ))}
+                <Flower />
               </motion.g>
             </motion.svg>
           </div>

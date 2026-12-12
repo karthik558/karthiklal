@@ -1,20 +1,15 @@
 "use client"
 
 import { useTheme } from "next-themes"
-import { type MouseEvent, useSyncExternalStore } from "react"
+import { ThemeBloom } from "@/components/theme-provider"
+import { useContext, useSyncExternalStore } from "react"
 import { motion, useReducedMotion } from "framer-motion"
 import { Moon, Sun } from "lucide-react"
 import { playProfileThemeToggleSound } from "@/lib/sound-fx"
 
-const subscribeToClient = () => () => undefined
-
-type ViewTransitionDocument = Document & {
-  startViewTransition?: (update: () => void) => {
-    finished: Promise<void>
-  }
-}
-
 import { cn } from "@/lib/utils"
+
+const subscribeToClient = () => () => undefined
 
 interface ThemeToggleAnimatedProps {
   size?: "default" | "sm"
@@ -22,7 +17,8 @@ interface ThemeToggleAnimatedProps {
 }
 
 export function ThemeToggleAnimated({ size = "default", className }: ThemeToggleAnimatedProps = {}) {
-  const { resolvedTheme, setTheme } = useTheme()
+  const { resolvedTheme } = useTheme()
+  const bloom = useContext(ThemeBloom)
   const mounted = useSyncExternalStore(subscribeToClient, () => true, () => false)
   const prefersReducedMotion = useReducedMotion()
 
@@ -42,44 +38,10 @@ export function ThemeToggleAnimated({ size = "default", className }: ThemeToggle
 
   const isDark = resolvedTheme === "dark"
 
-  const changeTheme = (nextTheme: "light" | "dark", event: MouseEvent<HTMLButtonElement>) => {
+  const changeTheme = (nextTheme: "light" | "dark") => {
     if ((nextTheme === "dark") === isDark) return
     playProfileThemeToggleSound()
-
-    const root = document.documentElement
-    const documentWithTransitions = document as ViewTransitionDocument
-    const applyTheme = () => {
-      setTheme(nextTheme)
-      root.classList.toggle("dark", nextTheme === "dark")
-      root.style.colorScheme = nextTheme
-    }
-
-    if (prefersReducedMotion) {
-      applyTheme()
-      return
-    }
-
-    root.style.setProperty("--theme-transition-x", `${event.clientX}px`)
-    root.style.setProperty("--theme-transition-y", `${event.clientY}px`)
-
-    if (!documentWithTransitions.startViewTransition) {
-      root.classList.add("theme-transition-fallback")
-      applyTheme()
-      window.setTimeout(() => root.classList.remove("theme-transition-fallback"), 360)
-      return
-    }
-
-    root.classList.add("theme-transitioning")
-
-    try {
-      const transition = documentWithTransitions.startViewTransition(applyTheme)
-      void transition.finished.finally(() => {
-        root.classList.remove("theme-transitioning")
-      })
-    } catch {
-      root.classList.remove("theme-transitioning")
-      applyTheme()
-    }
+    bloom(nextTheme)
   }
 
   return (
@@ -99,12 +61,12 @@ export function ThemeToggleAnimated({ size = "default", className }: ThemeToggle
         )}
         initial={false}
         animate={{ x: isDark ? (isSm ? 28 : 40) : 0 }}
-        transition={{ duration: 0.45, ease: [0.16, 1, 0.3, 1] }}
+        transition={{ duration: prefersReducedMotion ? 0 : 0.32, ease: [0.16, 1, 0.3, 1] }}
       />
 
       <button
         type="button"
-        onClick={(event) => changeTheme("light", event)}
+        onClick={() => changeTheme("light")}
         aria-label="Light mode"
         aria-pressed={!isDark}
         className={cn(
@@ -116,7 +78,7 @@ export function ThemeToggleAnimated({ size = "default", className }: ThemeToggle
         <motion.span
           initial={false}
           animate={{ rotate: isDark ? -55 : 0, scale: isDark ? 0.78 : 1 }}
-          transition={{ duration: 0.45, ease: [0.16, 1, 0.3, 1] }}
+          transition={{ duration: prefersReducedMotion ? 0 : 0.32, ease: [0.16, 1, 0.3, 1] }}
         >
           <Sun className={isSm ? "h-3 w-3" : "h-4 w-4"} />
         </motion.span>
@@ -124,7 +86,7 @@ export function ThemeToggleAnimated({ size = "default", className }: ThemeToggle
 
       <button
         type="button"
-        onClick={(event) => changeTheme("dark", event)}
+        onClick={() => changeTheme("dark")}
         aria-label="Dark mode"
         aria-pressed={isDark}
         className={cn(
@@ -136,7 +98,7 @@ export function ThemeToggleAnimated({ size = "default", className }: ThemeToggle
         <motion.span
           initial={false}
           animate={{ rotate: isDark ? 0 : 55, scale: isDark ? 1 : 0.78 }}
-          transition={{ duration: 0.45, ease: [0.16, 1, 0.3, 1] }}
+          transition={{ duration: prefersReducedMotion ? 0 : 0.32, ease: [0.16, 1, 0.3, 1] }}
         >
           <Moon className={isSm ? "h-3 w-3" : "h-4 w-4"} />
         </motion.span>
