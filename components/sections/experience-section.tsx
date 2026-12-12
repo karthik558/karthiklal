@@ -122,16 +122,12 @@ export default function ExperienceSection() {
               exit={{ opacity: 0, y: reduced ? 0 : -6 }}
               className="registry-list"
             >
-              {visible.map((item, index) => {
+              {visible.map((item) => {
                 const Icon = item.type === "work" ? Briefcase : GraduationCap
 
                 return (
-                  <motion.article
+                  <article
                     key={item.id}
-                    initial={reduced ? undefined : { opacity: 0, x: -18 }}
-                    whileInView={reduced ? undefined : { opacity: 1, x: 0 }}
-                    viewport={{ once: true, margin: "-30px" }}
-                    transition={{ duration: 0.5, delay: index * 0.09, ease: [0.16, 1, 0.3, 1] }}
                     className="registry-entry"
                     data-current={item.current || undefined}
                   >
@@ -145,7 +141,7 @@ export default function ExperienceSection() {
                       <h3>{item.title}</h3>
                       <p>{item.organization}</p>
                     </div>
-                  </motion.article>
+                  </article>
                 )
               })}
             </motion.div>

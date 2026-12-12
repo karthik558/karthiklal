@@ -44,7 +44,7 @@ export default function ProjectTransitionLink({
     }
 
     const documentWithTransitions = document as ViewTransitionDocument
-    if (!documentWithTransitions.startViewTransition) return
+    if (!documentWithTransitions.startViewTransition || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return
 
     event.preventDefault()
     try {

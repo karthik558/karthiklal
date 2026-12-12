@@ -6,7 +6,11 @@ import { useReducedMotion } from "framer-motion"
 import PortfolioScrollbar from "@/components/portfolio-scrollbar"
 
 const revealSelector = [
-  ".about-profile-facts > div",
+  ".about-profile-portrait",
+  ".about-profile-copy",
+  "#skills article",
+  "#services article",
+  ".registry-entry",
   ".about-linkedin",
   ".about-practice-grid > article",
   ".principle-grid > article",
@@ -23,8 +27,8 @@ export default function HomeMotion() {
 
   useEffect(() => {
     if (reduced) return
-    const observedHeadings = new Set<HTMLElement>()
-    const observedElements = new Set<HTMLElement>()
+    const observedHeadings = new WeakSet<HTMLElement>()
+    const observedElements = new WeakSet<HTMLElement>()
     const headingObserver = new IntersectionObserver(entries => {
       entries.forEach(entry => {
         if (!entry.isIntersecting) return
@@ -53,7 +57,7 @@ export default function HomeMotion() {
         if (observedElements.has(element)) return
         observedElements.add(element)
         element.classList.add("scroll-reveal")
-        if (element.matches(".about-profile-facts > div,.about-practice-grid > article,.principle-grid > article,.journal-card")) {
+        if (element.matches("#skills article,.about-practice-grid > article,.principle-grid > article,.journal-card")) {
           element.classList.add("reveal-card")
         } else if (element.matches(".stack-card")) {
           element.classList.add("reveal-feature")
@@ -72,14 +76,15 @@ export default function HomeMotion() {
         registerElements()
       }
     })
-    contentObserver.observe(document.body, { childList: true, subtree: true })
+    const main = document.getElementById("main-content")
+    if (main) contentObserver.observe(main, { childList: true, subtree: true })
 
     return () => {
       contentObserver.disconnect()
       headingObserver.disconnect()
       revealObserver.disconnect()
-      observedHeadings.forEach(heading => heading.classList.remove("heading-reveal", "heading-arrived"))
-      observedElements.forEach(element => {
+      document.querySelectorAll(".heading-reveal").forEach(heading => heading.classList.remove("heading-reveal", "heading-arrived"))
+      document.querySelectorAll<HTMLElement>(".scroll-reveal").forEach(element => {
         element.classList.remove("scroll-reveal", "reveal-arrived", "reveal-card", "reveal-feature", "reveal-side")
         element.style.removeProperty("--reveal-delay")
       })

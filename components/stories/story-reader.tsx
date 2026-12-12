@@ -332,7 +332,7 @@ export default function StoryReader({ story, onClose }: StoryReaderProps) {
       setTimeout(() => {
         const el = document.getElementById(`story-page-${idx + 1}`)
         if (el) {
-          el.scrollIntoView({ behavior: "smooth", block: "start" })
+          el.scrollIntoView({ behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "instant" : "smooth", block: "start" })
         }
       }, 50)
     } else {
@@ -981,7 +981,7 @@ export default function StoryReader({ story, onClose }: StoryReaderProps) {
                   style={{ borderColor: currentTheme.border }}
                   className="reader-cover w-full overflow-hidden space-y-0"
                 >
-                  <div className="relative w-full aspect-[16/9] sm:aspect-[21/9]">
+                  <div className="relative w-full aspect-video">
                     <Image
                       src={story.coverImage}
                       alt={story.title}
@@ -1052,9 +1052,9 @@ export default function StoryReader({ story, onClose }: StoryReaderProps) {
                   {p.image && (
                     <div 
                       style={{ borderColor: currentTheme.border }}
-                      className="w-full border-2 overflow-hidden shadow-sm my-6 space-y-0"
+                      className="w-full border overflow-hidden my-8 space-y-0"
                     >
-                      <div className="relative w-full aspect-[16/9] sm:aspect-[21/9]">
+                      <div className="relative w-full aspect-video">
                         <Image
                           src={p.image}
                           alt={p.title || `Scene illustration`}
@@ -1175,7 +1175,7 @@ export default function StoryReader({ story, onClose }: StoryReaderProps) {
                     style={{ borderColor: currentTheme.border }}
                     className="w-full border-2 overflow-hidden shadow-md my-6"
                   >
-                    <div className="relative w-full aspect-[16/9] sm:aspect-[21/9]">
+                    <div className="relative w-full aspect-video">
                       <Image
                         src={story.coverImage}
                         alt={story.title}
@@ -1213,7 +1213,7 @@ export default function StoryReader({ story, onClose }: StoryReaderProps) {
                     style={{ borderColor: currentTheme.border }}
                     className="w-full border-2 overflow-hidden shadow-md my-6 space-y-0"
                   >
-                    <div className="relative w-full aspect-[16/9] sm:aspect-[21/9]">
+                    <div className="relative w-full aspect-video">
                       <Image
                         src={currentPage.image}
                         alt={currentPage.title || "Scene illustration"}

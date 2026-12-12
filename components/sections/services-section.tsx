@@ -48,19 +48,15 @@ export default function ServicesSection() {
         </div>
 
         <div>
-          {servicesData.services.map((service, index) => {
+          {servicesData.services.map((service) => {
             const Icon = iconMap[service.icon as keyof typeof iconMap] || Shield
             const details = serviceDetails[service.title] || { title: service.title, outcome: service.description, deliverables: [] }
             const isExpanded = expandedId === service.id
             const panelId = `service-details-${service.id}`
             const headingId = `service-heading-${service.id}`
             return (
-              <motion.article
+              <article
                 key={service.id}
-                initial={prefersReducedMotion ? undefined : { opacity: 0, y: 18 }}
-                whileInView={prefersReducedMotion ? undefined : { opacity: 1, y: 0 }}
-                viewport={{ once: true, margin: "-30px" }}
-                transition={{ duration: 0.5, delay: index * 0.08, ease: [0.16, 1, 0.3, 1] }}
                 className="border-b border-border"
               >
                 <h3>
@@ -107,7 +103,7 @@ export default function ServicesSection() {
                     </motion.div>
                   )}
                 </AnimatePresence>
-              </motion.article>
+              </article>
             )
           })}
         </div>

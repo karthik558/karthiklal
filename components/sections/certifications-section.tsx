@@ -1,7 +1,7 @@
 "use client"
 
 import SectionHeading from "@/components/sections/section-heading"
-import { useEffect, useMemo, useState } from "react"
+import { useRef, useMemo, useState } from "react"
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion"
 import {
   ArrowUpRight,
@@ -53,14 +53,7 @@ export default function CertificationsSection() {
   const [copiedId, setCopiedId] = useState<number | null>(null)
   const [inspectedCredential, setInspectedCredential] = useState<Certification | null>(null)
 
-  useEffect(() => {
-    if (!inspectedCredential) return
-    const handleKeyDown = (e: KeyboardEvent) => {
-      if (e.key === "Escape") setInspectedCredential(null)
-    }
-    window.addEventListener("keydown", handleKeyDown)
-    return () => window.removeEventListener("keydown", handleKeyDown)
-  }, [inspectedCredential])
+  const dialog = useRef<HTMLDialogElement>(null)
 
   const filtered = useMemo(
     () =>
@@ -127,16 +120,12 @@ export default function CertificationsSection() {
               exit={{ opacity: 0, y: reduced ? 0 : -6 }}
               className="registry-list"
             >
-              {visible.map((item, index) => {
+              {visible.map((item) => {
                 const isActive = item.status === "active"
 
                 return (
-                  <motion.article
+                  <article
                     key={item.id}
-                    initial={reduced ? undefined : { opacity: 0, x: -18 }}
-                    whileInView={reduced ? undefined : { opacity: 1, x: 0 }}
-                    viewport={{ once: true, margin: "-30px" }}
-                    transition={{ duration: 0.5, delay: index * 0.1, ease: [0.16, 1, 0.3, 1] }}
                     className="registry-entry registry-entry-credential"
                     data-current={isActive || undefined}
                   >
@@ -154,14 +143,16 @@ export default function CertificationsSection() {
                     <button
                       type="button"
                       className="credential-inspect"
+                      aria-label={`Details for ${item.title}`} aria-haspopup="dialog"
                       onClick={() => {
                         playModalOpenSound()
                         setInspectedCredential(item)
+                        dialog.current?.showModal()
                       }}
                     >
-                      Inspect <Eye size={15} aria-hidden="true" />
+                      Details <Eye size={15} aria-hidden="true" />
                     </button>
-                  </motion.article>
+                  </article>
                 )
               })}
             </motion.div>
@@ -200,34 +191,23 @@ export default function CertificationsSection() {
         )}
       </div>
 
-      {/* Credential Verification Modal */}
-      <AnimatePresence>
+      <dialog ref={dialog} className="credential-dialog" aria-labelledby="credential-modal-title"
+        onClose={() => setInspectedCredential(null)}
+        onClick={event => { if (event.target === event.currentTarget) dialog.current?.close() }}>
         {inspectedCredential && (
-          <div
-            className="fixed inset-0 z-[10000] flex items-center justify-center p-4 bg-background/80 backdrop-blur-sm"
-            onClick={() => {
-              playClickSound()
-              setInspectedCredential(null)
-            }}
-          >
             <motion.div
-              initial={{ opacity: 0, y: reduced ? 0 : 10 }}
+              initial={reduced ? false : { opacity: 0, y: 10 }}
               animate={{ opacity: 1, y: 0 }}
-              exit={{ opacity: 0, y: reduced ? 0 : 10 }}
               transition={{ duration: 0.2, ease: [0.16, 1, 0.3, 1] }}
-              onClick={(e) => e.stopPropagation()}
-              className="relative w-full max-w-lg border border-border bg-card p-6 sm:p-8 shadow-lg"
-              role="dialog"
-              aria-modal="true"
-              aria-labelledby="credential-modal-title"
+              className="relative w-full border border-border bg-card p-6 sm:p-8"
             >
               <button
                 type="button"
                 onClick={() => {
                   playClickSound()
-                  setInspectedCredential(null)
+                  dialog.current?.close()
                 }}
-                className="absolute right-5 top-5 grid h-10 w-10 place-items-center border border-border text-muted-foreground transition-colors hover:border-foreground hover:text-foreground"
+                className="absolute right-5 top-5 grid h-11 w-11 place-items-center border border-border text-muted-foreground transition-colors hover:border-foreground hover:text-foreground"
                 aria-label="Close credential details"
               >
                 <X className="h-4 w-4" />
@@ -265,7 +245,7 @@ export default function CertificationsSection() {
                 </div>
                 <div>
                   <dt className="registry-kicker">REGISTRY ID</dt>
-                  <dd className="mt-1 truncate font-mono text-xs text-foreground" title={inspectedCredential.credentialId}>
+                  <dd className="mt-1 break-all font-mono text-xs text-foreground" title={inspectedCredential.credentialId}>
                     {inspectedCredential.credentialId}
                   </dd>
                 </div>
@@ -297,9 +277,8 @@ export default function CertificationsSection() {
                 )}
               </div>
             </motion.div>
-          </div>
         )}
-      </AnimatePresence>
+      </dialog>
     </section>
   )
 }

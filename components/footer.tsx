@@ -1,6 +1,6 @@
 import Link from "next/link"
 import { ArrowUpRight } from "lucide-react"
-import { PUBLIC_SOCIAL_LINKS } from "@/lib/static-data"
+import { PROFILE_DATA, PUBLIC_SOCIAL_LINKS } from "@/lib/static-data"
 
 const footerLinks = [
   ["Home", "/"], ["About", "/#about"], ["Projects", "/projects"],
@@ -15,9 +15,9 @@ export default function Footer() {
         <div className="section-container">
           <div className="footer-columns">
             <div className="footer-contact">
-              <Link href="/" className="contact-signature" aria-label="Karthik Lal home" />
-              <a href="mailto:contact@karthiklal.in" className="footer-email">
-                <span>contact@karthiklal.in</span><ArrowUpRight size={18} aria-hidden="true" />
+              <Link href="/contact" className="footer-invite">Let’s talk <ArrowUpRight aria-hidden="true" /></Link>
+              <a href={`mailto:${PROFILE_DATA.personalInfo.email}`} className="footer-email">
+                <span>{PROFILE_DATA.personalInfo.email}</span><ArrowUpRight size={18} aria-hidden="true" />
               </a>
             </div>
             <nav aria-label="Footer navigation">

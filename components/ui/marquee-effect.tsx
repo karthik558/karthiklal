@@ -14,7 +14,7 @@ function FlowerSeparator() {
   return (
     <span
       aria-hidden="true"
-      className="marquee-separator relative mx-6 inline-flex h-[1.15em] w-[1.15em] shrink-0 items-center justify-center select-none rounded-full text-primary md:mx-8 lg:mx-10"
+      className="marquee-separator relative mx-4 inline-flex h-[1.15em] w-[1.15em] shrink-0 items-center justify-center select-none rounded-full text-primary md:mx-6 lg:mx-8"
     >
       <svg
         viewBox="0 0 24 24"
@@ -64,7 +64,7 @@ const marqueeStyles = `
 
 /* Continuous rotation while scrolling, with smooth rounding */
 .marquee-separator {
-  animation: marquee-flower-spin-continuous 8s linear infinite;
+  animation: marquee-flower-spin-continuous 16s linear infinite;
   transform-origin: center center;
   border-radius: 50%;
   color: hsl(var(--primary));
@@ -144,7 +144,7 @@ export function MarqueeAnimation({
   return (
     <>
       <style dangerouslySetInnerHTML={{ __html: marqueeStyles }} />
-      <span id={instructionsId} className="sr-only">Click a phrase to pause and emphasize it. Click again or click the track to resume.</span>
+      <span id={instructionsId} className="sr-only">Press Enter or Space to pause or resume. Select a phrase to emphasize it.</span>
       <div
         aria-label={items.join(", ")}
         aria-describedby={instructionsId}
@@ -181,7 +181,6 @@ export function MarqueeAnimation({
             aria-hidden="true"
             className={cn("flex shrink-0 flex-row flex-nowrap items-center whitespace-nowrap", animationClass)}
           >
-            {sequence}
             {sequence}
             {sequence}
           </div>

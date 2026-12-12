@@ -8,6 +8,7 @@ import {
   playProfileTypingSound,
   playProfileCopySound,
   getAudioContext,
+  isSoundEnabled,
 } from "@/lib/sound-fx"
 
 const SmoothScroll = dynamic(() => import("@/components/smooth-scroll"), {
@@ -46,7 +47,7 @@ export default function ClientEnhancements() {
     return () => window.removeEventListener("click", handleGlobalClick, { capture: true })
   }, [])
 
-  // Global typing audio interceptor with 55ms cooldown and ±4% pitch jitter
+  // Global typing audio interceptor with 85ms cooldown and ±4% pitch jitter
   useEffect(() => {
     let lastKeyTime = 0
     const ignoredKeys = new Set([
@@ -82,7 +83,7 @@ export default function ClientEnhancements() {
 
       if (isTextInput) {
         const now = performance.now()
-        if (now - lastKeyTime >= 55) {
+        if (now - lastKeyTime >= 85) {
           lastKeyTime = now
           // Jitter pitch between 0.96 and 1.04 for organic keystrokes
           const pitchOffset = 0.96 + Math.random() * 0.08
@@ -114,7 +115,7 @@ export default function ClientEnhancements() {
       lastHoverTarget = interactive
 
       const now = performance.now()
-      if (now - lastHoverTime >= 90) {
+      if (now - lastHoverTime >= 180) {
         lastHoverTime = now
         playProfileHoverSound()
       }
@@ -137,6 +138,7 @@ export default function ClientEnhancements() {
   // Suspend/resume AudioContext on tab visibility change
   useEffect(() => {
     const handleVisibility = () => {
+      if (!isSoundEnabled()) return
       const ctx = getAudioContext()
       if (!ctx) return
       if (document.hidden && ctx.state === "running") {

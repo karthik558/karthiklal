@@ -14,20 +14,19 @@ const report = (endpoint: string, body: Record<string, unknown>) => {
   }).catch(() => undefined)
 }
 
-export function Analytics() {
-  useReportWebVitals((metric) => {
-    if (!supportedWebVitals.has(metric.name) || !Number.isFinite(metric.value)) {
-      return
-    }
-
-    report("/api/monitoring/vitals", {
-      id: metric.id,
-      name: metric.name,
-      value: metric.value,
-      rating: metric.rating ?? "needs-improvement",
-      path: window.location.pathname,
-    })
+const reportMetric: Parameters<typeof useReportWebVitals>[0] = metric => {
+  if (!supportedWebVitals.has(metric.name) || !Number.isFinite(metric.value)) return
+  report("/api/monitoring/vitals", {
+    id: metric.id,
+    name: metric.name,
+    value: metric.value,
+    rating: metric.rating ?? "needs-improvement",
+    path: window.location.pathname,
   })
+}
+
+export function Analytics() {
+  useReportWebVitals(reportMetric)
 
   useEffect(() => {
     const onError = (event: ErrorEvent) => {

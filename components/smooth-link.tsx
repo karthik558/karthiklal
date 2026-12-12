@@ -3,7 +3,7 @@
 import React from "react"
 import Link from "next/link"
 import { usePathname } from "next/navigation"
-import { scrollToElement } from "@/lib/scroll-utils"
+import { scrollToElement, scrollToTop } from "@/lib/scroll-utils"
 
 interface SmoothLinkProps {
   href: string
@@ -24,7 +24,7 @@ export default function SmoothLink({ href, children, className, onClick, "aria-c
     // we should just scroll to top smoothly and prevent default Next.js navigation
     if (href === pathname || (href === '/' && pathname === '/')) {
       e.preventDefault()
-      window.scrollTo({ top: 0, behavior: 'smooth' })
+      scrollToTop()
       return
     }
 

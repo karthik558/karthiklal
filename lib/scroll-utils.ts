@@ -15,7 +15,7 @@ export function scrollToElement(targetId: string) {
     } else {
       const yOffset = -100
       const y = targetElement.getBoundingClientRect().top + window.pageYOffset + yOffset
-      window.scrollTo({ top: y, behavior: 'smooth' })
+      window.scrollTo({ top: y, behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "instant" : "smooth" })
       return true
     }
   } catch (error) {
@@ -24,7 +24,7 @@ export function scrollToElement(targetId: string) {
     if (targetElement) {
       const yOffset = -100
       const y = targetElement.getBoundingClientRect().top + window.pageYOffset + yOffset
-      window.scrollTo({ top: y, behavior: 'smooth' })
+      window.scrollTo({ top: y, behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "instant" : "smooth" })
       return true
     }
     return false
@@ -35,15 +35,15 @@ export function scrollToTop() {
   try {
     if (window.lenis) {
       window.lenis.scrollTo(0, {
-        duration: 2.5,
+        duration: 0.65,
         easing: (t: number) => 1 - Math.pow(1 - t, 4)
       })
     } else {
-      window.scrollTo({ top: 0, behavior: 'smooth' })
+      window.scrollTo({ top: 0, behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "instant" : "smooth" })
     }
   } catch (error) {
     console.warn("Error in scrollToTop, using fallback", error)
-    window.scrollTo({ top: 0, behavior: 'smooth' })
+    window.scrollTo({ top: 0, behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "instant" : "smooth" })
   }
 }
 

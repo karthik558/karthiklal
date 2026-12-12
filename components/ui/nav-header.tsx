@@ -129,7 +129,7 @@ export default function NavHeader() {
                     )}
                   >
                     {active && <motion.span aria-hidden="true" layoutId="nav-selection"
-                      className="absolute inset-0 -z-10 bg-foreground"
+                      className="absolute inset-x-0 bottom-0 h-0.5 bg-primary"
                       transition={{ duration: reduced ? 0 : 0.28, ease: [0.22, 1, 0.36, 1] }} />}
                     <span className="nav-item-index">{item.number}</span>
                     <span>{item.label}</span>

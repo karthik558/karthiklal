@@ -16,8 +16,14 @@ export default function Preloader({ onComplete }: { onComplete?: () => void }) {
       onComplete?.()
       return
     }
+    try {
+      if (sessionStorage.getItem("portfolio-intro")) {
+        onComplete?.()
+        return
+      }
+    } catch { /* Storage may be unavailable in private browsing. */ }
     const animation = animate(0, 100, {
-      duration: 1.6,
+      duration: 0.95,
       ease: [0.37, 0, 0.18, 1],
       onUpdate(value) {
         const pct = String(Math.round(value))
@@ -31,7 +37,10 @@ export default function Preloader({ onComplete }: { onComplete?: () => void }) {
           wetLayer.current.style.clipPath = `inset(${remaining}% 0 0 0)`
         }
       },
-      onComplete: () => setExiting(true),
+      onComplete: () => {
+        try { sessionStorage.setItem("portfolio-intro", "seen") } catch { /* Optional preference. */ }
+        setExiting(true)
+      },
     })
     return () => animation.stop()
   }, [onComplete, reduced])
@@ -44,7 +53,7 @@ export default function Preloader({ onComplete }: { onComplete?: () => void }) {
           role="status"
           aria-label="Loading website"
           exit={{ opacity: 0, y: "-6%" }}
-          transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
+          transition={{ duration: 0.32, ease: [0.22, 1, 0.36, 1] }}
         >
           <div className="intro-counter intro-counter-base" aria-hidden="true">
             <span ref={baseCounter}>0</span>%

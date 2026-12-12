@@ -1,8 +1,5 @@
-"use client"
-
 import SectionHeading from "@/components/sections/section-heading"
 import ParallaxImage from "@/components/ui/parallax-image"
-import { motion, useReducedMotion } from "framer-motion"
 import { ArrowUpRight, Linkedin, MapPin } from "lucide-react"
 
 const profileFacts = [
@@ -19,8 +16,6 @@ const practices = [
 ]
 
 export default function AboutSection() {
-  const reduced = useReducedMotion()
-
   return (
     <section id="about" className="about-profile section-shell border-t border-border">
       <div className="section-container">
@@ -29,14 +24,8 @@ export default function AboutSection() {
         </div>
 
         <div className="about-profile-layout">
-          <motion.figure
-            initial={reduced ? undefined : { opacity: 0.6, y: 18 }}
-            whileInView={reduced ? undefined : { opacity: 1, y: 0 }}
-            viewport={{ once: true, margin: "-80px" }}
-            transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
-            className="about-profile-portrait"
-          >
-            <ParallaxImage src="/user/about.jpg" alt="Karthik Lal" sizes="(min-width: 1024px) 42vw, 100vw" />
+          <figure className="about-profile-portrait">
+            <ParallaxImage src="/user/about.jpg" alt="Karthik Lal" loading="lazy" sizes="(min-width: 1280px) 440px, (min-width: 901px) 36vw, (min-width: 601px) 430px, 100vw" />
             <div className="about-profile-shade" />
             <figcaption>
               <span>PROFILE / 2026</span>
@@ -45,15 +34,9 @@ export default function AboutSection() {
                 <span><MapPin aria-hidden="true" /> KERALA, INDIA</span>
               </div>
             </figcaption>
-          </motion.figure>
+          </figure>
 
-          <motion.div
-            initial={reduced ? undefined : { opacity: 0.6, y: 18 }}
-            whileInView={reduced ? undefined : { opacity: 1, y: 0 }}
-            viewport={{ once: true, margin: "-80px" }}
-            transition={{ duration: 0.8, delay: 0.08, ease: [0.16, 1, 0.3, 1] }}
-            className="about-profile-copy"
-          >
+          <div className="about-profile-copy">
             <p className="studio-label">ABOUT / KARTHIK LAL</p>
             <h3>I keep complex systems calm—and make digital work feel clear.</h3>
             <div className="about-profile-intro">
@@ -76,22 +59,18 @@ export default function AboutSection() {
               <span>VIEW LINKEDIN PROFILE</span>
               <ArrowUpRight aria-hidden="true" />
             </a>
-          </motion.div>
+          </div>
         </div>
 
         <div className="about-practice-grid">
-          {practices.map((practice, index) => (
-            <motion.article
+          {practices.map((practice) => (
+            <article
               key={practice.title}
-              initial={reduced ? undefined : { opacity: 0, y: 34 }}
-              whileInView={reduced ? undefined : { opacity: 1, y: 0 }}
-              viewport={{ once: true, margin: "-50px" }}
-              transition={{ duration: 0.55, delay: index * 0.09, ease: [0.16, 1, 0.3, 1] }}
             >
               <span>{practice.number}</span>
               <h4>{practice.title}</h4>
               <p>{practice.text}</p>
-            </motion.article>
+            </article>
           ))}
         </div>
       </div>
