@@ -1,70 +1,63 @@
 ![Preview](https://raw.githubusercontent.com/FoORK-Lab/portfolio-image-import/refs/heads/main/portfolio_2025.jpg)
-> The captivating screenshots of my portfolio website.
+> Portfolio website for Karthik Lal — IT Manager, Certified Ethical Hacker, Full-Stack Developer, and AI Engineer.
 
-## KARTHIK LAL - Modern Portfolio Website
+## KARTHIK LAL - Personal Portfolio & Editorial Web Platform
 
 ![HitCount](https://komarev.com/ghpvc/?username=karthik558&style=flat-round&color=890F0D&label=PROJECT-VIEWS)
-![Next.js](https://img.shields.io/badge/Next.js-15.2.4-black?style=flat-round&logo=next.js)
+![Next.js](https://img.shields.io/badge/Next.js-16.2.11-black?style=flat-round&logo=next.js)
+![React](https://img.shields.io/badge/React-19.2.0-149ECA?style=flat-round&logo=react)
 ![Tailwind CSS](https://img.shields.io/badge/Tailwind-3.4.17-38B2AC?style=flat-round&logo=tailwind-css)
 
-This repository contains the source code for my personal portfolio website. It is a modern, performant, and fully responsive single-page application built with Next.js 15, React 19, and TypeScript. It showcases my skills, experience, and projects in the fields of cybersecurity and full-stack development.
+This repository contains the source code for [karthiklal.in](https://karthiklal.in), a multi-page editorial portfolio built with Next.js 16 (App Router), React 19, and TypeScript. It showcases enterprise IT management, cybersecurity, full-stack software, AI document intelligence projects, technical writing, and interactive stories.
 
 ## About
 
-This portfolio serves as a comprehensive showcase of my 7.2+ years of professional experience as a Certified Ethical Hacker and Full Stack Developer. It highlights my technical skills, key projects, and career milestones. The site is designed to be an immersive and interactive platform for potential employers, collaborators, and fellow developers to learn more about my work.
+I am an IT Manager at The Indian Hotels Company Limited (IHCL) and a Certified Ethical Hacker based in Kerala, India. Over the past seven years, I have worked across hospitality IT, cybersecurity, full-stack development, and AI engineering using Python, Rust, and TypeScript.
 
 ## Key Features
 
-- **Hero Section**: An eye-catching introduction with smooth, engaging animations.
-- About Section: Comprehensive overview of my background and expertise
-- Experience: Detailed professional journey and career milestones
-- Certifications: Professional certifications and achievements
-- Skills: Interactive skill showcase with proficiency levels
-- Portfolio: Featured projects with live demos and source code
-- Testimonials: Client and colleague feedback
-- **Contact**: Multiple ways to get in touch, including an integrated contact form.
-- **Blog**: A dedicated section for technical articles and insights (Coming Soon).
-- **Dark/Light Mode**: Seamless theme switching for user preference.
-- **Fully Responsive**: Optimized for a great experience on all devices, from mobile to desktop.
-- **Performance Optimized**: Built for speed with Next.js image optimization, lazy loading, and minimal bundle size.
-- **Smooth Animations**: Powered by GSAP and Framer Motion for a fluid user experience.
+- **Editorial Landing Experience**: Hero composition with scroll-linked orbit animation, dual capabilities marquee, liquid wave preloader, and a custom desktop reading-progress scrollbar (`PortfolioScrollbar`).
+- **About & Principles**: Profile summary, career facts, core practice areas, and design principles.
+- **Projects & Case Studies**: Filterable project showcase (`All`, `Web Development`, `Software Development`, `Extension Development`, `Security Tools`, `Custom Tools`) and dedicated project case study pages (`/projects`, `/projects/[id]`).
+- **Services & Skills**: Expandable service offerings and interactive technical skill categories with tool breakdowns.
+- **Career & Credentials Registry**: Filterable timeline combining professional experience and education alongside inspectable certifications (`All`, `Active`, `Archived`, and year filters).
+- **Journal & Stories**: Live technical blog (`/blog`, `/blog/[id]`) with search, category filters, and reading progress, plus an interactive book-style stories reader (`/stories`, `/stories/[id]`).
+- **Testimonials**: Client and colleague feedback deck with expandable view.
+- **Contact**: Dedicated contact page (`/contact`) backed by an Edge API route (`/api/contact`) with Zod validation, honeypot protection, rate limiting, and Resend email delivery.
+- **Legal & Compliance Pages**: Consistent editorial Privacy Policy (`/privacy-policy`), Cookie Policy (`/cookies`), and Terms of Service (`/terms`) pages.
+- **Theme & Audio Controls**: Light/dark mode switching (`next-themes`) and optional subtle UI sound feedback.
+- **SEO & Performance**: Structured JSON-LD metadata, dynamic sitemap (`/sitemap.ts`), WebP media assets, immutable cache headers for static media, and security headers (`X-Content-Type-Options`, `X-Frame-Options`, `Referrer-Policy`, `Permissions-Policy`).
 
 ## Tech Stack
 
-This project is built with a modern and robust technology stack to ensure a high-quality, maintainable, and scalable application.
-
 ### Core Frameworks & Languages
-- **Next.js 15**: The React framework for production, featuring the App Router.
-- **React 19**: Leveraging the latest features for building user interfaces.
-- **TypeScript 5**: For robust, type-safe development.
+- **Next.js 16.2.11**: App Router, Turbopack, Edge runtime routes, and static/SSG generation.
+- **React 19.2.0**: Server and Client Components.
+- **TypeScript 5.8**: Strict type checking across pages, components, and API routes.
 
 ### Styling & UI
-- **Tailwind CSS**: A utility-first CSS framework for rapid UI development.
-- **Radix UI**: Unstyled, accessible UI components for building a design system.
-- **Lucide React**: A comprehensive and beautiful icon library.
-- **Sonner**: An opinionated toast component for notifications.
-- **Class Variance Authority (CVA)**: For creating flexible and reusable component variants.
-- **clsx & tailwind-merge**: Utilities for constructing conditional class names.
+- **Tailwind CSS 3.4**: Utility-first styling paired with custom CSS editorial layout tokens in `app/globals.css`.
+- **Radix UI Slot & CVA**: Accessible component primitives and variants.
+- **Lucide React**: Iconography across navigation, registries, and actions.
+- **Sonner**: Toast notifications.
+- **clsx & tailwind-merge**: Conditional class composition.
 
-### Animation
-- **Framer Motion**: A production-ready motion library for creating fluid animations.
-- **GSAP (GreenSock Animation Platform)**: A professional-grade animation library for high-performance animations.
+### Animation & Scrolling
+- **Framer Motion 12**: Reveal transitions, accordions, modals, and scroll-linked transforms.
+- **Lenis**: Smooth scrolling on desktop with reduced-motion support.
 
-### Forms & Validation
-- **React Hook Form**: Performant, flexible, and extensible forms with easy-to-use validation.
-- **Zod**: A TypeScript-first schema declaration and validation library.
-
-### Backend & Tooling
-- **Nodemailer**: For handling email functionality from the contact form.
-- **ESLint & PostCSS**: For code linting and CSS processing to maintain code quality.
-- **Next Themes**: For seamless dark and light mode management.
-- **Recharts**: For creating beautiful and interactive data visualizations.
+### Validation, Email & Tooling
+- **Zod**: Request payload validation for contact submissions.
+- **Resend API**: Transactional email delivery with retry and timeout handling in `app/api/contact/route.ts`.
+- **Next Themes**: Light and dark theme persistence.
+- **Sharp**: Server-side image processing.
+- **ESLint 9 & PostCSS**: Linting and CSS build pipeline.
 
 ## Quick Start
 
 ### Prerequisites
-- Node.js 18+ 
-- pnpm (recommended) or npm
+- Node.js 20+
+- npm
 
 ### Installation
 
@@ -76,38 +69,44 @@ This project is built with a modern and robust technology stack to ensure a high
 
 2. **Install dependencies**
    ```bash
-   pnpm install
-   # or
    npm install
    ```
 
-3. **Start development server**
+3. **Configure environment variables**
+   Create `.env.local` with the required keys (such as `RESEND_API_KEY` for contact form delivery).
+
+4. **Start the development server**
    ```bash
-   pnpm dev
-   # or
    npm run dev
    ```
 
-4. **Open your browser**
+5. **Open your browser**
    Navigate to `http://localhost:3000`
 
-## Design Features
+### Available Scripts
 
-- **Modern UI/UX**: A clean, professional design with a strong focus on user experience and attention to detail.
-- **Smooth Animations**: GSAP-powered scroll-triggered animations and fluid page transitions.
-- **Interactive Elements**: Engaging hover effects, micro-interactions, and dynamic content loading.
-- **Accessibility First**: Designed with ARIA labels, keyboard navigation, and screen reader support in mind.
-- **SEO Optimized**: Implemented with best practices for search engine optimization, including meta tags and structured data.
-- **Performance-Driven**: Optimized images, lazy loading, and a minimal bundle size for fast load times.
+- `npm run dev` — Start the Next.js development server
+- `npm run build` — Create an optimized production build
+- `npm run start` — Start the production server
+- `npm run lint` — Run ESLint across the repository
+- `npm run typecheck` — Generate Next.js types and run TypeScript compiler checks
+- `npm run check` — Run `lint`, `typecheck`, and `build`
+
+## Project Structure
+
+- `app/` — App Router pages, layouts, legal routes, API routes (`/api/contact`, `/api/health`, `/api/monitoring`), and `sitemap.ts`
+- `components/` — Page sections, navigation, footer, preloader, custom scrollbar, story reader, and UI primitives
+- `public/data/` — Structured JSON data for profile, projects, blogs, stories, experiences, education, certifications, skills, services, socials, and testimonials
+- `lib/` — Static data loaders, sound effects, rate limiting, and utility helpers
 
 ## Contributing
 
-Contributions, issues, and feature requests are welcome! Feel free to check the [issues page](https://github.com/karthik558/karthiklal/issues).
+Contributions, issues, and feature requests are welcome. Check the [issues page](https://github.com/karthik558/karthiklal/issues) to report bugs or suggest improvements.
 
 1. Fork the project
-2. Create your feature branch (`git checkout -b feature/AmazingFeature`)
-3. Commit your changes (`git commit -m 'Add some AmazingFeature'`)
-4. Push to the branch (`git push origin feature/AmazingFeature`)
+2. Create your feature branch (`git checkout -b feature/your-feature`)
+3. Commit your changes (`git commit -m 'Add your feature'`)
+4. Push to the branch (`git push origin feature/your-feature`)
 5. Open a Pull Request
 
 ## License
@@ -123,4 +122,4 @@ This project is licensed under the MIT License - see the [LICENSE](LICENSE) file
 
 ---
 
-Built with ❤️ by [Karthik Lal](https://karthiklal.in)
+Built by [Karthik Lal](https://karthiklal.in)
