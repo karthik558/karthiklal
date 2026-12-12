@@ -13,7 +13,7 @@ export default function MarqueeSection() {
             baseVelocity={1.1}
             className="capabilities-primary bg-foreground py-3 font-mono text-xl font-black uppercase tracking-tight text-background shadow-xl sm:text-2xl md:py-4 md:text-3xl lg:text-4xl"
           >
-            {"CYBERSECURITY • FULL STACK DEVELOPMENT • NETWORK SECURITY • PENETRATION TESTING • SYSTEM ARCHITECTURE • HOTEL IT INFRASTRUCTURE •"}
+            {"CYBERSECURITY • FULL STACK DEVELOPMENT • AI ENGINEERING • NETWORK SECURITY • PENETRATION TESTING • SYSTEM ARCHITECTURE • HOTEL IT INFRASTRUCTURE •"}
           </MarqueeAnimation>
         </div>
 

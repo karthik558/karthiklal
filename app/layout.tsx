@@ -1,3 +1,4 @@
+import { PROFILE_DATA } from "@/lib/static-data"
 import type React from "react"
 import type { Metadata } from "next"
 import { Plus_Jakarta_Sans, Bricolage_Grotesque } from "next/font/google"
@@ -21,18 +22,23 @@ const fontDisplay = Bricolage_Grotesque({
   preload: true,
 })
 
+const { name, title, seoDescription } = PROFILE_DATA.personalInfo
+const portfolioTitle = `${name} | ${title}`
+
 export const metadata: Metadata = {
   title: {
-    default: "KARTHIK LAL",
+    default: portfolioTitle,
     template: "KARTHIK LAL - %s"
   },
   applicationName: "Karthik Lal Portfolio",
-  description: "Karthik Lal is an IT Manager and Certified Ethical Hacker with enterprise experience since 2019 in cybersecurity, network management, and full-stack development. Based in Kerala, India.",
+  description: seoDescription,
   keywords: [
     "Karthik Lal",
     "IT Manager Kerala",
     "Certified Ethical Hacker India",
     "Full Stack Developer India",
+    "AI Engineer",
+    "Document Intelligence",
     "Network Security Expert",
     "Hospitality Technology",
     "Cybersecurity Portfolio"
@@ -53,8 +59,8 @@ export const metadata: Metadata = {
     type: "website",
     locale: "en_US",
     url: "https://karthiklal.in",
-    title: "Karthik Lal - IT Manager, Certified Ethical Hacker & Full Stack Developer",
-    description: "Meet Karthik Lal: an IT Manager with enterprise experience since 2019 in cybersecurity and full-stack development. Based in Kerala, India.",
+    title: portfolioTitle,
+    description: seoDescription,
     siteName: "Karthik Lal - Official Portfolio",
     images: [
       {
@@ -67,8 +73,8 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "Karthik Lal - IT Manager & Certified Ethical Hacker",
-    description: "Meet Karthik Lal: an IT Manager with enterprise experience since 2019 in cybersecurity, full-stack development, and network management.",
+    title: portfolioTitle,
+    description: seoDescription,
     site: "@_karthiklal",
     creator: "@_karthiklal",
     images: ["/user/hero.webp"],

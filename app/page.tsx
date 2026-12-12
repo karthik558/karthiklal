@@ -1,3 +1,4 @@
+import { PROFILE_DATA } from "@/lib/static-data"
 import dynamic from 'next/dynamic'
 import JournalSection from '@/components/sections/journal-section'
 import HomeMotion from '@/components/home-motion'
@@ -19,12 +20,7 @@ const structuredData = {
   "@context": "https://schema.org",
   "@type": "Person",
   "name": "Karthik Lal",
-  "alternateName": [
-    "Karthik Lal IT Manager",
-    "Karthik Lal Certified Ethical Hacker",
-    "Karthik Lal Developer"
-  ],
-  "description": "Karthik Lal is an experienced IT Manager, Certified Ethical Hacker, and Full Stack Developer with enterprise experience since 2019 across cybersecurity, network management, and web development. Based in Kerala, India.",
+  "description": PROFILE_DATA.personalInfo.seoDescription,
   "url": "https://karthiklal.in",
   "image": [
     "https://karthiklal.in/user/hero.webp",
@@ -36,13 +32,7 @@ const structuredData = {
     "https://x.com/_karthiklal",
     "https://instagram.com/_karthiklal"
   ],
-  "jobTitle": [
-    "IT Manager",
-    "Certified Ethical Hacker", 
-    "Full Stack Developer",
-    "Cybersecurity Expert",
-    "Network Security Specialist"
-  ],
+  "jobTitle": ["IT Manager", "Full-Stack Developer", "Cybersecurity Specialist", "AI Engineer"],
   "worksFor": {
     "@type": "Organization",
     "name": "IHCL (Indian Hotels Company Limited)",
@@ -65,8 +55,11 @@ const structuredData = {
     "addressLocality": "Kerala",
     "addressCountry": "IN"
   },
-  "email": "contact@karthiklal.in",
+  "email": PROFILE_DATA.personalInfo.email,
   "knowsAbout": [
+    "AI Engineering",
+    "Document Intelligence",
+    "Retrieval-Augmented Generation",
     "Cybersecurity",
     "Network Security", 
     "Penetration Testing",
@@ -118,7 +111,7 @@ const structuredData = {
   "brand": {
     "@type": "Brand",
     "name": "Karthik Lal",
-    "description": "Professional IT Manager and Cybersecurity Expert"
+    "description": PROFILE_DATA.personalInfo.seoDescription
   }
 }
 
@@ -130,7 +123,7 @@ export default function Home() {
     "name": "Karthik Lal - Official Portfolio",
     "alternateName": "Karthik Lal Website",
     "url": "https://karthiklal.in",
-    "description": "Official portfolio website of Karthik Lal - IT Manager, Certified Ethical Hacker, and Full Stack Developer",
+    "description": PROFILE_DATA.personalInfo.seoDescription,
     "author": {
       "@type": "Person",
       "name": "Karthik Lal"

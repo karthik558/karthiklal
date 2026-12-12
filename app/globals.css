@@ -1185,7 +1185,7 @@ html:has(.credential-dialog[open], .contact-confirmation[open]) { overflow:hidde
 .credential-dialog::backdrop,.contact-confirmation::backdrop { background:#100d0bbf; backdrop-filter:blur(5px); }
 .registry-entry-meta > span:nth-child(2) { font-size:12px; font-weight:600; font-variant-numeric:tabular-nums; }
 .registry-entry[data-current]::before { background:hsl(var(--primary)); }
-#experience .registry-entry-detail > p:last-child { font-size:16px; color:hsl(var(--foreground)); }
+#experience .registry-entry-detail > p:not(.registry-kicker) { font-size:16px; color:hsl(var(--foreground)); }
 .registry-entry-credential h3 { font-size:clamp(21px,2vw,30px); }
 .credential-inspect { border:1px solid hsl(var(--border)); padding:0 14px; align-self:center; justify-self:start; display:inline-flex; align-items:center; gap:8px; }
 .registry-kicker { font: 10px/1.7 var(--font-mono, monospace); letter-spacing: .12em; color: hsl(var(--muted-foreground)); text-transform: uppercase; }

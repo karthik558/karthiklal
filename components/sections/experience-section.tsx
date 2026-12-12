@@ -18,6 +18,7 @@ type TimelineItem = {
   type: Exclude<Track, "all">
   startYear: number
   endYear: number
+  highlights?: string[]
   current?: boolean
 }
 
@@ -35,7 +36,8 @@ const timeline: TimelineItem[] = combinedRecords.map((item) => {
     title: item.title,
     organization: item.company,
     duration: item.duration,
-    type: item.type === "education" ? "education" : "work",
+    type: item.type,
+    highlights: item.type === "work" ? item.highlights : undefined,
     startYear: yearMatches[0],
     endYear: item.duration.includes("Present") ? 2027 : yearMatches.at(-1) ?? yearMatches[0],
     current: item.duration.includes("Present") || item.duration.includes("Pursuing"),
@@ -140,6 +142,16 @@ export default function ExperienceSection() {
                       <p className="registry-kicker">{item.type === "work" ? "PROFESSIONAL EXPERIENCE" : "EDUCATION"}</p>
                       <h3>{item.title}</h3>
                       <p>{item.organization}</p>
+                      {item.highlights && (
+                        <details className="mt-3">
+                          <summary className="w-fit cursor-pointer py-2 text-sm font-semibold text-primary">
+                            Role highlights<span className="sr-only"> for {item.title} at {item.organization}</span>
+                          </summary>
+                          <ul className="max-w-prose list-disc space-y-2 pl-5 pt-1 text-sm leading-relaxed marker:text-primary">
+                            {item.highlights.map(highlight => <li key={highlight}>{highlight}</li>)}
+                          </ul>
+                        </details>
+                      )}
                     </div>
                   </article>
                 )

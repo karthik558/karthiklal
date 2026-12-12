@@ -5,42 +5,66 @@
       "title": "IT Manager",
       "company": "The Indian Hotels Company Limited (IHCL), Mangalore",
       "duration": "May 2025 - Present",
-      "type": "work"
+      "type": "work",
+      "highlights": [
+        "Led IT planning, procurement and deployment for the opening of Bangaram Island Resort and Coral Pearl Resort before moving to Vivanta Mangalore.",
+        "Separated guest and staff Wi-Fi across three VLANs serving more than 60 devices. Wrote disaster recovery and incident response plans for both resorts."
+      ]
     },
     {
       "id": 2,
-      "title": "Sr. IT Executive (Incharge)",
+      "title": "Senior IT Executive (In-Charge)",
       "company": "Tamara Leisure Experiences Pvt. Ltd, Guruvayur, Kerala",
       "duration": "Dec 2024 - May 2025",
-      "type": "work"
+      "type": "work",
+      "highlights": [
+        "Managed front desk, housekeeping and billing systems, along with Wi-Fi for more than 100 concurrent users.",
+        "Trained more than 20 staff members in hotel systems and digital hygiene, improving operational efficiency by 40% and reducing support tickets by 30%."
+      ]
     },
     {
       "id": 3,
-      "title": "IT Executive (Incharge)",
+      "title": "IT Executive (In-Charge)",
       "company": "The Paul John Hotels & Resorts, Madikeri, Karnataka",
       "duration": "Apr 2022 - Dec 2024",
-      "type": "work"
+      "type": "work",
+      "highlights": [
+        "Managed firewalls, Active Directory and Group Policy for more than 200 users, maintaining 99.9% uptime over two years.",
+        "Oversaw Windows servers, CCTV and network infrastructure across three properties."
+      ]
     },
     {
       "id": 4,
-      "title": "Graphic Designer",
+      "title": "Graphic Designer & Security Tester",
       "company": "Team Signin, Calicut, Kerala",
       "duration": "Jan 2022 - Apr 2022",
-      "type": "work"
+      "type": "work",
+      "highlights": [
+        "Assessed more than 10 client web assets and documented over 30 security vulnerabilities with recommended fixes.",
+        "Created marketing materials, product mockups and digital layouts for more than five brands."
+      ]
     },
     {
       "id": 5,
-      "title": "Network Support Executive (Incharge)",
+      "title": "Network Support Executive (In-Charge)",
       "company": "Lemon Tree Hotels & Resorts, Alappuzha, Kerala",
       "duration": "Dec 2019 - Dec 2021",
-      "type": "work"
+      "type": "work",
+      "highlights": [
+        "Analyzed network traffic across more than 50 incidents and reduced average resolution time by 35%.",
+        "Configured more than 80 Windows devices to meet security and compliance requirements."
+      ]
     },
     {
       "id": 6,
-      "title": "Hardware and Network Support Intern",
+      "title": "Hardware & Network Support Engineer",
       "company": "MaxTech Solutions, Kochi, Kerala",
       "duration": "Feb 2019 - Aug 2019",
-      "type": "work"
+      "type": "work",
+      "highlights": [
+        "Provided hardware and software support to more than 100 users while meeting service targets.",
+        "Set up wireless printing and structured network cabling across three office floors."
+      ]
     }
   ]
 }

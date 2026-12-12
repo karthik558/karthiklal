@@ -3,10 +3,11 @@
 import SectionHeading from "@/components/sections/section-heading"
 import { useState } from "react"
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion"
-import { ArrowUpRight, ChevronDown, Code2, Cpu, Palette, Shield, Terminal, Wrench } from "lucide-react"
+import { ArrowUpRight, BrainCircuit, Cloud, ChevronDown, Code2, Cpu, Shield, Wrench } from "lucide-react"
 import skillsData from "@/public/data/skills.json"
 
-const iconMap = { Code2, Terminal, Shield, Cpu, Palette, Wrench }
+const iconMap = { BrainCircuit, Cloud, Code2, Shield, Cpu, Wrench }
+const VISIBLE_SKILLS = 5
 
 export default function SkillsSection() {
   const [expanded, setExpanded] = useState<Record<string, boolean>>({})
@@ -38,7 +39,7 @@ export default function SkillsSection() {
                   <h3 className="font-display text-xl font-bold leading-tight tracking-tight">{category.name}</h3>
                 </div>
                 <ul aria-label={`${category.name} core tools`} className="my-4 flex flex-wrap content-start gap-1.5">
-                  {category.skills.slice(0, 4).map(skill => (
+                  {category.skills.slice(0, VISIBLE_SKILLS).map(skill => (
                     <li key={skill} className="max-w-full bg-muted px-2 py-1 text-[13px] leading-snug">{skill}</li>
                   ))}
                 </ul>
@@ -50,7 +51,7 @@ export default function SkillsSection() {
                     onClick={() => setExpanded(current => ({ ...current, [category.name]: !current[category.name] }))}
                     className="flex min-h-11 w-full items-center justify-between gap-3 text-xs font-medium text-muted-foreground hover:text-foreground focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary cursor-pointer"
                   >
-                    <span>{isExpanded ? "Fewer tools" : `More tools (+${category.skills.length - 4})`}<span className="sr-only"> — {category.name}</span></span>
+                    <span>{isExpanded ? "Fewer tools" : `More tools (+${category.skills.length - VISIBLE_SKILLS})`}<span className="sr-only"> — {category.name}</span></span>
                     <span className={`grid h-7 w-7 shrink-0 place-items-center rounded-full border transition-colors duration-300 ${isExpanded ? "border-primary bg-primary text-primary-foreground" : "border-border text-foreground"}`}>
                       <motion.span animate={{ rotate: isExpanded ? 180 : 0 }} transition={{ duration: reducedMotion ? 0 : 0.35, ease: [0.22, 1, 0.36, 1] }}>
                         <ChevronDown aria-hidden="true" className="h-3.5 w-3.5" />
@@ -67,7 +68,7 @@ export default function SkillsSection() {
                     className="overflow-hidden"
                   >
                     <ul className="flex flex-wrap gap-1.5 pt-2">
-                      {category.skills.slice(4).map(skill => <li key={skill} className="bg-muted px-2 py-1 text-[13px] leading-snug">{skill}</li>)}
+                      {category.skills.slice(VISIBLE_SKILLS).map(skill => <li key={skill} className="bg-muted px-2 py-1 text-[13px] leading-snug">{skill}</li>)}
                     </ul>
                   </motion.div>}
                   </AnimatePresence>

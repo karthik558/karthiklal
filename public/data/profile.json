@@ -1,7 +1,8 @@
 {
   "personalInfo": {
     "name": "Karthik Lal",
-    "title": "Creative Technologist | Web & Linux Developer",
+    "title": "Full-Stack Developer | Cybersecurity Specialist | AI Engineer",
+    "seoDescription": "Karthik Lal is an IT Manager and Certified Ethical Hacker in Kerala, India. Explore his work in full-stack development, cybersecurity and AI document intelligence.",
     "dateOfBirth": "11/03/2000",
     "location": "Kerala, India",
     "email": "contact@karthiklal.in",
@@ -9,9 +10,9 @@
     "github": "https://github.com/karthik558",
     "website": "https://karthiklal.in",
     "avatar": "/user/about.jpg",
-    "professionalSummary": "My work reflects a commitment to innovation, usability, and design. I enjoy building secure, scalable systems and improving digital experiences for users. I have led IT operations, designed modern web applications, and provided hands-on support in dynamic environments. I am currently pursuing an MCA to further strengthen my technical and leadership skills. Outside of technology, I have a passion for photography, capturing moments that inspire creativity."
+    "professionalSummary": "I’m an IT Manager at The Indian Hotels Company Limited (IHCL) and a Certified Ethical Hacker. Over the past seven years, I’ve worked across hospitality IT, cybersecurity and full-stack development.\n\nI use Python, Rust and TypeScript to build software for problems I’ve seen firsthand, from tracking hotel assets to monitoring networks. My AI engineering work focuses on helping people search and compare documents."
   },
   "languages": ["English", "Malayalam"],
-  "interests": ["Cybersecurity", "Linux Kernel Development", "Web Development", "Network Security", "Photography", "Technology Innovation"],
+  "interests": ["AI Engineering", "Cybersecurity", "Linux Kernel Development", "Web Development", "Network Security", "Photography", "Technology Innovation"],
   "availability": "Open to opportunities"
 }

@@ -1,3 +1,4 @@
+import { PROFILE_DATA } from "@/lib/static-data"
 import SectionHeading from "@/components/sections/section-heading"
 import ParallaxImage from "@/components/ui/parallax-image"
 import { ArrowUpRight, Linkedin, MapPin } from "lucide-react"
@@ -40,8 +41,9 @@ export default function AboutSection() {
             <p className="studio-label">ABOUT / KARTHIK LAL</p>
             <h3>I keep complex systems calm—and make digital work feel clear.</h3>
             <div className="about-profile-intro">
-              <p>I&apos;m an IT Manager at The Indian Hotels Company Limited, working across enterprise technology, cybersecurity, and dependable day-to-day operations.</p>
-              <p>Outside the operational layer, I build full-stack products, security tools, and visual experiences. The disciplines change; the standard stays the same: useful, resilient, and thoughtfully made.</p>
+              {PROFILE_DATA.personalInfo.professionalSummary.split("\n\n").map(paragraph => (
+                <p key={paragraph}>{paragraph}</p>
+              ))}
             </div>
 
             <div className="about-profile-facts" aria-label="Profile facts">
