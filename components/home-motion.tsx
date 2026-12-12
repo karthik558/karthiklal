@@ -15,8 +15,6 @@ const revealSelector = [
   "#portfolio .book-filters",
   "#portfolio .stack-intro",
   "#journal .journal-card",
-  ".footer-columns > *",
-  ".footer-bottom",
 ].join(",")
 
 /** Enhance server-rendered sections without transforming modal or sticky ancestors. */
@@ -59,8 +57,6 @@ export default function HomeMotion() {
           element.classList.add("reveal-card")
         } else if (element.matches(".stack-card")) {
           element.classList.add("reveal-feature")
-        } else if (element.matches(".footer-columns > *,.footer-bottom")) {
-          element.classList.add("reveal-side")
         }
         element.style.setProperty("--reveal-delay", `${(index % 4) * 70}ms`)
         revealObserver.observe(element)
@@ -83,7 +79,7 @@ export default function HomeMotion() {
       revealObserver.disconnect()
       document.querySelectorAll(".heading-reveal").forEach(heading => heading.classList.remove("heading-reveal", "heading-arrived"))
       document.querySelectorAll<HTMLElement>(".scroll-reveal").forEach(element => {
-        element.classList.remove("scroll-reveal", "reveal-arrived", "reveal-card", "reveal-feature", "reveal-side")
+        element.classList.remove("scroll-reveal", "reveal-arrived", "reveal-card", "reveal-feature")
         element.style.removeProperty("--reveal-delay")
       })
     }

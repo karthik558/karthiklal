@@ -1123,7 +1123,6 @@ body {
 .scroll-reveal.reveal-card.reveal-arrived { scale:1; }
 .scroll-reveal.reveal-feature { translate:0 0; clip-path:inset(0 0 8% 0); transition-property:opacity,clip-path; }
 .scroll-reveal.reveal-feature.reveal-arrived { clip-path:inset(0); }
-.scroll-reveal.reveal-side { translate:20px 0; }
 @keyframes hero-type-enter { from { transform: translateY(110%) rotate(3deg); } to { transform: translateY(0) rotate(0); } }
 @keyframes discover-bob { 0%, 100% { transform: translateY(-3px); } 50% { transform: translateY(3px); } }
 @media (max-width: 1023px) {
@@ -1806,7 +1805,8 @@ main :is(button,input,textarea,select,[role=combobox],[class*="rounded"]), .stud
 .nav-utilities { align-items:center; gap:6px; padding-left:0; }
 .studio-navigation > div[aria-hidden=true] { height:20px; margin:0; }
 .collection-expand { margin-top:28px; display:flex; justify-content:space-between; align-items:center; gap:20px; border-top:1px solid hsl(var(--border)); padding-top:22px; }
-.editorial-footer { isolation:isolate; overflow:clip; background:hsl(var(--card)); color:hsl(var(--foreground)); border-top:1px solid hsl(var(--border)); }
+.editorial-footer { isolation:isolate; color:hsl(var(--foreground)); }
+.footer-panel { overflow:clip; background:hsl(var(--card)); border-top:1px solid hsl(var(--border)); }
 .footer-panel > .section-container { padding-block:clamp(24px,4vw,52px) 8px; }
 .footer-invite { display:inline-flex; align-items:center; gap:.24em; min-height:44px; font:700 clamp(36px,3.8vw,54px)/1.05 var(--font-display),sans-serif; letter-spacing:-.06em; }
 .footer-invite svg { width:.8em; height:.8em; color:hsl(var(--primary)); }
@@ -1852,15 +1852,16 @@ main :is(button,input,textarea,select,[role=combobox],[class*="rounded"]), .stud
 @media (prefers-reduced-motion:no-preference) {
   .public-page-frame { background:inherit; isolation:isolate; }
   .public-page-frame > main { position:relative; z-index:1; background-color:hsl(var(--background)); background-image:inherit; }
-  @media (min-width:1100px) and (min-height:780px) { .editorial-footer { position:sticky; bottom:0; } }
-  .editorial-footer:focus-within { position:relative; }
+  /* Pin only the part that fits below the menu. Longer panels keep scrolling in the document. */
+  .editorial-footer { position:sticky; bottom:0; max-height:calc(100svh - 72px); }
+  .editorial-footer:has(:focus-visible) { position:relative; max-height:none; }
 }
 @media (max-width:1000px) { .footer-columns { grid-template-columns:1fr 1fr; gap:28px 40px; }.footer-contact { grid-column:1/-1; }.footer-email { font-size:22px; }.footer-socials { grid-template-columns:1fr 1fr; } }
 @media (max-width:700px) {
 
  .footer-columns { grid-template-columns:1fr 1fr; gap:28px 24px; padding:0 0 16px; }
  .footer-columns .studio-label { margin-bottom:10px; }
- .footer-email { font-size:clamp(18px,5vw,22px); }
+ .footer-email { font-size:clamp(16px,5vw,22px); gap:12px; }
 
  .footer-socials { grid-template-columns:1fr; }
  .footer-bottom { align-items:flex-start; flex-direction:column; gap:4px; padding:18px 0 0; }
