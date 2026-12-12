@@ -5,6 +5,7 @@ import { motion, AnimatePresence, useReducedMotion } from "framer-motion"
 import { createPortal } from "react-dom"
 import { ThemeToggleAnimated } from "@/components/theme-toggle-animated"
 import { SoundToggle } from "@/components/ui/sound-toggle"
+import Flower from "@/components/ui/flower"
 import { Menu, X, ArrowUpRight } from "lucide-react"
 import { cn } from "@/lib/utils"
 import { usePathname } from 'next/navigation'
@@ -51,9 +52,9 @@ export default function NavHeader() {
 
     const menuButton = menuButtonRef.current
     const previousOverflow = document.body.style.overflow
-    const previouslyFocused = document.activeElement instanceof HTMLElement
-      ? document.activeElement
-      : null
+    const desktop = window.matchMedia("(min-width: 1024px)")
+    const closeOnDesktop = () => { if (desktop.matches) setIsOpen(false) }
+    desktop.addEventListener("change", closeOnDesktop)
     const focusableSelector = [
       'a[href]',
       'button:not([disabled])',
@@ -61,8 +62,7 @@ export default function NavHeader() {
     ].join(",")
 
     const focusFirstControl = () => {
-      const firstControl = drawer.querySelector<HTMLElement>(focusableSelector)
-        ; (firstControl ?? drawer).focus()
+      drawer.querySelector("button")?.focus({ preventScroll: true })
     }
 
     const handleKeyDown = (event: KeyboardEvent) => {
@@ -104,7 +104,8 @@ export default function NavHeader() {
       cancelAnimationFrame(focusFrame)
       document.removeEventListener("keydown", handleKeyDown)
       document.body.style.overflow = previousOverflow
-        ; (previouslyFocused ?? menuButton)?.focus()
+      desktop.removeEventListener("change", closeOnDesktop)
+      menuButton?.focus({ preventScroll: true })
     }
   }, [isOpen])
 
@@ -148,107 +149,76 @@ export default function NavHeader() {
         </div>
       </div>
 
-      {/* Mobile / Tablet Menu Trigger (Right) */}
-      <div className="pointer-events-auto ml-auto lg:hidden">
-        <button
-          ref={menuButtonRef}
-          type="button"
-          onClick={() => setIsOpen(true)}
-          className="mobile-nav-trigger paper-button flex items-center justify-center gap-1.5 h-[34px] px-3 text-foreground font-mono text-[11px] font-bold uppercase tracking-wider hover:border-foreground transition-colors cursor-pointer"
-          aria-label="Open menu"
-          aria-expanded={isOpen}
-          aria-controls="mobile-navigation"
-        >
-          <Menu className="mobile-nav-icon" aria-hidden="true" />
-        </button>
-      </div>
+      <button
+        ref={menuButtonRef}
+        type="button"
+        inert={isOpen}
+        onClick={() => setIsOpen(true)}
+        aria-label="Open menu"
+        aria-haspopup="dialog"
+        aria-expanded={isOpen}
+        aria-controls="mobile-navigation"
+        className="pointer-events-auto ml-auto grid size-11 cursor-pointer place-items-center rounded-none border border-border bg-card text-primary transition-transform active:scale-95 motion-reduce:transition-none lg:hidden"
+      >
+        <Menu size={22} aria-hidden="true" />
+      </button>
 
-      {/* Mobile Fullscreen Menu Drawer */}
       {mounted && createPortal(
         <AnimatePresence>
           {isOpen && (
             <motion.div
-              ref={drawerRef}
-              id="mobile-navigation"
-              role="dialog"
-              aria-modal="true"
-              aria-label="Main navigation"
-              tabIndex={-1}
-              initial={{ opacity: 0, y: "-100%" }}
-              animate={{ opacity: 1, y: "0%" }}
-              exit={{ opacity: 0, y: "-100%" }}
-              transition={{ duration: reduced ? 0 : 0.32, ease: [0.22, 1, 0.36, 1] }}
-              className="pointer-events-auto fixed inset-0 z-[10000] flex flex-col justify-between bg-background p-6 lg:hidden overflow-y-auto"
+              className="fixed inset-0 z-[10000] bg-black/40 px-4 pt-2.5 sm:pt-3.5 md:px-6 lg:hidden"
+              data-lenis-prevent=""
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              exit={{ opacity: 0 }}
+              transition={{ duration: reduced ? 0 : 0.16 }}
+              onClick={event => { if (event.target === event.currentTarget) setIsOpen(false) }}
             >
-              {/* Header inside drawer */}
-              <div className="flex items-center justify-end border-b border-border/80 pb-4">
-                <button
-                  onClick={() => setIsOpen(false)}
-                  className="paper-button p-3 border border-border bg-card text-foreground hover:border-foreground transition-colors cursor-pointer"
-                  aria-label="Close menu"
-                >
-                  <X className="w-4 h-4" />
-                </button>
-              </div>
-
-              {/* Links List */}
-              <nav className="my-auto py-6 space-y-2.5 font-mono">
-                {navItems.map((item, index) => {
-                  const active = isItemActive(item)
-                  const numStr = String(index + 1).padStart(2, "0")
-                  return (
-                    <motion.div
-                      key={item.href}
-                      initial={reduced ? false : { opacity: 0, y: 12 }}
-                      animate={{ opacity: 1, y: 0 }}
-                      transition={{ duration: reduced ? 0 : 0.28, delay: reduced ? 0 : 0.08 + 0.04 * index }}
-                    >
-                      <SmoothLink
-                        href={item.href}
+              <motion.div
+                ref={drawerRef}
+                id="mobile-navigation"
+                role="dialog"
+                aria-modal="true"
+                aria-label="Main navigation"
+                tabIndex={-1}
+                initial={reduced ? false : { y: -8 }}
+                animate={{ y: 0 }}
+                transition={{ duration: reduced ? 0 : 0.22 }}
+                className="mobile-nav-panel ml-auto max-w-sm overflow-y-auto overscroll-contain"
+              >
+                <div className="sticky top-0 z-10 flex items-center justify-between border-b border-border bg-card pl-4">
+                  <a href="mailto:contact@karthiklal.in" className="flex min-h-11 items-center normal-case tracking-normal hover:text-primary">
+                    contact@karthiklal.in
+                  </a>
+                  <button type="button" aria-label="Close menu" onClick={() => setIsOpen(false)}
+                    className="grid size-11 cursor-pointer place-items-center text-primary">
+                    <X size={22} aria-hidden="true" />
+                  </button>
+                </div>
+                <nav aria-label="Mobile navigation" className="px-4">
+                  {navItems.map(item => {
+                    const active = isItemActive(item)
+                    return (
+                      <SmoothLink key={item.href} href={item.href}
                         aria-current={active ? "page" : undefined}
                         onClick={() => setIsOpen(false)}
-                        className={cn(
-                          "group flex items-center justify-between py-3.5 border-b transition-colors",
-                          active
-                            ? "border-primary text-primary font-bold"
-                            : "border-border text-foreground hover:border-foreground"
-                        )}
-                      >
-                        <div className="flex items-center gap-3">
-                          <span className={cn(
-                            "font-mono text-[10px] font-bold tracking-widest",
-                            active ? "text-primary" : "text-muted-foreground"
-                          )}>
-                            [{numStr}]
-                          </span>
-                          <span className="font-display text-3xl font-black uppercase tracking-tight">{item.label}</span>
-                        </div>
-                        <ArrowUpRight className="w-4 h-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+                        className={cn("flex min-h-14 items-center gap-4 border-b border-border py-2 hover:text-primary",
+                          active ? "text-primary" : "text-foreground")}>
+                        <span aria-hidden="true" className="text-primary">{item.number}</span>
+                        <span className="font-display text-2xl font-bold tracking-tight">{item.label}</span>
+                        {active
+                          ? <svg viewBox="-24 -24 48 48" className="ml-auto size-5" aria-hidden="true"><Flower /></svg>
+                          : <ArrowUpRight className="ml-auto size-4 text-muted-foreground" aria-hidden="true" />}
                       </SmoothLink>
-                    </motion.div>
-                  )
-                })}
-              </nav>
-
-              {/* Bottom Drawer Footer */}
-              <div className="border-t border-border/80 pt-4 space-y-3 font-mono text-xs">
-                <div className="flex items-center justify-between text-muted-foreground p-2.5 border border-border/60 bg-card/60">
-                  <span className="font-bold uppercase tracking-wider text-[11px]">SOUND FX</span>
+                    )
+                  })}
+                </nav>
+                <div className="flex items-center justify-between px-4 py-3">
                   <SoundToggle size="default" />
-                </div>
-
-                <div className="flex items-center justify-between text-muted-foreground p-2.5 border border-border/60 bg-card/60">
-                  <span className="font-bold uppercase tracking-wider text-[11px]">THEME MODE</span>
                   <ThemeToggleAnimated size="default" />
                 </div>
-
-                <a
-                  href="mailto:contact@karthiklal.in"
-                  className="paper-button block w-full text-center py-3 bg-foreground text-background font-mono text-xs font-bold uppercase tracking-wider border border-foreground hover:bg-background hover:text-foreground transition-colors cursor-pointer"
-                >
-                  contact@karthiklal.in
-                </a>
-              </div>
+              </motion.div>
             </motion.div>
           )}
         </AnimatePresence>,

@@ -1781,7 +1781,6 @@ html:has(.book-preview[open]) { overflow:hidden; }
 .nav-monogram span { color:hsl(var(--primary)); font-size:13px; }
 .studio-navigation .nav-item { height:34px; padding-inline:12px; border-radius:24px; font-size:10px; letter-spacing:.06em; }
 .studio-navigation .nav-item[aria-current=page] { background:hsl(var(--foreground)); color:hsl(var(--background)); box-shadow:none; }
-.mobile-nav-trigger { border-radius:30px; min-height:42px; padding-inline:16px; box-shadow:none; }
 .registry-year [role=combobox] { border-width:1px; border-radius:24px; box-shadow:none; }
 @media(max-width:899px) {
  .stack-stage { gap:44px; }
@@ -1801,7 +1800,7 @@ html:has(.book-preview[open]) { overflow:hidden; }
 .editorial-heading.section-title { font-size:clamp(32px,4.8vw,66px); }
 .editorial-heading .studio-serif { font-family:Georgia,'Times New Roman',serif; font-style:italic; font-weight:400; color:hsl(var(--primary)); }
 main h2:not(.editorial-heading), main h3 { font-family:var(--font-display),sans-serif; text-transform:none; letter-spacing:-.035em; }
-main :is(button,input,textarea,select,[role=combobox],[class*="rounded"]), .studio-navigation, .studio-navigation .nav-item, .mobile-nav-trigger, .registry-tabs, .registry-tabs .paper-button, .registry-year [role=combobox], .credential-actions .paper-button, .book-filters button, .stack-card, .stack-card .book-view, .book-controls button, .letter-monogram, .registry-node { border-radius:0; }
+main :is(button,input,textarea,select,[role=combobox],[class*="rounded"]), .studio-navigation, .studio-navigation .nav-item, .registry-tabs, .registry-tabs .paper-button, .registry-year [role=combobox], .credential-actions .paper-button, .book-filters button, .stack-card, .stack-card .book-view, .book-controls button, .letter-monogram, .registry-node { border-radius:0; }
 .studio-navigation { padding:2px 8px; gap:8px; border:1px solid hsl(var(--border)); box-shadow:0 6px 24px -18px #0008; }
 .studio-navigation .nav-item { min-height:30px; height:30px; padding:0 12px; }
 .nav-utilities { align-items:center; gap:6px; padding-left:0; }
@@ -2085,9 +2084,6 @@ main :is(button,input,textarea,select,[role=combobox],[class*="rounded"]), .stud
 .studio-navigation .nav-item { gap:5px; }
 .nav-item-index { font-size:8px; letter-spacing:0; color:hsl(var(--primary)); }
 
-.mobile-nav-trigger { display:grid; width:44px; height:44px; min-height:44px; place-items:center; padding:0; overflow:hidden; color:hsl(var(--foreground)); }
-.mobile-nav-icon { width:18px; height:18px; margin:0; color:hsl(var(--primary)); }
-.mobile-nav-trigger:hover,.mobile-nav-trigger:focus-visible { border-color:hsl(var(--foreground)); outline:none; }
 
 @media(min-width:1024px) and (max-width:1180px) {
   .studio-navigation .nav-item { padding-inline:9px; }
@@ -2340,7 +2336,17 @@ main :is(button,input,textarea,select,[role=combobox],[class*="rounded"]), .stud
 @media (min-width:1440px) { .studio-hero > .section-container { width:calc(100% - 96px); } }
 
 
-.studio-navigation, .mobile-nav-trigger {
+.mobile-nav-panel {
+  font: 700 11px/1.4 var(--font-mono, monospace);
+  letter-spacing: .06em;
+  text-transform: uppercase;
+  color: hsl(var(--foreground));
+}
+#mobile-navigation {
+  max-height: calc(100dvh - 28px - env(safe-area-inset-bottom));
+  scroll-padding-top: 56px;
+}
+.studio-navigation, .mobile-nav-panel {
  background:hsl(var(--card) / .92);
  backdrop-filter:blur(16px);
  border:1px solid hsl(var(--border));
