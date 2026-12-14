@@ -36,7 +36,7 @@ body { cursor: var(--site-cursor, auto); }
 :where(p, h1, h2, h3, h4, h5, h6, blockquote, code, pre),
 input, textarea, [contenteditable="true"] { cursor: var(--site-text, text); }
 
-a, button, [role="button"], summary, select, .cursor-pointer,
+a, button, [role="button"], [role="slider"], summary, select, .cursor-pointer,
 input:is([type="submit"], [type="button"], [type="reset"], [type="checkbox"], [type="radio"]) {
   cursor: var(--site-pointer, pointer);
 }
@@ -261,8 +261,7 @@ html:has(.theme-bloom) * { transition:none !important; }
   .studio-text-link:is(:hover,:focus-visible) svg { translate:2px -2px; }
 }
 @media (hover:hover) and (pointer:fine) {
-  .work-preview, .work-preview * { cursor:zoom-in; }
-  .journey-scrubber:active { cursor:grabbing; }
+  .work-preview { cursor:var(--site-pointer, zoom-in); }
 }
 .text-stroke {
   -webkit-text-stroke: 2px hsl(var(--foreground));
@@ -2279,14 +2278,13 @@ main :is(button,input,textarea,select,[role=combobox],[class*="rounded"]), .stud
 .journey-handle {
   position:absolute; left:50%; top:5%; z-index:1;
   display:grid; place-items:center; width:28px; height:28px;
-  transform:translate(-50%,-50%); cursor:grab; border-radius:50%;
+  transform:translate(-50%,-50%); border-radius:50%;
   transition: background-color .18s;
 }
 .journey-handle svg { width:23px; height:23px; rotate:var(--spin,0deg); }
-.journey-scrubber:active .journey-handle { cursor:grabbing; }
 .journey-scrubber:is(:active,:focus-visible) .journey-handle,
 .journey-handle:hover { background-color:hsl(var(--primary) / .15); }
-.journey-scrubber { position: absolute; inset: 0; touch-action: none; cursor: ns-resize; border-radius: 24px; }
+.journey-scrubber { position: absolute; inset: 0; touch-action: none; }
 .journey-scrubber:focus-visible { outline: 1px dashed currentColor; outline-offset: 3px; background: hsl(var(--primary) / .04); }
 .journey-stop { position: absolute; width: 28px; height: 28px; transform: translate(-50%, -50%); display: grid; place-items: center; }
 .journey-dot { width: 7px; height: 7px; background: currentColor; opacity: .55; border-radius: 50%; transition: opacity .18s, box-shadow .18s; }

@@ -169,7 +169,7 @@ export function MarqueeAnimation({
           }
         }}
         className={cn(
-          "marquee-interactive relative flex w-full cursor-default select-none flex-nowrap items-center overflow-hidden text-nowrap outline-none",
+          "marquee-interactive relative flex w-full select-none flex-nowrap items-center overflow-hidden text-nowrap outline-none",
           activeItem ? "is-paused" : "",
           className
         )}
