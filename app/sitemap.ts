@@ -1,51 +1,15 @@
-import { MetadataRoute } from 'next'
- 
-export default function sitemap(): MetadataRoute.Sitemap {
-  const baseUrl = 'https://karthiklal.in'
-  const currentDate = new Date().toISOString()
+import type { MetadataRoute } from "next"
+import { siteUrl } from "@/lib/seo"
+import { blogs } from "@/public/data/blogs.json"
+import { projects } from "@/public/data/projects.json"
+import { stories } from "@/public/data/stories.json"
 
-  return [
-    {
-      url: baseUrl,
-      lastModified: currentDate,
-      changeFrequency: 'monthly',
-      priority: 1,
-    },
-    {
-      url: `${baseUrl}/projects`,
-      lastModified: currentDate,
-      changeFrequency: 'weekly',
-      priority: 0.8,
-    },
-    {
-      url: `${baseUrl}/blog`,
-      lastModified: currentDate,
-      changeFrequency: 'weekly',
-      priority: 0.7,
-    },
-    {
-      url: `${baseUrl}/contact`,
-      lastModified: currentDate,
-      changeFrequency: 'monthly',
-      priority: 0.6,
-    },
-    {
-      url: `${baseUrl}/privacy-policy`,
-      lastModified: currentDate,
-      changeFrequency: 'yearly',
-      priority: 0.3,
-    },
-    {
-      url: `${baseUrl}/terms`,
-      lastModified: currentDate,
-      changeFrequency: 'yearly',
-      priority: 0.3,
-    },
-    {
-      url: `${baseUrl}/cookies`,
-      lastModified: currentDate,
-      changeFrequency: 'yearly',
-      priority: 0.3,
-    },
+export default function sitemap(): MetadataRoute.Sitemap {
+  const paths = [
+    "/", "/projects", "/blog", "/stories", "/contact", "/privacy-policy", "/terms", "/cookies",
+    ...projects.map(project => `/projects/${project.id}`),
+    ...blogs.map(post => `/blog/${post.id}`),
+    ...stories.filter(story => story.published !== false).map(story => `/stories/${story.id}`),
   ]
+  return paths.map(path => ({ url: new URL(path, siteUrl).href }))
 }

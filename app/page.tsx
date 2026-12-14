@@ -1,4 +1,6 @@
-import { PROFILE_DATA } from "@/lib/static-data"
+import { PROFILE_DATA, PUBLIC_SOCIAL_LINKS } from "@/lib/static-data"
+import { pageMetadata, personId, siteKeywords, siteUrl } from "@/lib/seo"
+import StructuredData from "@/components/structured-data"
 import dynamic from 'next/dynamic'
 import JournalSection from '@/components/sections/journal-section'
 import HomeMotion from '@/components/home-motion'
@@ -15,134 +17,125 @@ const CertificationsSection = dynamic(() => import("@/components/sections/certif
 const SkillsSection = dynamic(() => import("@/components/sections/skills-section"))
 const TestimonialsSection = dynamic(() => import("@/components/sections/testimonials-section"))
 
-// Enhanced Structured Data for SEO - targeting "Karthik Lal" searches
-const structuredData = {
-  "@context": "https://schema.org",
-  "@type": "Person",
-  "name": "Karthik Lal",
-  "description": PROFILE_DATA.personalInfo.seoDescription,
-  "url": "https://karthiklal.in",
-  "image": [
-    "https://karthiklal.in/user/hero.webp",
-    "https://karthiklal.in/user/about.jpg"
-  ],
-  "sameAs": [
-    "https://linkedin.com/in/karthiklal",
-    "https://github.com/karthik558",
-    "https://x.com/_karthiklal",
-    "https://instagram.com/_karthiklal"
-  ],
-  "jobTitle": ["IT Manager", "Full-Stack Developer", "Cybersecurity Specialist", "AI Engineer"],
-  "worksFor": {
-    "@type": "Organization",
-    "name": "IHCL (Indian Hotels Company Limited)",
-    "url": "https://www.ihcltata.com/"
-  },
-  "alumniOf": [
-    {
-      "@type": "CollegeOrUniversity", 
-      "name": "Uttaranchal University",
-      "address": {
-        "@type": "PostalAddress",
-        "addressLocality": "Dehradun",
-        "addressRegion": "Uttarakhand",
-        "addressCountry": "IN"
-      }
-    }
-  ],
-  "address": {
-    "@type": "PostalAddress",
-    "addressLocality": "Kerala",
-    "addressCountry": "IN"
-  },
-  "email": PROFILE_DATA.personalInfo.email,
-  "knowsAbout": [
-    "AI Engineering",
-    "Document Intelligence",
-    "Retrieval-Augmented Generation",
-    "Cybersecurity",
-    "Network Security", 
-    "Penetration Testing",
-    "Ethical Hacking",
-    "React Development",
-    "Next.js Development",
-    "TypeScript Programming",
-    "Rust Programming",
-    "Python Development",
-    "Linux System Administration",
-    "Hotel IT Solutions",
+const { name, seoDescription } = PROFILE_DATA.personalInfo
+
+export const metadata = pageMetadata({
+  path: "/",
+  title: name.toUpperCase(),
+  keywords: [
+    ...siteKeywords,
+    "Who is Karthik Lal",
+    "Karthik Lal IT Manager",
+    "Karthik Lal Certified Ethical Hacker",
+    "Karthik Lal Full Stack Developer",
+    "Karthik Lal Kerala",
+    "Karthik Lal India",
+    "Karthik Lal IHCL",
+    "Karthik Lal Cybersecurity",
+    "Karthik Lal Portfolio",
+    "Karthik Lal Developer",
+    "Karthik Lal Website",
+    "Cybersecurity Expert Kerala",
+    "Web Developer Kerala",
+    "Threat Intelligence Specialist",
+    "IHCL IT Manager",
+    "React Developer Kerala",
+    "Next.js Developer India",
+    "TypeScript Developer",
+    "Rust Developer",
+    "Python Developer",
+    "Cybersecurity Researcher",
+    "Penetration Testing Expert",
+    "Network Management Specialist",
+    "DDOS Mitigation Expert",
+    "Phishing Defense Specialist",
+    "Information Security Expert",
+    "Linux System Administrator",
+    "Hotel IT Solutions Expert",
     "Infrastructure Management",
+    "CEH Certified Professional",
+    "BCA Graduate Kerala",
+    "MCA Student",
+    "IT Manager",
+    "Certified Ethical Hacker",
+    "Cybersecurity Expert",
+    "Full Stack Developer",
+    "Web Developer",
+    "Network Security",
     "Threat Intelligence",
+    "Kerala India",
+    "React Developer",
+    "Next.js Developer",
+    "TypeScript",
+    "Penetration Testing",
+    "Network Management",
     "DDOS Mitigation",
     "Phishing Defense",
-    "Information Security"
+    "Information Security",
+    "Cyberattack Response",
+    "Cybercrime Prevention",
+    "Hotel IT Solutions",
+    "Guest Connectivity",
+    "CEH Certified",
+    "BCA Graduate",
+    "Cybersecurity",
+    "React",
+    "Next.js",
+    "Rust",
+    "Python",
+    "Kerala",
+    "portfolio",
+    "developer",
+    "designer",
+    "3D",
+    "web development",
+    "UI/UX",
+    "Kerala hacker",
+    "Ethical hacker Kerala",
+    "Karthik Lal ethical hacker",
   ],
-  "hasCredential": [
+  description: seoDescription,
+})
+
+const profile = {
+  "@graph": [
     {
-      "@type": "EducationalOccupationalCredential",
-      "name": "Certified Ethical Hacker (CEH)",
-      "credentialCategory": "Professional Certification",
-      "recognizedBy": {
-        "@type": "Organization",
-        "name": "EC-Council"
-      }
+      "@type": "WebSite",
+      "@id": `${siteUrl}#website`,
+      url: siteUrl.href,
+      name,
+      publisher: { "@id": personId },
     },
     {
-      "@type": "EducationalOccupationalCredential", 
-      "name": "Bachelor of Computer Applications (BCA)",
-      "credentialCategory": "Degree"
-    }
-  ],
-  "hasOccupation": {
-    "@type": "Occupation",
-    "name": "IT Manager",
-    "occupationLocation": {
-      "@type": "Country",
-      "name": "India"
+      "@type": "ProfilePage",
+      "@id": `${siteUrl}#profile`,
+      url: siteUrl.href,
+      name,
+      description: seoDescription,
+      isPartOf: { "@id": `${siteUrl}#website` },
+      mainEntity: { "@id": personId },
     },
-    "skills": [
-      "Cybersecurity",
-      "Network Management", 
-      "Web Development",
-      "System Administration",
-      "Threat Analysis"
-    ]
-  },
-  "brand": {
-    "@type": "Brand",
-    "name": "Karthik Lal",
-    "description": PROFILE_DATA.personalInfo.seoDescription
-  }
+    {
+      "@type": "Person",
+      "@id": personId,
+      name,
+      url: siteUrl.href,
+      description: seoDescription,
+      image: new URL("/user/hero.webp", siteUrl).href,
+      sameAs: PUBLIC_SOCIAL_LINKS.map(link => link.href),
+      address: { "@type": "PostalAddress", addressRegion: "Kerala", addressCountry: "IN" },
+      knowsAbout: ["Ethical hacking", "Network security", "Incident response", "Full-stack development", "Document search"],
+      knowsLanguage: PROFILE_DATA.languages,
+      alumniOf: { "@type": "CollegeOrUniversity", name: "Bharathiar University" },
+    },
+  ],
 }
 
 export default function Home() {
-  // Additional Website/Organization structured data
-  const websiteStructuredData = {
-    "@context": "https://schema.org",
-    "@type": "WebSite",
-    "name": "Karthik Lal - Official Portfolio",
-    "alternateName": "Karthik Lal Website",
-    "url": "https://karthiklal.in",
-    "description": PROFILE_DATA.personalInfo.seoDescription,
-    "author": {
-      "@type": "Person",
-      "name": "Karthik Lal"
-    }
-  }
-
   return (
     <div className="relative home-experience">
       <HomeMotion />
-      {/* Enhanced Structured Data for SEO */}
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData) }}
-      />
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(websiteStructuredData) }}
-      />
-      
+      <StructuredData data={profile} />
       <HeroSectionStatic />
       <MarqueeSection />
       <AboutSection />

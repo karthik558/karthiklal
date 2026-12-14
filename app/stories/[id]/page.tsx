@@ -1,4 +1,5 @@
 import type { Metadata } from "next"
+import { pageMetadata } from "@/lib/seo"
 import { notFound } from "next/navigation"
 import storiesData from "@/public/data/stories.json"
 import StoryReaderClient from "@/components/stories/story-reader-client"
@@ -15,35 +16,14 @@ export function generateStaticParams() {
 export async function generateMetadata({ params }: { params: Promise<{ id: string }> }): Promise<Metadata> {
   const { id } = await params
   const story = stories.find((s) => s.id === id && s.published !== false)
-  if (!story) return {}
-
-  const pageTitle = `${story.title}${story.englishTitle ? ` (${story.englishTitle})` : ""} - Karthik Lal`
-  const pageDescription = story.excerpt
-
-  return {
-    title: pageTitle,
-    description: pageDescription,
-    openGraph: {
-      title: pageTitle,
-      description: pageDescription,
-      url: `https://karthiklal.in/stories/${story.id}`,
-      type: "article",
-      images: [
-        {
-          url: story.coverImage,
-          width: 1200,
-          height: 630,
-          alt: story.title,
-        },
-      ],
-    },
-    twitter: {
-      card: "summary_large_image",
-      title: pageTitle,
-      description: pageDescription,
-      images: [story.coverImage],
-    },
-  }
+  if (!story) notFound()
+  return pageMetadata({
+    path: `/stories/${story.id}`,
+    title: story.englishTitle ? `${story.title} (${story.englishTitle})` : story.title,
+    description: story.excerpt,
+    image: story.coverImage,
+    published: story.date,
+  })
 }
 
 export default async function StoryPage({ params }: { params: Promise<{ id: string }> }) {

@@ -1,9 +1,9 @@
-import type { Metadata } from "next"
+import { pageMetadata } from "@/lib/seo"
 import ContactSection from "@/components/sections/contact-section"
 
-export const metadata: Metadata = {
+export const metadata = pageMetadata({
+  path: "/contact",
   title: "Contacts",
-  description: "Get in touch with Karthik Lal for IT consulting, cybersecurity services, web development projects, or collaboration opportunities. Professional IT Manager and Certified Ethical Hacker based in Kerala, India.",
   keywords: [
     "contact Karthik Lal",
     "hire Karthik Lal",
@@ -14,29 +14,10 @@ export const metadata: Metadata = {
     "IT Manager for hire",
     "ethical hacker services",
     "freelance developer Kerala",
-    "IT consultation India"
+    "IT consultation India",
   ],
-  openGraph: {
-    title: "Contact Karthik Lal - Professional IT & Cybersecurity Services",
-    description: "Connect with Karthik Lal for expert IT consulting, cybersecurity services, and web development projects. Professional IT Manager and Certified Ethical Hacker.",
-    url: "https://karthiklal.in/contact",
-    images: [
-      {
-        url: "/user/hero.webp",
-        width: 1200,
-        height: 630,
-        alt: "Contact Karthik Lal - IT Manager & Cybersecurity Expert",
-      },
-    ],
-  },
-  twitter: {
-    title: "Contact Karthik Lal - IT & Cybersecurity Services",
-    description: "Get professional IT consulting and cybersecurity services from experienced IT Manager Karthik Lal.",
-  },
-  alternates: {
-    canonical: "https://karthiklal.in/contact",
-  },
-}
+  description: "Contact Karthik Lal in Kerala, India about cybersecurity, web development, infrastructure or a project collaboration.",
+})
 
 export default function ContactPage() {
   return <ContactSection />

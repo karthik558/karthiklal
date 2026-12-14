@@ -1,4 +1,5 @@
 import { PROFILE_DATA } from "@/lib/static-data"
+import { siteKeywords, siteUrl } from "@/lib/seo"
 import type React from "react"
 import type { Metadata } from "next"
 import { Plus_Jakarta_Sans, Bricolage_Grotesque } from "next/font/google"
@@ -22,62 +23,20 @@ const fontDisplay = Bricolage_Grotesque({
   preload: true,
 })
 
-const { name, title, seoDescription } = PROFILE_DATA.personalInfo
-const portfolioTitle = `${name} | ${title}`
+const { name, website } = PROFILE_DATA.personalInfo
 
 export const metadata: Metadata = {
-  title: {
-    default: portfolioTitle,
-    template: "KARTHIK LAL - %s"
-  },
-  applicationName: "Karthik Lal Portfolio",
-  description: seoDescription,
-  keywords: [
-    "Karthik Lal",
-    "IT Manager Kerala",
-    "Certified Ethical Hacker India",
-    "Full Stack Developer India",
-    "AI Engineer",
-    "Document Intelligence",
-    "Network Security Expert",
-    "Hospitality Technology",
-    "Cybersecurity Portfolio"
-  ],
-  authors: [{ name: "Karthik Lal", url: "https://karthiklal.in" }],
-  creator: "Karthik Lal",
-  publisher: "Karthik Lal",
+  metadataBase: siteUrl,
+  title: name,
+  applicationName: name,
+  keywords: siteKeywords,
+  authors: [{ name, url: website }],
+  creator: name,
+  publisher: name,
   formatDetection: {
     email: false,
     address: false,
     telephone: false,
-  },
-  metadataBase: new URL("https://karthiklal.in"),
-  alternates: {
-    canonical: "/",
-  },
-  openGraph: {
-    type: "website",
-    locale: "en_US",
-    url: "https://karthiklal.in",
-    title: portfolioTitle,
-    description: seoDescription,
-    siteName: "Karthik Lal - Official Portfolio",
-    images: [
-      {
-        url: "/user/hero.webp",
-        width: 1200,
-        height: 630,
-        alt: "Karthik Lal - IT Manager & Certified Ethical Hacker from Kerala, India",
-      },
-    ],
-  },
-  twitter: {
-    card: "summary_large_image",
-    title: portfolioTitle,
-    description: seoDescription,
-    site: "@_karthiklal",
-    creator: "@_karthiklal",
-    images: ["/user/hero.webp"],
   },
   icons: {
     icon: [

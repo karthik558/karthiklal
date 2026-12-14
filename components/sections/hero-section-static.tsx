@@ -35,7 +35,7 @@ export default function HeroSectionStatic() {
       <div className="section-container">
         <div className="studio-hero-grid">
           <div className="studio-copy">
-            <h1>KARTHIK<br /><span>LAL</span></h1>
+            <h1>KARTHIK <br /><span>LAL</span></h1>
             <div className="studio-statement"><span aria-hidden="true">↳</span><p>I build <em>software</em> and secure<br /> the <em>networks</em> it runs on.</p></div>
             <div className="hero-actions">
               <AnimatedButton href="/#portfolio" variant="primary">EXPLORE WORK <ArrowUpRight className="h-4 w-4" /></AnimatedButton>
@@ -56,7 +56,7 @@ export default function HeroSectionStatic() {
               />
             </svg>
             <motion.figure className="studio-portrait" style={{ scale: reducedMotion ? 1 : portraitScale }}>
-              <Image src="/user/hero.webp" alt="Karthik Lal, IT manager and ethical hacker" fill priority sizes="(min-width: 601px) 40vw, 100vw" className="object-cover" />
+              <Image src="/user/hero.webp" alt="Karthik Lal" fill priority sizes="(min-width: 601px) 40vw, 100vw" className="object-cover" />
             </motion.figure>
             <motion.svg
               className="studio-orbit-marker"

@@ -2,6 +2,8 @@ import PageIntro from "@/components/ui/page-intro"
 import { ArrowLeft, ArrowUpRight, Github } from "lucide-react"
 import { notFound } from "next/navigation"
 import type { Metadata } from "next"
+import { pageMetadata, personId, siteUrl } from "@/lib/seo"
+import StructuredData from "@/components/structured-data"
 import Image from "next/image"
 import Link from "next/link"
 import { ShareButton } from "@/components/blog/share-button"
@@ -45,7 +47,14 @@ export function generateStaticParams() {
 export async function generateMetadata({ params }: { params: Promise<{ id: string }> }): Promise<Metadata> {
   const { id } = await params
   const post = blogs.find(post => post.id === id)
-  return post ? { title: post.title, description: post.excerpt, openGraph: { title: post.title, description: post.excerpt, type: "article", images: [post.image] } } : {}
+  if (!post) notFound()
+  return pageMetadata({
+    path: `/blog/${post.id}`,
+    title: post.title,
+    description: post.excerpt,
+    image: post.image,
+    published: post.date,
+  })
 }
 
 export default async function BlogPostPage({ params }: { params: Promise<{ id: string }> }) {
@@ -139,8 +148,18 @@ export default async function BlogPostPage({ params }: { params: Promise<{ id: s
   return <div className="article-page page-shell"><div className="section-container">
     <Link href="/blog" className="studio-text-link page-back"><ArrowLeft size={15} /> BACK TO ALL ARTICLES</Link>
     <article>
+      <StructuredData data={{
+        "@type": "BlogPosting",
+        mainEntityOfPage: new URL(`/blog/${blog.id}`, siteUrl).href,
+        headline: blog.title,
+        description: blog.excerpt,
+        datePublished: blog.date,
+        image: new URL(blog.image, siteUrl).href,
+        articleSection: blog.category,
+        author: { "@type": "Person", "@id": personId, name: blog.author, url: siteUrl.href },
+      }} />
       <PageIntro title={blog.title} />
-      <div className="article-meta"><span>{blog.author}</span><time dateTime={blog.date}>{new Date(blog.date).toLocaleDateString('en-US', { year:'numeric',month:'short',day:'numeric',timeZone:'UTC' })}</time><span>{blog.readTime}</span>{blog.repository && <a href={blog.repository} target="_blank" rel="noopener noreferrer" className="studio-text-link"><Github size={15} /> View source repository</a>}</div>
+      <div className="article-meta"><Link href="/#about" rel="author">{blog.author}</Link><time dateTime={blog.date}>{new Date(blog.date).toLocaleDateString('en-US', { year:'numeric',month:'short',day:'numeric',timeZone:'UTC' })}</time><span>{blog.readTime}</span>{blog.repository && <a href={blog.repository} target="_blank" rel="noopener noreferrer" className="studio-text-link"><Github size={15} /> View source repository</a>}</div>
       <div className="article-cover"><Image src={blog.image} alt={blog.title} fill sizes="(min-width:1280px) 1200px, 100vw" className="object-cover" priority /></div>
       <div className="article-reading-layout">
         <aside className="article-contents"><p className="studio-label">IN THIS ARTICLE</p><nav aria-label="Table of contents">{headings.map(block => <a key={block.index} href={`#section-${block.index}`}>{block.text}</a>)}</nav><p className="studio-label">WRITTEN BY<br />{blog.author}</p></aside>
