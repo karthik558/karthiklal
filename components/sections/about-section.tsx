@@ -1,5 +1,4 @@
 import { PROFILE_DATA } from "@/lib/static-data"
-import SectionHeading from "@/components/sections/section-heading"
 import ParallaxImage from "@/components/ui/parallax-image"
 import { ArrowUpRight, Linkedin, MapPin } from "lucide-react"
 
@@ -20,10 +19,6 @@ export default function AboutSection() {
   return (
     <section id="about" className="about-profile section-shell border-t border-border">
       <div className="section-container">
-        <div className="section-heading-row">
-          <SectionHeading title="Technical by nature." accent="Human by design." />
-        </div>
-
         <div className="about-profile-layout">
           <figure className="about-profile-portrait">
             <ParallaxImage src="/user/about.jpg" alt="Karthik Lal" loading="lazy" sizes="(min-width: 1280px) 440px, (min-width: 901px) 36vw, (min-width: 601px) 430px, 100vw" />
@@ -38,8 +33,7 @@ export default function AboutSection() {
           </figure>
 
           <div className="about-profile-copy">
-            <p className="studio-label">ABOUT / KARTHIK LAL</p>
-            <h3>I keep complex systems calm—and make digital work feel clear.</h3>
+            <h2>I keep complex systems calm.</h2>
             <div className="about-profile-intro">
               {PROFILE_DATA.personalInfo.professionalSummary.split("\n\n").map(paragraph => (
                 <p key={paragraph}>{paragraph}</p>
@@ -70,7 +64,7 @@ export default function AboutSection() {
               key={practice.title}
             >
               <span>{practice.number}</span>
-              <h4>{practice.title}</h4>
+              <h3>{practice.title}</h3>
               <p>{practice.text}</p>
             </article>
           ))}

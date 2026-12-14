@@ -6,7 +6,7 @@ import { motion, useReducedMotion, useScroll, useSpring, useTransform } from "fr
 import Image from "next/image"
 import { ArrowUpRight, Download, Facebook, Github, Instagram, Linkedin } from "lucide-react"
 import { AnimatedButton } from "@/components/ui/animated-button"
-import { PROFILE_DATA, SOCIALS_DATA } from "@/lib/static-data"
+import { SOCIALS_DATA } from "@/lib/static-data"
 
 const icons = { Github, Linkedin, Instagram, Facebook }
 const orbitPoint = (angle: number) => [
@@ -36,7 +36,7 @@ export default function HeroSectionStatic() {
         <div className="studio-hero-grid">
           <div className="studio-copy">
             <h1>KARTHIK<br /><span>LAL</span></h1>
-            <div className="studio-statement"><span aria-hidden="true">↳</span><p>I build things that <em>work beautifully.</em><br />And systems you can trust.</p></div>
+            <div className="studio-statement"><span aria-hidden="true">↳</span><p>I build <em>software</em> and secure<br /> the <em>networks</em> it runs on.</p></div>
             <div className="hero-actions">
               <AnimatedButton href="/#portfolio" variant="primary">EXPLORE WORK <ArrowUpRight className="h-4 w-4" /></AnimatedButton>
               <AnimatedButton href="https://drive.google.com/file/d/1y1PklhkLbM9iFLGCOP4dFPj6DzDIzd7u/view?usp=drive_link" target="_blank" rel="noopener noreferrer" variant="outline">DOWNLOAD CV <Download className="h-4 w-4" /></AnimatedButton>
@@ -72,7 +72,6 @@ export default function HeroSectionStatic() {
           </div>
         </div>
         <div className="studio-baseline">
-          <p className="hero-availability">{PROFILE_DATA.availability}</p>
           <div className="studio-social-group">
             {SOCIALS_DATA.socials.filter(s => s.active).sort((a, b) => a.priority - b.priority).map(s => {
               const Icon = icons[s.icon as keyof typeof icons];
