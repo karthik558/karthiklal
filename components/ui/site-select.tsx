@@ -2,7 +2,6 @@
 
 import { useEffect, useId, useRef, useState } from "react"
 import { Check, ChevronDown } from "lucide-react"
-import { Button } from "@/components/ui/button"
 
 interface SiteSelectProps {
   label: string
@@ -48,18 +47,17 @@ export default function SiteSelect({ label, value, options, onChange }: SiteSele
   }
 
   return (
-    <div ref={root} className="relative min-w-36">
-      <Button
+    <div ref={root} className="year-picker">
+      <button
         ref={trigger}
         type="button"
-        variant="outline"
         role="combobox"
         aria-label={label}
         aria-expanded={open}
         aria-controls={`${id}-list`}
         aria-haspopup="listbox"
         aria-activedescendant={open ? `${id}-${active}` : undefined}
-        className="w-full justify-between px-4 text-[11px]"
+        className="year-trigger"
         onClick={() => { setKeyboardNavigation(true); setActive(selectedIndex); setOpen(current => !current) }}
         onBlur={event => { if (!root.current?.contains(event.relatedTarget)) setOpen(false) }}
         onKeyDown={event => {
@@ -81,15 +79,15 @@ export default function SiteSelect({ label, value, options, onChange }: SiteSele
       >
         {options[selectedIndex].label}
         <ChevronDown className={`transition-transform motion-reduce:transition-none ${open ? "rotate-180" : ""}`} />
-      </Button>
+      </button>
       {open && (
-        <ul id={`${id}-list`} role="listbox" aria-label={label} data-lenis-prevent className="absolute right-0 top-full z-50 mt-2 max-h-64 w-full min-w-40 overflow-y-auto overscroll-contain border-2 border-foreground bg-card p-1 shadow-[4px_4px_0_hsl(var(--border))]">
+        <ul id={`${id}-list`} role="listbox" aria-label={label} data-lenis-prevent>
           {options.map((option, index) => (
             <li key={option.value} id={`${id}-${index}`} role="option" aria-selected={value === option.value}
               onPointerMove={() => { setKeyboardNavigation(false); setActive(index) }}
               onMouseDown={event => event.preventDefault()}
               onClick={() => choose(index)}
-              className={`flex min-h-11 cursor-pointer items-center justify-between gap-4 px-3 font-mono text-xs font-bold uppercase tracking-wider ${active === index ? "bg-foreground text-background" : "text-foreground"}`}
+              data-highlighted={active === index || undefined}
             >
               {option.label}{value === option.value && <Check aria-hidden="true" className="h-3.5 w-3.5" />}
             </li>

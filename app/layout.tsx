@@ -3,7 +3,10 @@ import { siteKeywords, siteUrl } from "@/lib/seo"
 import type React from "react"
 import type { Metadata } from "next"
 import { Plus_Jakarta_Sans, Bricolage_Grotesque } from "next/font/google"
+import "@fontsource/lilita-one/latin.css"
+import "@fontsource/yellowtail/latin.css"
 import "./globals.css"
+import "./comic.css"
 import { cn } from "@/lib/utils"
 import { ThemeProvider } from "@/components/theme-provider"
 import AppWrapper from "@/components/app-wrapper"
@@ -40,13 +43,10 @@ export const metadata: Metadata = {
   },
   icons: {
     icon: [
-      { url: "/logo/favicon.webp", sizes: "48x48", type: "image/webp" },
-      { url: "/logo/favicon-192x192.webp", sizes: "192x192", type: "image/webp" },
+      { url: "/favicon.ico?v=2", sizes: "16x16 32x32 48x48 64x64 128x128 256x256", type: "image/x-icon" },
+      { url: "/logo/favicon.svg?v=2", sizes: "any", type: "image/svg+xml" },
     ],
-    shortcut: "/logo/favicon.webp",
-    apple: [
-      { url: "/logo/favicon-192x192.webp", sizes: "192x192", type: "image/webp" },
-    ],
+    apple: { url: "/logo/apple-touch-icon.png", sizes: "180x180", type: "image/png" },
   },
   manifest: "/site.webmanifest",
   robots: {
@@ -77,7 +77,7 @@ export default function RootLayout({
           fontDisplay.variable,
         )}
       >
-        <ThemeProvider attribute="class" defaultTheme="dark" enableSystem disableTransitionOnChange={false}>
+        <ThemeProvider attribute="class" defaultTheme="light" enableSystem disableTransitionOnChange={false}>
           <AppWrapper>
             {children}
           </AppWrapper>

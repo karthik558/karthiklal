@@ -2,14 +2,13 @@
 
 import PageIntro from "@/components/ui/page-intro"
 import { useEffect, useMemo, useState } from "react"
-import Image from "next/image"
 import Link from "next/link"
 import { ArrowUpRight, Search } from "lucide-react"
 import projectsData from "@/public/data/projects.json"
 import ProjectFilters, { categories, matchesCategory } from "@/components/projects/project-filters"
 import WorkPreview from "@/components/projects/work-preview"
 import { featuredDesigns } from "@/public/data/featured-designs.json"
-import ProjectTransitionLink from "@/components/projects/project-transition-link"
+import ProjectGallery from "@/components/ui/project-gallery"
 
 const PROJECT_FILTERS_STORAGE_KEY = "karthiklal_project_filters"
 
@@ -67,7 +66,7 @@ export default function ProjectsPage() {
   const isFiltered = searchQuery.trim() !== "" || filter !== "All"
 
   return <div className="page-shell project-archive"><div className="section-container">
-    <PageIntro title="Built with purpose." accent="Made to work." />
+    <PageIntro title="Projects" accent="The full collection" />
     <div className="archive-switch" role="group" aria-label="Collection">
       <button aria-pressed={!gallery} onClick={() => setGallery(false)}>Projects</button>
       <button aria-pressed={gallery} onClick={() => setGallery(true)}>Design gallery</button>
@@ -89,15 +88,7 @@ export default function ProjectsPage() {
       <div className="archive-search"><Search size={16} aria-hidden="true" /><input value={searchQuery} onChange={e => setSearchQuery(e.target.value)} placeholder="Search projects or technology" aria-label="Search projects by name or technology" /></div>
     </div>
     <div className="archive-results"><p className="studio-label" aria-live="polite">{filteredProjects.length} {filteredProjects.length === 1 ? "project" : "projects"} found</p>{isFiltered && <button onClick={resetFilters} className="studio-text-link">Clear filters</button>}</div>
-    <div className="work-archive-grid">{filteredProjects.map((project, index) => <article key={project.id} className="archive-entry">
-      <ProjectTransitionLink href={`/projects/${project.id}`} projectId={project.id} ariaLabel={`View ${project.title} case study`} className="archive-entry-image">
-        <Image src={project.image} alt={project.title} fill priority={index < 2} sizes="(min-width: 768px) 50vw, 100vw" className="object-contain" />
-        <span className="archive-image-action" aria-hidden="true"><ArrowUpRight size={22} /></span>
-      </ProjectTransitionLink>
-      <div className="archive-entry-heading"><div><p className="studio-label">{project.category}</p><h2><Link href={`/projects/${project.id}`}>{project.title}</Link></h2></div><span className="studio-label">{String(index + 1).padStart(2, "0")}</span></div>
-      <p className="archive-entry-description">{project.description}</p>
-      <div className="archive-entry-footer"><span>{project.technologies.slice(0, 3).join(" / ")}</span><ProjectTransitionLink href={`/projects/${project.id}`} projectId={project.id} shareElement={false} className="studio-text-link">CASE STUDY <ArrowUpRight size={15} /></ProjectTransitionLink>{project.link && <a href={project.link} target="_blank" rel="noopener noreferrer" className="studio-text-link">LIVE <ArrowUpRight size={15} /></a>}</div>
-    </article>)}</div>
+    <ProjectGallery entries={filteredProjects} />
     {!filteredProjects.length && <div className="archive-empty"><h2>No projects found.</h2><p>Try another name, technology, or category.</p><button onClick={resetFilters} className="studio-text-link">RESET FILTERS <ArrowUpRight size={16} /></button></div>}
     </>}
     <div className="page-endnote"><p>Have something in mind?</p><Link href="/contact" className="studio-text-link">LET’S BUILD IT <ArrowUpRight size={18} /></Link></div>

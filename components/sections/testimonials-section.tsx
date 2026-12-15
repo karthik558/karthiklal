@@ -3,7 +3,6 @@
 import { type CSSProperties, useState } from "react"
 import { ArrowUpRight } from "lucide-react"
 import SectionHeading from "@/components/sections/section-heading"
-import Flower from "@/components/ui/flower"
 import data from "@/public/data/testimonials.json"
 
 const previewCount = 4
@@ -18,7 +17,7 @@ export default function TestimonialsSection() {
     <section id="testimonials" className="section-shell border-t border-border">
       <div className="section-container review-layout">
         <div className="review-intro">
-          <SectionHeading title="Good work starts" accent="with good people." />
+          <SectionHeading title="Teamwork" accent="In their words" />
         </div>
         <div className="review-cards" id="client-reviews">
           {visibleReviews.map((review, index) => (
@@ -26,16 +25,16 @@ export default function TestimonialsSection() {
               "--deck-order": visibleReviews.length - index,
               "--deck-edge": `${Math.max(0, 3 - index) * 8}px`,
             } as CSSProperties}>
-              <figcaption>
+              <div className="review-detail" aria-hidden="true">
+                <span>“</span>
+                {String(index + 1).padStart(2, "0")} / {reviews.length}
+              </div>
+              <blockquote>{review.content}</blockquote>
+              <figcaption className="ticket-divider">
                 <span className="letter-monogram" aria-hidden="true">{review.name.split(" ").slice(0, 2).map(word => word[0]).join("")}</span>
                 <div><strong>{review.name}</strong><p>{review.position} · {review.company}</p></div>
                 {review.website && <a href={review.website} target="_blank" rel="noopener noreferrer" aria-label={`Visit ${review.company}`}><ArrowUpRight size={19} /></a>}
               </figcaption>
-              <blockquote>“{review.content}”</blockquote>
-              <div className="review-detail" aria-hidden="true">
-                <svg viewBox="-24 -24 48 48"><Flower /></svg>
-                <span>{String(index + 1).padStart(2, "0")} / {reviews.length}</span>
-              </div>
             </figure>
           ))}
         </div>

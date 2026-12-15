@@ -1,6 +1,6 @@
 "use client"
 
-import EditorialHeading from "@/components/ui/editorial-heading"
+import PageIntro from "@/components/ui/page-intro"
 import Link from "next/link"
 import { motion } from "framer-motion"
 import { ArrowLeft, ArrowUpRight, Home, Mail, MoveUpRight } from "lucide-react"
@@ -23,27 +23,10 @@ export default function NotFoundPage() {
   }
 
   return (
-    <section className="relative min-h-[100svh] overflow-hidden bg-background pb-16 pt-32 sm:pb-20 sm:pt-36 lg:pb-24 lg:pt-40">
-      <div className="pointer-events-none absolute inset-0 select-none overflow-hidden">
-        <div className="absolute inset-0 bg-[linear-gradient(to_right,hsl(var(--border)/0.26)_1px,transparent_1px),linear-gradient(to_bottom,hsl(var(--border)/0.22)_1px,transparent_1px)] bg-[size:64px_64px] [mask-image:linear-gradient(to_bottom,black,transparent_82%)]" />
-        <div className="bg-noise absolute inset-0 opacity-25" />
-      </div>
-
-      <div className="container relative z-10 mx-auto max-w-7xl px-4 md:px-6">
-        <motion.div
-          initial={{ opacity: 0, y: 12 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.45 }}
-          className="flex items-center justify-between gap-3 border-b-2 border-foreground pb-4 font-mono text-[9px] font-bold uppercase tracking-[0.12em] text-muted-foreground sm:text-xs sm:tracking-[0.24em]"
-        >
-          <span>Error 404</span>
-        </motion.div>
-
-        <div className="grid gap-10 border-b border-border py-10 lg:grid-cols-12 lg:items-end lg:gap-8 lg:py-14">
-          <div className="lg:col-span-8">
-            <EditorialHeading title="Page not found." accent="Let’s find your way." />
-          </div>
-
+    <section className="page-shell lost-page">
+      <div className="section-container">
+        <PageIntro title="Error 404" accent="Page not found" />
+        <div className="pb-8">
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
@@ -78,7 +61,7 @@ export default function NotFoundPage() {
           className="pt-8"
         >
           <div className="mb-4 flex items-center justify-between font-mono text-[10px] font-bold uppercase tracking-[0.22em] text-muted-foreground sm:text-xs">
-            <span>Available destinations</span>
+            <span>Explore the site</span>
             <span>04 routes</span>
           </div>
 
@@ -108,7 +91,7 @@ export default function NotFoundPage() {
           </div>
 
           <div className="mt-5 flex flex-col gap-2 font-mono text-[10px] uppercase tracking-[0.18em] text-muted-foreground sm:flex-row sm:items-center sm:justify-between">
-            <span>Karthik Lal // Portfolio system</span>
+            <span>Karthik Lal</span>
             <a
               href="mailto:contact@karthiklal.in"
               className="inline-flex items-center gap-2 font-bold text-foreground hover:underline"

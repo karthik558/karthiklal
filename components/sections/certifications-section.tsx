@@ -1,14 +1,15 @@
 "use client"
 
-import SectionHeading from "@/components/sections/section-heading"
+import { ChapterHeading } from "@/components/sections/section-heading"
 import { useRef, useMemo, useState } from "react"
-import { AnimatePresence, motion, useReducedMotion } from "framer-motion"
+import { motion, useReducedMotion } from "framer-motion"
+import { CredentialSeal } from "@/components/ui/record-art"
+import RecordGrid from "@/components/ui/record-grid"
 import {
   ArrowUpRight,
   Award,
   Check,
   Copy,
-  Eye,
   X,
 } from "lucide-react"
 import RegistryFilters from "@/components/ui/registry-filters"
@@ -28,7 +29,7 @@ interface Certification {
 
 type CredentialFilter = "all" | "active" | "expired"
 
-const INITIAL_ITEMS = 2
+const INITIAL_ITEMS = 3
 const certifications = CERTIFICATIONS_DATA.certifications as Certification[]
 const years = Array.from({ length: 8 }, (_, index) => 2019 + index)
 
@@ -55,28 +56,12 @@ export default function CertificationsSection() {
 
   const dialog = useRef<HTMLDialogElement>(null)
 
-  const filtered = useMemo(
-    () =>
-      certifications
-        .filter((item) => (filter === "all" ? true : item.status === filter))
-        .sort((a, b) => getIssueTime(b.date) - getIssueTime(a.date) || a.id - b.id),
-    [filter]
+  const selectedCredentials = useMemo(() => certifications
+    .filter(item => (filter === "all" || item.status === filter)
+      && (selectedYear === null || getIssueYear(item.date) === selectedYear))
+    .sort((a, b) => getIssueTime(b.date) - getIssueTime(a.date) || a.id - b.id),
+    [filter, selectedYear]
   )
-
-  const selectedCredentials = useMemo(
-    () =>
-      (selectedYear === null
-        ? filtered
-        : filtered.filter((item) => getIssueYear(item.date) === selectedYear)
-      ).sort((a, b) => getIssueTime(b.date) - getIssueTime(a.date) || a.id - b.id),
-    [filtered, selectedYear]
-  )
-
-  const visible =
-    showAll
-      ? selectedCredentials
-      : selectedCredentials.slice(0, INITIAL_ITEMS)
-  const hiddenCount = selectedCredentials.length - visible.length
 
   const selectFilter = (nextFilter: CredentialFilter) => {
     playClickSound()
@@ -87,7 +72,7 @@ export default function CertificationsSection() {
 
   const selectYear = (year: number | null) => {
     playClickSound()
-    setSelectedYear((current) => (current === year ? null : year))
+    setSelectedYear(year)
     setShowAll(false)
   }
 
@@ -102,93 +87,47 @@ export default function CertificationsSection() {
     <section id="certifications" className="section-shell overflow-hidden border-t border-border">
       <div className="section-container">
         {/* Section Header */}
-        <div className="section-heading-row">
-          <div>
-            <SectionHeading title="Knowledge earned." accent="Practice backed." />
-          </div>
-        </div>
+        <ChapterHeading title="Certifications" accent="& credentials" model="medal" />
 
         <RegistryFilters label="Credential status" options={filterOptions} value={filter} onChange={selectFilter} years={years} selectedYear={selectedYear} onYearChange={selectYear} count={selectedCredentials.length} />
 
-        {/* Credentials List */}
-        <AnimatePresence mode="wait">
-          {visible.length > 0 ? (
-            <motion.div
-              key={`${filter}-${selectedYear}`}
-              initial={{ opacity: 0, y: reduced ? 0 : 8 }}
-              animate={{ opacity: 1, y: 0 }}
-              exit={{ opacity: 0, y: reduced ? 0 : -6 }}
-              className="registry-list"
-            >
-              {visible.map((item) => {
-                const isActive = item.status === "active"
-
-                return (
-                  <article
-                    key={item.id}
-                    className="registry-entry registry-entry-credential"
-                    data-current={isActive || undefined}
-                  >
-                    <div className="registry-entry-meta">
-                      <span className="registry-node"><Award className="h-4 w-4" /></span>
-                      <span>Issued {item.date}</span>
-                      <span className={`registry-status ${isActive ? "" : "registry-status-archived"}`}>{isActive ? "Active" : "Archived"}</span>
-                    </div>
-                    <div className="registry-entry-detail">
-                      <p className="registry-kicker">{item.issuer}</p>
-                      <h3>{item.title}</h3>
-                      {item.expiryDate !== "No Expiry" && <p>Expires {item.expiryDate}</p>}
-                    </div>
-
-                    <button
-                      type="button"
-                      className="credential-inspect"
-                      aria-label={`Details for ${item.title}`} aria-haspopup="dialog"
-                      onClick={() => {
-                        playModalOpenSound()
-                        setInspectedCredential(item)
-                        dialog.current?.showModal()
-                      }}
-                    >
-                      Details <Eye size={15} aria-hidden="true" />
-                    </button>
-                  </article>
-                )
-              })}
-            </motion.div>
-          ) : (
-            <motion.div
-              key="empty"
-              initial={{ opacity: 0 }}
-              animate={{ opacity: 1 }}
-              className="grid min-h-[220px] place-items-center border border-border bg-card/50 p-8 text-center"
-            >
-              <div>
-                <Award className="mx-auto h-6 w-6 text-muted-foreground" />
-                <h3 className="mt-4 font-display text-2xl font-semibold tracking-tight text-foreground">No credential in this year</h3>
-                <p className="mt-2 text-sm text-muted-foreground">
-                  Choose another year or change the status filter.
-                </p>
-              </div>
-            </motion.div>
+        <RecordGrid
+          records={selectedCredentials}
+          preview={INITIAL_ITEMS}
+          expanded={showAll}
+          onExpand={setShowAll}
+          empty="No matching credentials"
+        >
+          {item => (
+            <article key={item.id} className="credential-ticket">
+              <header>
+                <div>
+                  <p>{item.issuer}</p>
+                  <span>Issued {item.date}</span>
+                </div>
+                <CredentialSeal />
+              </header>
+              <h3>{item.title}</h3>
+              {item.expiryDate !== "No Expiry" && <p>{item.status === "expired" ? "Expired" : "Expires"} {item.expiryDate}</p>}
+              <footer className="ticket-divider">
+                <span className="record-status" data-archived={item.status !== "active" || undefined}>
+                  {item.status === "active" ? "Active" : "Archived"}
+                </span>
+                <button
+                  type="button" className="credential-inspect"
+                  aria-label={`Details for ${item.title}`} aria-haspopup="dialog"
+                  onClick={() => {
+                    playModalOpenSound()
+                    setInspectedCredential(item)
+                    dialog.current?.showModal()
+                  }}
+                >
+                  Details <ArrowUpRight size={16} aria-hidden="true" />
+                </button>
+              </footer>
+            </article>
           )}
-        </AnimatePresence>
-
-        {/* Load More Button */}
-        {(hiddenCount > 0 || showAll) && selectedCredentials.length > INITIAL_ITEMS && (
-          <div className="mt-6 flex justify-end">
-            <button
-              type="button"
-              className="review-toggle"
-              onClick={() => {
-                playClickSound()
-                setShowAll((current) => !current)
-              }}
-            >
-              {showAll ? "Show fewer" : "Load more"} <span>{showAll ? "−" : `(${hiddenCount})`}</span>
-            </button>
-          </div>
-        )}
+        </RecordGrid>
       </div>
 
       <dialog ref={dialog} className="credential-dialog" aria-labelledby="credential-modal-title"
@@ -213,7 +152,7 @@ export default function CertificationsSection() {
                 <X className="h-4 w-4" />
               </button>
 
-              <p className="registry-kicker">VERIFIED CREDENTIAL</p>
+              <p className="credential-label"><Award size={20} aria-hidden="true" />Credential details</p>
 
               <h3
                 id="credential-modal-title"
@@ -251,7 +190,7 @@ export default function CertificationsSection() {
                 </div>
               </dl>
 
-              <div className="mt-6 flex flex-wrap items-center justify-between gap-4">
+              <div className="credential-links mt-6 flex flex-wrap items-center justify-between gap-4">
                 {inspectedCredential.credentialId && inspectedCredential.credentialId !== "Not Available" ? (
                   <button
                     type="button"

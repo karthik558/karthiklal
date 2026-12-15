@@ -1,78 +1,72 @@
-"use client"
-
-import Flower from "@/components/ui/flower"
-import { useRef } from "react"
-import { motion, useReducedMotion, useScroll, useSpring, useTransform } from "framer-motion"
-import Image from "next/image"
-import { ArrowUpRight, Download, Facebook, Github, Instagram, Linkedin } from "lucide-react"
-import { AnimatedButton } from "@/components/ui/animated-button"
+import Sculpture from "@/components/ui/sculpture"
+import { Clouds } from "@/components/ui/sky-art"
+import { ArrowDownRight, Download, Facebook, Github, Instagram, Linkedin } from "lucide-react"
+import SmoothLink from "@/components/smooth-link"
 import { SOCIALS_DATA } from "@/lib/static-data"
 
 const icons = { Github, Linkedin, Instagram, Facebook }
-const orbitPoint = (angle: number) => [
-  250 + 245 * Math.cos(angle * Math.PI / 180),
-  300 + 270 * Math.sin(angle * Math.PI / 180),
-] as const
-const flowerPath = Array.from({ length: 61 }, (_, index) => {
-  const [x, y] = orbitPoint(145 + index * 2.5)
-  return `${index === 0 ? "M" : "L"}${x.toFixed(1)} ${y.toFixed(1)}`
-}).join(" ")
+const chapters = [
+  ["about", "About me"],
+  ["portfolio", "My projects"],
+  ["services", "Services"],
+  ["journal", "The blog"],
+]
+
+// Keep the cloud edge independent of the illustration so the two can move at different speeds.
+function CloudBank() {
+  return (
+    <svg aria-hidden="true" className="cloud-bank" preserveAspectRatio="none" viewBox="0 0 1440 760">
+      <defs>
+        <path id="cloud-silhouette" d="M-30 -20 H650 Q720 -2 717 74 C840 60 878 200 793 249 Q826 341 731 382 C813 405 813 504 789 531 Q890 487 938 589 Q1005 574 1034 642 Q1118 600 1165 655 Q1244 602 1295 655 Q1370 541 1480 615 L1480 725 Q1346 783 1273 723 Q1217 796 1107 727 Q1030 785 922 715 Q780 784 690 710 Q594 800 500 719 Q369 791 305 725 Q218 794 145 722 Q39 793 -30 693Z"/>
+      </defs>
+      <use href="#cloud-silhouette" fill="#bbdef3" transform="translate(26 14)" />
+      <use href="#cloud-silhouette" fill="#f6fcff" transform="translate(10 6)" />
+      <use href="#cloud-silhouette" fill="currentColor" />
+    </svg>
+  )
+}
+
+// The outline follows the original photo in its native 1044 × 1478 coordinate space.
+function CoverPortrait() {
+  return (
+    <div className="cover-scene">
+      <i className="sky-cloud" aria-hidden="true" />
+      <svg className="cover-portrait" viewBox="0 0 1044 1478" role="img" aria-label="Karthik Lal looking up at the sky">
+        <defs>
+          <path id="portrait-edge" d="M0 1296L75 1235L143 1247L215 1168Q197 1152 224 1142L246 1123L264 1074Q259 1004 294 946L306 915Q301 875 326 844Q329 796 351 786L417 740Q431 718 453 715L473 685L402 572L361 521Q329 530 323 462Q294 420 296 351Q312 310 352 274L404 220L474 201Q519 194 551 231Q598 264 610 307L609 325Q621 365 615 407L631 492L619 530L634 568L695 526Q742 475 793 481Q876 505 927 624L1044 630V1478H0Z" />
+          <clipPath id="portrait-mask"><use href="#portrait-edge" /></clipPath>
+        </defs>
+        <use href="#portrait-edge" stroke="#101225" strokeWidth="31" strokeLinejoin="round" />
+        <use href="#portrait-edge" stroke="white" strokeWidth="23" strokeLinejoin="round" />
+        <image href="/user/hero.webp" width="1044" height="1478" clipPath="url(#portrait-mask)" />
+        <g stroke="#101225" strokeWidth="5" strokeLinejoin="round" fill="white">
+          <path d="M649 246L711 158L735 182Z M677 264L780 229L781 255Z M623 221L640 130L665 137Z" />
+        </g>
+      </svg>
+      <i className="sky-cloud" aria-hidden="true" />
+    </div>
+  )
+}
 
 export default function HeroSectionStatic() {
-  const heroRef = useRef<HTMLElement>(null)
-  const reducedMotion = useReducedMotion()
-  const { scrollYProgress } = useScroll({ target: heroRef, offset: ["start start", "end start"] })
-  const orbitProgress = useSpring(scrollYProgress, { stiffness: 95, damping: 20 })
-  const portraitScale = useTransform(orbitProgress, [0, 1], [1, 0.94])
-  // The ellipse and marker share coordinates, so resizing never detaches the star.
-  const starX = useTransform(orbitProgress, value => orbitPoint(145 + value * 150)[0])
-  const starY = useTransform(orbitProgress, value => orbitPoint(145 + value * 150)[1])
-  const progressOpacity = useTransform(orbitProgress, [0, 0.015], [0, 1])
-  const flowerZ = useTransform(orbitProgress, value => (value < 0.35 ? 2 : 0))
-
   return (
-    <section ref={heroRef} id="home" className="studio-hero">
-      <div className="section-container">
-        <div className="studio-hero-grid">
-          <div className="studio-copy">
-            <h1>KARTHIK <br /><span>LAL</span></h1>
-            <div className="studio-statement"><span aria-hidden="true">↳</span><p>I build <em>software</em> and secure<br /> the <em>networks</em> it runs on.</p></div>
-            <div className="hero-actions">
-              <AnimatedButton href="/#portfolio" variant="primary">EXPLORE WORK <ArrowUpRight className="h-4 w-4" /></AnimatedButton>
-              <AnimatedButton href="https://drive.google.com/file/d/1y1PklhkLbM9iFLGCOP4dFPj6DzDIzd7u/view?usp=drive_link" target="_blank" rel="noopener noreferrer" variant="outline">DOWNLOAD CV <Download className="h-4 w-4" /></AnimatedButton>
-            </div>
+    <section id="home" className="comic-cover">
+      <div className="cover-stage">
+        <CoverPortrait />
+        <CloudBank />
+        <Clouds className="cover-clouds" />
+        <Sculpture name="balloon" className="cover-balloon" />
+        <div className="cover-copy">
+          <p className="cover-script">Hey, I’m</p>
+          <h1>Karthik <br/><span>Lal!</span></h1>
+          <p className="cover-intro">I build <strong>software</strong> for hotel teams and keep their <strong>networks</strong> secure.</p>
+          <div className="cover-actions">
+            <SmoothLink href="/#portfolio">Explore work <ArrowDownRight /></SmoothLink>
+            <a href="https://drive.google.com/file/d/1y1PklhkLbM9iFLGCOP4dFPj6DzDIzd7u/view?usp=drive_link" target="_blank" rel="noopener noreferrer">
+              Download CV <Download />
+            </a>
           </div>
-          <div className="studio-portrait-wrap">
-            <svg className="studio-orbit-track" viewBox="0 0 500 600" preserveAspectRatio="none" aria-hidden="true">
-              <path className="studio-flower-path-track" d={flowerPath} pathLength="1" />
-              <motion.path
-                className="studio-flower-path-progress"
-                d={flowerPath}
-                pathLength="1"
-                style={{
-                  pathLength: reducedMotion ? 1 : orbitProgress,
-                  opacity: reducedMotion ? 1 : progressOpacity,
-                }}
-              />
-            </svg>
-            <motion.figure className="studio-portrait" style={{ scale: reducedMotion ? 1 : portraitScale }}>
-              <Image src="/user/hero.webp" alt="Karthik Lal" fill priority sizes="(min-width: 601px) 40vw, 100vw" className="object-cover" />
-            </motion.figure>
-            <motion.svg
-              className="studio-orbit-marker"
-              viewBox="0 0 500 600"
-              preserveAspectRatio="none"
-              aria-hidden="true"
-              style={{ zIndex: reducedMotion ? 2 : flowerZ }}
-            >
-              <motion.g style={{ x: reducedMotion ? 49.3 : starX, y: reducedMotion ? 454.9 : starY }}>
-                <Flower />
-              </motion.g>
-            </motion.svg>
-          </div>
-        </div>
-        <div className="studio-baseline">
-          <div className="studio-social-group">
+          <div className="cover-socials">
             {SOCIALS_DATA.socials.filter(s => s.active).sort((a, b) => a.priority - b.priority).map(s => {
               const Icon = icons[s.icon as keyof typeof icons];
               return Icon ? (
@@ -82,10 +76,10 @@ export default function HeroSectionStatic() {
                   target="_blank"
                   rel="noopener noreferrer"
                   aria-label={`${s.name} (${s.username})`}
-                  className="studio-social-link"
+                  className="cover-social"
                 >
-                  <Icon size={17} />
-                  <span className="studio-social-tooltip" aria-hidden="true">
+                  <Icon size={19} />
+                  <span className="sr-only" aria-hidden="true">
                     {s.username}
                   </span>
                 </a>
@@ -93,7 +87,23 @@ export default function HeroSectionStatic() {
             })}
           </div>
         </div>
+        <div className="flight-origin" aria-hidden="true" />
+        <svg className="flight-path" viewBox="0 0 320 110" fill="none" aria-hidden="true">
+          <path d="M5 87 C67 116 196 44 137 25 C74 6 82 148 313 8" stroke="currentColor" strokeWidth="3" strokeDasharray="8 9" strokeLinecap="round" />
+        </svg>
       </div>
+      <nav aria-label="Explore my portfolio" className="chapter-deck">
+        {chapters.map(([id, title]) => (
+          <SmoothLink key={id} href={`/#${id}`} className="chapter-link">
+            <span className="chapter-card">
+              <span className="chapter-art">
+                <span className="crew" aria-hidden="true" />
+              </span>
+              <span>{title}</span>
+            </span>
+          </SmoothLink>
+        ))}
+      </nav>
     </section>
   )
 }

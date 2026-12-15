@@ -19,7 +19,7 @@ export default function RegistryFilters<T extends string>({ label, options, valu
       {options.map(option => <button key={option.value} type="button" aria-pressed={value === option.value} onClick={() => onChange(option.value)}>{option.label}</button>)}
     </div>
     <div className="registry-year">
-      <span className="registry-count" aria-live="polite">{String(count).padStart(2, "0")} entries</span>
+      <span className="registry-count" aria-live="polite">{count} {count === 1 ? "entry" : "entries"}</span>
       <SiteSelect label={`${label} year`} value={selectedYear === null ? "all" : String(selectedYear)} onChange={next => onYearChange(next === "all" ? null : Number(next))} options={[{ value: "all", label: "All years" }, ...[...years].reverse().map(year => ({ value: String(year), label: String(year) }))]} />
     </div>
   </div>

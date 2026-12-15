@@ -5,7 +5,8 @@ import { useState, useRef } from "react"
 import dynamic from "next/dynamic"
 import { Send, Check, Copy, LoaderCircle } from "lucide-react"
 import { toast } from "sonner"
-import { PROFILE_DATA, PUBLIC_SOCIAL_LINKS } from "@/lib/static-data"
+import SocialLinks from "@/components/ui/social-links"
+import { PROFILE_DATA } from "@/lib/static-data"
 
 const SUBJECT_OPTIONS = [
   "Security audit",
@@ -143,7 +144,7 @@ export default function ContactSection() {
     <div className="contact-page page-shell">
       <div className="section-container">
 
-        <PageIntro title="Good things start" accent="with a conversation." />
+        <PageIntro title="Get in touch" accent="Say hello!" />
 
         <div className="contact-layout">
 
@@ -153,7 +154,7 @@ export default function ContactSection() {
               <div>
                 <div className="space-y-4">
                   <div className="contact-channel">
-                    <div className="text-muted-foreground uppercase">EMAIL ADDRESS</div>
+                    <div className="text-muted-foreground uppercase">Email me</div>
                     <div className="font-bold text-foreground text-sm uppercase">{email}</div>
                     <button
                       onClick={copyEmail}
@@ -165,35 +166,24 @@ export default function ContactSection() {
                   </div>
 
                   <div className="contact-channel">
-                    <div className="text-muted-foreground uppercase">LOCATION & TIMEZONE</div>
-                    <div className="font-bold text-foreground text-sm uppercase">KERALA, INDIA // IST (UTC+5:30)</div>
+                    <div className="text-muted-foreground uppercase">Based in</div>
+                    <div className="font-bold text-foreground text-sm uppercase">Kerala, India · IST (UTC+5:30)</div>
                   </div>
                 </div>
               </div>
 
               <div className="space-y-3 pt-6 border-t border-border">
                 <div className="font-bold uppercase tracking-widest text-muted-foreground">
-                  SOCIAL PROFILES
+                  Find me online
                 </div>
-                <div className="flex flex-wrap gap-2">
-                  {PUBLIC_SOCIAL_LINKS.map((s) => (
-                    <a
-                      key={s.name}
-                      href={s.href}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="studio-text-link contact-social"
-                    >
-                      {s.name}
-                    </a>
-                  ))}
-                </div>
+                <SocialLinks />
               </div>
             </div>
           </div>
 
           {/* Message form */}
           <div className="contact-form-panel">
+            <h2>Send a message</h2>
             <div className="relative z-10">
               <form
                 onSubmit={handleSubmit}
@@ -211,7 +201,7 @@ export default function ContactSection() {
               </div>
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
                 <div>
-                  <label htmlFor="contact-name" className="block uppercase tracking-wider text-muted-foreground mb-2 font-mono text-xs">YOUR NAME *</label>
+                  <label htmlFor="contact-name" className="block uppercase tracking-wider text-muted-foreground mb-2 font-mono text-xs">Your name *</label>
                   <input
                     ref={nameInputRef}
                     id="contact-name"
@@ -227,7 +217,7 @@ export default function ContactSection() {
                 </div>
 
                 <div>
-                  <label htmlFor="contact-email" className="block uppercase tracking-wider text-muted-foreground mb-2 font-mono text-xs">YOUR EMAIL *</label>
+                  <label htmlFor="contact-email" className="block uppercase tracking-wider text-muted-foreground mb-2 font-mono text-xs">Your email *</label>
                   <input
                     ref={emailInputRef}
                     id="contact-email"
@@ -248,7 +238,7 @@ export default function ContactSection() {
                   htmlFor="contact-subject"
                   className="block uppercase tracking-wider text-muted-foreground mb-2 font-mono text-xs cursor-pointer select-none"
                 >
-                  SUBJECT *
+                  Subject *
                 </label>
                 <select
                   id="contact-subject"
@@ -268,7 +258,7 @@ export default function ContactSection() {
                       htmlFor="custom-subject"
                       className="block uppercase tracking-wider text-muted-foreground mb-1.5 font-mono text-[11px]"
                     >
-                      SPECIFY CUSTOM SUBJECT *
+                      Your subject *
                     </label>
                     <input
                       ref={customInputRef}
@@ -292,7 +282,7 @@ export default function ContactSection() {
               <div>
                 <div className="flex items-center justify-between mb-2">
                   <label htmlFor="contact-message" className="block uppercase tracking-wider text-muted-foreground font-mono text-xs">
-                    YOUR MESSAGE *
+                    Your message *
                   </label>
                   <span id="message-count" className={`font-mono text-[11px] ${messageLength > 0 && messageLength < 10 ? "text-destructive font-bold" : "text-muted-foreground"}`}>
                     {messageLength > 0 && messageLength < 10
@@ -320,7 +310,7 @@ export default function ContactSection() {
                 disabled={isLoading}
                 className="paper-button w-full py-4 bg-foreground text-background font-mono text-xs font-bold uppercase tracking-wider border-2 border-foreground hover:bg-background hover:text-foreground transition-all duration-300 flex items-center justify-center gap-2 select-none cursor-pointer"
               >
-                  <span aria-live="polite">{isLoading ? "SENDING MESSAGE..." : "SEND MESSAGE"}</span>
+                  <span aria-live="polite">{isLoading ? "Sending…" : "Send message"}</span>
                   {isLoading ? <LoaderCircle aria-hidden="true" className="h-4 w-4 motion-safe:animate-spin" /> : <Send aria-hidden="true" className="h-4 w-4" />}
               </button>
             </form>

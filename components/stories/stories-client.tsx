@@ -1,5 +1,6 @@
 "use client"
 
+import CategoryFilter from "@/components/ui/category-filter"
 import PageIntro from "@/components/ui/page-intro"
 import React, { useState, useMemo } from "react"
 import Image from "next/image"
@@ -46,9 +47,9 @@ export default function StoriesClient({ initialStories }: StoriesClientProps) {
   }, [stories, searchQuery, selectedCategory])
 
   return <div className="page-shell story-archive"><div className="section-container">
-    <PageIntro title="Stories to get" accent="lost in." />
+    <PageIntro title="Stories" accent="Get lost in a tale" />
     <div className="archive-toolbar">
-      <div className="book-filters" aria-label="Story categories">{categories.map(cat => <button key={cat} aria-pressed={selectedCategory === cat} onClick={() => setSelectedCategory(cat)}>{cat}</button>)}</div>
+      <CategoryFilter label="Story categories" categories={categories} value={selectedCategory} onChange={setSelectedCategory} />
       <div className="archive-search"><Search size={16} aria-hidden="true" /><input aria-label="Search stories or tags" value={searchQuery} onChange={e => setSearchQuery(e.target.value)} placeholder="Search stories or tags" /></div>
     </div>
     <p className="studio-label archive-results" role="status">{filteredStories.length} {filteredStories.length === 1 ? "story" : "stories"} found</p>

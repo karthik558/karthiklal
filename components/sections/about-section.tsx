@@ -1,69 +1,62 @@
 import { PROFILE_DATA } from "@/lib/static-data"
-import ParallaxImage from "@/components/ui/parallax-image"
-import { ArrowUpRight, Linkedin, MapPin } from "lucide-react"
+import { Clouds } from "@/components/ui/sky-art"
+import Image from "next/image"
+import { ArrowDownRight, ArrowUpRight, MapPin } from "lucide-react"
+import SmoothLink from "@/components/smooth-link"
 
 const profileFacts = [
-  { value: "26", label: "AGE" },
-  { value: "IT MANAGER", label: "CURRENT ROLE", detail: "IHCL · MANGALORE" },
-  { value: "KERALA", label: "BASED IN", detail: "INDIA" },
-  { value: "MCA", label: "CURRENT STUDY", detail: "2025—2027" },
+  ["Age", "26"],
+  ["Field", "Hospitality IT"],
+  ["Based in", "Kerala, India"],
+  ["Studying", "MCA · 2025–27"],
 ]
 
 const practices = [
-  { number: "01", title: "Operate", text: "Keeping enterprise and hospitality technology dependable, practical, and ready for the people using it every day." },
-  { number: "02", title: "Secure", text: "Approaching infrastructure, networks, and software with an ethical-hacker mindset and security built in from the start." },
-  { number: "03", title: "Build", text: "Turning technical ideas into useful full-stack products, clear interfaces, and systems that are easier to trust." },
+  { title: "Operate", text: "From guest Wi-Fi to the front desk, I keep the systems behind a hotel stay running." },
+  { title: "Secure", text: "I help teams protect their networks and respond when something goes wrong." },
+  { title: "Build", text: "I turn daily tasks like tracking devices and searching documents into tools my colleagues can use." },
 ]
 
 export default function AboutSection() {
   return (
-    <section id="about" className="about-profile section-shell border-t border-border">
-      <div className="section-container">
-        <div className="about-profile-layout">
-          <figure className="about-profile-portrait">
-            <ParallaxImage src="/user/about.jpg" alt="Karthik Lal" loading="lazy" sizes="(min-width: 1280px) 440px, (min-width: 901px) 36vw, (min-width: 601px) 430px, 100vw" />
-            <div className="about-profile-shade" />
-            <figcaption>
-              <span>PROFILE / 2026</span>
-              <div>
-                <strong>KARTHIK LAL</strong>
-                <span><MapPin aria-hidden="true" /> KERALA, INDIA</span>
-              </div>
-            </figcaption>
-          </figure>
-
-          <div className="about-profile-copy">
-            <h2>I keep complex systems calm.</h2>
-            <div className="about-profile-intro">
+    <section id="about" className="section-shell">
+      <div className="profile-sky">
+        <Clouds className="cloud-sky" count={6} />
+        <div className="section-container profile-spread">
+          <div>
+            <div className="section-heading-copy">
+              <h2 className="profile-title">I keep complex <strong>systems</strong> <span className="studio-serif">calm.</span></h2>
+              <span className="flight-stop" aria-hidden="true" />
+            </div>
+            <div className="profile-summary">
               {PROFILE_DATA.personalInfo.professionalSummary.split("\n\n").map(paragraph => (
                 <p key={paragraph}>{paragraph}</p>
               ))}
             </div>
-
-            <div className="about-profile-facts" aria-label="Profile facts">
-              {profileFacts.map(fact => (
-                <div key={fact.label}>
-                  <span>{fact.label}</span>
-                  <strong>{fact.value}</strong>
-                  {fact.detail && <small>{fact.detail}</small>}
-                </div>
-              ))}
+            <div className="cover-actions">
+              <a href="https://www.linkedin.com/in/karthiklal/" target="_blank" rel="noopener noreferrer">
+                LinkedIn <ArrowUpRight aria-hidden="true" />
+              </a>
+              <SmoothLink href="/#experience">Experience <ArrowDownRight aria-hidden="true" /></SmoothLink>
             </div>
-
-            <a className="about-linkedin" href="https://www.linkedin.com/in/karthiklal/" target="_blank" rel="noopener noreferrer">
-              <Linkedin aria-hidden="true" />
-              <span>VIEW LINKEDIN PROFILE</span>
-              <ArrowUpRight aria-hidden="true" />
-            </a>
           </div>
+          <figure className="profile-poster">
+            <div className="poster-print">
+              <Image fill className="object-cover" src="/user/about.jpg" alt="Karthik Lal leaning over a white wall under a blue sky" loading="lazy" sizes="(min-width: 1280px) 440px, (min-width: 761px) 36vw, 80vw" />
+            </div>
+            <figcaption><strong>Karthik Lal</strong><span><MapPin aria-hidden="true" /> Kerala, India</span></figcaption>
+            <i className="crew" aria-hidden="true" />
+          </figure>
         </div>
-
+      </div>
+      <div className="section-container">
+        <dl className="profile-facts">
+          {profileFacts.map(([label, value]) => <div key={label}><dt>{label}</dt><dd>{value}</dd></div>)}
+        </dl>
         <div className="about-practice-grid">
-          {practices.map((practice) => (
-            <article
-              key={practice.title}
-            >
-              <span>{practice.number}</span>
+          {practices.map((practice, index) => (
+            <article key={practice.title}>
+              <span>0{index + 1}</span>
               <h3>{practice.title}</h3>
               <p>{practice.text}</p>
             </article>

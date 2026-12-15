@@ -1,3 +1,4 @@
+import Sculpture from "@/components/ui/sculpture"
 import { PROFILE_DATA, PUBLIC_SOCIAL_LINKS } from "@/lib/static-data"
 import { pageMetadata, personId, siteKeywords, siteUrl } from "@/lib/seo"
 import StructuredData from "@/components/structured-data"
@@ -5,7 +6,6 @@ import dynamic from 'next/dynamic'
 import JournalSection from '@/components/sections/journal-section'
 import HomeMotion from '@/components/home-motion'
 import HeroSectionStatic from "@/components/sections/hero-section-static"
-import MarqueeSection from "@/components/sections/marquee-section"
 
 // Dynamically import below-the-fold sections to optimize initial load
 const AboutSection = dynamic(() => import("@/components/sections/about-section"))
@@ -136,8 +136,8 @@ export default function Home() {
     <div className="relative home-experience">
       <HomeMotion />
       <StructuredData data={profile} />
+      <Sculpture className="tour-plane" name="plane" />
       <HeroSectionStatic />
-      <MarqueeSection />
       <AboutSection />
       <PrinciplesSection />
       <PortfolioSection />

@@ -1,34 +1,23 @@
 "use client"
 
 export function scrollToElement(targetId: string) {
-  try {
-    const targetElement = document.getElementById(targetId)
+  const target = document.getElementById(targetId)
+  if (!target) return false
 
-    if (!targetElement) {
-      console.warn(`Element with id "${targetId}" not found`)
-      return false
-    }
-
-    if (window.lenis) {
-      window.lenis.scrollTo(targetElement, { offset: -100 })
+  // A focus change or native scroll can happen before Lenis sees its next frame.
+  // Use the same live document coordinate for chapter links and native scrolling.
+  const top = target.getBoundingClientRect().top + window.scrollY - 100
+  const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches
+  if (window.lenis) {
+    try {
+      window.lenis.scrollTo(top, { immediate: reduced })
       return true
-    } else {
-      const yOffset = -100
-      const y = targetElement.getBoundingClientRect().top + window.pageYOffset + yOffset
-      window.scrollTo({ top: y, behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "instant" : "smooth" })
-      return true
+    } catch (error) {
+      console.warn("Using native chapter scrolling", error)
     }
-  } catch (error) {
-    console.warn("Error in scrollToElement, using fallback", error)
-    const targetElement = document.getElementById(targetId)
-    if (targetElement) {
-      const yOffset = -100
-      const y = targetElement.getBoundingClientRect().top + window.pageYOffset + yOffset
-      window.scrollTo({ top: y, behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "instant" : "smooth" })
-      return true
-    }
-    return false
   }
+  window.scrollTo({ top, behavior: reduced ? "instant" : "smooth" })
+  return true
 }
 
 export function scrollToTop() {

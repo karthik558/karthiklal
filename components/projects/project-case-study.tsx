@@ -6,7 +6,6 @@ import Image from "next/image"
 import Link from "next/link"
 import { ArrowLeft, ArrowRight, ArrowUpRight, Github } from "lucide-react"
 import { getProjectEvidence } from "@/lib/project-evidence"
-import ProjectTransitionLink from "@/components/projects/project-transition-link"
 
 export interface CaseStudyProject {
   id: number
@@ -81,7 +80,7 @@ export default function ProjectCaseStudy({ project, previousProject, nextProject
         <PageIntro title={project.title} accent="Behind the build." />
         <div><p className="studio-label">{project.category}</p><p>{project.description}</p></div>
       </div>
-      <div className="case-cover" style={{ viewTransitionName: `project-${project.id}` }}><Image src={project.image} alt={project.title} fill priority sizes="(min-width: 1280px) 1200px, 100vw" className="object-contain" /></div>
+      <div className="case-cover"><Image src={project.image} alt={project.title} fill priority sizes="(min-width: 1280px) 1200px, 100vw" className="object-contain" /></div>
       <div className="case-summary"><span className="studio-label">{project.technologies.slice(0, 4).join(" / ")}</span><div>{project.link && <a href={project.link} target="_blank" rel="noopener noreferrer" className="studio-text-link">VIEW LIVE <ArrowUpRight size={16} /></a>}{project.github && <a href={project.github} target="_blank" rel="noopener noreferrer" className="studio-text-link">SOURCE <Github size={15} /></a>}</div></div>
       <div className="case-reading-layout">
         <aside><nav aria-label="Case study chapters" className="case-index"><p className="studio-label">IN THIS PROJECT</p>{chapters.map((chapter,index) => <a key={chapter.id} href={`#${chapter.id}`} aria-current={activeChapter === chapter.id ? "location" : undefined}><span>{String(index + 1).padStart(2,"0")}</span>{chapter.label}</a>)}</nav></aside>
@@ -97,8 +96,8 @@ export default function ProjectCaseStudy({ project, previousProject, nextProject
         </div>
       </div>
       <nav className="case-pagination" aria-label="More projects">
-        <ProjectTransitionLink href={`/projects/${previousProject.id}`} projectId={previousProject.id} ariaLabel={`Previous case study: ${previousProject.title}`} className="case-pagination-link"><span className="studio-label"><ArrowLeft size={15} /> PREVIOUS PROJECT</span><strong>{previousProject.title}</strong></ProjectTransitionLink>
-        <ProjectTransitionLink href={`/projects/${nextProject.id}`} projectId={nextProject.id} ariaLabel={`Next case study: ${nextProject.title}`} className="case-pagination-link"><span className="studio-label">NEXT PROJECT <ArrowRight size={15} /></span><strong>{nextProject.title}</strong></ProjectTransitionLink>
+        <Link href={`/projects/${previousProject.id}`} aria-label={`Previous case study: ${previousProject.title}`} className="case-pagination-link"><span className="studio-label"><ArrowLeft size={15} /> PREVIOUS PROJECT</span><strong>{previousProject.title}</strong></Link>
+        <Link href={`/projects/${nextProject.id}`} aria-label={`Next case study: ${nextProject.title}`} className="case-pagination-link"><span className="studio-label">NEXT PROJECT <ArrowRight size={15} /></span><strong>{nextProject.title}</strong></Link>
       </nav>
     </div>
   </article>
