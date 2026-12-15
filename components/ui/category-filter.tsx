@@ -1,4 +1,5 @@
-import { ChevronDown, SlidersHorizontal } from "lucide-react"
+import { SlidersHorizontal } from "lucide-react"
+import SiteSelect from "@/components/ui/site-select"
 
 interface CategoryFilterProps {
   label: string
@@ -12,17 +13,18 @@ export default function CategoryFilter({ label, categories, value, onChange, cou
   const options = categories.map(category => ({ category, total: count?.(category) }))
   return (
     <div className="book-filters" role="group" aria-label={label}>
-      <label className="category-picker">
+      <div className="category-picker">
         <SlidersHorizontal aria-hidden="true" />
-        <select aria-label={label} value={value} onChange={event => onChange(event.target.value)}>
-          {options.map(({ category, total }) => (
-            <option key={category} value={category}>
-              {category === "All" ? "All categories" : category}{total !== undefined ? ` (${total})` : ""}
-            </option>
-          ))}
-        </select>
-        <ChevronDown aria-hidden="true" />
-      </label>
+        <SiteSelect
+          label={label}
+          value={value}
+          onChange={onChange}
+          options={options.map(({ category, total }) => ({
+            value: category,
+            label: (category === "All" ? "All categories" : category) + (total === undefined ? "" : ` (${total})`),
+          }))}
+        />
+      </div>
       {options.map(({ category, total }) => (
         <button key={category} type="button" aria-pressed={value === category} onClick={() => onChange(category)}>
           {category}{total !== undefined && <span>{total}</span>}

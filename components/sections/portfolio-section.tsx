@@ -32,7 +32,7 @@ export default function PortfolioSection() {
       requestAnimationFrame(() => {
         const section = document.getElementById("portfolio")
         const filter = section?.querySelector<HTMLElement>('.book-filters button[aria-pressed="true"]')
-        const control = filter?.offsetWidth ? filter : section?.querySelector("select")
+        const control = filter?.offsetWidth ? filter : section?.querySelector<HTMLButtonElement>('[role="combobox"]')
         control?.focus({ preventScroll: true })
         if (section && window.lenis) window.lenis.scrollTo(section, { immediate: true, offset: -80 })
         else if (section) window.scrollTo({ top: section.getBoundingClientRect().top + window.scrollY - 80, behavior: "instant" })

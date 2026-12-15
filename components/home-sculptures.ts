@@ -219,7 +219,7 @@ export function mountSculptures() {
     frame = 0
     if (context?.isContextLost()) return
     for (const canvas of canvases) {
-      if (canvas.hidden || (canvas.dataset.sculpture !== "plane" && !visible.has(canvas))) continue
+      if (canvas.hidden || !visible.has(canvas)) continue
       const target = canvas.getContext("2d")
       if (!target) continue
       const name = canvas.dataset.sculpture as SculptureName
@@ -250,7 +250,7 @@ export function mountSculptures() {
   })
   canvases.forEach(canvas => {
     canvas.width = canvas.height = 384
-    if (canvas.dataset.sculpture !== "plane") observer.observe(canvas)
+    observer.observe(canvas)
   })
   window.addEventListener("scroll", schedule, { passive: true })
   window.addEventListener("resize", schedule)

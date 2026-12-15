@@ -43,10 +43,12 @@ function followChapters() {
   const plane = document.querySelector<HTMLCanvasElement>(".tour-plane")
   const origin = document.querySelector<HTMLElement>(".flight-origin")
   if (!plane || !origin) return
+  // Enable the phone's heading slots before measuring a restored scroll position.
+  plane.classList.add("flying")
   const stops = document.querySelectorAll<HTMLElement>(".flight-stop")
   const destination = () => {
     const { innerWidth: w, innerHeight: h, scrollY } = window
-    const small = w < 768
+    const phone = w < 768
     const arrival = Math.min(h * .38, 350)
     let from = waypoint(origin)
     let to = null
@@ -61,9 +63,9 @@ function followChapters() {
     }
 
     const end = to ?? {
-      x: w * (small ? .8 : .75),
-      y: h - Math.min(h * .42, small ? 206 : 115),
-      size: small ? 84 : 169,
+      x: w * (phone ? .8 : .75),
+      y: h - Math.min(h * .42, phone ? 206 : 115),
+      size: phone ? 96 : 169,
     }
     const leave = Math.min(arrival, Math.max(Math.min(h * .17, 150), from.size * .8))
     const passed = Math.max(0, leave - from.y)
@@ -73,7 +75,7 @@ function followChapters() {
 
     const length = Math.max(1, passed + ahead)
     const p = passed / length
-    const cruiseSize = Math.min(from.size, end.size, Math.max(42, Math.min(w * .068, 78)))
+    const cruiseSize = Math.min(from.size, end.size, phone ? Math.max(68, w * .19) : w * .068, 78)
     const altitude = Math.max(cruiseSize * .58, Math.min(h * .06, 64))
     const climb = Math.min(length * .4, Math.max(1, 2 * (leave - altitude)))
     const descent = Math.min(length * .6, h * (to ? .66 : .95))
@@ -133,7 +135,6 @@ function followChapters() {
   window.addEventListener("scroll", schedule, { passive: true })
   window.addEventListener("resize", schedule)
   fly(performance.now())
-  plane.classList.add("flying")
   return () => {
     observer.disconnect()
     window.removeEventListener("scroll", schedule)

@@ -6,6 +6,7 @@ import dynamic from "next/dynamic"
 import { Send, Check, Copy, LoaderCircle } from "lucide-react"
 import { toast } from "sonner"
 import SocialLinks from "@/components/ui/social-links"
+import SiteSelect from "@/components/ui/site-select"
 import { PROFILE_DATA } from "@/lib/static-data"
 
 const SUBJECT_OPTIONS = [
@@ -16,7 +17,7 @@ const SUBJECT_OPTIONS = [
   "Design and branding",
   "General inquiry",
   "Other / Custom subject",
-] as const
+].map(label => ({ label, value: label }))
 
 const ContactSuccessModal = dynamic(
   () => import("@/components/ui/contact-success-modal").then((mod) => mod.ContactSuccessModal),
@@ -29,6 +30,7 @@ export default function ContactSection() {
   const [senderName, setSenderName] = useState("")
   const [copied, setCopied] = useState(false)
   const [selectedSubject, setSelectedSubject] = useState("")
+  const [subjectMissing, setSubjectMissing] = useState(false)
   const [customSubject, setCustomSubject] = useState("")
   const [messageLength, setMessageLength] = useState(0)
   const customInputRef = useRef<HTMLInputElement>(null)
@@ -77,6 +79,12 @@ export default function ContactSection() {
       toast.error("Valid email is required", {
         description: "Please enter a valid email address.",
       })
+      return
+    }
+
+    if (!selectedSubject) {
+      setSubjectMissing(true)
+      form.querySelector<HTMLButtonElement>("#contact-subject")?.focus()
       return
     }
 
@@ -190,6 +198,7 @@ export default function ContactSection() {
                 aria-busy={isLoading}
                 onReset={() => {
                   setSelectedSubject("")
+                  setSubjectMissing(false)
                   setCustomSubject("")
                   setMessageLength(0)
                 }}
@@ -240,17 +249,17 @@ export default function ContactSection() {
                 >
                   Subject *
                 </label>
-                <select
+                <SiteSelect
                   id="contact-subject"
-                  name="subject"
+                  label="Subject"
+                  placeholder="Select a subject"
                   required
+                  invalid={subjectMissing}
                   value={selectedSubject}
-                  onChange={event => setSelectedSubject(event.target.value)}
-                  className="w-full"
-                >
-                  <option value="" disabled>Select a subject</option>
-                  {SUBJECT_OPTIONS.map(option => <option key={option} value={option}>{option}</option>)}
-                </select>
+                  options={SUBJECT_OPTIONS}
+                  onChange={value => { setSelectedSubject(value); setSubjectMissing(false) }}
+                />
+                {subjectMissing && <p role="alert" className="mt-3 text-sm font-semibold text-primary">Please select a subject.</p>}
 
                 {selectedSubject === "Other / Custom subject" && (
                   <div className="mt-3 animate-in fade-in-0 slide-in-from-top-1 duration-150">
