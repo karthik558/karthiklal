@@ -10,6 +10,8 @@ export function scrollToElement(targetId: string) {
   const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches
   if (window.lenis) {
     try {
+      // A route change can reach this link before Lenis has measured the new page.
+      window.lenis.resize()
       window.lenis.scrollTo(top, { immediate: reduced })
       return true
     } catch (error) {

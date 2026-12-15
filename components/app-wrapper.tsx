@@ -1,6 +1,6 @@
 "use client"
 
-import { useCallback, useEffect, useState } from "react"
+import { useCallback, useEffect, useRef, useState } from "react"
 import { usePathname } from "next/navigation"
 import PortfolioScrollbar from "@/components/portfolio-scrollbar"
 import Preloader from "@/components/preloader"
@@ -10,6 +10,7 @@ import Footer from "@/components/footer"
 import ClientEnhancements from "@/components/client-enhancements"
 import { Analytics } from "@/components/analytics"
 import { scrollToElement } from "@/lib/scroll-utils"
+import { HomeSection } from "@/components/smooth-link"
 import NetworkStatus from "@/components/network-status"
 
 interface AppWrapperProps {
@@ -22,73 +23,35 @@ export default function AppWrapper({ children }: AppWrapperProps) {
   const isAdmin = pathname?.startsWith('/admin') ?? false
   const handlePreloaderComplete = useCallback(() => setShowPreloader(false), [])
 
-  // Handle hash navigation for cross-page links
+  const pendingSection = useRef<string | null>(null)
   useEffect(() => {
-    if (pathname === '/' && typeof window !== 'undefined') {
-      let targetId = ''
-      
-      // Check for hash in URL first
-      const hash = window.location.hash
-      if (hash) {
-        targetId = hash.substring(1)
-      } else {
-        // Check session storage for pending target
-        const pendingTarget = sessionStorage.getItem('pendingScrollTarget')
-        if (pendingTarget) {
-          targetId = pendingTarget
-          sessionStorage.removeItem('pendingScrollTarget')
-        }
-      }
-      
-      if (targetId) {
-        // Function to attempt scrolling with less aggressive locking
-        const attemptScroll = (retryCount = 0) => {
-          // First check if the element exists
-          const targetElement = document.getElementById(targetId)
-          if (!targetElement && retryCount < 8) {
-            // Element not found, retry with reasonable delay
-            setTimeout(() => {
-              attemptScroll(retryCount + 1)
-            }, 300 + (retryCount * 200)) // Progressive delays: 300ms, 500ms, 700ms, etc.
-            return
-          }
+    if (pathname !== "/") {
+      pendingSection.current = null
+      return
+    }
+    const target = pendingSection.current || window.location.hash.slice(1)
+    if (!target) return
 
-          if (targetElement) {
-            // Element found, attempt to scroll without aggressive locking
-            setTimeout(() => {
-              const success = scrollToElement(targetId)
-              
-              if (success) {
-                // Clean up the hash from URL after successful scrolling
-                if (hash) {
-                  setTimeout(() => {
-                    window.history.replaceState(null, '', window.location.pathname)
-                  }, 500)
-                }
-              } else if (retryCount < 8) {
-                // Scroll failed, retry
-                setTimeout(() => {
-                  attemptScroll(retryCount + 1)
-                }, 300 + (retryCount * 200))
-              } else {
-                console.warn(`Failed to scroll to ${targetId} after ${retryCount + 1} attempts`)
-              }
-            }, 200) // Small delay to ensure element is ready
-          } else {
-            console.warn(`Element ${targetId} not found after ${retryCount + 1} attempts`)
-          }
-        }
-
-        // Start attempting to scroll after waiting for page content to load
-        setTimeout(() => {
-          attemptScroll()
-        }, 600) // Reduced initial delay for better responsiveness
-      }
+    // Sections may arrive after the route. Stop listening on arrival or navigation.
+    const observer = new MutationObserver(reveal)
+    function reveal() {
+      if (!scrollToElement(target)) return
+      pendingSection.current = null
+      observer.disconnect()
+    }
+    const frame = requestAnimationFrame(() => {
+      const main = document.getElementById("main-content")
+      if (main) observer.observe(main, { childList: true, subtree: true })
+      reveal()
+    })
+    return () => {
+      cancelAnimationFrame(frame)
+      observer.disconnect()
     }
   }, [pathname])
 
   return (
-    <>
+    <HomeSection.Provider value={pendingSection}>
       <div className="paper-noise-canvas" aria-hidden="true" />
       {!isAdmin && (
         <a
@@ -115,6 +78,6 @@ export default function AppWrapper({ children }: AppWrapperProps) {
       {!isAdmin && <ClientEnhancements />}
       {!isAdmin && <NetworkStatus />}
       <Analytics />
-    </>
+    </HomeSection.Provider>
   )
 }

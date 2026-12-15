@@ -22,7 +22,7 @@ type TimelineItem = {
   current?: boolean
 }
 
-const years = Array.from({ length: 10 }, (_, index) => 2018 + index)
+const currentYear = new Date().getFullYear()
 
 const combinedRecords = [
   ...experiencesData.experiences.map((item) => ({ ...item, type: "work" as const, uid: `exp-${item.id}` })),
@@ -39,7 +39,7 @@ const timeline: TimelineItem[] = combinedRecords.map((item) => {
     type: item.type,
     highlights: item.type === "work" ? item.highlights : undefined,
     startYear: yearMatches[0],
-    endYear: item.duration.includes("Present") ? 2027 : yearMatches.at(-1) ?? yearMatches[0],
+    endYear: item.duration.includes("Present") ? currentYear : yearMatches.at(-1) ?? yearMatches[0],
     current: item.duration.includes("Present") || item.duration.includes("Pursuing"),
   }
 })
@@ -82,6 +82,10 @@ export default function ExperienceSection() {
     [track]
   )
 
+  const years = [...new Set(filtered.flatMap(({ startYear, endYear }) =>
+    Array.from({ length: endYear - startYear + 1 }, (_, index) => startYear + index)
+  ))].sort((a, b) => a - b)
+
   const selectedRoles = useMemo(
     () =>
       selectedYear === null
@@ -93,6 +97,7 @@ export default function ExperienceSection() {
   const selectTrack = (nextTrack: Track) => {
     playClickSound()
     setTrack(nextTrack)
+    setSelectedYear(null)
     setShowAll(false)
   }
 

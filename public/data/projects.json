@@ -57,7 +57,7 @@
       "image": "/project/deviproject.webp",
       "category": "Web Development",
       "link": "https://deviproject.org",
-      "github": "https://github.com/karthik558/DeviProject",
+      "github": "",
       "technologies": [
         "React",
         "TypeScript",
@@ -285,7 +285,7 @@
       "description": "Customize your phone with euclidOS: a beautiful, open-source Android skin. Built with modern web technologies for a stunning user experience.",
       "image": "/project/euclidos.webp",
       "category": "Web Development",
-      "link": "https://euclidos.org",
+      "link": "",
       "github": "",
       "technologies": [
         "React",

@@ -31,7 +31,6 @@ type CredentialFilter = "all" | "active" | "expired"
 
 const INITIAL_ITEMS = 3
 const certifications = CERTIFICATIONS_DATA.certifications as Certification[]
-const years = Array.from({ length: 8 }, (_, index) => 2019 + index)
 
 const getIssueYear = (date: string) => Number(date.match(/\b20\d{2}\b/)?.[0] ?? 2019)
 const getIssueTime = (date: string) => {
@@ -51,16 +50,17 @@ export default function CertificationsSection() {
   const [filter, setFilter] = useState<CredentialFilter>("all")
   const [selectedYear, setSelectedYear] = useState<number | null>(null)
   const [showAll, setShowAll] = useState(false)
-  const [copiedId, setCopiedId] = useState<number | null>(null)
+  const [copyStatus, setCopyStatus] = useState<"idle" | "copied" | "failed">("idle")
   const [inspectedCredential, setInspectedCredential] = useState<Certification | null>(null)
 
   const dialog = useRef<HTMLDialogElement>(null)
 
-  const selectedCredentials = useMemo(() => certifications
-    .filter(item => (filter === "all" || item.status === filter)
-      && (selectedYear === null || getIssueYear(item.date) === selectedYear))
+  const matching = useMemo(() => certifications.filter(item => filter === "all" || item.status === filter), [filter])
+  const years = [...new Set(matching.map(item => getIssueYear(item.date)))].sort((a, b) => a - b)
+  const selectedCredentials = useMemo(() => matching
+    .filter(item => selectedYear === null || getIssueYear(item.date) === selectedYear)
     .sort((a, b) => getIssueTime(b.date) - getIssueTime(a.date) || a.id - b.id),
-    [filter, selectedYear]
+    [matching, selectedYear]
   )
 
   const selectFilter = (nextFilter: CredentialFilter) => {
@@ -76,11 +76,14 @@ export default function CertificationsSection() {
     setShowAll(false)
   }
 
-  const handleCopy = async (id: number, text: string) => {
-    await navigator.clipboard.writeText(text)
-    playSuccessSound()
-    setCopiedId(id)
-    window.setTimeout(() => setCopiedId(null), 1500)
+  const handleCopy = async (text: string) => {
+    try {
+      await navigator.clipboard.writeText(text)
+      setCopyStatus("copied")
+      playSuccessSound()
+    } catch {
+      setCopyStatus("failed")
+    }
   }
 
   return (
@@ -118,6 +121,7 @@ export default function CertificationsSection() {
                   aria-label={`Details for ${item.title}`} aria-haspopup="dialog"
                   onClick={() => {
                     playModalOpenSound()
+                    setCopyStatus("idle")
                     setInspectedCredential(item)
                     dialog.current?.showModal()
                   }}
@@ -190,15 +194,16 @@ export default function CertificationsSection() {
                 </div>
               </dl>
 
+              {copyStatus === "failed" && <p role="status" className="mt-3">Select the registry ID above to copy it manually.</p>}
               <div className="credential-links mt-6 flex flex-wrap items-center justify-between gap-4">
                 {inspectedCredential.credentialId && inspectedCredential.credentialId !== "Not Available" ? (
                   <button
                     type="button"
-                    onClick={() => handleCopy(inspectedCredential.id, inspectedCredential.credentialId)}
+                    onClick={() => handleCopy(inspectedCredential.credentialId)}
                     className="inline-flex min-h-11 items-center gap-2 text-sm font-medium text-muted-foreground transition-colors hover:text-foreground"
                   >
-                    {copiedId === inspectedCredential.id ? <Check className="h-4 w-4 text-primary" /> : <Copy className="h-4 w-4" />}
-                    <span>{copiedId === inspectedCredential.id ? "Copied ID" : "Copy ID"}</span>
+                    {copyStatus === "copied" ? <Check className="h-4 w-4 text-primary" /> : <Copy className="h-4 w-4" />}
+                    <span aria-live="polite">{copyStatus === "copied" ? "Copied ID" : "Copy ID"}</span>
                   </button>
                 ) : (
                   <span />

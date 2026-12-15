@@ -20,27 +20,26 @@ export default function ProjectsPage() {
   const [gallery, setGallery] = useState(false)
 
   useEffect(() => {
-    try {
-      const savedFilters = sessionStorage.getItem(PROJECT_FILTERS_STORAGE_KEY)
-      if (savedFilters) {
-        const parsed = JSON.parse(savedFilters)
-        if (parsed.filter && categories.includes(parsed.filter)) {
-          setFilter(parsed.filter)
-        }
-        if (typeof parsed.searchQuery === "string") {
-          setSearchQuery(parsed.searchQuery)
-        }
+    const frame = requestAnimationFrame(() => {
+      try {
+        const saved = JSON.parse(sessionStorage.getItem(PROJECT_FILTERS_STORAGE_KEY) ?? "null")
+        if (categories.includes(saved?.filter)) setFilter(saved.filter)
+        if (typeof saved?.searchQuery === "string") setSearchQuery(saved.searchQuery)
+      } catch {
+        // Storage can be blocked or contain preferences from a previous version.
       }
-    } catch {}
-    setFiltersReady(true)
+      setFiltersReady(true)
+    })
+    return () => cancelAnimationFrame(frame)
   }, [])
 
   useEffect(() => {
     if (!filtersReady) return
-    sessionStorage.setItem(
-      PROJECT_FILTERS_STORAGE_KEY,
-      JSON.stringify({ filter, searchQuery })
-    )
+    try {
+      sessionStorage.setItem(PROJECT_FILTERS_STORAGE_KEY, JSON.stringify({ filter, searchQuery }))
+    } catch {
+      // Search and filtering still work without persistence.
+    }
   }, [filter, filtersReady, searchQuery])
 
   const resetFilters = () => {

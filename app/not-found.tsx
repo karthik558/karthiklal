@@ -2,7 +2,7 @@
 
 import PageIntro from "@/components/ui/page-intro"
 import Link from "next/link"
-import { motion } from "framer-motion"
+import { motion, useReducedMotion } from "framer-motion"
 import { ArrowLeft, ArrowUpRight, Home, Mail, MoveUpRight } from "lucide-react"
 
 const directoryLinks = [
@@ -13,6 +13,7 @@ const directoryLinks = [
 ]
 
 export default function NotFoundPage() {
+  const reduced = useReducedMotion()
   const handleGoBack = () => {
     if (window.history.length > 1) {
       window.history.back()
@@ -28,7 +29,7 @@ export default function NotFoundPage() {
         <PageIntro title="Error 404" accent="Page not found" />
         <div className="pb-8">
           <motion.div
-            initial={{ opacity: 0, y: 20 }}
+            initial={reduced ? false : { opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.28, duration: 0.55 }}
             className="lg:col-span-4 lg:pb-1"
@@ -55,7 +56,7 @@ export default function NotFoundPage() {
         </div>
 
         <motion.div
-          initial={{ opacity: 0, y: 18 }}
+          initial={reduced ? false : { opacity: 0, y: 18 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ delay: 0.38, duration: 0.55 }}
           className="pt-8"
@@ -79,9 +80,9 @@ export default function NotFoundPage() {
                   <MoveUpRight className="h-4 w-4 text-muted-foreground transition-all group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-background" />
                 </div>
                 <div className="mt-7">
-                  <h3 className="font-display text-xl font-black uppercase tracking-tight text-foreground transition-colors group-hover:text-background sm:text-2xl">
+                  <h2 className="font-display text-xl font-black uppercase tracking-tight text-foreground transition-colors group-hover:text-background sm:text-2xl">
                     {item.label}
-                  </h3>
+                  </h2>
                   <p className="mt-1 font-sans text-xs text-muted-foreground transition-colors group-hover:text-background/65">
                     {item.description}
                   </p>

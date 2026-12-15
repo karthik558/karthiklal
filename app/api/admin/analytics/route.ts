@@ -53,7 +53,7 @@ export async function GET() {
     // Fetch last 7 days of page views and active users
     const [response] = await analyticsDataClient.runReport({
       property: `properties/${propertyId}`,
-      dateRanges: [{ startDate: '7daysAgo', endDate: 'today' }],
+      dateRanges: [{ startDate: '6daysAgo', endDate: 'today' }],
       dimensions: [{ name: 'dayOfWeekName' }],
       metrics: [{ name: 'screenPageViews' }, { name: 'activeUsers' }],
     })
@@ -77,7 +77,7 @@ export async function GET() {
     // Optional: Fetch Source / Medium data
     const [sourceResponse] = await analyticsDataClient.runReport({
       property: `properties/${propertyId}`,
-      dateRanges: [{ startDate: '30daysAgo', endDate: 'today' }],
+      dateRanges: [{ startDate: '29daysAgo', endDate: 'today' }],
       dimensions: [{ name: 'sessionDefaultChannelGroup' }],
       metrics: [{ name: 'activeUsers' }],
     })
@@ -93,19 +93,22 @@ export async function GET() {
       name: row.dimensionValues?.[0].value || "Unknown",
       value: parseInt(row.metricValues?.[0].value || "0", 10),
       color: colors[index] || colors[0]
-    })) || MOCK_SOURCE_DATA
+    })) || []
 
-    // Aggregate totals for the stat cards
-    const totalViews = fetchedTrafficData.reduce((acc, curr) => acc + curr.views, 0)
-    const totalVisitors = fetchedTrafficData.reduce((acc, curr) => acc + curr.visitors, 0)
-
-    const formatNumber = (num: number) => num > 999 ? (num / 1000).toFixed(1) + 'K' : num.toString()
-
+    // Request the entire week together so repeat visitors count once.
+    const [summary] = await analyticsDataClient.runReport({
+      property: `properties/${propertyId}`,
+      dateRanges: [{ startDate: '6daysAgo', endDate: 'today' }],
+      metrics: ['screenPageViews', 'activeUsers', 'engagementRate', 'averageSessionDuration'].map(name => ({ name })),
+    })
+    const values = summary.rows?.[0]?.metricValues
+    const metric = (index: number) => Number(values?.[index]?.value ?? 0)
+    const duration = Math.round(metric(3))
     const fetchedStats = [
-      { title: "Weekly Views", value: formatNumber(totalViews), change: "Active", icon: "Activity" },
-      { title: "Weekly Visitors", value: formatNumber(totalVisitors), change: "Active", icon: "Users" },
-      { title: "Engagement Rate", value: MOCK_STATS[2].value, change: MOCK_STATS[2].change, icon: "MousePointerClick" },
-      { title: "Avg. Session", value: MOCK_STATS[3].value, change: MOCK_STATS[3].change, icon: "Clock" },
+      { title: "Weekly Views", value: metric(0).toLocaleString('en-US'), change: "7 days", icon: "Activity" },
+      { title: "Active Users", value: metric(1).toLocaleString('en-US'), change: "7 days", icon: "Users" },
+      { title: "Engagement Rate", value: `${(metric(2) * 100).toFixed(1)}%`, change: "7 days", icon: "MousePointerClick" },
+      { title: "Avg. Session", value: `${Math.floor(duration / 60)}m ${duration % 60}s`, change: "7 days", icon: "Clock" },
     ]
 
     return NextResponse.json({

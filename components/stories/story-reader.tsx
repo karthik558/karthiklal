@@ -3,8 +3,9 @@
 import React, { useState, useEffect, useRef, useCallback } from "react"
 import Image from "next/image"
 import PortfolioScrollbar from "@/components/portfolio-scrollbar"
-import { createPortal } from "react-dom"
-import { motion, AnimatePresence } from "framer-motion"
+import ModalPanel from "@/components/ui/modal-panel"
+import { toast } from "sonner"
+import { motion, AnimatePresence, useReducedMotion } from "framer-motion"
 import { 
   X, 
   ChevronLeft, 
@@ -154,7 +155,7 @@ const THEMES: Record<ReaderTheme, ThemeConfig> = {
 }
 
 export default function StoryReader({ story, onClose }: StoryReaderProps) {
-  const [mounted, setMounted] = useState(false)
+  const reduced = useReducedMotion()
   // Page index (0-based)
   const [currentPageIndex, setCurrentPageIndex] = useState<number>(0)
   const [theme, setTheme] = useState<ReaderTheme>("site")
@@ -170,7 +171,6 @@ export default function StoryReader({ story, onClose }: StoryReaderProps) {
   const [settingsOpen, setSettingsOpen] = useState(false)
   const [isFullscreen, setIsFullscreen] = useState(false)
   const [copiedLink, setCopiedLink] = useState(false)
-  const [resumeNotice, setResumeNotice] = useState<number | null>(null)
 
   const readerContainerRef = useRef<HTMLDivElement>(null)
   const contentScrollRef = useRef<HTMLDivElement>(null)
@@ -184,11 +184,15 @@ export default function StoryReader({ story, onClose }: StoryReaderProps) {
     content: "",
   }
 
-  // Handle client mount for React Portal
-  useEffect(() => {
-    setMounted(true)
-    return () => setMounted(false)
-  }, [])
+  const progressKey = `karthiklal_story_${story.id}_page`
+  const [resumeNotice, setResumeNotice] = useState(() => {
+    try {
+      const page = Number(localStorage.getItem(progressKey))
+      return Number.isInteger(page) && page > 1 && page <= totalPages ? page : null
+    } catch {
+      return null
+    }
+  })
 
   // Lock body scroll and pause Lenis smooth scroll while reader is active
   useEffect(() => {
@@ -216,29 +220,15 @@ export default function StoryReader({ story, onClose }: StoryReaderProps) {
     }
   }, [])
 
-  // Restore saved reading progress from LocalStorage
+  // Keep the bookmark until the reader resumes, dismisses, or turns a page.
   useEffect(() => {
+    if (resumeNotice !== null && currentPageIndex === 0) return
     try {
-      const savedPage = localStorage.getItem(`karthiklal_story_${story.id}_page`)
-      if (savedPage) {
-        const pageNum = parseInt(savedPage, 10)
-        if (pageNum > 1 && pageNum <= totalPages) {
-          setResumeNotice(pageNum)
-        }
-      }
+      localStorage.setItem(progressKey, String(currentPageIndex + 1))
     } catch {
-      // LocalStorage unavailable
+      // Reading still works when storage is disabled.
     }
-  }, [story.id, totalPages])
-
-  // Save reading progress whenever page changes
-  useEffect(() => {
-    try {
-      localStorage.setItem(`karthiklal_story_${story.id}_page`, String(currentPageIndex + 1))
-    } catch {
-      // Ignore
-    }
-  }, [currentPageIndex, story.id])
+  }, [currentPageIndex, progressKey, resumeNotice])
 
   // In scroll mode: track continuous scroll progress (0-100%) and active chapter in view
   const updateProgress = useCallback(() => {
@@ -270,23 +260,25 @@ export default function StoryReader({ story, onClose }: StoryReaderProps) {
       })
     }
 
-    setCurrentPageIndex((prev) => (prev !== activeIdx ? activeIdx : prev))
+    if (activeIdx > 0) setResumeNotice(null)
+    setCurrentPageIndex(activeIdx)
   }, [totalPages])
 
   useEffect(() => {
-    if (!mounted || readingMode !== "scroll") return
+    if (readingMode !== "scroll") return
     const container = contentScrollRef.current
     if (!container) return
 
-    updateProgress()
+    const frame = requestAnimationFrame(updateProgress)
     container.addEventListener("scroll", updateProgress, { passive: true })
     window.addEventListener("resize", updateProgress, { passive: true })
 
     return () => {
+      cancelAnimationFrame(frame)
       container.removeEventListener("scroll", updateProgress)
       window.removeEventListener("resize", updateProgress)
     }
-  }, [readingMode, mounted, updateProgress])
+  }, [readingMode, updateProgress, fontSize, lineHeight, fontFamily])
 
   // Navigation handlers for book mode
   const goToNextPage = useCallback(() => {
@@ -312,16 +304,11 @@ export default function StoryReader({ story, onClose }: StoryReaderProps) {
     if (mode === readingMode) return
     setReadingMode(mode)
     if (mode === "scroll") {
-      setTimeout(() => {
-        const el = document.getElementById(`story-page-${currentPageIndex + 1}`)
-        if (el) {
-          el.scrollIntoView({ behavior: "auto", block: "start" })
-        }
-      }, 50)
-    } else {
-      if (contentScrollRef.current) {
-        contentScrollRef.current.scrollTop = 0
-      }
+      requestAnimationFrame(() => {
+        document.getElementById(`story-page-${currentPageIndex + 1}`)?.scrollIntoView({ behavior: "instant", block: "start" })
+      })
+    } else if (contentScrollRef.current) {
+      contentScrollRef.current.scrollTop = 0
     }
   }
 
@@ -348,33 +335,24 @@ export default function StoryReader({ story, onClose }: StoryReaderProps) {
     const handleKeyDown = (e: KeyboardEvent) => {
       if (["INPUT", "TEXTAREA"].includes((e.target as HTMLElement)?.tagName)) return
 
+      if (tocOpen || settingsOpen || e.defaultPrevented) return
       if (e.key === "Escape") {
-        if (tocOpen) {
-          setTocOpen(false)
-        } else if (settingsOpen) {
-          setSettingsOpen(false)
-        } else {
-          onClose()
-        }
-      } else if (e.key === "ArrowRight") {
-        if (readingMode === "book") goToNextPage()
-      } else if (e.key === "ArrowLeft") {
-        if (readingMode === "book") goToPrevPage()
+        if (!document.fullscreenElement) onClose()
+      } else if (readingMode === "book") {
+        if (e.key === "ArrowRight") goToNextPage()
+        if (e.key === "ArrowLeft") goToPrevPage()
       }
     }
-
     window.addEventListener("keydown", handleKeyDown)
     return () => window.removeEventListener("keydown", handleKeyDown)
   }, [goToNextPage, goToPrevPage, onClose, tocOpen, settingsOpen, readingMode])
 
-  // Toggle fullscreen
-  const toggleFullscreen = () => {
-    if (!document.fullscreenElement) {
-      readerContainerRef.current?.requestFullscreen().catch(() => {})
-      setIsFullscreen(true)
-    } else {
-      document.exitFullscreen().catch(() => {})
-      setIsFullscreen(false)
+  const toggleFullscreen = async () => {
+    try {
+      if (document.fullscreenElement) await document.exitFullscreen()
+      else await readerContainerRef.current?.requestFullscreen()
+    } catch {
+      toast.error("Full screen is unavailable.")
     }
   }
 
@@ -392,11 +370,13 @@ export default function StoryReader({ story, onClose }: StoryReaderProps) {
   }, [])
 
   // Copy share link
-  const handleShare = () => {
-    if (typeof window !== "undefined") {
-      navigator.clipboard.writeText(window.location.origin + "/stories/" + story.id)
+  const handleShare = async () => {
+    try {
+      await navigator.clipboard.writeText(window.location.origin + "/stories/" + story.id)
       setCopiedLink(true)
       setTimeout(() => setCopiedLink(false), 2000)
+    } catch {
+      toast.error("Copy the story link from the address bar.")
     }
   }
 
@@ -410,17 +390,13 @@ export default function StoryReader({ story, onClose }: StoryReaderProps) {
     ? "'Noto Serif Malayalam', 'Noto Serif', Georgia, 'Times New Roman', serif"
     : "'Manjari', var(--font-sans), system-ui, -apple-system, sans-serif"
 
-  if (!mounted || typeof document === "undefined") {
-    return null
-  }
-
-  const readerContent = (
+  return (
     <motion.div
       ref={readerContainerRef}
-      initial={{ opacity: 0 }}
+      initial={reduced ? false : { opacity: 0 }}
       animate={{ opacity: 1 }}
       exit={{ opacity: 0 }}
-      transition={{ duration: 0.2 }}
+      transition={{ duration: reduced ? 0 : 0.2 }}
       data-lenis-prevent="true"
       style={{
         backgroundColor: currentTheme.bg,
@@ -428,7 +404,7 @@ export default function StoryReader({ story, onClose }: StoryReaderProps) {
       }}
       className="story-reader fixed inset-0 z-[999990] flex flex-col transition-colors duration-300 overflow-hidden font-sans select-text isolate"
     >
-      {/* Top Controls Header Bar - Sleek, Balanced, World-Class Mobile & Desktop Header */}
+      {readingMode === "book" && <h1 className="sr-only" lang="ml">{story.title}</h1>}
       <header
         style={{
           backgroundColor: currentTheme.cardBg,
@@ -455,12 +431,12 @@ export default function StoryReader({ story, onClose }: StoryReaderProps) {
 
           {/* Desktop Title & Subtitle (Hidden on mobile per user request) */}
           <div className="hidden sm:block truncate min-w-0">
-            <h2 
+            <p
               style={{ color: currentTheme.titleText }}
               className="font-display font-black text-sm md:text-base lg:text-lg truncate tracking-tight"
             >
               {story.title}
-            </h2>
+            </p>
             <div 
               style={{ color: currentTheme.muted }}
               className="flex items-center gap-2 font-mono text-[10px] md:text-xs uppercase"
@@ -527,6 +503,8 @@ export default function StoryReader({ story, onClose }: StoryReaderProps) {
             className={`w-9 h-9 sm:w-10 sm:h-10 flex items-center justify-center border ${
               tocOpen ? "border-primary bg-primary text-primary-foreground font-bold" : "hover:opacity-80"
             } transition-all shadow-sm`}
+            aria-expanded={tocOpen}
+            aria-haspopup="dialog"
             title="Chapters Navigation"
             id="story-reader-toc-toggle"
           >
@@ -545,6 +523,8 @@ export default function StoryReader({ story, onClose }: StoryReaderProps) {
               className={`w-9 h-9 sm:w-10 sm:h-10 flex items-center justify-center border ${
                 settingsOpen ? "border-primary bg-primary text-primary-foreground" : "hover:opacity-80"
               } transition-all shadow-sm`}
+              aria-expanded={settingsOpen}
+              aria-haspopup="dialog"
               title="Reader Settings (Themes, Font size, Font style)"
               id="story-reader-settings-toggle"
             >
@@ -552,30 +532,21 @@ export default function StoryReader({ story, onClose }: StoryReaderProps) {
             </button>
 
             {/* Settings Dropdown Popover */}
-            <AnimatePresence>
-              {settingsOpen && (
-                <>
-                  <div
-                    onClick={() => setSettingsOpen(false)}
-                    className="fixed inset-0 z-40 bg-black/20 backdrop-blur-[1px]"
-                  />
-                  <motion.div
-                    initial={{ opacity: 0, y: 8, scale: 0.96 }}
-                    animate={{ opacity: 1, y: 0, scale: 1 }}
-                    exit={{ opacity: 0, y: 8, scale: 0.96 }}
-                    transition={{ duration: 0.15 }}
+            {settingsOpen && (
+              <ModalPanel label="Reader preferences" className="reader-settings" onDismiss={() => setSettingsOpen(false)}>
+                <div
                     style={{
                       backgroundColor: currentTheme.cardBg,
                       borderColor: currentTheme.border,
                       color: currentTheme.text,
                     }}
-                    className="fixed sm:absolute right-3 sm:right-0 top-16 w-[calc(100vw-24px)] sm:w-80 border-2 p-5 shadow-2xl z-50 font-mono text-xs uppercase space-y-4"
+                    className="w-[min(22rem,calc(100vw-24px))] border-2 rounded-2xl p-5 shadow-2xl z-50 font-mono text-xs uppercase space-y-4"
                   >
                     <div 
                       style={{ borderColor: currentTheme.border }}
                       className="flex items-center justify-between border-b pb-2.5"
                     >
-                      <span 
+                      <span
                         style={{ color: currentTheme.titleText }}
                         className="font-bold tracking-wider"
                       >
@@ -601,6 +572,7 @@ export default function StoryReader({ story, onClose }: StoryReaderProps) {
                           return (
                             <button
                               key={tKey}
+                              aria-pressed={isSelected}
                               onClick={() => setTheme(tKey)}
                               style={{
                                 backgroundColor: isSelected ? t.cardBg : t.bg,
@@ -612,7 +584,7 @@ export default function StoryReader({ story, onClose }: StoryReaderProps) {
                               }`}
                             >
                               <span>{t.name}</span>
-                              <span 
+                              <span
                                 style={{ backgroundColor: t.bg, borderColor: t.border }}
                                 className="w-3.5 h-3.5 border shadow-inner" 
                               />
@@ -631,7 +603,7 @@ export default function StoryReader({ story, onClose }: StoryReaderProps) {
                         >
                           FONT SIZE
                         </label>
-                        <span 
+                        <span
                           style={{ color: currentTheme.titleText }}
                           className="font-bold"
                         >
@@ -674,6 +646,7 @@ export default function StoryReader({ story, onClose }: StoryReaderProps) {
                       </label>
                       <div className="grid grid-cols-2 gap-2">
                         <button
+                          aria-pressed={fontFamily === "sans"}
                           onClick={() => setFontFamily("sans")}
                           style={{
                             backgroundColor: fontFamily === "sans" ? currentTheme.bg : "transparent",
@@ -688,6 +661,7 @@ export default function StoryReader({ story, onClose }: StoryReaderProps) {
                           MODERN SANS
                         </button>
                         <button
+                          aria-pressed={fontFamily === "serif"}
                           onClick={() => setFontFamily("serif")}
                           style={{
                             backgroundColor: fontFamily === "serif" ? currentTheme.bg : "transparent",
@@ -716,6 +690,7 @@ export default function StoryReader({ story, onClose }: StoryReaderProps) {
                         {(["normal", "relaxed", "loose"] as const).map((lh) => (
                           <button
                             key={lh}
+                            aria-pressed={lineHeight === lh}
                             onClick={() => setLineHeight(lh)}
                             style={{
                               backgroundColor: lineHeight === lh ? currentTheme.bg : "transparent",
@@ -731,14 +706,14 @@ export default function StoryReader({ story, onClose }: StoryReaderProps) {
                         ))}
                       </div>
                     </div>
-                  </motion.div>
-                </>
-              )}
-            </AnimatePresence>
+                </div>
+              </ModalPanel>
+            )}
           </div>
 
           {/* Fullscreen Toggle */}
           <button
+            hidden={!document.fullscreenEnabled}
             onClick={toggleFullscreen}
             style={{
               backgroundColor: currentTheme.btnBg,
@@ -783,17 +758,18 @@ export default function StoryReader({ story, onClose }: StoryReaderProps) {
 
       {/* Resume Notice Toast */}
       <AnimatePresence>
-        {resumeNotice !== null && (
+        {resumeNotice !== null && currentPageIndex === 0 && (
           <motion.div
-            initial={{ opacity: 0, y: -20 }}
+            initial={reduced ? false : { opacity: 0, y: -20 }}
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -20 }}
+            transition={{ duration: reduced ? 0 : 0.2 }}
             style={{
               backgroundColor: currentTheme.cardBg,
               borderColor: currentTheme.border,
               color: currentTheme.text,
             }}
-            className="mx-auto mt-4 px-5 py-2.5 border-2 shadow-2xl font-mono text-xs uppercase flex items-center gap-4 z-40"
+            className="mx-auto mt-4 max-w-full flex-wrap px-4 py-2.5 border-2 shadow-2xl font-mono text-xs uppercase flex items-center gap-4 z-40"
           >
             <span>YOU WERE PREVIOUSLY ON PAGE {resumeNotice}.</span>
             <div className="flex items-center gap-2">
@@ -822,28 +798,16 @@ export default function StoryReader({ story, onClose }: StoryReaderProps) {
       </AnimatePresence>
 
       {/* Table of Contents / Pages Drawer */}
-      <AnimatePresence>
-        {tocOpen && (
-          <>
-            <motion.div
-              initial={{ opacity: 0 }}
-              animate={{ opacity: 1 }}
-              exit={{ opacity: 0 }}
-              onClick={() => setTocOpen(false)}
-              className="fixed inset-0 bg-black/60 backdrop-blur-sm z-40"
-            />
-            <motion.aside
-              initial={{ x: "-100%" }}
-              animate={{ x: 0 }}
-              exit={{ x: "-100%" }}
-              transition={{ type: "spring", damping: 25, stiffness: 200 }}
+      {tocOpen && (
+        <ModalPanel label="Story chapters" className="panel-left" onDismiss={() => setTocOpen(false)}>
+          <div
               data-lenis-prevent="true"
               style={{
                 backgroundColor: currentTheme.cardBg,
                 borderColor: currentTheme.border,
                 color: currentTheme.text,
               }}
-              className="fixed left-0 top-0 bottom-0 w-80 sm:w-96 border-r-2 p-6 z-50 flex flex-col font-mono text-xs uppercase shadow-2xl"
+              className="h-[100dvh] max-w-full w-80 sm:w-96 border-r-2 p-6 z-50 flex flex-col font-mono text-xs uppercase shadow-2xl"
             >
               <div 
                 style={{ borderColor: currentTheme.border }}
@@ -856,14 +820,15 @@ export default function StoryReader({ story, onClose }: StoryReaderProps) {
                   >
                     CHAPTER NAVIGATION
                   </div>
-                  <h3 
+                  <h2
                     style={{ color: currentTheme.titleText }}
                     className="font-bold text-sm"
                   >
                     ALL PAGES ({totalPages})
-                  </h3>
+                  </h2>
                 </div>
                 <button
+                  aria-label="Close chapters"
                   onClick={() => setTocOpen(false)}
                   style={{
                     backgroundColor: currentTheme.bg,
@@ -885,46 +850,49 @@ export default function StoryReader({ story, onClose }: StoryReaderProps) {
                   const isActive = currentPageIndex === idx
                   const previewSnippet = (p.content || "").slice(0, 80).replace(/\n/g, " ")
                   return (
-                    <div
+                    <button
                       key={idx}
+                      aria-current={isActive ? "page" : undefined}
                       onClick={() => handleJumpToPage(idx)}
                       style={{
                         backgroundColor: isActive ? undefined : currentTheme.bg,
                         borderColor: isActive ? undefined : currentTheme.border,
                         color: isActive ? undefined : currentTheme.text,
                       }}
-                      className={`p-3.5 border cursor-pointer transition-all ${
+                      className={`block w-full text-left p-3.5 border cursor-pointer transition-all ${
                         isActive
                           ? "border-primary bg-primary text-primary-foreground font-bold shadow-md"
                           : "hover:border-primary"
                       }`}
                     >
-                      <div className="flex items-center justify-between text-xs mb-1">
-                        <span className="font-bold">PAGE {idx + 1}</span>
-                        <span 
-                          style={{ color: isActive ? "rgba(255,255,255,0.8)" : currentTheme.muted }}
+                      <span className="flex gap-2 items-center justify-between text-xs mb-1">
+                        <span className="font-bold whitespace-nowrap">PAGE {idx + 1}</span>
+                        <span
+                          style={{ color: isActive ? "inherit" : currentTheme.muted }}
                           className="text-[10px]"
                         >
                           {p.title || `Scene ${idx + 1}`}
                         </span>
-                      </div>
-                      <p 
-                        style={{ color: isActive ? "rgba(255,255,255,0.9)" : currentTheme.muted }}
+                      </span>
+                      <span
+                        style={{ color: isActive ? "inherit" : currentTheme.muted }}
                         className="text-[11px] line-clamp-2 normal-case font-sans"
                       >
                         {previewSnippet || "..."}
-                      </p>
-                    </div>
+                      </span>
+                    </button>
                   )
                 })}
               </div>
-            </motion.aside>
-          </>
-        )}
-      </AnimatePresence>
+          </div>
+        </ModalPanel>
+      )}
 
       {/* Main Reading Canvas - Clean natural scroll container with zero wheel hijacking */}
-      <main
+      <div
+        role="region"
+        aria-label="Story text"
+        tabIndex={0}
         ref={contentScrollRef}
         data-lenis-prevent="true"
         style={{
@@ -943,20 +911,20 @@ export default function StoryReader({ story, onClose }: StoryReaderProps) {
                 style={{ borderColor: currentTheme.border }}
                 className="reader-hero border-b pb-10 space-y-4"
               >
-                <span 
+                <span
                   style={{ color: currentTheme.muted }}
                   className="font-mono text-xs tracking-widest uppercase font-semibold"
                 >
                   പൂർണ്ണ നോവൽ // {story.category}
                 </span>
-                <h1 
+                <h1 lang="ml"
                   style={{ color: currentTheme.titleText }}
                   className="font-display text-3xl sm:text-5xl md:text-6xl font-black tracking-tight"
                 >
                   {story.title}
                 </h1>
                 {story.englishTitle && (
-                  <p 
+                  <p
                     style={{ color: currentTheme.muted }}
                     className="font-sans text-base sm:text-lg uppercase tracking-widest font-medium"
                   >
@@ -1018,13 +986,13 @@ export default function StoryReader({ story, onClose }: StoryReaderProps) {
                     style={{ borderColor: currentTheme.border }}
                     className="flex items-center justify-between font-mono text-xs uppercase tracking-widest border-b pb-2.5"
                   >
-                    <span 
+                    <span
                       style={{ color: currentTheme.titleText }}
                       className="font-bold"
                     >
                       PAGE {idx + 1} OF {totalPages}
                     </span>
-                    <span 
+                    <span
                       style={{ color: currentTheme.muted }}
                       className="text-[11px]"
                     >
@@ -1105,13 +1073,13 @@ export default function StoryReader({ story, onClose }: StoryReaderProps) {
                 className="border-2 p-8 text-center space-y-4 font-mono text-xs uppercase shadow-sm"
               >
                 <div className="text-primary font-bold tracking-[0.3em] text-sm">ശുഭം // THE END</div>
-                <h3 
+                <h2
                   style={{ color: currentTheme.titleText }}
                   className="font-display text-xl font-bold"
                 >
                   {story.title}
-                </h3>
-                <p 
+                </h2>
+                <p
                   style={{ color: currentTheme.muted }}
                   className="normal-case font-sans text-sm"
                 >
@@ -1134,10 +1102,10 @@ export default function StoryReader({ story, onClose }: StoryReaderProps) {
             <AnimatePresence mode="wait">
               <motion.div
                 key={currentPageIndex}
-                initial={{ opacity: 0, y: 15 }}
+                initial={reduced ? false : { opacity: 0, y: 15 }}
                 animate={{ opacity: 1, y: 0 }}
                 exit={{ opacity: 0, y: -15 }}
-                transition={{ duration: 0.2, ease: "easeOut" }}
+                transition={{ duration: reduced ? 0 : 0.2, ease: "easeOut" }}
                 className="space-y-8"
               >
                 {/* Page Header */}
@@ -1150,8 +1118,8 @@ export default function StoryReader({ story, onClose }: StoryReaderProps) {
                     className="font-mono text-[11px] tracking-[0.25em] uppercase flex items-center justify-center gap-2"
                   >
                     <span>{story.englishTitle || "STORY"}</span>
-                    <span>//</span>
-                    <span 
+                    <span aria-hidden="true">·</span>
+                    <span
                       style={{ color: currentTheme.titleText }}
                       className="font-bold"
                     >
@@ -1160,12 +1128,12 @@ export default function StoryReader({ story, onClose }: StoryReaderProps) {
                   </div>
 
                   {currentPage.title && (
-                    <h3 
+                    <h2
                       style={{ color: currentTheme.titleText }}
                       className="font-display text-xl sm:text-2xl font-bold tracking-tight"
                     >
                       {currentPage.title}
-                    </h3>
+                    </h2>
                   )}
                 </div>
 
@@ -1191,7 +1159,7 @@ export default function StoryReader({ story, onClose }: StoryReaderProps) {
                 {/* Highlight Pull-Quote (if present) */}
                 {currentPage.highlightQuote && (
                   <motion.div
-                    initial={{ opacity: 0, scale: 0.98 }}
+                    initial={reduced ? false : { opacity: 0, scale: 0.98 }}
                     animate={{ opacity: 1, scale: 1 }}
                     style={{
                       backgroundColor: currentTheme.highlightBg,
@@ -1267,7 +1235,7 @@ export default function StoryReader({ story, onClose }: StoryReaderProps) {
           )}
 
         </div>
-      </main>
+      </div>
 
       <PortfolioScrollbar scrollRef={contentScrollRef} />
 
@@ -1282,6 +1250,7 @@ export default function StoryReader({ story, onClose }: StoryReaderProps) {
         >
           {/* Previous Page Button */}
           <button
+            aria-label="Previous page"
             onClick={goToPrevPage}
             disabled={currentPageIndex === 0}
             style={{
@@ -1297,7 +1266,7 @@ export default function StoryReader({ story, onClose }: StoryReaderProps) {
 
           {/* Interactive Page Jumper / Slider */}
           <div className="flex items-center gap-2 sm:gap-3 font-mono text-xs">
-            <span 
+            <span
               style={{ color: currentTheme.titleText }}
               className="font-bold"
             >
@@ -1305,6 +1274,8 @@ export default function StoryReader({ story, onClose }: StoryReaderProps) {
             </span>
             <input
               type="range"
+              aria-label="Story page"
+              aria-valuetext={`Page ${currentPageIndex + 1} of ${totalPages}`}
               min={0}
               max={totalPages - 1}
               value={currentPageIndex}
@@ -1323,6 +1294,7 @@ export default function StoryReader({ story, onClose }: StoryReaderProps) {
 
           {/* Next Page Button */}
           <button
+            aria-label="Next page"
             onClick={goToNextPage}
             disabled={currentPageIndex === totalPages - 1}
             style={{
@@ -1339,6 +1311,4 @@ export default function StoryReader({ story, onClose }: StoryReaderProps) {
       )}
     </motion.div>
   )
-
-  return createPortal(readerContent, document.body)
 }

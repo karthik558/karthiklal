@@ -83,14 +83,14 @@ export default function ProjectCaseStudy({ project, evidence, previousProject, n
             <p className="case-category">{evidence ? "Case study" : "Project"} · {project.category}</p>
             <PageIntro title={project.title} />
             <p className="case-summary">{evidence?.summary ?? project.description}</p>
-            <div className="issue-links">
+            {(project.link || project.github) && <div className="issue-links">
               {project.link && (
                 <a href={project.link} target="_blank" rel="noopener noreferrer">View project <ArrowUpRight size={17} /></a>
               )}
               {project.github && (
                 <a href={project.github} target="_blank" rel="noopener noreferrer"><Github size={17} /> View source</a>
               )}
-            </div>
+            </div>}
           </div>
           <div className="case-cover">
             <WorkPreview image={project.image} title={project.title} sizes="(min-width: 1280px) 640px, (min-width: 900px) 48vw, 94vw" />

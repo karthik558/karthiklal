@@ -18,6 +18,7 @@ import {
   ArrowUp,
   ChevronsUp
 } from "lucide-react"
+import ModalPanel from "@/components/ui/modal-panel"
 import { cn } from "@/lib/utils"
 
 interface VisualEditorProps {
@@ -34,10 +35,11 @@ export type EditorData = EditorRecord | EditorRecord[]
 // ----------------------------------------------------------------------
 
 const ImageInput = ({ label, value, onChange }: { label: string; value: string; onChange: (v: string) => void }) => {
+  const inputId = React.useId()
   return (
     <div className="space-y-2 font-mono text-xs uppercase">
-      <div className="flex items-center justify-between">
-        <label className="studio-label text-[10px] text-muted-foreground font-bold">
+      <div className="flex items-center justify-between gap-2 flex-wrap">
+        <label htmlFor={inputId} className="studio-label text-[10px] text-muted-foreground font-bold">
           {label.replace(/([A-Z])/g, ' $1').trim()}
         </label>
         {value && (
@@ -62,13 +64,14 @@ const ImageInput = ({ label, value, onChange }: { label: string; value: string; 
         </div>
         <div className="flex-1 w-full space-y-1">
           <input
+            id={inputId}
             type="text"
             className="w-full bg-background border border-border/80 px-3.5 py-2.5 text-xs text-foreground focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary/20 transition-all font-mono"
             value={value}
             onChange={(e) => onChange(e.target.value)}
             placeholder="/project/my-image.webp or https://..."
           />
-          <p className="text-[9px] text-muted-foreground/75 normal-case font-sans">
+          <p className="text-[9px] text-muted-foreground normal-case font-sans">
             Recommended: 16:10 or 16:9 WebP images (1586×992 or 1920×1200) under 200 KB.
           </p>
         </div>
@@ -77,19 +80,23 @@ const ImageInput = ({ label, value, onChange }: { label: string; value: string; 
   )
 }
 
-const TextareaInput = ({ label, value, onChange }: { label: string; value: string; onChange: (v: string) => void }) => (
+const TextareaInput = ({ label, value, onChange }: { label: string; value: string; onChange: (v: string) => void }) => {
+  const inputId = React.useId()
+  return (
   <div className="space-y-2 font-mono text-xs uppercase">
-    <label className="studio-label text-[10px] text-muted-foreground font-bold">
+    <label htmlFor={inputId} className="studio-label text-[10px] text-muted-foreground font-bold">
       {label.replace(/([A-Z])/g, ' $1').trim()}
     </label>
     <textarea
+      id={inputId}
       className="w-full bg-background border border-border/80 p-3.5 text-xs text-foreground font-sans normal-case focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary/20 transition-all min-h-[110px] leading-relaxed"
       value={value}
       onChange={(e) => onChange(e.target.value)}
       rows={4}
     />
   </div>
-)
+  )
+}
 
 const TextInput = ({ 
   label, 
@@ -104,15 +111,16 @@ const TextInput = ({
   type?: string
   options?: string[] 
 }) => {
-  const listId = options.length > 0 ? `${label.replace(/\s+/g, '-')}-options` : undefined
+  const inputId = React.useId()
+  const listId = options.length > 0 ? `${inputId}-options` : undefined
   return (
     <div className="space-y-2 font-mono text-xs uppercase">
-      <label className="studio-label text-[10px] text-muted-foreground font-bold">
+      <label htmlFor={inputId} className="studio-label text-[10px] text-muted-foreground font-bold">
         {label.replace(/([A-Z])/g, ' $1').trim()}
       </label>
       <input
         type={type}
-        list={listId}
+        id={inputId} list={listId}
         className="w-full bg-background border border-border/80 px-3.5 py-2.5 text-xs text-foreground font-sans normal-case focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary/20 transition-all"
         value={value}
         onChange={(e) => onChange(type === 'number' ? Number(e.target.value) : e.target.value)}
@@ -140,6 +148,8 @@ const ToggleInput = ({ label, value, onChange }: { label: string; value: boolean
     </div>
     <button
       type="button"
+      aria-label={label}
+      aria-pressed={value}
       onClick={() => onChange(!value)}
       className={cn(
         "px-4 py-1.5 border text-xs font-mono font-bold uppercase transition-all tracking-wider",
@@ -165,7 +175,8 @@ const TagsInput = ({
   options?: string[] 
 }) => {
   const [inputValue, setInputValue] = useState("")
-  const listId = options.length > 0 ? `${label.replace(/\s+/g, '-')}-tags-options` : undefined
+  const inputId = React.useId()
+  const listId = options.length > 0 ? `${inputId}-tags-options` : undefined
   
   const addTag = (e: React.KeyboardEvent<HTMLInputElement>) => {
     if (e.key === 'Enter' && inputValue.trim()) {
@@ -179,11 +190,11 @@ const TagsInput = ({
 
   return (
     <div className="space-y-2 font-mono text-xs uppercase">
-      <div className="flex items-center justify-between">
-        <label className="studio-label text-[10px] text-muted-foreground font-bold">
+      <div className="flex items-center justify-between gap-2 flex-wrap">
+        <label htmlFor={inputId} className="studio-label text-[10px] text-muted-foreground font-bold">
           {label.replace(/([A-Z])/g, ' $1').trim()}
         </label>
-        <span className="text-[9px] text-muted-foreground/70">Press Enter to add</span>
+        <span className="text-[9px] text-muted-foreground">Press Enter to add</span>
       </div>
       <div className="p-3 bg-background border border-border/80 flex flex-wrap gap-1.5 items-center min-h-[44px]">
         {value.map((tag, i) => (
@@ -204,7 +215,7 @@ const TagsInput = ({
         ))}
         <input
           type="text"
-          list={listId}
+          id={inputId} list={listId}
           className="flex-1 bg-transparent min-w-[140px] text-xs focus:outline-none text-foreground uppercase placeholder:text-muted-foreground/60 font-mono"
           placeholder="TYPE TECHNOLOGY & ENTER..."
           value={inputValue}
@@ -666,6 +677,7 @@ export default function VisualEditor({ initialData, onSave, modelName }: VisualE
             <div className="relative w-full sm:max-w-md">
               <Search className="w-3.5 h-3.5 text-muted-foreground absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
               <input
+                aria-label="Search collection"
                 type="text"
                 placeholder="Search collection by title, tag, or category..."
                 value={searchQuery}
@@ -787,7 +799,7 @@ export default function VisualEditor({ initialData, onSave, modelName }: VisualE
                       )}
 
                       {typeof item.category === "string" && (
-                        <span className="studio-label text-[9px] text-primary truncate max-w-[120px]">
+                        <span className="studio-label text-[9px] text-primary text-right break-words max-w-[120px]">
                           {String(item.category)}
                         </span>
                       )}
@@ -811,7 +823,7 @@ export default function VisualEditor({ initialData, onSave, modelName }: VisualE
                     )}
                     
                     {/* Hover Quick Edit Action Overlay */}
-                    <div className="absolute inset-0 bg-background/85 opacity-0 group-hover:opacity-100 transition-opacity duration-200 flex items-center justify-center gap-2 p-3 z-10 backdrop-blur-xs">
+                    <div className="absolute inset-0 bg-background/85 opacity-0 group-hover:opacity-100 focus-within:opacity-100 transition-opacity duration-200 flex items-center justify-center gap-2 p-3 z-10 backdrop-blur-xs">
                       <button 
                         type="button"
                         onClick={() => openDrawer(originalIndex)}
@@ -837,9 +849,9 @@ export default function VisualEditor({ initialData, onSave, modelName }: VisualE
                   {/* Information Area */}
                   <div className="p-4 flex flex-col justify-between flex-1 space-y-2">
                     <div>
-                      <h3 className="font-display font-bold text-foreground text-base tracking-tight truncate uppercase" title={title}>
+                      <h2 className="font-display font-bold text-foreground text-base tracking-tight break-words uppercase" title={title}>
                         {title}
-                      </h3>
+                      </h2>
                       {subtitle && (
                         <p className="font-mono text-[10px] text-muted-foreground truncate uppercase mt-0.5">
                           {subtitle}
@@ -942,34 +954,17 @@ export default function VisualEditor({ initialData, onSave, modelName }: VisualE
       )}
 
       {/* Slide-out Drawer for Editing Array Item */}
-      <AnimatePresence>
-        {editingIndex !== null && drawerData && (
-          <>
-            {/* Backdrop */}
-            <motion.div 
-              initial={{ opacity: 0 }}
-              animate={{ opacity: 1 }}
-              exit={{ opacity: 0 }}
-              onClick={() => setEditingIndex(null)}
-              className="fixed inset-0 bg-background/80 backdrop-blur-sm z-40 transition-opacity"
-            />
-            
-            {/* Drawer */}
-            <motion.div
-              initial={{ x: "100%" }}
-              animate={{ x: 0 }}
-              exit={{ x: "100%" }}
-              transition={{ duration: 0.3, ease: [0.22, 1, 0.36, 1] }}
-              className="fixed inset-y-0 right-0 w-full max-w-xl bg-card border-l border-border/80 shadow-2xl z-50 flex flex-col h-[100dvh]"
-            >
+      {editingIndex !== null && drawerData && (
+        <ModalPanel label="Record editor" className="panel-right w-full max-w-xl" onDismiss={() => setEditingIndex(null)}>
+          <div className="bg-card border-l border-border/80 shadow-2xl flex flex-col h-[100dvh]">
               <div className="flex items-center justify-between p-6 border-b border-border/80 shrink-0 bg-card/90">
                 <div>
                   <span className="studio-label text-[10px] text-primary">
                     {editingIndex === -1 ? 'NEW RECORD' : `RECORD #${editingIndex + 1}`}
                   </span>
-                  <h3 className="font-display text-2xl font-bold uppercase tracking-tight text-foreground">
+                  <h2 className="font-display text-2xl font-bold uppercase tracking-tight text-foreground">
                     {editingIndex === -1 ? 'Add New Record' : 'Edit Record'}
-                  </h3>
+                  </h2>
                 </div>
                 <button 
                   onClick={() => setEditingIndex(null)}
@@ -1001,10 +996,9 @@ export default function VisualEditor({ initialData, onSave, modelName }: VisualE
                   APPLY & SAVE TO JSON
                 </button>
               </div>
-            </motion.div>
-          </>
-        )}
-      </AnimatePresence>
+          </div>
+        </ModalPanel>
+      )}
 
     </div>
   )

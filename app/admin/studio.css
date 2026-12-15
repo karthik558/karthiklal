@@ -68,6 +68,7 @@
 .admin-studio aside,.admin-studio .studio-bar { background:hsl(var(--card)); border-color:var(--sheet-rule); }
 .admin-studio aside .studio-label { font:700 10px/1.6 var(--font-sans),sans-serif; letter-spacing:.06em; }
 .admin-studio aside .comic-logo { font-size:19px; }
+.dark .admin-studio aside .comic-logo { -webkit-text-stroke-width:0; }
 .admin-studio aside :is(button:not(.sky-toggle),a.border) { border-radius:14px; min-height:36px; }
 .admin-studio .nav-item { font:700 14px/1.4 var(--font-sans),sans-serif; text-transform:none; letter-spacing:0; }
 .admin-studio .nav-item[aria-current] { background:var(--sun); color:var(--ink); border:var(--outline); box-shadow:-2px 3px var(--ink); }
@@ -94,8 +95,9 @@
 #admin-main-scroll .studio-label { font:750 11px/1.5 var(--font-sans),sans-serif; letter-spacing:.04em; }
 .studio-records { grid-template-columns:repeat(auto-fill,minmax(min(100%,250px),1fr)); }
 @media(max-width:767px) {
-  .admin-studio .studio-bar { padding-inline:16px; }
-  .admin-studio aside .nav-item { min-height:44px; }
+  .admin-studio .studio-bar { padding-inline:68px 14px; gap:8px; }
+  .studio-bar .studio-text-link { gap:3px; white-space:nowrap; }
+  .admin-studio aside .nav-item, .admin-studio aside button { min-height:44px; }
   .admin-studio .studio-panel { overflow-wrap:anywhere; }
 }
 @media(prefers-reduced-motion:no-preference) {

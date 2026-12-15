@@ -286,7 +286,7 @@ export default function AdminStoriesPage() {
   if (error) {
     return (
       <div className="p-8 bg-destructive/10 text-destructive border-2 border-destructive uppercase font-mono text-xs">
-        <h2 className="text-lg font-bold mb-2">ERROR LOADING DATA</h2>
+        <h1 className="text-lg font-bold mb-2">ERROR LOADING DATA</h1>
         <p>{error}</p>
       </div>
     )
@@ -306,7 +306,7 @@ export default function AdminStoriesPage() {
     return (
       <div className="space-y-6 font-mono text-xs uppercase">
         {/* Top Sticky Header */}
-        <div className="flex flex-col lg:flex-row items-start lg:items-center justify-between border-2 border-foreground bg-card p-5 sticky top-0 z-30 gap-4 shadow-xl">
+        <div className="flex flex-col lg:flex-row items-start lg:items-center justify-between border-2 border-foreground bg-card p-5 lg:sticky top-0 z-30 gap-4 shadow-xl">
           <div className="flex min-w-0 max-w-full items-center gap-3">
             <button
               onClick={() => {
@@ -323,9 +323,9 @@ export default function AdminStoriesPage() {
               <div className="text-[10px] text-muted-foreground tracking-widest">
                 STORY STUDIO // {editingStory.published ? "STATUS: PUBLISHED" : "STATUS: DRAFT"}
               </div>
-              <h2 className="font-display text-xl sm:text-2xl font-black text-foreground truncate max-w-md">
+              <h1 className="font-display text-xl sm:text-2xl font-black text-foreground truncate max-w-md">
                 {editingStory.title || "UNTITLED STORY"}
-              </h2>
+              </h1>
             </div>
           </div>
 
@@ -377,6 +377,7 @@ export default function AdminStoriesPage() {
         {/* Tab Navigation */}
         <div className="flex flex-wrap border-2 border-border bg-card p-1 gap-1">
           <button
+            aria-pressed={activeTab === "details"}
             onClick={() => setActiveTab("details")}
             className={`flex items-center gap-2 px-4 py-2 font-bold text-xs transition-colors ${
               activeTab === "details"
@@ -389,6 +390,7 @@ export default function AdminStoriesPage() {
           </button>
 
           <button
+            aria-pressed={activeTab === "pages"}
             onClick={() => setActiveTab("pages")}
             className={`flex items-center gap-2 px-4 py-2 font-bold text-xs transition-colors ${
               activeTab === "pages"
@@ -401,6 +403,7 @@ export default function AdminStoriesPage() {
           </button>
 
           <button
+            aria-pressed={activeTab === "bulk"}
             onClick={() => setActiveTab("bulk")}
             className={`flex items-center gap-2 px-4 py-2 font-bold text-xs transition-colors ${
               activeTab === "bulk"
@@ -413,6 +416,7 @@ export default function AdminStoriesPage() {
           </button>
 
           <button
+            aria-pressed={activeTab === "preview"}
             onClick={() => setActiveTab("preview")}
             className={`flex items-center gap-2 px-4 py-2 font-bold text-xs transition-colors ${
               activeTab === "preview"
@@ -428,15 +432,15 @@ export default function AdminStoriesPage() {
         {/* TAB 1: DETAILS & METADATA */}
         {activeTab === "details" && (
           <div className="border-2 border-border bg-card p-6 space-y-6">
-            <h3 className="font-bold text-sm tracking-wider border-b border-border pb-3">
+            <h2 className="font-bold text-sm tracking-wider border-b border-border pb-3">
               STORY METADATA
-            </h3>
+            </h2>
 
             <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
               {/* Title Malayalam */}
               <div className="space-y-2">
-                <label className="font-bold text-muted-foreground">TITLE (മലയാളം ശീർഷകം) *</label>
-                <input
+                <label htmlFor="story-title" className="font-bold text-muted-foreground">TITLE (മലയാളം ശീർഷകം) *</label>
+                <input id="story-title"
                   type="text"
                   value={editingStory.title}
                   onChange={(e) => setEditingStory({ ...editingStory, title: e.target.value })}
@@ -447,8 +451,8 @@ export default function AdminStoriesPage() {
 
               {/* English Title */}
               <div className="space-y-2">
-                <label className="font-bold text-muted-foreground">ENGLISH / SECONDARY TITLE</label>
-                <input
+                <label htmlFor="story-english-title" className="font-bold text-muted-foreground">ENGLISH / SECONDARY TITLE</label>
+                <input id="story-english-title"
                   type="text"
                   value={editingStory.englishTitle || ""}
                   onChange={(e) => setEditingStory({ ...editingStory, englishTitle: e.target.value })}
@@ -459,8 +463,8 @@ export default function AdminStoriesPage() {
 
               {/* Subtitle / Tagline */}
               <div className="space-y-2">
-                <label className="font-bold text-muted-foreground">SUBTITLE / TAGLINE (ഉപശീർഷകം)</label>
-                <input
+                <label htmlFor="story-subtitle" className="font-bold text-muted-foreground">SUBTITLE / TAGLINE (ഉപശീർഷകം)</label>
+                <input id="story-subtitle"
                   type="text"
                   value={editingStory.subtitle || ""}
                   onChange={(e) => setEditingStory({ ...editingStory, subtitle: e.target.value })}
@@ -471,8 +475,8 @@ export default function AdminStoriesPage() {
 
               {/* Slug / ID */}
               <div className="space-y-2">
-                <label className="font-bold text-muted-foreground">STORY ID / SLUG</label>
-                <input
+                <label htmlFor="story-slug" className="font-bold text-muted-foreground">STORY ID / SLUG</label>
+                <input id="story-slug"
                   type="text"
                   value={editingStory.id}
                   onChange={(e) => setEditingStory({ ...editingStory, id: e.target.value })}
@@ -482,8 +486,8 @@ export default function AdminStoriesPage() {
 
               {/* Author */}
               <div className="space-y-2">
-                <label className="font-bold text-muted-foreground">AUTHOR</label>
-                <input
+                <label htmlFor="story-author" className="font-bold text-muted-foreground">AUTHOR</label>
+                <input id="story-author"
                   type="text"
                   value={editingStory.author}
                   onChange={(e) => setEditingStory({ ...editingStory, author: e.target.value })}
@@ -493,8 +497,8 @@ export default function AdminStoriesPage() {
 
               {/* Date */}
               <div className="space-y-2">
-                <label className="font-bold text-muted-foreground">DATE PUBLISHED</label>
-                <input
+                <label htmlFor="story-date" className="font-bold text-muted-foreground">DATE PUBLISHED</label>
+                <input id="story-date"
                   type="date"
                   value={editingStory.date}
                   onChange={(e) => setEditingStory({ ...editingStory, date: e.target.value })}
@@ -504,8 +508,8 @@ export default function AdminStoriesPage() {
 
               {/* Category */}
               <div className="space-y-2">
-                <label className="font-bold text-muted-foreground">GENRE / CATEGORY</label>
-                <input
+                <label htmlFor="story-category" className="font-bold text-muted-foreground">GENRE / CATEGORY</label>
+                <input id="story-category"
                   type="text"
                   value={editingStory.category}
                   onChange={(e) => setEditingStory({ ...editingStory, category: e.target.value })}
@@ -516,8 +520,8 @@ export default function AdminStoriesPage() {
 
               {/* Estimated Read Time */}
               <div className="space-y-2">
-                <label className="font-bold text-muted-foreground">ESTIMATED READ TIME</label>
-                <input
+                <label htmlFor="story-time" className="font-bold text-muted-foreground">ESTIMATED READ TIME</label>
+                <input id="story-time"
                   type="text"
                   value={editingStory.readTime}
                   onChange={(e) => setEditingStory({ ...editingStory, readTime: e.target.value })}
@@ -528,8 +532,8 @@ export default function AdminStoriesPage() {
 
               {/* Featured toggle */}
               <div className="space-y-2 flex flex-col justify-end">
-                <label className="font-bold text-muted-foreground">FEATURED STORY</label>
-                <button
+                <label htmlFor="story-featured" className="font-bold text-muted-foreground">FEATURED STORY</label>
+                <button id="story-featured"
                   type="button"
                   onClick={() => setEditingStory({ ...editingStory, featured: !editingStory.featured })}
                   className={`p-3 border-2 font-bold text-left transition-colors ${
@@ -545,8 +549,8 @@ export default function AdminStoriesPage() {
 
             {/* Excerpt */}
             <div className="space-y-2">
-              <label className="font-bold text-muted-foreground">EXCERPT / TEASER SUMMARY</label>
-              <textarea
+              <label htmlFor="story-excerpt" className="font-bold text-muted-foreground">EXCERPT / TEASER SUMMARY</label>
+              <textarea id="story-excerpt"
                 value={editingStory.excerpt}
                 onChange={(e) => setEditingStory({ ...editingStory, excerpt: e.target.value })}
                 rows={3}
@@ -557,7 +561,7 @@ export default function AdminStoriesPage() {
 
             {/* Cover Image */}
             <div className="space-y-3">
-              <label className="font-bold text-muted-foreground">COVER IMAGE PATH</label>
+              <label htmlFor="story-cover" className="font-bold text-muted-foreground">COVER IMAGE PATH</label>
               <div className="flex flex-col sm:flex-row gap-4 items-start">
                 <div className="relative w-40 h-24 border-2 border-border bg-background shrink-0 overflow-hidden">
                   {editingStory.coverImage ? (
@@ -575,7 +579,7 @@ export default function AdminStoriesPage() {
                   )}
                 </div>
                 <div className="flex-1 w-full space-y-2">
-                  <input
+                  <input id="story-cover"
                     type="text"
                     value={editingStory.coverImage}
                     onChange={(e) => setEditingStory({ ...editingStory, coverImage: e.target.value })}
@@ -603,19 +607,14 @@ export default function AdminStoriesPage() {
 
             {/* Tags */}
             <div className="space-y-2 border-t border-border pt-4">
-              <label className="font-bold text-muted-foreground">TAGS (COMMA SEPARATED)</label>
-              <input
+              <label htmlFor="story-tags" className="font-bold text-muted-foreground">TAGS (COMMA SEPARATED)</label>
+              <input id="story-tags"
                 type="text"
-                value={editingStory.tags.join(", ")}
-                onChange={(e) =>
-                  setEditingStory({
-                    ...editingStory,
-                    tags: e.target.value
-                      .split(",")
-                      .map((t) => t.trim())
-                      .filter(Boolean),
-                  })
-                }
+                defaultValue={editingStory.tags.join(", ")}
+                onChange={event => {
+                  const tags = event.target.value.split(",").map(tag => tag.trim()).filter(Boolean)
+                  setEditingStory({ ...editingStory, tags })
+                }}
                 placeholder="പ്രണയം, ദാമ്പത്യം, തിരിച്ചറിവ്, കഥ"
                 className="w-full bg-background border-2 border-border p-3 text-xs text-foreground focus:outline-none focus:border-foreground"
               />
@@ -679,9 +678,9 @@ export default function AdminStoriesPage() {
                   <div className="text-[10px] text-muted-foreground tracking-widest">
                     EDITING PAGE {selectedPageIndex + 1} OF {editingStory.pages.length}
                   </div>
-                  <h4 className="font-bold text-sm text-foreground">
+                  <h2 className="font-bold text-sm text-foreground">
                     {currentPage.title || `PAGE ${selectedPageIndex + 1}`}
-                  </h4>
+                  </h2>
                 </div>
 
                 <div className="flex items-center gap-2">
@@ -699,10 +698,10 @@ export default function AdminStoriesPage() {
 
               {/* Page Title */}
               <div className="space-y-1.5">
-                <label className="font-bold text-muted-foreground text-[11px]">
+                <label htmlFor="story-chapter-title" className="font-bold text-muted-foreground text-[11px]">
                   PAGE / SCENE TITLE (മലയാളം അല്ലെങ്കിൽ ENGLISH)
                 </label>
-                <input
+                <input id="story-chapter-title"
                   type="text"
                   value={currentPage.title || ""}
                   onChange={(e) => {
@@ -720,10 +719,10 @@ export default function AdminStoriesPage() {
 
               {/* Highlight Quote */}
               <div className="space-y-1.5">
-                <label className="font-bold text-muted-foreground text-[11px]">
+                <label htmlFor="story-quote" className="font-bold text-muted-foreground text-[11px]">
                   FEATURED HIGHLIGHT QUOTE (OPTIONAL PULL QUOTE)
                 </label>
-                <input
+                <input id="story-quote"
                   type="text"
                   value={currentPage.highlightQuote || ""}
                   onChange={(e) => {
@@ -742,14 +741,14 @@ export default function AdminStoriesPage() {
               {/* Page Main Content */}
               <div className="space-y-1.5 flex-1 flex flex-col">
                 <div className="flex items-center justify-between">
-                  <label className="font-bold text-muted-foreground text-[11px]">
+                  <label htmlFor="story-content" className="font-bold text-muted-foreground text-[11px]">
                     STORY TEXT FOR THIS PAGE *
                   </label>
                   <span className="text-[10px] text-muted-foreground">
-                    WORDS: {(currentPage.content || "").split(/\s+/).filter(Boolean).length} // CHARACTERS: {(currentPage.content || "").length}
+                    WORDS: {(currentPage.content || "").split(/\s+/).filter(Boolean).length} · CHARACTERS: {(currentPage.content || "").length}
                   </span>
                 </div>
-                <textarea
+                <textarea id="story-content"
                   value={currentPage.content || ""}
                   onChange={(e) => {
                     const newPages = [...editingStory.pages]
@@ -766,7 +765,7 @@ export default function AdminStoriesPage() {
               </div>
 
               {/* Page Next / Prev quick switcher */}
-              <div className="flex items-center justify-between border-t border-border pt-3 text-xs">
+              <div className="flex flex-wrap items-center justify-between gap-2 border-t border-border pt-3 text-xs">
                 <button
                   type="button"
                   onClick={() => setSelectedPageIndex(Math.max(0, selectedPageIndex - 1))}
@@ -803,7 +802,7 @@ export default function AdminStoriesPage() {
             <div className="flex items-start gap-3 p-4 bg-muted/40 border border-border">
               <AlertCircle className="w-5 h-5 text-foreground shrink-0 mt-0.5" />
               <div className="space-y-1">
-                <h4 className="font-bold text-xs">HOW BULK IMPORT WORKS</h4>
+                <h2 className="font-bold text-xs">HOW BULK IMPORT WORKS</h2>
                 <p className="text-[11px] text-muted-foreground normal-case font-sans">
                   Paste an entire story or manuscript here. To divide text into pages, simply place{" "}
                   <code className="bg-background px-1.5 py-0.5 border border-border font-mono font-bold">
@@ -820,6 +819,7 @@ export default function AdminStoriesPage() {
             </div>
 
             <textarea
+              aria-label="Story text to import"
               value={bulkInput}
               onChange={(e) => setBulkInput(e.target.value)}
               rows={16}
@@ -846,10 +846,11 @@ export default function AdminStoriesPage() {
           <div className="border-2 border-border bg-card p-6 space-y-6">
             <div className="flex items-center justify-between border-b border-border pb-3">
               <span className="font-bold text-xs tracking-wider">
-                LIVE READER PREVIEW // PAGE {selectedPageIndex + 1} OF {editingStory.pages.length}
+                LIVE READER PREVIEW · PAGE {selectedPageIndex + 1} OF {editingStory.pages.length}
               </span>
               <div className="flex items-center gap-2">
                 <button
+                  aria-label="Previous preview page"
                   type="button"
                   onClick={() => setSelectedPageIndex(Math.max(0, selectedPageIndex - 1))}
                   disabled={selectedPageIndex === 0}
@@ -858,6 +859,7 @@ export default function AdminStoriesPage() {
                   <ChevronLeft className="w-4 h-4" />
                 </button>
                 <button
+                  aria-label="Next preview page"
                   type="button"
                   onClick={() =>
                     setSelectedPageIndex(
@@ -876,11 +878,11 @@ export default function AdminStoriesPage() {
             <div className="max-w-2xl mx-auto border-2 border-border bg-background p-8 md:p-12 shadow-2xl space-y-8 rounded-sm">
               <div className="text-center space-y-2 border-b border-border pb-6">
                 <span className="text-[10px] font-mono tracking-[0.25em] text-muted-foreground uppercase">
-                  {editingStory.englishTitle || "STORY ARCHIVE"} // PAGE {selectedPageIndex + 1}
+                  {editingStory.englishTitle || "STORY ARCHIVE"} · PAGE {selectedPageIndex + 1}
                 </span>
-                <h3 className="font-display text-2xl md:text-3xl font-black text-foreground">
+                <h2 className="font-display text-2xl md:text-3xl font-black text-foreground">
                   {editingStory.title}
-                </h3>
+                </h2>
                 {currentPage.title && (
                   <p className="font-sans text-xs text-muted-foreground uppercase tracking-widest font-bold">
                     {currentPage.title}
@@ -925,10 +927,10 @@ export default function AdminStoriesPage() {
           <div className="text-[10px] text-muted-foreground tracking-widest mb-1">
             Portfolio Studio
           </div>
-          <h2 className="font-display text-3xl font-black text-foreground flex items-center gap-3">
+          <h1 className="font-display text-3xl font-black text-foreground flex items-center gap-3">
             <BookOpen className="w-8 h-8" />
             <span>Story archive</span>
-          </h2>
+          </h1>
         </div>
 
         <div className="flex flex-wrap items-center gap-3">
@@ -962,14 +964,14 @@ export default function AdminStoriesPage() {
 
         <div className="p-4 border-2 border-border bg-card">
           <div className="text-[10px] text-muted-foreground tracking-widest">PUBLISHED LIVE</div>
-          <div className="text-3xl font-black font-display text-emerald-500 mt-1">
+          <div className="text-3xl font-black font-display text-emerald-800 dark:text-emerald-300 mt-1">
             {publishedCount}
           </div>
         </div>
 
         <div className="p-4 border-2 border-border bg-card">
           <div className="text-[10px] text-muted-foreground tracking-widest">DRAFTS</div>
-          <div className="text-3xl font-black font-display text-amber-500 mt-1">
+          <div className="text-3xl font-black font-display text-amber-900 dark:text-amber-300 mt-1">
             {draftCount}
           </div>
         </div>
@@ -991,7 +993,7 @@ export default function AdminStoriesPage() {
         {stories.length === 0 ? (
           <div className="border-2 border-dashed border-border bg-card p-12 text-center space-y-4">
             <BookOpen className="w-10 h-10 mx-auto text-muted-foreground" />
-            <h3 className="font-bold text-sm">NO STORIES CREATED YET</h3>
+            <h2 className="font-bold text-sm">NO STORIES CREATED YET</h2>
             <p className="text-muted-foreground normal-case font-sans max-w-sm mx-auto text-xs">
               Click the button below to write or publish your very first story.
             </p>
@@ -1032,11 +1034,11 @@ export default function AdminStoriesPage() {
                   <div className="min-w-0 space-y-1.5">
                     <div className="flex flex-wrap items-center gap-2">
                       {story.published ? (
-                        <span className="px-2 py-0.5 border border-emerald-600 bg-emerald-600/10 text-emerald-500 font-bold text-[10px]">
+                        <span className="px-2 py-0.5 border border-emerald-600 bg-emerald-600/10 text-emerald-800 dark:text-emerald-300 font-bold text-[10px]">
                           ✓ PUBLISHED
                         </span>
                       ) : (
-                        <span className="px-2 py-0.5 border border-amber-600 bg-amber-600/10 text-amber-500 font-bold text-[10px]">
+                        <span className="px-2 py-0.5 border border-amber-600 bg-amber-600/10 text-amber-900 dark:text-amber-300 font-bold text-[10px]">
                           ○ DRAFT
                         </span>
                       )}
@@ -1052,9 +1054,9 @@ export default function AdminStoriesPage() {
                       </span>
                     </div>
 
-                    <h3 className="font-display text-lg sm:text-xl font-bold text-foreground">
+                    <h2 className="font-display text-lg sm:text-xl font-bold text-foreground">
                       {story.title}
-                    </h3>
+                    </h2>
 
                     {story.englishTitle && (
                       <p className="text-xs text-muted-foreground uppercase font-sans">
@@ -1101,8 +1103,8 @@ export default function AdminStoriesPage() {
                     onClick={() => handleTogglePublish(story.id)}
                     className={`px-3 py-2 border font-bold text-[11px] transition-colors ${
                       story.published
-                        ? "border-amber-500/50 bg-amber-500/10 text-amber-500 hover:bg-amber-500 hover:text-white"
-                        : "border-emerald-500/50 bg-emerald-500/10 text-emerald-500 hover:bg-emerald-500 hover:text-white"
+                        ? "border-amber-500/50 bg-amber-500/10 text-amber-900 dark:text-amber-300 hover:bg-amber-800 hover:text-white dark:hover:text-white"
+                        : "border-emerald-500/50 bg-emerald-500/10 text-emerald-800 dark:text-emerald-300 hover:bg-emerald-800 hover:text-white dark:hover:text-white"
                     }`}
                   >
                     {story.published ? "UNPUBLISH" : "PUBLISH NOW"}

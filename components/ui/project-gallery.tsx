@@ -30,6 +30,7 @@ function revealFocusedProject(event: FocusEvent<HTMLDivElement>) {
 }
 
 export default function ProjectGallery({ entries, stacked = false }: { entries: CaseStudyProject[]; stacked?: boolean }) {
+  const Heading = stacked ? "h3" : "h2"
   const gallery = useRef<HTMLDivElement>(null)
 
   useEffect(() => {
@@ -61,7 +62,7 @@ export default function ProjectGallery({ entries, stacked = false }: { entries: 
           )}
           <div className="issue-copy">
             <span>{category}</span>
-            <h3><Link href={`/projects/${id}`}>{title}</Link></h3>
+            <Heading><Link href={`/projects/${id}`}>{title}</Link></Heading>
             <p>{description}</p>
             <ul aria-label="Technologies">
               {technologies.slice(0, 3).map(tech => <li key={tech}>{tech}</li>)}

@@ -41,7 +41,11 @@ export default function TestimonialsSection() {
         <div className="review-controls">
           {reviews.length > previewCount && (
             <button type="button" className="review-toggle" aria-expanded={expanded} aria-controls="client-reviews"
-              onClick={() => setExpanded(value => !value)}>
+              onClick={event => {
+                const button = event.currentTarget
+                setExpanded(!expanded)
+                if (expanded) requestAnimationFrame(() => button.scrollIntoView({ block: "center", behavior: "instant" }))
+              }}>
               {expanded ? "Show fewer" : "View all"} <span>{expanded ? "−" : `(${reviews.length})`}</span>
             </button>
           )}
