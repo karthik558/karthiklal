@@ -15,7 +15,7 @@ export default function PrivacyPolicyPage() {
     <LegalPage
       title="Privacy"
       outlinedTitle="Policy"
-      lastUpdated="25 Dec 2024"
+      lastUpdated="15 Dec 2026"
       navItems={navItems}
     >
       <LegalSection
@@ -36,7 +36,7 @@ export default function PrivacyPolicyPage() {
           <div>
             <h3 className="studio-label mb-3">Information you provide</h3>
             <LegalList items={[
-              { title: "Contact details", text: "Your name, email address, and message when you use the contact form or send an email." },
+              { title: "Contact details", text: "The contact form sends your name, email address, subject and message by email. You can also include a mobile number if you’d like a call back." },
               { title: "Communications", text: "Any additional information you voluntarily include in correspondence." },
             ]} />
           </div>

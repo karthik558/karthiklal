@@ -17,7 +17,7 @@ export default function SocialLinks() {
   return (
     <div className="social-links">
       {PUBLIC_SOCIAL_LINKS.map(({ href, name }) => (
-        <a key={name} href={href} aria-label={name} title={name} target="_blank" rel="noopener noreferrer">
+        <a key={name} data-network={name} href={href} aria-label={name} title={name} target="_blank" rel="noopener noreferrer">
           <SocialIcon name={name} />
         </a>
       ))}

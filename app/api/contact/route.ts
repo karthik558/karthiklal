@@ -1,5 +1,6 @@
 import { NextRequest, NextResponse } from "next/server"
 import { z } from "zod"
+import { isValidMobile, mobileError } from "@/lib/contact"
 import { getClientKey, rateLimit } from "@/lib/rate-limit"
 
 export const runtime = "edge"
@@ -7,6 +8,7 @@ export const runtime = "edge"
 const contactSchema = z.object({
   name: z.string().trim().min(2, "Name must be at least 2 characters").max(80, "Name cannot exceed 80 characters"),
   email: z.string().trim().email("Please provide a valid email address").max(254),
+  mobile: z.string().trim().max(32).refine(isValidMobile, mobileError).optional(),
   subject: z.string().trim().min(2, "Please enter a subject").max(120),
   message: z.string().trim().min(10, "Message must be at least 10 characters long").max(5000, "Message cannot exceed 5000 characters"),
   website: z.string().max(200).optional().default(""),
@@ -109,7 +111,7 @@ export async function POST(request: NextRequest) {
     )
   }
 
-  const { name, email, subject, message } = parsed.data
+  const { name, email, mobile, subject, message } = parsed.data
   const safeName = escapeHtml(name)
   const safeEmail = escapeHtml(email)
   const safeSubject = escapeHtml(subject)
@@ -184,6 +186,15 @@ export async function POST(request: NextRequest) {
                     <a href="mailto:${safeEmail}" style="color: #e85a48; text-decoration: none; border-bottom: 1px dotted #e85a48;">${safeEmail}</a>
                   </td>
                 </tr>
+                ${mobile ? `
+                <tr>
+                  <td style="width: 120px; padding: 10px 14px; font-family: 'Courier New', Courier, monospace; font-size: 10px; font-weight: 800; color: #a19788; text-transform: uppercase; letter-spacing: 1.5px; background-color: #1e1a17; border-bottom: 1px solid #2d2722;">
+                    MOBILE
+                  </td>
+                  <td style="padding: 10px 14px; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; font-size: 13px; font-weight: 700; background-color: #181513; border-bottom: 1px solid #2d2722;">
+                    <a href="tel:${mobile.replace(/[^+0-9]/g, "")}" style="color: #e85a48; text-decoration: none; border-bottom: 1px dotted #e85a48;">${escapeHtml(mobile)}</a>
+                  </td>
+                </tr>` : ""}
                 <tr>
                   <td style="width: 120px; padding: 10px 14px; font-family: 'Courier New', Courier, monospace; font-size: 10px; font-weight: 800; color: #a19788; text-transform: uppercase; letter-spacing: 1.5px; background-color: #1e1a17; border-bottom: 1px solid #2d2722;">
                     SUBJECT

@@ -217,7 +217,7 @@ body {
 }
 .cover-intro strong { font-weight:800; }
 .cover-actions { display:flex; gap:16px; }
-.cover-actions a {
+.cover-actions :is(a,button) {
   display:inline-flex;
   align-items:center;
   justify-content:center;
@@ -234,7 +234,7 @@ body {
 }
 .cover-actions a:first-child { background:#cf3829; color:white; }
 .cover-actions svg { width:1.25em; height:1.25em; stroke-width:3; }
-.cover-actions a:hover { translate:2px -3px; box-shadow:-5px 7px 0 var(--ink); }
+.cover-actions :is(a,button):hover { translate:2px -3px; box-shadow:-5px 7px 0 var(--ink); }
 .flight-origin {
   position:absolute;
   left:36%;
@@ -340,7 +340,7 @@ canvas[data-sculpture=camera] { background-position:100% 0; }
   .flight-origin { top:35%; left:37%; width:17%; }
   .flight-path { left:24%; top:43%; }
   .cover-actions { gap:10px; }
-  .cover-actions a { padding:.78em; font-size:13px; min-height:44px; }
+  .cover-actions :is(a,button) { padding:.78em; font-size:13px; min-height:44px; }
   .cover-intro { font-size:clamp(16px,2.45vw,19px); }
   .cover-portrait { width:max(104%,480px); }
 }
@@ -375,7 +375,7 @@ canvas[data-sculpture=camera] { background-position:100% 0; }
   .cover-copy h1 { font-size:20vw; }
   .cover-intro { font-size:clamp(16px,4.6vw,22px); max-width:20em; }
   .cover-actions { gap:10px; }
-  .cover-actions a { font-size:clamp(12px,3.35vw,18px); padding:1em; min-height:44px; }
+  .cover-actions :is(a,button) { font-size:clamp(12px,3.35vw,18px); padding:1em; min-height:44px; }
   .flight-origin { top:calc(85px + 22vw); left:61%; width:36%; z-index:2; }
   .flight-path { top:calc(85px + 34vw); left:45%; width:20%; z-index:1; }
   .chapter-deck { grid-template-columns:repeat(2,1fr); gap:6vw 4vw; margin-top:-5%; }
@@ -1151,12 +1151,12 @@ canvas[data-sculpture=camera] { background-position:100% 0; }
 }
 .studio-journal .page-intro::after { background-position:100% 100%; }
 :is(.legal-page,.story-archive) .page-intro::after { background-position:0 100%; }
-:is(.contact-page,.lost-page) .page-intro::after { background-position:0 0; }
+.contact-page .page-intro::after { background-position:0 0; }
 .page-shell .page-back { margin-bottom:20px; }
 :is(.article-page,.project-case-study) .page-intro::after,
 :is(.article-page,.project-case-study) .page-intro .sky-cloud:nth-child(n+5) { display:none; }
 .page-shell .article-cover { box-shadow:var(--cutout); }
-.page-shell :is(.case-prose h2,.case-technologies h2,.article-prose h2,.article-related h2,.legal-section h2,.journal-browse h2,.design-gallery h2),.lost-page h2 {
+.page-shell :is(.case-prose h2,.case-technologies h2,.article-prose h2,.article-related h2,.legal-section h2,.journal-browse h2,.design-gallery h2) {
   font-family:var(--headline);
   font-weight:400;
   letter-spacing:0;
@@ -1164,10 +1164,96 @@ canvas[data-sculpture=camera] { background-position:100% 0; }
 .page-shell .page-endnote p { font:400 clamp(30px,3vw,52px)/1.1 var(--script); }
 .page-shell .studio-label, .page-shell .registry-kicker { font:800 12px/1.4 var(--font-sans),sans-serif; letter-spacing:.04em; }
 .page-shell .archive-search, .page-shell .journal-search { background:hsl(var(--card)); border:var(--outline); border-radius:26px; padding:12px 18px; }
-.archive-image-action,.story-reader header button,.lost-page :is(a,button) { border-radius:24px; }
+.archive-image-action,.story-reader header button { border-radius:24px; }
 .story-reader .reader-cover { border-radius:16px; overflow:hidden; box-shadow:var(--cutout); }
 #main-content .contact-page { padding-bottom:clamp(66px,7vw,112px); }
+/* A wrong turn in the same sky as the cover. */
+.lost-page {
+  position:relative;
+  isolation:isolate;
+  overflow:clip;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  min-height:100svh;
+  padding:clamp(100px,14svh,160px) 16px clamp(70px,10svh,120px);
+  text-align:center;
+  color:hsl(var(--foreground));
+}
+.lost-page .lost-sky { z-index:-1; inset:-5vw 0 5vw; transform:skewY(-1.5deg); }
+.lost-sky::before {
+  content:"";
+  position:absolute;
+  inset:0;
+  background:repeating-conic-gradient(from 5deg at 50% 42%,#fff3 0 9deg,transparent 9deg 22deg);
+  mask-image:radial-gradient(ellipse at 50% 42%,black,transparent 72%);
+}
+.dark .lost-sky::before { opacity:.35; }
+.lost-sky .sky-cloud:nth-child(-n+2) { top:27%; width:clamp(110px,23vw,410px); }
+.lost-art {
+  position:relative;
+  width:min(87vw,83svh,720px);
+  aspect-ratio:600/240;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  container-type:inline-size;
+}
+.lost-art span {
+  font:400 33cqw/.9 var(--headline);
+  color:#ff5c39;
+  -webkit-text-stroke:1.8cqw var(--ink);
+  paint-order:stroke fill;
+  filter:drop-shadow(-.6cqw 1cqw var(--ink));
+  rotate:-9deg;
+}
+.lost-art span:last-of-type { rotate:9deg; }
+.lost-art .sky-light { width:29%; }
+.lost-art > :not(.lost-flight) { translate:0 -12%; }
+.lost-art .sky-light:nth-of-type(2),.dark .lost-art .sky-light:first-of-type { display:none; }
+.dark .lost-art .sky-light:nth-of-type(2) { display:block; }
+.lost-flight { position:absolute; inset:0; width:100%; overflow:visible; }
+.lost-flight g { offset-anchor:0 0; offset-distance:97%; offset-rotate:auto 16deg; }
+.lost-page h1 { font:400 clamp(32px,6vw,80px)/1 var(--headline); text-transform:uppercase; margin-top:12px; }
+.lost-page p { font:400 clamp(23px,3vw,40px)/1.2 var(--script); color:hsl(var(--primary)); margin:4px 0 26px; }
+.lost-report { display:inline-flex; align-items:center; gap:8px; margin-top:18px; min-height:44px; font-size:14px; font-weight:700; }
+.lost-report:hover { text-decoration:underline; text-underline-offset:4px; }
+@media(prefers-reduced-motion:no-preference) {
+  .lost-flight path { animation:route-dashes 2s linear infinite; }
+  .lost-flight g { animation:lost-fly 4s ease-in-out infinite alternate; }
+  .lost-art .sky-light { animation:lost-tilt 4s ease-in-out infinite alternate; }
+}
+@keyframes lost-tilt { from { rotate:-7deg; } to { rotate:7deg; } }
+@keyframes lost-fly { from { offset-distance:94%; } to { offset-distance:100%; } }
+
 .contact-layout { gap:clamp(38px,5vw,88px); }
+.contact-fields {
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));
+  gap:24px;
+}
+.quick-messages { display:flex; flex-wrap:wrap; gap:10px; margin-block:12px 16px; }
+.quick-messages button {
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  gap:5px;
+  min-height:44px;
+  padding:7px 13px;
+  border:var(--outline);
+  border-radius:24px;
+  box-shadow:-2px 3px var(--ink);
+  font:750 14px/1.25 var(--font-sans),sans-serif;
+  color:var(--ink);
+  background:var(--aqua);
+}
+.quick-messages button[aria-pressed=true] { background:var(--sun); }
+.quick-messages button:is(:hover,:focus-visible) { background:var(--lime); }
+@media(prefers-reduced-motion:no-preference) {
+  .quick-messages button { transition:translate .2s,background-color .2s; }
+  .quick-messages button:hover { translate:0 -2px; }
+}
 .contact-channels,.legal-index,.legal-section {
   padding:clamp(20px,2.4vw,40px);
   border:var(--outline);
@@ -1426,11 +1512,30 @@ html:not(.dark) .legal-index { --primary:6 78% 38%; }
   border-radius:50%;
   box-shadow:-2px 3px var(--ink);
 }
+.dark .social-links a { background:var(--sheet); color:var(--sheet-ink); border-color:var(--sheet-edge); }
 .landing .social-links a { box-shadow:-2px 3px #02040e; }
-.social-links a:is(:hover,:focus-visible),.landing .social-links a:hover { color:var(--ink); background:var(--aqua); }
+.social-links [data-network="GITHUB"] { --brand:#6e40c9; }
+.social-links [data-network="LINKEDIN"] { --brand:#0a66c2; }
+.social-links [data-network="INSTAGRAM"] { --brand:linear-gradient(140deg,#6528b8,#cb135c 60%,#ef771b); }
+.social-links [data-network="FACEBOOK"] { --brand:#1459dc; }
+.social-links [data-network="X / TWITTER"] { --brand:#050505; }
+.social-links [data-network="BEHANCE"] { --brand:#0051ed; }
+.social-links a[data-network]:is(:hover,:focus-visible,:active) {
+  background:var(--brand,var(--ink));
+  color:white;
+  box-shadow:-3px 5px var(--ink);
+}
+@media(prefers-reduced-motion:no-preference) {
+  .social-links a { transition:transform .26s cubic-bezier(.2,1.75,.5,1),box-shadow .2s; }
+  .social-links a:is(:hover,:focus-visible) { transform:translateY(-5px) rotate(-9deg) scale(1.09); }
+  .social-links a:nth-child(even):is(:hover,:focus-visible) { transform:translateY(-5px) rotate(9deg) scale(1.09); }
+  .social-links a:active { transform:scale(.93); }
+  .landing :is(nav,.landing-contact) a { transition:translate .2s,color .2s; }
+  .landing :is(nav,.landing-contact) a:is(:hover,:focus-visible) { translate:3px -2px; }
+}
 .landing-brand .comic-logo { filter:drop-shadow(-2px 3px 0 #02040e); }
 .landing-columns a:not(.comic-logo) { padding-block:7px; }
-.landing a:not(.comic-logo):hover { color:hsl(var(--primary)); }
+.landing :is(nav,.landing-contact) a:is(:hover,:focus-visible) { color:hsl(var(--primary)); }
 .landing-contact { gap:12px; }
 .landing-contact > a:first-child { color:hsl(var(--foreground)); font:800 clamp(22px,2vw,32px)/1.1 var(--font-sans),sans-serif; letter-spacing:-.045em; }
 .landing-contact > a:last-child {
@@ -1556,8 +1661,7 @@ html:not(.dark) .legal-index { --primary:6 78% 38%; }
 .journey-dot { width:12px; height:12px; border:var(--outline); background:white; border-radius:50%; box-shadow:0 0 0 1px white; }
 .journey-stop[data-passed] .journey-dot { background:var(--sun); }
 .journey-stop:is(:hover,:focus-visible,[aria-current]) .journey-dot { background:#ff6141; scale:1.22; }
-.journey-handle { z-index:1; width:40px; height:40px; top:0; cursor:grab; will-change:transform; }
-.journey-scrubber:active .journey-handle { cursor:grabbing; }
+.journey-handle { z-index:1; width:40px; height:40px; top:0; will-change:transform; }
 .journey-rocket {
   position:absolute;
   width:37px;
@@ -2363,12 +2467,12 @@ article:nth-child(even) .tool-sticker { rotate:7deg; }
 /* Night editions keep the illustrations in colour and print the copy on navy. */
 .dark .profile-sky { color:var(--sheet-ink); }
 .dark .profile-title strong { color:#ff896c; }
-.dark :is(.chapter-card,.profile-sky .cover-actions a:last-child,.social-links a,.landing-poster > a) {
+.dark :is(.chapter-card,.profile-sky .cover-actions a:last-child,.landing-poster > a) {
   background:var(--sheet);
   color:var(--sheet-ink);
   border-color:var(--sheet-edge);
 }
-.dark .social-links a:is(:hover,:focus-visible),.dark .landing .landing-poster a:hover {
+.dark .landing .landing-poster a:hover {
   background:var(--sun);
   color:var(--ink);
 }
