@@ -37,7 +37,7 @@ function waypoint(node: Element) {
 }
 
 // Follow each title, then bank into a shallow arc below the header.
-function followChapters() {
+function followChapters(onPose: (bank: number, dt: number) => void) {
   const plane = document.querySelector<HTMLCanvasElement>(".tour-plane")
   const origin = document.querySelector<HTMLElement>(".flight-origin")
   if (!plane || !origin) return
@@ -75,22 +75,26 @@ function followChapters() {
     const length = Math.max(1, passed + ahead)
     const cruiseSize = Math.min(phone ? 54 : 70, from.size, end.size)
     const altitude = phone ? 126 : 142
-    const climb = Math.min(length * .42, (leave - altitude) * 2.5)
+    const climb = Math.min(length * .42, (leave - altitude) * 3.5)
     const descent = Math.min(length - climb, h * (to ? .58 : .85))
     const u = Math.min(1, passed / climb)
     const v = 1 - Math.min(1, ahead / descent)
-    const size = mix(mix(from.size, cruiseSize, ease(u)), end.size, ease(v))
-
     // Hermite curves keep the title's scroll velocity at takeoff and landing.
     const lift = (leave - altitude) * (1 - ease(u)) - climb * u * (1 - u) ** 2
     const drop = ((to ? arrival : end.y) - altitude) * ease(v)
       + (to ? descent * v * v * (1 - v) : 0)
     const progress = passed / length
+    // A gentle S-turn between headings. Fade both ends so reversing the
+    // scroll retraces the same curve and meets each title without a jolt.
     const arc = Math.sin(Math.PI * progress) ** 2
-    const course = phone ? w - 42 + arc * 12 : mix(from.x, end.x, ease(progress)) + arc * w * .085
+    const turn = 2 * Math.PI * progress
+    const drift = arc * Math.sin(turn)
+    const size = mix(mix(from.size, cruiseSize + arc * (phone ? 6 : 14), ease(u)), end.size, ease(v))
+    const course = phone ? w - 41 + drift * 13
+      : Math.min(w - 128, mix(from.x, end.x, ease(progress)) + arc * w * .105)
     const x = mix(mix(from.x, course, ease(u)), end.x, ease(v))
-    const y = Math.max(86 + size * .55, altitude + lift + drop + arc * 14)
-    const bank = -12 * Math.sin(Math.PI * u) + 20 * Math.sin(Math.PI * v) + 4 * Math.sin(2 * Math.PI * progress)
+    const y = Math.max(86 + size * .55, altitude + lift + drop + arc * 18 + drift * (phone ? 32 : 48))
+    const bank = -14 * Math.sin(Math.PI * u) + 19 * Math.sin(Math.PI * v) + 10 * arc * Math.cos(turn)
     return { x, y, size, bank }
   }
 
@@ -110,11 +114,12 @@ function followChapters() {
     previous = now
     const distance = Math.hypot(target.x - pose.x, target.y - pose.y, target.size - pose.size, target.bank - pose.bank)
     const speed = Math.max(1.8, window.innerHeight * .003)
-    const step = distance < .35 ? 1 : Math.min(1 - Math.exp(-dt / 24), speed * dt / distance)
+    const step = distance < .35 ? 1 : Math.min(1 - Math.exp(-dt / 46), speed * dt / distance)
     pose.x = mix(pose.x, target.x, step)
     pose.y = mix(pose.y, target.y, step)
     pose.size = mix(pose.size, target.size, step)
     pose.bank = mix(pose.bank, target.bank, step)
+    onPose(pose.bank, dt)
     plane.style.transform = `translate3d(${pose.x}px,${pose.y}px,0) translate(-50%,-50%) scale(${pose.size / 256}) rotate(${pose.bank}deg)`
     frame = step < 1 ? requestAnimationFrame(fly) : 0
   }
@@ -149,17 +154,24 @@ export default function HomeMotion() {
   useEffect(() => {
     const preference = window.matchMedia("(prefers-reduced-motion: reduce)")
     let stopFlight: (() => void) | undefined
-    let dispose: (() => void) | undefined
+    let sculptures: ReturnType<typeof import("./home-sculptures").mountSculptures>
     let active = true
     async function syncMotion() {
       stopFlight?.()
-      dispose?.()
-      dispose = undefined
+      sculptures?.dispose()
+      sculptures = undefined
       if (preference.matches) return
-      stopFlight = followChapters()
+      let currentBank = 0
+      stopFlight = followChapters((bank, dt) => {
+        currentBank = bank
+        sculptures?.movePlane(bank, dt)
+      })
       try {
         const { mountSculptures } = await import("./home-sculptures")
-        if (active && !preference.matches && !dispose) dispose = mountSculptures()
+        if (active && !preference.matches && !sculptures) {
+          sculptures = mountSculptures()
+          sculptures?.movePlane(currentBank, 0)
+        }
       } catch {
         // The illustrated fallback stays visible if the optional scene fails to load.
       }
@@ -170,7 +182,7 @@ export default function HomeMotion() {
       active = false
       preference.removeEventListener("change", syncMotion)
       stopFlight?.()
-      dispose?.()
+      sculptures?.dispose()
     }
   }, [])
 

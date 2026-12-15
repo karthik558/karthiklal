@@ -959,10 +959,6 @@ canvas[data-sculpture=camera] { background-position:100% 0; }
 }
 .sky-transition .sky-screen { position:absolute; inset:-1px; border-block:3px solid #101225; }
 .route-loading { position:relative; min-height:100svh; overflow:clip; }
-.route-loading .intro-route i { animation-iteration-count:infinite; }
-@media(prefers-reduced-motion:reduce) {
-  .route-loading .intro-flight :is(.comic-logo,.intro-route i) { animation:none; }
-}
 .sky-screen[data-sky=dark], .dark :is(.editorial-preloader,.route-loading,.studio-login) {
   background:radial-gradient(white 1px,transparent 1.5px) 0 0/97px 111px,
     radial-gradient(#fff8 1.4px,transparent 2px) 33px 17px/165px 146px,
@@ -973,22 +969,50 @@ canvas[data-sculpture=camera] { background-position:100% 0; }
 .sky-border :nth-child(2) { right:-9%; top:0; translate:0 -37%; scale:-1 1; }
 .sky-border :nth-child(3) { left:-12%; bottom:0; translate:0 33%; }
 .sky-border :nth-child(4) { right:-8%; bottom:0; translate:0 45%; scale:-1 1; }
-.sky-orbit,.intro-flight { position:relative; width:min(60vw,47vh,350px); }
+.sky-orbit { position:relative; width:min(60vw,47vh,350px); }
 .sky-orbit { animation:orbit-pop .96s cubic-bezier(.18,.65,.22,1) both; }
 .sky-light { width:100%; filter:drop-shadow(-4px 5px #101225); }
 .sky-orbit .sky-cloud { width:65%; bottom:-5%; left:-17%; }
-.intro-flight { display:grid; justify-items:center; gap:min(12vw,10vh,72px); }
-.intro-flight .comic-logo { font-size:min(12vw,10vh,74px); -webkit-text-stroke-width:.16em; animation:logo-pop .62s cubic-bezier(.15,.8,.28,1.4) both; }
-.intro-route { position:relative; width:100%; border-top:3px dashed #101225; }
-.dark .intro-route { border-color:#c1e6ff; }
-.intro-route i {
+/* The loader uses the cover's artwork before the Three.js scene is ready. */
+.intro-flight {
+  position:relative;
+  width:min(94vw,125svh,740px);
+  aspect-ratio:520/300;
+  container-type:inline-size;
+}
+.intro-flight .comic-logo {
   position:absolute;
-  top:0;
-  left:0;
-  translate:-50% -55%;
-  width:31%;
-  aspect-ratio:1;
-  animation:intro-run 1.32s cubic-bezier(.35,0,.65,1) both;
+  left:50%;
+  top:36%;
+  translate:-50% -50%;
+  font-size:12cqw;
+  -webkit-text-stroke-width:.16em;
+  filter:drop-shadow(-.05em .08em var(--ink));
+}
+.intro-light,.intro-balloon { position:absolute; aspect-ratio:1; }
+.intro-light { width:19%; right:5%; top:4%; rotate:10deg; }
+.intro-light .sky-light { filter:drop-shadow(-2px 3px var(--ink)); }
+.intro-light .sky-light:last-child,.dark .intro-light .sky-light:first-child { display:none; }
+.dark .intro-light .sky-light:last-child { display:block; }
+.intro-balloon {
+  top:10%;
+  left:5%;
+  width:20%;
+  rotate:-12deg;
+  background:url("/art/sky-models.webp") 0 0/300% 100% no-repeat;
+}
+.intro-clouds .sky-cloud:first-child { width:21%; left:-1%; top:37%; }
+.intro-clouds .sky-cloud:last-child { width:18%; right:7%; top:29%; }
+.intro-route { position:absolute; inset:5% 0 auto; width:100%; overflow:visible; }
+.dark .intro-route { color:#dcf4ff; }
+.intro-route g { offset-distance:54%; offset-anchor:0 0; }
+@media(prefers-reduced-motion:no-preference) {
+  .intro-flight .comic-logo { animation:logo-pop .58s cubic-bezier(.15,.8,.28,1.35) both; }
+  .intro-light { animation:sunrise .72s cubic-bezier(.25,.85,.25,1.2) both; }
+  .intro-balloon { animation:balloon-rise 1.55s ease-out both; }
+  .intro-route > path { animation:route-dashes 2s linear infinite; }
+  .intro-route g { animation:intro-run 1.32s cubic-bezier(.28,.18,.62,.9) both; }
+  .route-loading .intro-route g { animation-duration:2.2s; animation-iteration-count:infinite; }
 }
 .editorial-preloader { animation:clear-sky .48s 1.03s cubic-bezier(.6,0,.35,1) forwards; }
 @keyframes logo-pop { from { opacity:0; scale:.35; rotate:-15deg; } }
@@ -997,10 +1021,27 @@ canvas[data-sculpture=camera] { background-position:100% 0; }
   50% { transform:scale(1.05) rotate(0); }
   100% { transform:scale(.8) rotate(24deg); }
 }
+@keyframes sunrise {
+  from { opacity:0; translate:0 55%; rotate:-25deg; scale:.6; }
+}
+@keyframes balloon-rise {
+  from { opacity:0; translate:0 45%; rotate:4deg; }
+  35% { opacity:1; }
+  to { translate:0 -10%; }
+}
 @keyframes intro-run {
-  0% { transform:translate(-55%,25%) rotate(10deg); }
-  65% { transform:translate(240%,-15%) rotate(14deg); }
-  100% { transform:translate(440%,-95%) rotate(-18deg); }
+  0% { offset-distance:0%; opacity:0; }
+  12%,88% { opacity:1; }
+  100% { offset-distance:100%; opacity:0; }
+}
+@keyframes route-dashes { to { stroke-dashoffset:-42; } }
+@media (max-aspect-ratio:3/4) {
+  :is(.editorial-preloader,.route-loading) .sky-border .sky-cloud { width:65vw; }
+  .intro-flight .comic-logo { font-size:14cqw; }
+  .intro-light { top:-21%; right:8%; width:25%; }
+  .intro-balloon { top:-14%; width:24%; }
+  .intro-clouds .sky-cloud:first-child { top:15%; width:23%; }
+  .intro-clouds .sky-cloud:last-child { top:9%; width:22%; }
 }
 @keyframes clear-sky { to { transform:translateY(-110%); visibility:hidden; } }
 @media(prefers-reduced-motion:reduce) {
@@ -1459,7 +1500,7 @@ canvas[data-sculpture=camera] { background-position:100% 0; }
 }
 
 .tour-plane { display:none; }
-.flight-origin,.intro-route i,canvas[data-sculpture=plane]:not(.rendered) {
+.flight-origin,canvas[data-sculpture=plane]:not(.rendered) {
   background:url("/art/biplane.webp") center / contain no-repeat;
 }
 @media(prefers-reduced-motion:no-preference) {
@@ -1474,7 +1515,7 @@ canvas[data-sculpture=camera] { background-position:100% 0; }
     pointer-events:none;
     will-change:transform;
     filter:drop-shadow(-2px 5px 1px #03061745);
-    animation:plane-bob 2.6s ease-in-out infinite alternate;
+    animation:plane-bob 2.2s ease-in-out infinite alternate;
   }
   .tour-plane.flying + .comic-cover .flight-origin { background:none; }
   .flight-path path { animation:contrail 4s linear infinite; }
@@ -1483,7 +1524,7 @@ canvas[data-sculpture=camera] { background-position:100% 0; }
   body:not(:has(.editorial-preloader)) .cover-actions { animation:ink-in .55s .15s both; }
   body:not(:has(.editorial-preloader)) .cover-socials { animation:ink-in .55s .24s both; }
 }
-@keyframes plane-bob { from { translate:0 -2px; } to { translate:0 2px; } }
+@keyframes plane-bob { from { translate:0 -4px; } to { translate:0 4px; } }
 @keyframes contrail { to { stroke-dashoffset:-68; } }
 /* The chapter rail and the rocket share one normalized progress value. */
 .portfolio-journey {

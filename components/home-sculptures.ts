@@ -183,9 +183,10 @@ function createSculptures() {
       moon.position.set(.78 * Math.cos(7 * p), .57, .78 * Math.sin(7 * p))
       return planet
     },
-    plane(p: number) {
-      plane.rotation.set(.21 + .055 * Math.sin(p), -.45 + .075 * Math.sin(p), .145, "ZYX")
-      prop.rotation.x = p * 48
+    plane(bank: number, propAngle = 0) {
+      // Roll the wings around the fuselage while CSS steers the nose.
+      plane.rotation.set(.21 + bank * .014, -.45 - bank * .006, .145, "ZYX")
+      prop.rotation.x = propAngle
       return plane
     },
     bulb(p: number) {
@@ -232,6 +233,8 @@ export function mountSculptures() {
   const visible = new Set<Element>()
   const canvases = document.querySelectorAll<HTMLCanvasElement>("canvas[data-sculpture]")
   let frame = 0
+  let bank = 0
+  let propAngle = 0
 
   function draw() {
     frame = 0
@@ -241,18 +244,15 @@ export function mountSculptures() {
       const target = canvas.getContext("2d")
       if (!target) continue
       const name = canvas.dataset.sculpture as SculptureName
-      let progress = window.scrollY / 650
-      if (name !== "plane") {
-        const { top, height } = canvas.getBoundingClientRect()
-        progress = Math.min(1, Math.max(0, (window.innerHeight - top) / (window.innerHeight + height)))
-      }
-      const model = models[name](progress)
+      const { top, height, width } = canvas.getBoundingClientRect()
+      const progress = Math.min(1, Math.max(0, (window.innerHeight - top) / (window.innerHeight + height)))
+      const model = name === "plane" ? models.plane(bank, propAngle) : models[name](progress)
       scene.add(model)
       renderer.render(scene, camera)
       scene.remove(model)
       // Prefilter the small plane before compositing. Scaling a large, rotating
       // texture straight to toolbar size causes shimmer on the wings and prop.
-      const pixels = name === "plane" && canvas.getBoundingClientRect().width < 155
+      const pixels = name === "plane" && width < 155
         ? Math.round(resolution / 2) : resolution
       if (canvas.width !== pixels) canvas.width = canvas.height = pixels
       target.imageSmoothingQuality = "high"
@@ -279,7 +279,7 @@ export function mountSculptures() {
   window.addEventListener("resize", schedule)
   surface.addEventListener("webglcontextrestored", schedule)
 
-  return () => {
+  function dispose() {
     observer.disconnect()
     cancelAnimationFrame(frame)
     window.removeEventListener("scroll", schedule)
@@ -291,5 +291,15 @@ export function mountSculptures() {
     })
     models.dispose()
     renderer.dispose()
+  }
+
+  return {
+    dispose,
+    movePlane(degrees: number, dt: number) {
+      bank = degrees
+      // Keep the prop turning forward on scroll reversal. Stop rendering at rest.
+      propAngle += dt * .027
+      schedule()
+    },
   }
 }
