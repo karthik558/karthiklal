@@ -183,9 +183,9 @@ function createSculptures() {
       moon.position.set(.78 * Math.cos(7 * p), .57, .78 * Math.sin(7 * p))
       return planet
     },
-    plane(bank: number, propAngle = 0) {
+    plane(bank: number, propAngle = 0, turn = 0) {
       // Roll the wings around the fuselage while CSS steers the nose.
-      plane.rotation.set(.21 + bank * .014, -.45 - bank * .006, .145, "ZYX")
+      plane.rotation.set(.21 + bank * .014, -.45 - bank * .006 - turn * (Math.PI - .9), .145, "ZYX")
       prop.rotation.x = propAngle
       return plane
     },
@@ -236,6 +236,18 @@ export function mountSculptures() {
   let bank = 0
   let propAngle = 0
 
+  function flyingPlane(canvas: HTMLCanvasElement) {
+    // The return animation continues after the document has stopped scrolling.
+    const flight = canvas.getAnimations().find(animation => animation.id.startsWith("return-"))
+    const t = flight?.effect?.getComputedTiming().progress
+    if (!flight || t == null) return models.plane(bank, propAngle)
+    const turn = flight.id === "return-turn"
+      ? Math.max(0, Math.min(1, (t - .14) / .18, (.87 - t) / .2))
+      : 0
+    schedule()
+    return models.plane(bank, propAngle + t * Math.PI * 10, turn)
+  }
+
   function draw() {
     frame = 0
     if (context?.isContextLost()) return
@@ -246,7 +258,7 @@ export function mountSculptures() {
       const name = canvas.dataset.sculpture as SculptureName
       const { top, height, width } = canvas.getBoundingClientRect()
       const progress = Math.min(1, Math.max(0, (window.innerHeight - top) / (window.innerHeight + height)))
-      const model = name === "plane" ? models.plane(bank, propAngle) : models[name](progress)
+      const model = name === "plane" ? flyingPlane(canvas) : models[name](progress)
       scene.add(model)
       renderer.render(scene, camera)
       scene.remove(model)

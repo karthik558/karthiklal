@@ -4,17 +4,17 @@
   "description": "Cybersecurity and software projects by Karthik Lal from Kerala, India.",
   "icons": [
     {
-      "src": "/logo/favicon.webp",
+      "src": "/logo/favicon.webp?v=3",
       "sizes": "48x48",
       "type": "image/webp"
     },
     {
-      "src": "/logo/favicon-192x192.webp",
+      "src": "/logo/favicon-192x192.webp?v=3",
       "sizes": "192x192",
       "type": "image/webp"
     },
     {
-      "src": "/logo/favicon-512x512.webp",
+      "src": "/logo/favicon-512x512.webp?v=3",
       "sizes": "512x512",
       "type": "image/webp"
     }

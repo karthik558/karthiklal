@@ -43,12 +43,12 @@ export const metadata: Metadata = {
   },
   icons: {
     icon: [
-      { url: "/favicon.ico?v=2", sizes: "16x16 32x32 48x48 64x64 128x128 256x256", type: "image/x-icon" },
-      { url: "/logo/favicon.svg?v=2", sizes: "any", type: "image/svg+xml" },
+      { url: "/favicon.ico?v=3", sizes: "16x16 32x32 48x48 64x64 128x128 256x256", type: "image/x-icon" },
+      { url: "/logo/favicon.svg?v=3", sizes: "any", type: "image/svg+xml" },
     ],
-    apple: { url: "/logo/apple-touch-icon.png", sizes: "180x180", type: "image/png" },
+    apple: { url: "/logo/apple-touch-icon.png?v=3", sizes: "180x180", type: "image/png" },
   },
-  manifest: "/site.webmanifest",
+  manifest: "/site.webmanifest?v=3",
   robots: {
     index: true,
     follow: true,

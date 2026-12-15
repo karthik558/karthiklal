@@ -406,7 +406,7 @@ canvas[data-sculpture=camera] { background-position:100% 0; }
 .cover-clouds .sky-cloud:nth-child(4) { width:8%; right:8%; top:76%; }
 @media(prefers-reduced-motion:no-preference) {
   .cover-balloon { animation:balloon-rise 4s ease-in-out infinite alternate; }
-  .chapter-art .crew,.landing-poster .crew { animation:sticker-bob 3.4s ease-in-out infinite alternate; }
+  .chapter-art .crew { animation:sticker-bob 3.4s ease-in-out infinite alternate; }
   .chapter-link:nth-child(even) .crew { animation-delay:-2.4s; }
   .cover-portrait { animation:portrait-drift 5s ease-in-out infinite alternate; }
   .cover-portrait g { transform-origin:620px 268px; animation:comic-bounce 2.8s ease-in-out infinite; }
@@ -691,15 +691,15 @@ canvas[data-sculpture=camera] { background-position:100% 0; }
 }
 .issue-copy { min-width:0; overflow-wrap:anywhere; }
 .project-issue .issue-copy > span { border:var(--outline); box-shadow:-2px 3px var(--ink); }
-#main-content .art-preview-label, #main-content .book-controls button {
+:is(#main-content,.landing-poster) .art-preview-label, :is(#main-content,.landing-poster) .book-controls button {
   border:var(--outline);
   border-radius:50%;
   background:var(--sun);
   color:var(--ink);
   box-shadow:-2px 3px var(--ink);
 }
-#main-content .book-preview { border-radius:22px; border:var(--outline); }
-#main-content .book-controls span { font:400 22px/1.1 var(--headline); }
+:is(#main-content,.landing-poster) .book-preview { border-radius:22px; border:var(--outline); }
+:is(#main-content,.landing-poster) .book-controls span { font:400 22px/1.1 var(--headline); }
 #main-content .book-preview-image { height:min(70svh,60vw); }
 #main-content .issue-links a:not(:first-child) { min-width:42px; justify-content:center; }
 #main-content .issue-links a[aria-label] { border:2px solid; border-radius:50%; }
@@ -1003,7 +1003,7 @@ canvas[data-sculpture=camera] { background-position:100% 0; }
 }
 .sky-transition .sky-screen { position:absolute; inset:-1px; border-block:3px solid #101225; }
 .route-loading { position:relative; min-height:100svh; overflow:clip; }
-.sky-screen[data-sky=dark], .dark :is(.editorial-preloader,.route-loading,.studio-login) {
+.sky-screen[data-sky=dark], .dark :is(.editorial-preloader,.route-loading,.studio-login,.return-sky) {
   background:radial-gradient(white 1px,transparent 1.5px) 0 0/97px 111px,
     radial-gradient(#fff8 1.4px,transparent 2px) 33px 17px/165px 146px,
     radial-gradient(#31509a,#10183b 72%);
@@ -1614,21 +1614,29 @@ html:not(.dark) .legal-index { --primary:6 78% 38%; }
 }
 .landing-signature svg { position:absolute; bottom:0; left:0; width:100%; color:hsl(var(--primary)); }
 .landing-legal,.landing-legal nav { display:flex; align-items:center; gap:20px; }
-.landing-legal { justify-content:space-between; margin-top:clamp(48px,7vw,112px); color:hsl(var(--muted-foreground)); font-size:13px; }
-.landing-legal a { padding:12px 0; }
-/* The picture extends behind the rounded corners. Only its content box is exposed. */
+.landing-legal { justify-content:space-between; margin-top:clamp(28px,4vw,68px); font-size:13px; }
+.landing-legal nav a { padding:12px 0; }
+/* The foreground slides over a stationary panorama, including the rounded corners. */
 .landing-poster {
-  display:grid;
-  place-items:center;
+  --poster-height:clamp(190px,min(32svh,20vw),360px);
   position:relative;
-  box-sizing:content-box;
-  padding-top:var(--landing-radius);
-  height:clamp(126px,min(20svh,12vw),205px);
-  background:url("/art/panorama.webp") center / cover no-repeat;
-  overflow:clip;
+  height:calc(min(46svh,var(--poster-height)) + var(--landing-radius));
+}
+.landing-poster .work-preview { height:100%; aspect-ratio:auto; }
+.landing-poster .work-preview img { object-fit:cover; object-position:57% 52%; }
+.landing-poster .work-preview:focus-visible { outline-offset:-5px; }
+.landing-poster .art-preview-label { inset:auto 18px 18px auto; }
+.landing-poster .book-preview { width:min(95vw,2172px); }
+.landing-poster .book-preview-image {
+  height:clamp(min(42svh,320px),30vw,75svh);
+  overflow:auto;
+}
+.landing-poster .book-preview-image img { min-width:min(126svh,960px); }
+.panorama-hint { display:none; }
+@media(max-width:1060px) and (orientation:portrait) {
+  .panorama-hint { display:block; margin-top:12px; text-align:center; font-weight:700; }
 }
 @media(prefers-reduced-motion:no-preference) {
-  /* Let the sky slide over the picture. Keyboard focus must scroll the link into view. */
   .landing-poster:not(:has(:focus-visible)) { position:sticky; bottom:0; }
 }
 /* The upper clouds straddle the footer boundary without clipping the page artwork. */
@@ -1648,8 +1656,19 @@ main:has(.home-experience,.lost-page) + .landing .landing-edge { display:block; 
   }
 }
 @keyframes cloud-rise { from { translate:0 14px; } to { translate:0 0; } }
-.landing-poster > a {
-  position:relative;
+.landing-return {
+  display:flex;
+  align-items:center;
+  gap:8px;
+  border-radius:12px;
+}
+.landing-plane {
+  width:clamp(72px,7vw,110px);
+  aspect-ratio:1;
+  background:url("/art/biplane.webp") center / contain no-repeat;
+}
+main:has(.tour-plane.flying) + .landing .landing-plane { background:none; }
+.landing-return-label {
   display:flex;
   align-items:center;
   gap:8px;
@@ -1661,31 +1680,40 @@ main:has(.home-experience,.lost-page) + .landing .landing-edge { display:block; 
   box-shadow:var(--cutout);
   font:400 26px/1 var(--script);
   rotate:-5deg;
-  justify-self:end;
-  margin-right:max(6%,(100% - 1600px)/2);
 }
-.landing .landing-poster a:hover { color:var(--tomato); }
-.landing-poster .crew {
-  position:absolute;
-  width:clamp(96px,min(15svh,9vw),156px);
-  right:100%;
-  --sprite:100% 100%;
-  filter:drop-shadow(2px 0 white) drop-shadow(-2px 0 white) drop-shadow(0 -2px white) drop-shadow(0 3px white) drop-shadow(-2px 2px var(--ink));
-}
+.landing-return:is(:hover,:focus-visible) .landing-return-label { color:var(--tomato); }
 @media(max-width:970px) {
   .landing-columns { grid-template-columns:1fr 1fr; gap:34px 7vw; }
   .landing-signature { align-self:center; justify-self:center; }
 }
 @media(max-width:650px) {
-  .landing-columns { grid-template-columns:1fr auto; gap:28px 14px; }
+  .landing-columns { grid-template-columns:1fr auto; gap:22px 14px; }
+  .landing-brand { align-self:center; }
+  .landing-brand .comic-logo { display:none; }
   .landing-contact,.landing-signature { grid-column:1/-1; }
   .landing-signature { text-align:center; }
-  .landing-legal { flex-direction:column; margin-top:38px; gap:4px; }
-  .landing-poster > a { padding:10px 15px; font-size:23px; }
-  .landing-poster .crew { width:min(21vw,88px); }
+  .landing-legal { display:grid; grid-template-columns:auto auto; margin-top:16px; gap:8px; }
+  .landing-legal nav { gap:12px; }
+  .landing-return { grid-column:1/-1; justify-self:end; }
+  .landing-return-label { padding:10px 15px; font-size:23px; }
+  .landing-poster { --poster-height:clamp(184px,51vw,236px); }
+}
+@media(max-width:359px) {
+  .landing-legal { grid-template-columns:1fr; justify-items:center; gap:4px; }
+}
+@media(min-width:360px) and (max-width:650px) {
+  .landing-columns nav { display:grid; grid-template-columns:repeat(2,auto); column-gap:16px; align-self:center; }
+  .landing-columns nav a { min-height:42px; }
 }
 
-.tour-plane { display:none; }
+.return-sky {
+  position:fixed;
+  z-index:41;
+  inset:0;
+  transform:translateY(-135%);
+  pointer-events:none;
+}
+.tour-plane { display:none; width:256px; height:256px; }
 .flight-origin,canvas[data-sculpture=plane]:not(.rendered) {
   background:url("/art/biplane.webp") center / contain no-repeat;
 }
@@ -1693,8 +1721,6 @@ main:has(.home-experience,.lost-page) + .landing .landing-edge { display:block; 
   .tour-plane.flying {
     position:fixed;
     display:block;
-    width:256px;
-    height:256px;
     left:0;
     top:0;
     z-index:42;
@@ -2321,12 +2347,11 @@ article:nth-child(even) .tool-sticker { rotate:7deg; }
 @media(prefers-reduced-motion:no-preference) {
   .chapter-art .crew { transition:transform .45s cubic-bezier(.24,.85,.28,1.4); }
   .chapter-link:is(:hover,:focus-visible) .crew { transform:translateY(-8%) rotate(-5deg); }
-  .issue-copy a,.issue-copy > span,.landing-poster a,.landing-poster .crew {
+  .issue-copy a,.issue-copy > span,.landing-return-label {
     transition:transform .4s cubic-bezier(.2,.9,.3,1.2);
   }
-  .issue-copy a:hover,.landing-poster a:hover { transform:translateY(-4px); }
+  .issue-copy a:hover,.landing-return:is(:hover,:focus-visible) .landing-return-label { transform:translateY(-4px); }
   .project-issue:hover .issue-copy > span { transform:rotate(5deg); }
-  .landing-poster a:hover .crew { transform:rotate(-9deg) translateY(-8px); }
   @supports(animation-timeline:view()) {
     #services .section-heading-row::after {
       animation:drift linear both;
@@ -2548,12 +2573,12 @@ article:nth-child(even) .tool-sticker { rotate:7deg; }
 /* Night editions keep the illustrations in colour and print the copy on navy. */
 .dark .profile-sky { color:var(--sheet-ink); }
 .dark .profile-title strong { color:#ff896c; }
-.dark :is(.chapter-card,.profile-sky .cover-actions a:last-child,.landing-poster > a) {
+.dark :is(.chapter-card,.profile-sky .cover-actions a:last-child,.landing-return-label) {
   background:var(--sheet);
   color:var(--sheet-ink);
   border-color:var(--sheet-edge);
 }
-.dark .landing .landing-poster a:hover {
+.dark .landing-return:is(:hover,:focus-visible) .landing-return-label {
   background:var(--sun);
   color:var(--ink);
 }

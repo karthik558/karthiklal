@@ -66,10 +66,10 @@ export function resetScrollPosition() {
     if (window.lenis) {
       window.lenis.scrollTo(0, { immediate: true })
     } else {
-      window.scrollTo({ top: 0, behavior: 'auto' })
+      window.scrollTo({ top: 0, behavior: 'instant' })
     }
   } catch (error) {
     console.warn("Error resetting scroll position", error)
-    window.scrollTo({ top: 0, behavior: 'auto' })
+    window.scrollTo({ top: 0, behavior: 'instant' })
   }
 }

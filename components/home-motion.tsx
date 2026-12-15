@@ -44,9 +44,9 @@ function followChapters(onPose: (bank: number, dt: number) => void) {
   // Enable the phone's heading slots before measuring a restored scroll position.
   plane.classList.add("flying")
   const stops = document.querySelectorAll<HTMLElement>(".flight-stop")
-  const poster = document.querySelector<HTMLElement>(".landing-poster")
+  const landing = document.querySelector<HTMLElement>(".landing-plane")
   const destination = () => {
-    const { innerWidth: w, innerHeight: h, scrollY } = window
+    const { innerWidth: w, innerHeight: h } = window
     const phone = w < 768
     const arrival = Math.min(Math.max(w >= 1200 ? 188 : 168, h * .38), 350)
     let from = waypoint(origin)
@@ -61,17 +61,11 @@ function followChapters(onPose: (bank: number, dt: number) => void) {
       from = point
     }
 
-    // The poster's top padding sits behind the rounded footer.
-    const stripHeight = !to && poster ? parseFloat(getComputedStyle(poster).height) : 0
-    const end = to ?? {
-      x: w * (phone ? .15 : .34),
-      y: h - stripHeight / 2,
-      size: phone ? Math.min(w * .2, 96) : Math.min(stripHeight, 169),
-    }
+    const end = to ?? (landing ? waypoint(landing) : from)
     // A wide cover plane needs to start shrinking earlier on short screens.
     const leave = Math.max(Math.min(arrival, phone ? 165 : 192), 90 + from.size * .57)
     const passed = Math.max(0, leave - from.y)
-    const ahead = Math.max(0, to ? to.y - arrival : document.documentElement.scrollHeight - h - scrollY)
+    const ahead = Math.max(0, to ? to.y - arrival : end.y + end.size / 2 - h)
     if (!to && !ahead) return { ...end, bank: 0 }
     if (!passed) return { ...from, bank: 0 }
 
@@ -84,7 +78,7 @@ function followChapters(onPose: (bank: number, dt: number) => void) {
     const v = 1 - Math.min(1, ahead / descent)
     // Hermite curves keep the title's scroll velocity at takeoff and landing.
     const lift = (leave - altitude) * (1 - ease(u)) - climb * u * (1 - u) ** 2
-    const drop = ((to ? arrival : end.y) - altitude) * ease(v)
+    const drop = ((to ? arrival : end.y - ahead) - altitude) * ease(v)
       + (to ? descent * v * v * (1 - v) : 0)
     const progress = passed / length
     // A gentle S-turn between headings. Fade both ends so reversing the

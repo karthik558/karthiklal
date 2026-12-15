@@ -1,6 +1,8 @@
 import { Clouds, Wordmark } from "@/components/ui/sky-art"
 import Link from "next/link"
-import { ArrowRight, ArrowUp } from "lucide-react"
+import { ArrowRight } from "lucide-react"
+import BackToTop from "@/components/back-to-top"
+import WorkPreview from "@/components/projects/work-preview"
 import SmoothLink from "@/components/smooth-link"
 import SocialLinks from "@/components/ui/social-links"
 import { PROFILE_DATA } from "@/lib/static-data"
@@ -44,11 +46,12 @@ export default function Footer() {
             <nav aria-label="Legal">
               <Link href="/terms">Terms</Link><Link href="/privacy-policy">Privacy</Link><Link href="/cookies">Cookies</Link>
             </nav>
+            <BackToTop />
           </div>
         </div>
       </div>
       <div className="landing-poster">
-        <SmoothLink href="#main-content"><span className="crew" aria-hidden="true" />Back to top <ArrowUp size={20} /></SmoothLink>
+        <WorkPreview image="/art/panorama.webp" title="Kerala at sunset" sizes="100vw" panorama />
       </div>
     </footer>
   )

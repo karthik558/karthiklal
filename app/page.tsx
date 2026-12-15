@@ -1,4 +1,5 @@
 import Sculpture from "@/components/ui/sculpture"
+import { Clouds } from "@/components/ui/sky-art"
 import { PROFILE_DATA, PUBLIC_SOCIAL_LINKS } from "@/lib/static-data"
 import { pageMetadata, personId, siteKeywords, siteUrl } from "@/lib/seo"
 import StructuredData from "@/components/structured-data"
@@ -136,6 +137,9 @@ export default function Home() {
     <div className="relative home-experience">
       <HomeMotion />
       <StructuredData data={profile} />
+      <div className="return-sky sky-screen" aria-hidden="true">
+        <Clouds className="sky-border" />
+      </div>
       <Sculpture className="tour-plane" name="plane" />
       <HeroSectionStatic />
       <AboutSection />
