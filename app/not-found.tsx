@@ -10,7 +10,7 @@ const flightPath = "M24 160 C76 219 106 139 66 144 C20 151 119 232 307 206 S507 
 export default function NotFoundPage() {
   return (
     <section className="lost-page">
-      <Clouds className="lost-sky cloud-sky" />
+      <Clouds className="lost-sky cloud-sky" count={2} />
       <div className="lost-art" aria-hidden="true">
         <span>4</span>
         <Luminary night={false} />

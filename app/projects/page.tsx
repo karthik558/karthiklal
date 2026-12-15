@@ -5,12 +5,10 @@ import { useEffect, useMemo, useState } from "react"
 import Link from "next/link"
 import { ArrowUpRight, Search } from "lucide-react"
 import projectsData from "@/public/data/projects.json"
-import ProjectFilters, { categories, matchesCategory } from "@/components/projects/project-filters"
+import ProjectFilters, { categories, matchesCategory, PROJECT_FILTERS_STORAGE_KEY } from "@/components/projects/project-filters"
 import WorkPreview from "@/components/projects/work-preview"
 import { featuredDesigns } from "@/public/data/featured-designs.json"
 import ProjectGallery from "@/components/ui/project-gallery"
-
-const PROJECT_FILTERS_STORAGE_KEY = "karthiklal_project_filters"
 
 export default function ProjectsPage() {
   const [filter, setFilter] = useState("All")

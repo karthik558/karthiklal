@@ -2,6 +2,7 @@ import Link from "next/link"
 import Image from "next/image"
 import { ArrowUpRight } from "lucide-react"
 import { ChapterHeading } from "@/components/sections/section-heading"
+import CollectionLink from "@/components/ui/collection-link"
 import data from "@/public/data/blogs.json"
 
 export default function JournalSection() {
@@ -30,7 +31,7 @@ export default function JournalSection() {
             </Link>
           ))}
         </div>
-        <Link className="studio-text-link mt-10" href="/blog">Explore the journal <ArrowUpRight size={18} /></Link>
+        <CollectionLink href="/blog">Read all articles</CollectionLink>
       </div>
     </section>
   )

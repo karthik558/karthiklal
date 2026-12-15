@@ -10,7 +10,7 @@ const revealSelector = [
   ".profile-spread .cover-actions",
   ".profile-facts > div",
   ".registry-toolbar",
-  ".collection-expand",
+  ".collection-action",
   ".section-heading-row a",
   "#skills article",
   "#services article",

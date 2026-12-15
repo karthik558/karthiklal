@@ -14,6 +14,8 @@ export default function Footer() {
   return (
     <footer id="landing" className="landing">
       <div className="landing-sky">
+        <Clouds className="landing-edge" count={2} />
+        <Clouds className="landing-clouds" />
         <div className="section-container">
           <div className="landing-columns">
             <div className="landing-brand">
@@ -42,7 +44,6 @@ export default function Footer() {
         </div>
       </div>
       <div className="landing-poster">
-        <Clouds className="landing-clouds" />
         <SmoothLink href="#main-content"><span className="crew" aria-hidden="true" />Back to top <ArrowUp size={20} /></SmoothLink>
       </div>
     </footer>

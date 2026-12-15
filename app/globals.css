@@ -1478,10 +1478,8 @@ main :is(button,input,textarea,select,[role=combobox],[class*="rounded"]), .stud
 .studio-navigation .nav-item { min-height:30px; height:30px; padding:0 12px; }
 .nav-utilities { align-items:center; gap:6px; padding-left:0; }
 .studio-navigation > div[aria-hidden=true] { height:20px; margin:0; }
-.collection-expand { margin-top:28px; display:flex; justify-content:space-between; align-items:center; gap:20px; border-top:1px solid hsl(var(--border)); padding-top:22px; }
 .contact-page .paper-sheet { border-width:1px; box-shadow:none; }
 .contact-page :is(input,textarea,select) { border-width:1px; background:hsl(var(--card)); }
-@media(max-width:700px) { .collection-expand { align-items:start; flex-direction:column; } }
 .public-page-frame { isolation:isolate; }
 
 
@@ -1514,7 +1512,6 @@ main :is(button,input,textarea,select,[role=combobox],[class*="rounded"]), .stud
   .book-meta > div { padding:11px 9px 11px 0; }
   .book-meta > div:not(:first-child) { padding-inline-start:9px; }
   .book-meta dd { font-size:8px; }
-  .collection-expand button { white-space:normal; max-width:100%; }
 }
 @media(prefers-reduced-motion:reduce) {
 }
