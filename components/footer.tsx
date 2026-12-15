@@ -15,7 +15,6 @@ export default function Footer() {
     <footer id="landing" className="landing">
       <div className="landing-sky">
         <Clouds className="landing-edge" count={2} />
-        <Clouds className="landing-clouds" />
         <div className="section-container">
           <div className="landing-columns">
             <div className="landing-brand">
