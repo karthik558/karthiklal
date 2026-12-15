@@ -22,8 +22,9 @@ export default function SmoothLink({ href, children, className, onClick, "aria-c
 
     // If clicking on a link to the exact same pathname (e.g., Home on Home page, Blog on Blog page)
     // we should just scroll to top smoothly and prevent default Next.js navigation
-    if (href === pathname || (href === '/' && pathname === '/')) {
+    if (href === pathname || href === "#main-content") {
       e.preventDefault()
+      if (href === "#main-content") document.getElementById("main-content")?.focus({ preventScroll: true })
       scrollToTop()
       return
     }

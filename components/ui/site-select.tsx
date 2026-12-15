@@ -34,13 +34,14 @@ export default function SiteSelect({ id: inputId, label, placeholder, required, 
     list.showPopover?.()
     const place = () => {
       const rect = button.getBoundingClientRect()
-      if (!rect.width || rect.bottom < 0 || rect.top > window.innerHeight) {
+      const header = parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop)
+      if (!rect.width || rect.bottom < header || rect.top > window.innerHeight) {
         setOpen(false)
         return
       }
       list.style.width = `${rect.width}px`
       list.style.left = `${rect.left}px`
-      const above = rect.top - 18
+      const above = rect.top - header - 18
       const below = window.innerHeight - rect.bottom - 18
       const up = below < Math.min(list.scrollHeight + 4, 340) && above > below
       list.style.maxHeight = `${Math.min(340, up ? above : below)}px`

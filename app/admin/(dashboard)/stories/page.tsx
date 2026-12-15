@@ -306,8 +306,8 @@ export default function AdminStoriesPage() {
     return (
       <div className="space-y-6 font-mono text-xs uppercase">
         {/* Top Sticky Header */}
-        <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between border-2 border-foreground bg-card p-5 sticky top-0 z-30 gap-4 shadow-xl">
-          <div className="flex items-center gap-3">
+        <div className="flex flex-col lg:flex-row items-start lg:items-center justify-between border-2 border-foreground bg-card p-5 sticky top-0 z-30 gap-4 shadow-xl">
+          <div className="flex min-w-0 max-w-full items-center gap-3">
             <button
               onClick={() => {
                 if (confirm("Return to stories list? Unsaved changes will be discarded.")) {
@@ -319,7 +319,7 @@ export default function AdminStoriesPage() {
             >
               <ArrowLeft className="w-4 h-4" />
             </button>
-            <div>
+            <div className="min-w-0">
               <div className="text-[10px] text-muted-foreground tracking-widest">
                 STORY STUDIO // {editingStory.published ? "STATUS: PUBLISHED" : "STATUS: DRAFT"}
               </div>
@@ -920,14 +920,14 @@ export default function AdminStoriesPage() {
   return (
     <div className="space-y-8 font-mono text-xs uppercase pb-20">
       {/* Header Banner */}
-      <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between border-2 border-foreground bg-card p-6 shadow-2xl gap-4">
+      <div className="flex flex-col lg:flex-row items-start lg:items-center justify-between border-2 border-foreground bg-card p-6 shadow-2xl gap-4">
         <div>
           <div className="text-[10px] text-muted-foreground tracking-widest mb-1">
-            EDITORIAL ENGINE // LITERARY ARCHIVE
+            Portfolio Studio
           </div>
           <h2 className="font-display text-3xl font-black text-foreground flex items-center gap-3">
             <BookOpen className="w-8 h-8" />
-            <span>STORIES MANAGEMENT</span>
+            <span>Story archive</span>
           </h2>
         </div>
 
@@ -938,7 +938,7 @@ export default function AdminStoriesPage() {
             className="flex items-center gap-2 px-4 py-2.5 border border-border bg-background text-foreground font-bold hover:border-foreground transition-all"
           >
             <ExternalLink className="w-3.5 h-3.5" />
-            <span>VIEW PUBLIC ARCHIVE (/STORIES)</span>
+            <span>View stories</span>
           </Link>
 
           <button
@@ -952,7 +952,7 @@ export default function AdminStoriesPage() {
       </div>
 
       {/* Summary KPI Cards */}
-      <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
+      <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
         <div className="p-4 border-2 border-border bg-card">
           <div className="text-[10px] text-muted-foreground tracking-widest">TOTAL STORIES</div>
           <div className="text-3xl font-black font-display text-foreground mt-1">
@@ -1007,10 +1007,10 @@ export default function AdminStoriesPage() {
             {stories.map((story, index) => (
               <div
                 key={story.id}
-                className="border-2 border-border bg-card p-5 hover:border-foreground transition-all flex flex-col md:flex-row items-start md:items-center justify-between gap-5 group"
+                className="border-2 border-border bg-card p-5 hover:border-foreground transition-all flex flex-col xl:flex-row items-start xl:items-center justify-between gap-5 group"
               >
                 {/* Left: Thumbnail & Details */}
-                <div className="flex items-start gap-4">
+                <div className="flex items-start gap-4 min-w-0 max-w-full break-words">
                   {/* Thumbnail */}
                   <div className="relative w-20 h-24 sm:w-28 sm:h-20 border border-border bg-background shrink-0 overflow-hidden">
                     {story.coverImage ? (
@@ -1029,7 +1029,7 @@ export default function AdminStoriesPage() {
                   </div>
 
                   {/* Text details */}
-                  <div className="space-y-1.5">
+                  <div className="min-w-0 space-y-1.5">
                     <div className="flex flex-wrap items-center gap-2">
                       {story.published ? (
                         <span className="px-2 py-0.5 border border-emerald-600 bg-emerald-600/10 text-emerald-500 font-bold text-[10px]">
@@ -1077,7 +1077,7 @@ export default function AdminStoriesPage() {
                 </div>
 
                 {/* Right: Actions */}
-                <div className="flex flex-wrap items-center gap-2 w-full md:w-auto justify-end border-t md:border-t-0 pt-3 md:pt-0 border-border">
+                <div className="flex flex-wrap items-center gap-2 w-full xl:w-auto justify-end border-t xl:border-t-0 pt-3 xl:pt-0 border-border">
                   {/* Order buttons */}
                   <button
                     onClick={() => handleMoveStory(index, "up")}

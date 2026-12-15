@@ -609,8 +609,8 @@ export default function VisualEditor({ initialData, onSave, modelName }: VisualE
       </AnimatePresence>
 
       {/* Editorial Header Panel (Compact & Non-Sticky to avoid obscuring drop targets) */}
-      <div className="border border-border/80 bg-card/90 dark:bg-card/80 backdrop-blur-md p-4 sm:p-5 shadow-xs relative z-10 mb-5 space-y-3">
-        <div className="flex flex-col md:flex-row items-start md:items-center justify-between gap-3.5 border-b border-border/70 pb-3.5">
+      <div className="studio-panel p-4 sm:p-5 shadow-xs relative z-10 mb-5 space-y-3">
+        <div className="flex flex-col lg:flex-row items-start lg:items-center justify-between gap-3.5 border-b border-border/70 pb-3.5">
           <div>
             <div className="studio-label text-[10px] text-primary font-mono tracking-widest mb-1 flex items-center gap-2">
               <span>EDITORIAL ARCHIVE</span>
@@ -627,7 +627,7 @@ export default function VisualEditor({ initialData, onSave, modelName }: VisualE
             )}
           </div>
           
-          <div className="flex items-center gap-2 w-full md:w-auto">
+          <div className="flex flex-wrap items-center gap-2 w-full md:w-auto">
             {isArrayModel && (
               <button
                 type="button"
@@ -719,7 +719,7 @@ export default function VisualEditor({ initialData, onSave, modelName }: VisualE
 
       {/* Main Content Area */}
       {isArrayModel ? (
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
+        <div className="studio-records grid gap-6">
           <AnimatePresence>
             {filteredArrayData?.map((item) => {
               // Find the true index in original arrayData for accurate reordering
@@ -753,7 +753,7 @@ export default function VisualEditor({ initialData, onSave, modelName }: VisualE
                   onDragEnd={handleDragEnd}
                   onDrop={(e) => handleDrop(e, originalIndex)}
                   className={cn(
-                    "border bg-card/70 backdrop-blur-sm transition-all duration-200 flex flex-col justify-between group overflow-hidden relative",
+                    "studio-panel transition-all duration-200 flex flex-col justify-between group overflow-hidden relative",
                     isDraggingThis && "opacity-35 scale-95 border-primary/50 shadow-none",
                     isDragOverThis 
                       ? "border-primary ring-2 ring-primary/40 bg-primary/5 scale-[1.02] shadow-xl" 
@@ -936,7 +936,7 @@ export default function VisualEditor({ initialData, onSave, modelName }: VisualE
         </div>
       ) : (
         /* Object: Full Page Form View */
-        <div className="border border-border/80 bg-card/80 backdrop-blur-md p-6 sm:p-10 max-w-4xl mx-auto space-y-6 shadow-xs">
+        <div className="studio-panel p-6 sm:p-10 max-w-4xl mx-auto space-y-6 shadow-xs">
           <DynamicForm data={data as EditorRecord} onChange={setData} optionsMap={optionsMap} />
         </div>
       )}

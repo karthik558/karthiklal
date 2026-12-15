@@ -21,7 +21,6 @@ export default function PrinciplesSection() {
           </article>
         ))}
       </div>
-      <p className="principle-footnote"><span>THE PROCESS</span> Understand → Design → Build → Test → Refine</p>
     </div>
   </section>
 }

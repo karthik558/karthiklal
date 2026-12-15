@@ -15,6 +15,7 @@ import { useActiveSection } from "@/hooks/use-active-section"
 const subscribeToClient = () => () => undefined
 
 export default function NavHeader() {
+  const [position, setPosition] = useState<"top" | "hidden" | "floating">("top")
   const reduced = useReducedMotion()
   const [isOpen, setIsOpen] = useState(false)
   const mounted = useSyncExternalStore(subscribeToClient, () => true, () => false)
@@ -23,6 +24,29 @@ export default function NavHeader() {
 
   const pathname = usePathname()
   const activeSection = useActiveSection(['home', 'about', 'portfolio', 'services', 'journal'])
+
+  useEffect(() => {
+    // Ignore small direction changes and elastic scrolling at the page edges.
+    const scrollOffset = () => Math.max(0, Math.min(window.scrollY, document.documentElement.scrollHeight - window.innerHeight))
+    let anchor = scrollOffset()
+    const update = () => {
+      const y = scrollOffset()
+      if (y <= 12) setPosition("top")
+      else if (y < anchor - 8) setPosition("floating")
+      else if (y > anchor + 12) setPosition("hidden")
+      else return
+      anchor = y
+    }
+    const initial = requestAnimationFrame(() => {
+      anchor = scrollOffset()
+      setPosition(anchor <= 12 ? "top" : "floating")
+    })
+    window.addEventListener("scroll", update, { passive: true })
+    return () => {
+      cancelAnimationFrame(initial)
+      window.removeEventListener("scroll", update)
+    }
+  }, [pathname])
 
   const navItems = [
     { number: '01', label: 'Home', href: '/', sectionId: 'home' },
@@ -110,7 +134,15 @@ export default function NavHeader() {
   }, [isOpen])
 
   return (
-    <div className="comic-header relative flex w-full items-center font-mono text-xs uppercase pointer-events-none">
+    <div
+      data-floating={position !== "top" || undefined}
+      data-retracted={(position === "hidden" && !isOpen) || undefined}
+      onFocus={event => {
+        // Reveal on keyboard entry without pinning the bar after closing the drawer.
+        if (position === "hidden" && event.target.matches(":focus-visible")) setPosition("floating")
+      }}
+      className="comic-header relative flex w-full items-center font-mono text-xs uppercase pointer-events-none"
+    >
       <SmoothLink href="/" className="comic-logo pointer-events-auto">
         <Wordmark />
       </SmoothLink>

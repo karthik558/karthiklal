@@ -35,11 +35,15 @@ function CoverPortrait() {
         <defs>
           <path id="portrait-edge" d="M0 1296L75 1235L143 1247L215 1168Q197 1152 224 1142L246 1123L264 1074Q259 1004 294 946L306 915Q301 875 326 844Q329 796 351 786L417 740Q431 718 453 715L473 685L402 572L361 521Q329 530 323 462Q294 420 296 351Q312 310 352 274L404 220L474 201Q519 194 551 231Q598 264 610 307L609 325Q621 365 615 407L631 492L619 530L634 568L695 526Q742 475 793 481Q876 505 927 624L1044 630V1478H0Z" />
           <clipPath id="portrait-mask"><use href="#portrait-edge" /></clipPath>
+          <pattern id="portrait-dots" width="9" height="9" patternUnits="userSpaceOnUse">
+            <circle cx="4" cy="4" r="1.8" fill="#101225" opacity=".14" />
+          </pattern>
         </defs>
-        <use href="#portrait-edge" stroke="#101225" strokeWidth="31" strokeLinejoin="round" />
-        <use href="#portrait-edge" stroke="white" strokeWidth="23" strokeLinejoin="round" />
+        <use href="#portrait-edge" stroke="#101225" strokeWidth="39" strokeLinejoin="round" />
+        <use href="#portrait-edge" stroke="#fff8dd" strokeWidth="26" strokeLinejoin="round" />
         <image href="/user/hero.webp" width="1044" height="1478" clipPath="url(#portrait-mask)" />
-        <g stroke="#101225" strokeWidth="5" strokeLinejoin="round" fill="white">
+        <use href="#portrait-edge" fill="url(#portrait-dots)" />
+        <g stroke="#101225" strokeWidth="6" strokeLinejoin="round" fill="#ffdc4b">
           <path d="M649 246L711 158L735 182Z M677 264L780 229L781 255Z M623 221L640 130L665 137Z" />
         </g>
       </svg>
@@ -86,6 +90,13 @@ export default function HeroSectionStatic() {
               ) : null
             })}
           </div>
+          <svg className="mobile-cloud-edge" viewBox="0 0 390 46" aria-hidden="true">
+            <defs>
+              <path id="cloud-edge" d="M-8 -12H398V23Q364 44 336 18C323 31 296 36 275 21C257 44 220 41 206 22C181 45 139 40 124 16C102 32 82 30 65 20Q31 47 -8 23Z" />
+            </defs>
+            <use href="#cloud-edge" y="5" fill="#bbdef3" stroke="#101225" strokeWidth="2" />
+            <use href="#cloud-edge" fill="white" />
+          </svg>
         </div>
         <div className="flight-origin" aria-hidden="true" />
         <svg className="flight-path" viewBox="0 0 320 110" fill="none" aria-hidden="true">

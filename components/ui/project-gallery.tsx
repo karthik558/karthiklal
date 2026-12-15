@@ -16,13 +16,14 @@ function revealFocusedProject(event: FocusEvent<HTMLDivElement>) {
 
   const target = event.target.getBoundingClientRect()
   const next = card.nextElementSibling?.getBoundingClientRect()
-  if (target.top >= 0 && (!next || next.top >= target.bottom)) return
+  const header = parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop)
+  if (target.top >= header && (!next || next.top >= target.bottom)) return
 
   const index = Array.from(stack.children).indexOf(card)
   const stride = card.offsetHeight + parseFloat(getComputedStyle(stack).rowGap)
   const bounds = card.getBoundingClientRect()
   const linkBottom = (target.bottom - bounds.top) * card.offsetHeight / bounds.height
-  const inset = Math.min(24, window.innerHeight - linkBottom - 24)
+  const inset = Math.min(header, window.innerHeight - linkBottom - 24)
   const top = window.scrollY + stack.getBoundingClientRect().top + index * stride - inset
   if (window.lenis) window.lenis.scrollTo(top, { immediate: true })
   else window.scrollTo({ top, behavior: "instant" })

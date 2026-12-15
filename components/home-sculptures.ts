@@ -1,5 +1,5 @@
 import {
-  AmbientLight, BackSide, ConeGeometry, DirectionalLight, Group, Mesh, MeshBasicMaterial,
+  AmbientLight, BackSide, ConeGeometry, CylinderGeometry, DirectionalLight, Group, Mesh, MeshBasicMaterial,
   MeshPhongMaterial, PerspectiveCamera, Scene, SphereGeometry, TorusGeometry, WebGLRenderer,
 } from "three"
 import { RoundedBoxGeometry } from "three/examples/jsm/geometries/RoundedBoxGeometry.js"
@@ -10,7 +10,9 @@ function createSculptures() {
   const outline = new MeshBasicMaterial({ color: colors.ink, side: BackSide })
   const shapes = {
     gore: new SphereGeometry(1, 5, 16, 0, Math.PI / 5),
-    oval: new SphereGeometry(1, 24, 16),
+    oval: new SphereGeometry(1, 36, 24),
+    drum: new CylinderGeometry(1, 1, 2, 48).rotateZ(Math.PI / 2),
+    wing: new RoundedBoxGeometry(2, 2, 2, 5, .68),
     block: new RoundedBoxGeometry(2, 2, 2, 2, .32),
     ring: new TorusGeometry(.8, .2, 10, 32),
     cone: new ConeGeometry(1, 2, 28),
@@ -35,24 +37,39 @@ function createSculptures() {
     return mesh
   }
 
+  // Stubby racing biplane. Broad, contrasting bands stay legible at menu size.
   const plane = new Group()
-  part(plane, "oval", "red", 0, 0, 0, .86, .245, .245)
-  part(plane, "oval", "gold", -.69, .16, 0, .15, .27, .04).rotation.z = .35
-  part(plane, "oval", "red", -.71, 0, 0, .21, .036, .44)
-  part(plane, "oval", "teal", .02, .18, 0, .23, .2, .17)
-  part(plane, "oval", "cream", .59, 0, 0, .13, .22, .22)
+  part(plane, "oval", "red", -.04, 0, 0, .88, .285, .285)
+  part(plane, "oval", "gold", -.73, .16, 0, .16, .31, .05).rotation.z = .41
+  part(plane, "oval", "red", -.74, .02, 0, .22, .04, .42)
+  part(plane, "oval", "teal", -.14, .22, 0, .27, .225, .2)
+  part(plane, "oval", "cream", -.23, .36, .126, .076, .023, .02).rotation.z = .26
+  part(plane, "drum", "cream", .44, 0, 0, .083, .268, .268)
+  part(plane, "drum", "red", .61, 0, 0, .112, .28, .28)
+  part(plane, "drum", "ink", .73, 0, 0, .025, .23, .23)
+  part(plane, "oval", "gold", .78, 0, 0, .09, .15, .15)
   for (const side of [-1, 1]) {
-    part(plane, "oval", "gold", .13, side === 1 ? .45 : -.14, 0, .29, .05, 1.06)
-    part(plane, "block", "ink", .13, .15, side * .73, .018, .3, .018)
-    part(plane, "block", "ink", .18, -.29, side * .13, .02, .14, .02)
-    part(plane, "oval", "ink", .18, -.4, side * .14, .11, .11, .05)
-    part(plane, "oval", "cream", .18, -.4, side * .18, .055, .055, .025)
+    const upper = side === 1
+    const y = upper ? .51 : -.155
+    const x = upper ? .2 : .04
+    part(plane, "wing", "gold", x, y, 0, .295, .05, 1.02)
+    for (const tip of [-1, 1]) {
+      part(plane, "block", "red", x, y, tip * .72, .257, .053, .045)
+    }
+    part(plane, "block", "ink", .12, .18, side * .61, .029, .35, .025).rotation.z = -.24
+    part(plane, "block", "ink", .24, -.32, side * .16, .029, .16, .028).rotation.z = .22
+    part(plane, "oval", "ink", .27, -.46, side * .18, .134, .134, .065)
+    part(plane, "oval", "cream", .27, -.46, side * .232, .07, .07, .021)
+    part(plane, "oval", "gold", -.34, .04, side * .246, .095, .095, .033)
   }
   const prop = new Group()
-  prop.position.x = .86
+  prop.position.x = .87
   plane.add(prop)
-  part(prop, "oval", "ink", 0, 0, 0, .035, .47, .059)
-  part(prop, "oval", "red", .04, 0, 0, .115, .115, .115)
+  for (const side of [-1, 1]) {
+    part(prop, "oval", "ink", 0, side * .255, 0, .042, .258, .083)
+    part(prop, "oval", "gold", 0, side * .477, 0, .035, .044, .05)
+  }
+  part(prop, "oval", "red", .06, 0, 0, .12, .115, .115)
 
   const bulb = new Group()
   part(bulb, "oval", "gold", 0, .21, 0, .63, .67, .63)
@@ -167,7 +184,7 @@ function createSculptures() {
       return planet
     },
     plane(p: number) {
-      plane.rotation.set(.31 + .07 * Math.sin(p), -.61 + .09 * Math.sin(p), .16, "ZYX")
+      plane.rotation.set(.21 + .055 * Math.sin(p), -.45 + .075 * Math.sin(p), .145, "ZYX")
       prop.rotation.x = p * 48
       return plane
     },
@@ -201,7 +218,8 @@ export function mountSculptures() {
   const context = surface.getContext("webgl2", { alpha: true, antialias: true })
   if (!context) return
   const renderer = new WebGLRenderer({ canvas: surface, context, alpha: true })
-  renderer.setSize(384, 384, false)
+  const resolution = Math.min(512, Math.max(384, Math.round(256 * window.devicePixelRatio)))
+  renderer.setSize(resolution, resolution, false)
   const camera = new PerspectiveCamera(27, 1, .1, 10)
   camera.position.z = 5
   const scene = new Scene()
@@ -232,8 +250,14 @@ export function mountSculptures() {
       scene.add(model)
       renderer.render(scene, camera)
       scene.remove(model)
-      target.clearRect(0, 0, 384, 384)
-      target.drawImage(surface, 0, 0)
+      // Prefilter the small plane before compositing. Scaling a large, rotating
+      // texture straight to toolbar size causes shimmer on the wings and prop.
+      const pixels = name === "plane" && canvas.getBoundingClientRect().width < 155
+        ? Math.round(resolution / 2) : resolution
+      if (canvas.width !== pixels) canvas.width = canvas.height = pixels
+      target.imageSmoothingQuality = "high"
+      target.clearRect(0, 0, pixels, pixels)
+      target.drawImage(surface, 0, 0, pixels, pixels)
       canvas.classList.add("rendered")
     }
   }
@@ -249,7 +273,6 @@ export function mountSculptures() {
     schedule()
   })
   canvases.forEach(canvas => {
-    canvas.width = canvas.height = 384
     observer.observe(canvas)
   })
   window.addEventListener("scroll", schedule, { passive: true })

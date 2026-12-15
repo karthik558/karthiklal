@@ -11,7 +11,6 @@ const revealSelector = [
   ".profile-facts > div",
   ".registry-toolbar",
   ".collection-expand",
-  ".principle-footnote",
   ".section-heading-row a",
   "#skills article",
   "#services article",
@@ -37,8 +36,7 @@ function waypoint(node: Element) {
   return { x: rect.left + rect.width / 2, y, size: rect.width }
 }
 
-// Follow the heading while it's readable. Between headings the plane climbs
-// into the upper part of the viewport, then descends beside the next title.
+// Follow each title, then bank into a shallow arc below the header.
 function followChapters() {
   const plane = document.querySelector<HTMLCanvasElement>(".tour-plane")
   const origin = document.querySelector<HTMLElement>(".flight-origin")
@@ -49,7 +47,7 @@ function followChapters() {
   const destination = () => {
     const { innerWidth: w, innerHeight: h, scrollY } = window
     const phone = w < 768
-    const arrival = Math.min(h * .38, 350)
+    const arrival = Math.min(Math.max(w >= 1200 ? 188 : 168, h * .38), 350)
     let from = waypoint(origin)
     let to = null
     for (const stop of stops) {
@@ -63,37 +61,36 @@ function followChapters() {
     }
 
     const end = to ?? {
-      x: w * (phone ? .8 : .75),
-      y: h - Math.min(h * .42, phone ? 206 : 115),
+      x: w * (phone ? .18 : .34),
+      y: h - Math.min(h * .38, phone ? 207 : 140),
       size: phone ? 96 : 169,
     }
-    const leave = Math.min(arrival, Math.max(Math.min(h * .17, 150), from.size * .8))
+    // A wide cover plane needs to start shrinking earlier on short screens.
+    const leave = Math.max(Math.min(arrival, phone ? 165 : 192), 90 + from.size * .57)
     const passed = Math.max(0, leave - from.y)
     const ahead = Math.max(0, to ? to.y - arrival : document.documentElement.scrollHeight - h - scrollY)
     if (!to && !ahead) return { ...end, bank: 0 }
     if (!passed) return { ...from, bank: 0 }
 
     const length = Math.max(1, passed + ahead)
-    const p = passed / length
-    const cruiseSize = Math.min(from.size, end.size, phone ? Math.max(68, w * .19) : w * .068, 78)
-    const altitude = Math.max(cruiseSize * .58, Math.min(h * .06, 64))
-    const climb = Math.min(length * .4, Math.max(1, 2 * (leave - altitude)))
-    const descent = Math.min(length * .6, h * (to ? .66 : .95))
+    const cruiseSize = Math.min(phone ? 54 : 70, from.size, end.size)
+    const altitude = phone ? 126 : 142
+    const climb = Math.min(length * .42, (leave - altitude) * 2.5)
+    const descent = Math.min(length - climb, h * (to ? .58 : .85))
     const u = Math.min(1, passed / climb)
     const v = 1 - Math.min(1, ahead / descent)
     const size = mix(mix(from.size, cruiseSize, ease(u)), end.size, ease(v))
 
-    // Match the heading's vertical velocity at each join. Approach from
-    // above and to the left so the nose leads the plane into the title.
+    // Hermite curves keep the title's scroll velocity at takeoff and landing.
     const lift = (leave - altitude) * (1 - ease(u)) - climb * u * (1 - u) ** 2
     const drop = ((to ? arrival : end.y) - altitude) * ease(v)
       + (to ? descent * v * v * (1 - v) : 0)
-    const turn = Math.sin(Math.PI * p) ** 2
-    const approach = end.x - Math.min(w * .19, h * .21, 185)
-    const arc = Math.min(w * .09, w * .84 - from.x) * turn
-    const x = mix(mix(from.x, approach, ease(p)) + arc, end.x, ease(v))
-    const y = altitude + lift + drop
-    const bank = -12 * Math.sin(Math.PI * u) + 30 * Math.sin(Math.PI * v) + 6 * Math.sin(2 * Math.PI * p) * turn
+    const progress = passed / length
+    const arc = Math.sin(Math.PI * progress) ** 2
+    const course = phone ? w - 42 + arc * 12 : mix(from.x, end.x, ease(progress)) + arc * w * .085
+    const x = mix(mix(from.x, course, ease(u)), end.x, ease(v))
+    const y = Math.max(86 + size * .55, altitude + lift + drop + arc * 14)
+    const bank = -12 * Math.sin(Math.PI * u) + 20 * Math.sin(Math.PI * v) + 4 * Math.sin(2 * Math.PI * progress)
     return { x, y, size, bank }
   }
 

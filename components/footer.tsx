@@ -43,7 +43,7 @@ export default function Footer() {
       </div>
       <div className="landing-poster">
         <Clouds className="landing-clouds" />
-        <SmoothLink href="/"><span className="crew" aria-hidden="true" />Back home <ArrowUp size={20} /></SmoothLink>
+        <SmoothLink href="#main-content"><span className="crew" aria-hidden="true" />Back to top <ArrowUp size={20} /></SmoothLink>
       </div>
     </footer>
   )

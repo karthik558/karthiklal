@@ -69,7 +69,7 @@ interface CustomTooltipProps {
 }
 
 const subscribeToClient = () => () => undefined
-const pieColors = ["hsl(var(--primary))", "hsl(var(--foreground))", "hsl(var(--muted-foreground))", "hsl(var(--border))"]
+const pieColors = ["var(--tomato)", "var(--sun)", "#409ccb", "#75b292"]
 
 const getIcon = (iconName: AnalyticsIcon) => {
   switch (iconName) {
@@ -128,29 +128,20 @@ export default function DashboardClient({ models, stats }: DashboardClientProps)
     <div className="max-w-7xl mx-auto space-y-10 pb-12 font-sans">
       
       {/* Page Title Header */}
-      <div className="border-b border-border/80 pb-8 flex flex-col md:flex-row md:items-end justify-between gap-4">
+      <div className="studio-masthead studio-panel">
         <div>
-          <div className="studio-label text-[10px] text-primary font-mono tracking-widest mb-1.5 flex items-center gap-2">
-            <span>OPERATIONAL METRICS</span>
-            <span className="opacity-40">/</span>
-            <span>SYSTEM DASHBOARD</span>
-          </div>
-          <h1 className="editorial-heading text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight text-foreground uppercase">
-            Studio <span className="studio-serif font-normal italic text-primary">intelligence.</span>
+          <h1 className="editorial-heading text-3xl sm:text-4xl lg:text-5xl">
+            Studio <span className="studio-serif">dashboard</span>
           </h1>
-          <p className="mt-2 text-muted-foreground font-sans text-sm max-w-2xl">
-            Real-time portfolio traffic metrics, verified JSON content storage, and drag-and-drop catalog administration.
+          <p className="mt-2 text-muted-foreground text-sm">
+            View traffic and manage your portfolio collections.
           </p>
         </div>
-
-        <div className="flex items-center gap-2 font-mono text-[11px] text-muted-foreground bg-card/60 border border-border/80 px-3 py-1.5">
-          <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse" />
-          <span>ALL REPOSITORIES SYNCED</span>
-        </div>
+        <i className="crew" aria-hidden="true" />
       </div>
 
       {/* Top Stat Cards */}
-      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+      <div className="studio-stats grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-6">
         {statCardsData.map((stat, i) => {
           const Icon = getIcon(stat.icon)
           return (
@@ -159,7 +150,7 @@ export default function DashboardClient({ models, stats }: DashboardClientProps)
               initial={{ opacity: 0, y: 16 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.3, delay: i * 0.05 }}
-              className="border border-border/80 bg-card/70 backdrop-blur-sm p-6 hover:border-primary/60 transition-all duration-300 space-y-4 shadow-xs"
+              className="studio-panel p-6 hover:border-primary/60 transition-all duration-300 space-y-4 shadow-xs"
             >
               <div className="flex justify-between items-center border-b border-border/70 pb-3">
                 <div className="flex h-9 w-9 items-center justify-center bg-primary/10 border border-primary/20 text-primary">
@@ -185,8 +176,8 @@ export default function DashboardClient({ models, stats }: DashboardClientProps)
       {/* Analytics Notice */}
       {analyticsData?.isMock && (
         <div className="border border-border/70 bg-card/50 p-3.5 text-center font-mono text-[11px] text-muted-foreground uppercase flex items-center justify-center gap-2">
-          <span className="text-primary font-bold">INFO:</span>
-          <span>Local demo telemetry active. Cloudflare & Google Analytics metrics hook up automatically in production.</span>
+          <span className="text-primary font-bold">Demo</span>
+          <span>Showing sample traffic data.</span>
         </div>
       )}
 
@@ -198,7 +189,7 @@ export default function DashboardClient({ models, stats }: DashboardClientProps)
           initial={{ opacity: 0, y: 16 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.4 }}
-          className="lg:col-span-2 p-6 border border-border/80 bg-card/70 backdrop-blur-sm space-y-6 shadow-xs"
+          className="lg:col-span-2 p-6 studio-panel space-y-6 shadow-xs"
         >
           <div className="border-b border-border/70 pb-4 flex items-center justify-between">
             <div>
@@ -206,7 +197,7 @@ export default function DashboardClient({ models, stats }: DashboardClientProps)
               <p className="studio-label text-[10px] text-muted-foreground mt-0.5">PAGE VIEWS VS UNIQUE VISITORS (7-DAY ACTIVITY)</p>
             </div>
             <span className="studio-label text-[9px] text-primary border border-primary/30 px-2 py-0.5 bg-primary/5">
-              LIVE HOOK
+              {analyticsData?.isMock ? "Sample" : "Weekly"}
             </span>
           </div>
           
@@ -241,7 +232,7 @@ export default function DashboardClient({ models, stats }: DashboardClientProps)
           initial={{ opacity: 0, y: 16 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.4, delay: 0.1 }}
-          className="p-6 border border-border/80 bg-card/70 backdrop-blur-sm flex flex-col justify-between space-y-6 shadow-xs"
+          className="p-6 studio-panel flex flex-col justify-between space-y-6 shadow-xs"
         >
           <div className="border-b border-border/70 pb-4">
             <h3 className="font-display text-xl font-bold uppercase text-foreground">TRAFFIC SOURCES</h3>
@@ -284,7 +275,7 @@ export default function DashboardClient({ models, stats }: DashboardClientProps)
 
       </div>
 
-      {/* Content Database Modules Grid Header */}
+      {/* Content collections Grid Header */}
       <div className="space-y-6 pt-4 border-t border-border/80">
         <div className="border-b border-border/70 pb-4 flex flex-col sm:flex-row sm:items-end justify-between gap-3">
           <div>
@@ -292,7 +283,7 @@ export default function DashboardClient({ models, stats }: DashboardClientProps)
               DATA ARCHIVE CATALOG
             </div>
             <h2 className="editorial-heading text-2xl sm:text-3xl font-bold uppercase text-foreground">
-              Content Database Modules
+              Content collections
             </h2>
             <p className="text-muted-foreground text-xs mt-1">
               Select any collection to view, edit, or drag & drop to reorder records.
@@ -303,13 +294,13 @@ export default function DashboardClient({ models, stats }: DashboardClientProps)
           </span>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-6">
           {models.map((model) => {
             const Icon = getModelIcon(model)
             
             return (
               <Link href={`/admin/${model}`} key={model} className="block group">
-                <div className="border border-border/80 bg-card/70 backdrop-blur-sm p-6 hover:border-primary/60 hover:shadow-md transition-all duration-300 space-y-6 flex flex-col justify-between h-full">
+                <div className="studio-panel p-6 hover:border-primary/60 hover:shadow-md transition-all duration-300 space-y-6 flex flex-col justify-between h-full">
                   <div>
                     <div className="flex items-center justify-between border-b border-border/70 pb-4 mb-4">
                       <div className="flex h-9 w-9 items-center justify-center bg-primary/10 border border-primary/20 text-primary group-hover:bg-primary group-hover:text-primary-foreground transition-colors">

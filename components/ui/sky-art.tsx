@@ -11,6 +11,18 @@ export function Clouds({ className, count = 4 }: { className: string; count?: nu
   )
 }
 
+export function LoadingFlight() {
+  return (
+    <>
+      <Clouds className="sky-border" />
+      <div className="intro-flight" aria-hidden="true">
+        <div className="comic-logo"><Wordmark /></div>
+        <div className="intro-route"><i /></div>
+      </div>
+    </>
+  )
+}
+
 export function Luminary({ night }: { night: boolean }) {
   return (
     <svg className="sky-light" viewBox="0 0 160 160" fill="#ffd344" stroke="#101225" strokeWidth="3" strokeLinejoin="round" aria-hidden="true">

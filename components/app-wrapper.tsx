@@ -101,12 +101,11 @@ export default function AppWrapper({ children }: AppWrapperProps) {
       {showPreloader && !isAdmin && (
         <Preloader onComplete={handlePreloaderComplete} />
       )}
-      {!isAdmin && <NavBar />}
-          
       {isAdmin ? (
         children
       ) : (
         <ContentWrapper>
+          <NavBar />
           {!pathname.startsWith("/stories/") && <PortfolioScrollbar key={pathname} home={pathname === "/"} />}
           <main id="main-content" tabIndex={-1}>{children}</main>
           <Footer />
