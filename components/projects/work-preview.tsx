@@ -12,13 +12,16 @@ export default function WorkPreview({ image, title, sizes, panorama = false }: {
 }) {
   const dialog = useRef<HTMLDialogElement>(null)
   const [opened, setOpened] = useState(false)
+  const thumbnail = <Image src={image} alt={title} fill sizes={sizes} unoptimized={panorama} className="object-contain" />
+  const expand = <Maximize2 size={panorama ? 19 : 16} aria-hidden="true" />
 
   return (
     <>
-      <button className="work-preview" aria-label={`View ${title} full screen`} aria-haspopup="dialog"
+      {panorama && thumbnail}
+      <button type="button" className={panorama ? "art-preview-label" : "work-preview"}
+        aria-label={`View ${title} full screen`} aria-haspopup="dialog"
         onClick={() => { setOpened(true); dialog.current?.showModal() }}>
-        <Image src={image} alt={title} fill sizes={sizes} unoptimized={panorama} className="object-contain" />
-        <span className="art-preview-label"><Maximize2 size={16} /></span>
+        {panorama ? expand : <>{thumbnail}<span className="art-preview-label">{expand}</span></>}
       </button>
       <dialog ref={dialog} className="book-preview" aria-label={title} data-lenis-prevent=""
         onClick={event => { if (event.target === event.currentTarget) dialog.current?.close() }}>
