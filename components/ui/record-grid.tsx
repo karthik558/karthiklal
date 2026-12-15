@@ -1,4 +1,5 @@
-import type { ReactNode } from "react"
+import { useId, type ReactNode } from "react"
+import CollectionAction from "@/components/ui/collection-action"
 import { playClickSound } from "@/lib/sound-fx"
 
 type RecordGridProps<T> = {
@@ -11,6 +12,7 @@ type RecordGridProps<T> = {
 }
 
 export default function RecordGrid<T>({ records, preview, expanded, onExpand, empty, children }: RecordGridProps<T>) {
+  const gridId = useId()
   if (!records.length) {
     return <div className="record-empty" role="status">
       <h3>{empty}</h3>
@@ -19,26 +21,25 @@ export default function RecordGrid<T>({ records, preview, expanded, onExpand, em
   }
   return (
     <>
-      <div className="record-grid">
+      <div className="record-grid" id={gridId}>
         {(expanded ? records : records.slice(0, preview)).map(children)}
       </div>
       {records.length > preview && (
-        <div className="record-more">
-          <button
-            type="button" className="review-toggle" aria-expanded={expanded}
-            onClick={event => {
-              playClickSound()
-              const section = event.currentTarget.closest("section")
-              onExpand(!expanded)
-              if (expanded && section) {
-                section.querySelector<HTMLButtonElement>('.registry-tabs [aria-pressed="true"]')?.focus({ preventScroll: true })
-                section.scrollIntoView({ block: "start", behavior: "instant" })
-              }
-            }}
-          >
-            {expanded ? "Show fewer" : `Show all ${records.length}`}
-          </button>
-        </div>
+        <CollectionAction
+          controls={gridId}
+          expanded={expanded}
+          onClick={event => {
+            playClickSound()
+            const section = event.currentTarget.closest("section")
+            onExpand(!expanded)
+            if (expanded && section) {
+              section.querySelector<HTMLButtonElement>('.registry-tabs [aria-pressed="true"]')?.focus({ preventScroll: true })
+              section.scrollIntoView({ block: "start", behavior: "instant" })
+            }
+          }}
+        >
+          {expanded ? "Show fewer" : `Show all ${records.length}`}
+        </CollectionAction>
       )}
     </>
   )

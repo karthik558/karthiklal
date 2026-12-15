@@ -44,6 +44,7 @@ function followChapters(onPose: (bank: number, dt: number) => void) {
   // Enable the phone's heading slots before measuring a restored scroll position.
   plane.classList.add("flying")
   const stops = document.querySelectorAll<HTMLElement>(".flight-stop")
+  const poster = document.querySelector<HTMLElement>(".landing-poster")
   const destination = () => {
     const { innerWidth: w, innerHeight: h, scrollY } = window
     const phone = w < 768
@@ -60,10 +61,12 @@ function followChapters(onPose: (bank: number, dt: number) => void) {
       from = point
     }
 
+    // The poster's top padding sits behind the rounded footer.
+    const stripHeight = !to && poster ? parseFloat(getComputedStyle(poster).height) : 0
     const end = to ?? {
-      x: w * (phone ? .18 : .34),
-      y: h - Math.min(h * .38, phone ? 207 : 140),
-      size: phone ? 96 : 169,
+      x: w * (phone ? .15 : .34),
+      y: h - stripHeight / 2,
+      size: phone ? Math.min(w * .2, 96) : Math.min(stripHeight, 169),
     }
     // A wide cover plane needs to start shrinking earlier on short screens.
     const leave = Math.max(Math.min(arrival, phone ? 165 : 192), 90 + from.size * .57)

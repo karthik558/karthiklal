@@ -1409,7 +1409,6 @@ html:has(.credential-dialog[open], .contact-confirmation[open]) { overflow:hidde
 .review-toggle { min-height:44px; padding:8px 0; border-bottom:1px solid currentColor; font-weight:600; }
 .review-toggle span { margin-left:.4em; color:hsl(var(--primary)); }
 .review-cards { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:16px; }
-.review-controls { grid-column:1 / -1; display:flex; align-items:center; justify-content:flex-end; gap:16px; }
 @media(max-width:899px) {
   .review-layout { grid-template-columns:minmax(0,1fr); gap:18px; }
   .review-cards { grid-template-columns:minmax(0,1fr); }

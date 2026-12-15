@@ -2,7 +2,7 @@
 
 import { useState } from "react"
 import { ChapterHeading } from "@/components/sections/section-heading"
-import CollectionLink from "@/components/ui/collection-link"
+import CollectionAction from "@/components/ui/collection-action"
 import ProjectGallery from "@/components/ui/project-gallery"
 import ProjectFilters, { matchesCategory, PROJECT_FILTERS_STORAGE_KEY } from "@/components/projects/project-filters"
 import data from "@/public/data/projects.json"
@@ -27,7 +27,7 @@ export default function PortfolioSection() {
         <ChapterHeading title="Selected projects" accent="Systems & tools" model="computer" />
         <ProjectFilters includeFeatured value={filter} onChange={setFilter} />
         <ProjectGallery key={filter} entries={projects.slice(0, STACK_SIZE)} stacked />
-        <CollectionLink href="/projects" onNavigate={clearArchiveFilters}>View all projects</CollectionLink>
+        <CollectionAction href="/projects" onNavigate={clearArchiveFilters}>View all projects</CollectionAction>
       </div>
     </section>
   )

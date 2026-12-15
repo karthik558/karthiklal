@@ -31,7 +31,12 @@ export default function Footer() {
               </a>
             </div>
             <div className="landing-signature">From Kerala, India
-              <span>Karthik Lal</span>
+              <span>
+                Karthik Lal
+                <svg aria-hidden="true" viewBox="0 0 180 16" fill="none">
+                  <path d="M3 11Q76 -2 176 5Q108 6 78 14" stroke="currentColor" strokeWidth="3.5" strokeLinecap="round" strokeLinejoin="round" />
+                </svg>
+              </span>
             </div>
           </div>
           <div className="landing-legal">

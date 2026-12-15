@@ -2,6 +2,7 @@
 
 import { type CSSProperties, useState } from "react"
 import { ArrowUpRight } from "lucide-react"
+import CollectionAction from "@/components/ui/collection-action"
 import SectionHeading from "@/components/sections/section-heading"
 import data from "@/public/data/testimonials.json"
 
@@ -38,18 +39,19 @@ export default function TestimonialsSection() {
             </figure>
           ))}
         </div>
-        <div className="review-controls">
-          {reviews.length > previewCount && (
-            <button type="button" className="review-toggle" aria-expanded={expanded} aria-controls="client-reviews"
-              onClick={event => {
-                const button = event.currentTarget
-                setExpanded(!expanded)
-                if (expanded) requestAnimationFrame(() => button.scrollIntoView({ block: "center", behavior: "instant" }))
-              }}>
-              {expanded ? "Show fewer" : "View all"} <span>{expanded ? "−" : `(${reviews.length})`}</span>
-            </button>
-          )}
-        </div>
+        {reviews.length > previewCount && (
+          <CollectionAction
+            controls="client-reviews"
+            expanded={expanded}
+            onClick={event => {
+              const button = event.currentTarget
+              setExpanded(!expanded)
+              if (expanded) requestAnimationFrame(() => button.scrollIntoView({ block: "center", behavior: "instant" }))
+            }}
+          >
+            {expanded ? "Show fewer" : `View all ${reviews.length}`}
+          </CollectionAction>
+        )}
       </div>
     </section>
   )
