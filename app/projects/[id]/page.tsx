@@ -1,4 +1,5 @@
 import { notFound } from "next/navigation"
+import { projectEvidence } from "@/lib/project-evidence"
 import { pageMetadata } from "@/lib/seo"
 import projectsData from "@/public/data/projects.json"
 import ProjectCaseStudy from "@/components/projects/project-case-study"
@@ -37,5 +38,12 @@ export default async function SingleProjectPage({ params }: Props) {
   const prevProject = projects[projectIndex - 1] || projects[projects.length - 1]
   const nextProject = projects[projectIndex + 1] || projects[0]
 
-  return <ProjectCaseStudy project={project} previousProject={prevProject} nextProject={nextProject} />
+  return (
+    <ProjectCaseStudy
+      project={project}
+      evidence={projectEvidence[project.title]}
+      previousProject={prevProject}
+      nextProject={nextProject}
+    />
+  )
 }

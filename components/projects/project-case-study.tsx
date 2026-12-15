@@ -1,11 +1,12 @@
 "use client"
 
-import PageIntro from "@/components/ui/page-intro"
-import { useEffect, useMemo, useState } from "react"
 import Image from "next/image"
 import Link from "next/link"
 import { ArrowLeft, ArrowRight, ArrowUpRight, Github } from "lucide-react"
-import { getProjectEvidence } from "@/lib/project-evidence"
+import PageIntro from "@/components/ui/page-intro"
+import WorkPreview from "@/components/projects/work-preview"
+import { useActiveSection } from "@/hooks/use-active-section"
+import type { ProjectEvidence } from "@/lib/project-evidence"
 
 export interface CaseStudyProject {
   id: number
@@ -21,84 +22,91 @@ export interface CaseStudyProject {
 
 type Props = {
   project: CaseStudyProject
+  evidence?: ProjectEvidence
   previousProject: CaseStudyProject
   nextProject: CaseStudyProject
 }
 
 const chapters = [
-  { id: "brief", label: "The brief" },
-  { id: "system", label: "The system" },
-  { id: "build", label: "The build" },
-  { id: "outcome", label: "The outcome" },
-]
+  { id: "brief", label: "The challenge", field: "challenge" },
+  { id: "system", label: "How it works", field: "approach" },
+  { id: "outcome", label: "The result", field: "outcome" },
+] as const
 
-export default function ProjectCaseStudy({ project, previousProject, nextProject }: Props) {
-  const [activeChapter, setActiveChapter] = useState("brief")
-  const evidence = useMemo(() => getProjectEvidence(project), [project])
+function CaseChapters({ evidence }: { evidence: ProjectEvidence }) {
+  // Keep short chapters active after an anchor jump, even on tall displays.
+  const activeChapter = useActiveSection(chapters.map(({ id }) => id), 140)
 
-  const projectType = useMemo(() => {
-    const searchable = `${project.category} ${project.technologies.join(" ")}`.toLowerCase()
-    if (/security|rust|python|network/.test(searchable)) return "security"
-    if (/extension|javascript/.test(searchable)) return "product"
-    return "platform"
-  }, [project])
-
-  useEffect(() => {
-    const observer = new IntersectionObserver(
-      (entries) => {
-        const visible = entries
-          .filter((entry) => entry.isIntersecting)
-          .sort((a, b) => b.intersectionRatio - a.intersectionRatio)[0]
-        if (visible?.target.id) setActiveChapter(visible.target.id)
-      },
-      { rootMargin: "-30% 0px -50% 0px", threshold: [0.1, 0.35, 0.65] }
-    )
-    chapters.forEach(({ id }) => {
-      const element = document.getElementById(id)
-      if (element) observer.observe(element)
-    })
-    return () => observer.disconnect()
-  }, [])
-
-  const insights =
-    projectType === "security"
-      ? [
-          ["01", "MINIMIZE TRUST", "Every boundary is treated as a verification point, with explicit input handling and constrained access."],
-          ["02", "SURFACE SIGNAL", "Important system state remains visible so operators can diagnose behavior without unnecessary friction."],
-          ["03", "FAIL SAFELY", "Recovery paths and guarded defaults protect the experience when data, networks, or dependencies fail."],
-        ]
-      : [
-          ["01", "REDUCE FRICTION", "The primary task is brought forward, while secondary complexity is disclosed only when it becomes useful."],
-          ["02", "MAKE STATE CLEAR", "Responsive feedback, meaningful empty states, and legible hierarchy keep people oriented."],
-          ["03", "BUILD FOR CHANGE", "Modular components and typed data structures allow the product to grow without visual drift."],
-        ]
-
-  return <article className="page-shell project-case-study">
-    <div className="section-container">
-      <Link href="/projects" className="studio-text-link page-back"><ArrowLeft size={15} /> ALL PROJECTS</Link>
-      <div className="case-masthead">
-        <PageIntro title={project.title} accent="Behind the build." />
-        <div><p className="studio-label">{project.category}</p><p>{project.description}</p></div>
-      </div>
-      <div className="case-cover"><Image src={project.image} alt={project.title} fill priority sizes="(min-width: 1280px) 1200px, 100vw" className="object-contain" /></div>
-      <div className="case-summary"><span className="studio-label">{project.technologies.slice(0, 4).join(" / ")}</span><div>{project.link && <a href={project.link} target="_blank" rel="noopener noreferrer" className="studio-text-link">VIEW LIVE <ArrowUpRight size={16} /></a>}{project.github && <a href={project.github} target="_blank" rel="noopener noreferrer" className="studio-text-link">SOURCE <Github size={15} /></a>}</div></div>
-      <div className="case-reading-layout">
-        <aside><nav aria-label="Case study chapters" className="case-index"><p className="studio-label">IN THIS PROJECT</p>{chapters.map((chapter,index) => <a key={chapter.id} href={`#${chapter.id}`} aria-current={activeChapter === chapter.id ? "location" : undefined}><span>{String(index + 1).padStart(2,"0")}</span>{chapter.label}</a>)}</nav></aside>
-        <div className="case-prose">
-          <section id="brief"><h2>The problem worth solving.</h2><p>{evidence.challenge}</p><p>{evidence.response}</p>
-            <p className="studio-label case-evidence-label">Project evidence / published build</p><div className="case-facts">{evidence.facts.map(fact => <div key={`${fact.value}-${fact.label}`}><strong>{fact.value}</strong><span className="studio-label">{fact.label}</span><p>{fact.detail}</p></div>)}</div>
-          </section>
-          <section id="system"><h2>Decisions with purpose.</h2><div className="case-insights">{insights.map(([number,title,copy]) => <div key={title}><span className="studio-label">{number}</span><h3>{title.toLowerCase()}</h3><p>{copy}</p></div>)}</div></section>
-          <section id="build"><h2>How it comes together.</h2><div className="case-technologies">{project.technologies.map((tech,index) => <div key={tech}><span className="studio-label">{String(index + 1).padStart(2,"0")}</span><span>{tech}</span></div>)}</div>
-            <div className="case-notes"><h3>Director&apos;s Notes</h3>{evidence.notes.map((note,index) => <article key={note.decision}><span className="studio-label">{String(index + 1).padStart(2,"0")}</span><div><h4>{note.decision}</h4><p>{note.signal}</p><p>{note.rationale}</p></div></article>)}</div>
-          </section>
-          <section id="outcome"><h2>What the work delivers.</h2><p>{evidence.outcome}</p><div className="case-actions">{project.link && <a href={project.link} target="_blank" rel="noopener noreferrer" className="studio-text-link">LAUNCH PROJECT <ArrowUpRight size={17} /></a>}{project.github && <a href={project.github} target="_blank" rel="noopener noreferrer" className="studio-text-link">VIEW SOURCE <Github size={16} /></a>}</div></section>
-        </div>
-      </div>
-      <nav className="case-pagination" aria-label="More projects">
-        <Link href={`/projects/${previousProject.id}`} aria-label={`Previous case study: ${previousProject.title}`} className="case-pagination-link"><span className="studio-label"><ArrowLeft size={15} /> PREVIOUS PROJECT</span><strong>{previousProject.title}</strong></Link>
-        <Link href={`/projects/${nextProject.id}`} aria-label={`Next case study: ${nextProject.title}`} className="case-pagination-link"><span className="studio-label">NEXT PROJECT <ArrowRight size={15} /></span><strong>{nextProject.title}</strong></Link>
+  return (
+    <div className="case-reading-layout">
+      <nav aria-label="Case study chapters" className="case-index">
+        <p>In this study</p>
+        {chapters.map(({ id, label }, index) => (
+          <a key={id} href={`#${id}`} aria-current={activeChapter === id ? "location" : undefined}>
+            <span aria-hidden="true">0{index + 1}</span>{label}
+          </a>
+        ))}
       </nav>
+      <div className="case-prose">
+        {chapters.map(({ id, label, field }, index) => (
+          <section key={id} id={id}>
+            <h2><span aria-hidden="true">0{index + 1}</span>{label}</h2>
+            <p>{evidence[field]}</p>
+          </section>
+        ))}
+      </div>
     </div>
-  </article>
+  )
+}
+
+function ProjectLink({ project, next = false }: { project: CaseStudyProject; next?: boolean }) {
+  return (
+    <Link href={`/projects/${project.id}`} className="case-pagination-link">
+      <Image src={project.image} width={104} height={65} alt="" />
+      <span>
+        <span className="studio-label">
+          {next ? <>Next project <ArrowRight size={16} /></> : <><ArrowLeft size={16} /> Previous project</>}
+        </span>
+        <strong>{project.title}</strong>
+      </span>
+    </Link>
+  )
+}
+
+export default function ProjectCaseStudy({ project, evidence, previousProject, nextProject }: Props) {
+  return (
+    <article className="page-shell project-case-study">
+      <div className="section-container">
+        <div className="case-masthead">
+          <div className="case-intro" data-compact={/\S{11}/.test(project.title) || undefined}>
+            <Link href="/projects" className="studio-text-link page-back"><ArrowLeft size={16} /> All projects</Link>
+            <p className="case-category">{evidence ? "Case study" : "Project"} · {project.category}</p>
+            <PageIntro title={project.title} />
+            <p className="case-summary">{evidence?.summary ?? project.description}</p>
+            <div className="issue-links">
+              {project.link && (
+                <a href={project.link} target="_blank" rel="noopener noreferrer">View project <ArrowUpRight size={17} /></a>
+              )}
+              {project.github && (
+                <a href={project.github} target="_blank" rel="noopener noreferrer"><Github size={17} /> View source</a>
+              )}
+            </div>
+          </div>
+          <div className="case-cover">
+            <WorkPreview image={project.image} title={project.title} sizes="(min-width: 1280px) 640px, (min-width: 900px) 48vw, 94vw" />
+          </div>
+        </div>
+
+        {evidence && <CaseChapters evidence={evidence} />}
+        <section id="build" className="case-technologies">
+          <h2>Built with</h2>
+          <ul>{project.technologies.map(tech => <li key={tech}>{tech}</li>)}</ul>
+        </section>
+        <nav className="case-pagination" aria-label="More projects">
+          <ProjectLink project={previousProject} />
+          <ProjectLink project={nextProject} next />
+        </nav>
+      </div>
+    </article>
+  )
 }

@@ -63,7 +63,7 @@ export default function HeroSectionStatic() {
         <div className="cover-copy">
           <p className="cover-script">Hey, I’m</p>
           <h1>Karthik <br/><span>Lal!</span></h1>
-          <p className="cover-intro">I build <strong>software</strong> for hotel teams and keep their <strong>networks</strong> secure.</p>
+          <p className="cover-intro"><strong>AI &amp; full-stack</strong> developer.<br /><strong>Cybersecurity</strong> expert.</p>
           <div className="cover-actions">
             <SmoothLink href="/#portfolio">Explore work <ArrowDownRight /></SmoothLink>
             <a href="https://drive.google.com/file/d/1y1PklhkLbM9iFLGCOP4dFPj6DzDIzd7u/view?usp=drive_link" target="_blank" rel="noopener noreferrer">

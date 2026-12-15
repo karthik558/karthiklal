@@ -156,7 +156,7 @@ export default function NavHeader() {
       <div className="cover-controls pointer-events-auto ml-auto flex">
         <SoundToggle size="sm" />
         <ThemeToggleAnimated />
-        <SmoothLink className="cover-contact" href="/contact">Contact <Send size={18} /></SmoothLink>
+        <SmoothLink className="cover-contact" href="/contact">Contact <Send size={16} aria-hidden="true" /></SmoothLink>
       </div>
 
       <button
