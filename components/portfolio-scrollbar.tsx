@@ -69,6 +69,7 @@ export default function PortfolioScrollbar({ home = false, scrollRef }: {
     let frame = 0
     let width = 0
     let height = 0
+    let lastScroll = 0
     let lastPercent = -1
     let lastSegment = -1
     const update = () => {
@@ -79,10 +80,15 @@ export default function PortfolioScrollbar({ home = false, scrollRef }: {
       let segment = 0
       while (segment + 1 < offsets.length && scroll >= offsets[segment + 1] - 1) segment++
       // The rocket, paint and drag target use the same continuous page fraction.
-      // Keep the nose tangent to the path, including when reversing or stopping.
       const x = (routeX(progress) - 50) * width / 100
       const slope = .26 * width * bends * Math.cos(progress * bends)
       if (handle.current) {
+        // Ignore tiny reversals as scrolling settles, but accumulate slow movement.
+        const delta = scroll - lastScroll
+        if (delta && (Math.abs(delta) >= 4 || scroll === 0 || scroll === limit.current)) {
+          handle.current.toggleAttribute("data-ascending", delta < 0)
+          lastScroll = scroll
+        }
         handle.current.style.transform = `translate3d(${x}px,${progress * height}px,0)`
         handle.current.style.setProperty("--heading", `${-Math.atan2(slope, height)}rad`)
       }

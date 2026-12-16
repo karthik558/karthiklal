@@ -1814,6 +1814,7 @@ main:has(.tour-plane.flying) + .landing .landing-plane { background:none; }
 .journey-stop[data-passed] .journey-dot { background:var(--sun); }
 .journey-stop:is(:hover,:focus-visible,[aria-current]) .journey-dot { background:#ff6141; scale:1.22; }
 .journey-handle { z-index:1; width:40px; height:40px; top:0; will-change:transform; }
+/* Follow the curve continuously while the rocket turns around its own axis. */
 .journey-rocket {
   position:absolute;
   width:37px;
@@ -1822,8 +1823,10 @@ main:has(.tour-plane.flying) + .landing .landing-plane { background:none; }
   translate:0 -62%;
   transform-origin:50% 62%;
   rotate:var(--heading,0deg);
+  transform:rotate(0deg);
   filter:drop-shadow(1px 1px white) drop-shadow(-1px -1px white) drop-shadow(-1px 2px var(--ink));
 }
+.journey-handle[data-ascending] .journey-rocket { transform:rotate(-180deg); }
 .stop-label {
   position:absolute;
   right:calc(100% + 7px);
@@ -1844,6 +1847,7 @@ main:has(.tour-plane.flying) + .landing .landing-plane { background:none; }
 .journey-scrubber:is(:active,:focus-visible) .stop-label,
 .journey-handle:hover .stop-label { visibility:visible; }
 @media(prefers-reduced-motion:no-preference) {
+  .journey-rocket { transition:transform .46s cubic-bezier(.32,.04,.18,1.22); }
   .journey-dot { transition:scale .25s,background .25s; }
   .journey-track path:last-child { animation:thrust .9s linear infinite; }
   .rocket-fire { transform-origin:22px 20px; animation:flare .43s ease-in-out infinite alternate; }
