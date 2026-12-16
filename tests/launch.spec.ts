@@ -151,6 +151,27 @@ for (const theme of ["light", "dark"]) {
   })
 }
 
+test("ticket cutouts follow the service divider through expansion and mobile reflow", async ({ page }) => {
+  await visit(page, "/#services")
+  const card = page.locator(".service-card").first()
+  const toggle = card.getByRole("button")
+  for (const width of [1366, 390]) {
+    await page.setViewportSize({ width, height: 900 })
+    await toggle.press("Enter")
+    await expect(toggle).toHaveAttribute("aria-expanded", String(width === 1366))
+    await card.evaluate(el => el.scrollIntoView({ block: "center" }))
+    // Both holes should pass hit tests through to the page, with solid paper beside them.
+    await expect.poll(() => card.evaluate((el, vertical) => {
+      const box = el.getBoundingClientRect()
+      const seam = el.querySelector(".ticket-divider")!.getBoundingClientRect()
+      const hits = (x: number, y: number) => document.elementsFromPoint(x, y).includes(el)
+      return vertical
+        ? [box.top + 4, box.bottom - 4].map(y => [hits(seam.left + 1, y), hits(seam.left + 16, y)])
+        : [box.left + 4, box.right - 4].map(x => [hits(x, seam.top + 1), hits(x, seam.top + 16)])
+    }, width === 1366)).toEqual([[false, true], [false, true]])
+  }
+})
+
 test("Journal artwork and arrows cycle stories without moving the archive link", async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 })
   await visit(page, "/#journal")

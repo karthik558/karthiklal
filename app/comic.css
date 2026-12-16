@@ -2094,70 +2094,34 @@ article:nth-child(even) .tool-sticker { rotate:7deg; }
   .service-card .panel-toggle::after { grid-area:3/2; width:36px; height:36px; margin-right:10px; }
   .service-outcome { grid-area:4/1/5/-1; padding:0 10px 12px; font-size:16px; }
 }
-/* The dashed seam and both punches follow the card's writing direction.
-   --frame includes the border and any padding outside the divider. */
+/* Give the divider a local coordinate system without overriding sticky cards. */
+:where(.ticket-cutout) { position:relative; }
 .ticket-divider {
-  --punch-radius:10px;
-  --ticket-edge:var(--frame,calc(2px + var(--ticket-pad,0px)));
-  --punch-offset:calc(-1 * (var(--inset,0px) + var(--ticket-edge) + var(--punch-radius)));
   position:relative;
   margin-inline:var(--inset,0px);
   border-block-start:2px dashed var(--sheet-rule);
 }
-.ticket-divider::before,.ticket-divider::after {
-  content:"";
-  position:absolute;
-  width:calc(2 * var(--punch-radius));
-  height:calc(2 * var(--punch-radius));
-  border-radius:50%;
-  inset-block-start:calc(-1px - var(--punch-radius));
-  background:var(--ticket-paper,var(--sky));
-  pointer-events:none;
-}
-.ticket-divider::before { inset-inline-start:var(--punch-offset); }
-.ticket-divider::after { inset-inline-end:var(--punch-offset); }
 .ticket-divider:empty { display:block; align-self:stretch; pointer-events:none; }
-.page-shell { --ticket-paper:hsl(var(--background)); }
 .chapter-card .ticket-divider {
-  --punch-radius:clamp(6px,.8vw,10px);
-  --frame:calc(var(--ticket-pad) + 3px);
   --sheet-rule:#10122555;
   display:block;
   padding-top:5%;
 }
-.about-practice-grid .ticket-divider { --frame:33px; }
-.principle-grid .ticket-divider { --frame:39px; }
 :is(.principle-grid,.about-practice-grid) .ticket-divider { margin-top:14px; padding-top:14px; }
-@media(max-width:900px) {
-  .principle-grid .ticket-divider { --frame:31px; }
-}
 @media(max-width:700px) {
-  #principles .principle-grid .ticket-divider { --frame:25px; grid-column:1/-1; margin-top:4px; }
+  #principles .principle-grid .ticket-divider { grid-column:1/-1; margin-top:4px; }
   #principles .principle-mark { grid-row:1; margin:0; }
   #principles .principle-grid h3 { align-self:center; }
 }
-.service-card .ticket-divider,.toolkit-card .ticket-divider { --frame:10px; }
 .toolkit-card .ticket-divider { --inset:var(--gutter); }
 .service-card .ticket-divider { --inset:8px; }
-.project-gallery .ticket-divider { --frame:9px; --inset:14px; margin-top:18px; }
-.journal-showcase .ticket-divider { --frame:2px; --inset:16px; z-index:1; }
+.project-gallery .ticket-divider { --inset:14px; margin-top:18px; }
+.journal-showcase .ticket-divider { --inset:16px; z-index:1; }
 @media(min-width:768px) {
   .journal-showcase .ticket-divider { grid-area:1/2; writing-mode:vertical-lr; }
 }
 @media(min-width:801px) {
   .project-stack .ticket-divider { writing-mode:vertical-lr; }
-  /* The sticky covers overlap. Cut through the paper at the seam instead of
-     painting page-coloured circles over the preceding cover. */
-  @supports (mask-composite:intersect) {
-    .project-stack .project-issue {
-      --seam:53%;
-      mask:radial-gradient(circle at var(--seam) top,transparent 9px,black 10px) no-clip,
-           radial-gradient(circle at var(--seam) bottom,transparent 9px,black 10px) no-clip;
-      mask-composite:intersect;
-    }
-    .project-stack .ticket-divider::before,
-    .project-stack .ticket-divider::after { content:none; }
-  }
 }
 @media(min-width:951px) {
   .project-gallery .project-issue:first-child .ticket-divider { writing-mode:vertical-lr; margin:14px 0 14px 20px; }
@@ -2177,7 +2141,6 @@ article:nth-child(even) .tool-sticker { rotate:7deg; }
   .case-pagination-link > span:last-child { display:contents; }
   .case-pagination-link strong { grid-row:3; margin:0; }
 }
-.legal-note .ticket-divider { --frame:20px; --punch-radius:8px; --ticket-paper:hsl(var(--card)); }
 /* Illustrated career panels and perforated credential tickets. */
 #main-content .registry-toolbar {
   position:relative;
@@ -2219,7 +2182,7 @@ article:nth-child(even) .tool-sticker { rotate:7deg; }
   padding:24px;
   gap:15px;
 }
-.career-card { --frame:10px; padding:8px; }
+.career-card { padding:8px; }
 .career-card[data-track=education] { --panel:var(--peach); }
 .career-card header {
   position:relative;
@@ -2276,7 +2239,6 @@ article:nth-child(even) .tool-sticker { rotate:7deg; }
 .career-card ul { padding:0 0 16px 18px; display:grid; gap:12px; list-style:disc; font-size:15px; line-height:1.65; }
 #certifications .record-grid { grid-template-columns:repeat(3,minmax(0,1fr)); }
 .record-grid .credential-ticket {
-  --frame:6px;
   position:relative;
   --panel:var(--peach);
   background:var(--sheet);
@@ -2329,7 +2291,6 @@ article:nth-child(even) .tool-sticker { rotate:7deg; }
 #main-content .registry-kicker,.home-experience .studio-label { letter-spacing:.02em; font:700 13px/1.5 var(--font-sans),sans-serif; }
 #main-content .review-card {
   --inset:clamp(16px,2.4vw,38px);
-  --frame:9px;
   background:radial-gradient(#10122518 .9px,transparent 1.2px) 0 0 / 6px 6px,var(--panel);
 }
 .review-detail {
