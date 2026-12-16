@@ -2577,7 +2577,7 @@ article:nth-child(even) .tool-sticker { rotate:7deg; }
   #main-content .registry-tabs { gap:5px; }
   #main-content .registry-tabs button { font-size:12px; padding-inline:clamp(7px,2vw,13px); min-height:44px; }
   .registry-toolbar { gap:12px; }
-  .registry-year { width:100%; justify-content:space-between; }
+  .registry-year { width:100%; justify-content:flex-end; }
   #main-content .registry-year [role=combobox] { min-height:44px; }
   #main-content .profile-title { font-size:11.6vw; }
   .project-gallery .project-issue:first-child .issue-copy { padding-inline:10px; }
@@ -2621,17 +2621,20 @@ article:nth-child(even) .tool-sticker { rotate:7deg; }
   margin:0;
   background:var(--sheet);
   color:var(--sheet-ink);
-  padding:6px;
+  padding:8px;
   border:var(--outline);
   border-radius:20px;
   box-shadow:-3px 5px var(--ink);
   overflow-y:auto;
   overscroll-behavior:contain;
-  scrollbar-width:thin;
+  scroll-padding-block:8px;
+  scrollbar-width:none;
+  -ms-overflow-style:none;
 }
+.site-select ul::-webkit-scrollbar { display:none; }
 .site-select li {
   display:flex;
-  min-height:46px;
+  min-height:44px;
   align-items:center;
   justify-content:space-between;
   gap:8px;

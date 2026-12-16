@@ -92,7 +92,7 @@ export default function CertificationsSection() {
         {/* Section Header */}
         <ChapterHeading title="Certifications" accent="& credentials" model="medal" />
 
-        <RegistryFilters label="Credential status" options={filterOptions} value={filter} onChange={selectFilter} years={years} selectedYear={selectedYear} onYearChange={selectYear} count={selectedCredentials.length} />
+        <RegistryFilters label="Credential status" options={filterOptions} value={filter} onChange={selectFilter} years={years} selectedYear={selectedYear} onYearChange={selectYear} />
 
         <RecordGrid
           records={selectedCredentials}

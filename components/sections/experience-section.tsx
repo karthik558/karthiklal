@@ -112,7 +112,7 @@ export default function ExperienceSection() {
       <div className="section-container">
         <ChapterHeading title="Experience" accent="& education" model="planet" />
 
-        <RegistryFilters label="Career track" options={trackOptions} value={track} onChange={selectTrack} years={years} selectedYear={selectedYear} onYearChange={selectYear} count={selectedRoles.length} />
+        <RegistryFilters label="Career track" options={trackOptions} value={track} onChange={selectTrack} years={years} selectedYear={selectedYear} onYearChange={selectYear} />
 
         <RecordGrid
           records={selectedRoles}
