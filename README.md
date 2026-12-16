@@ -1,124 +1,114 @@
-![Karthik Lal Portfolio Showcase](public/showcase.webp)
+<p align="center">
+  <img src="public/comic-banner.webp" alt="Karthik Lal — Comic & 3D Portfolio Banner" width="100%" />
+</p>
 
-## KARTHIK LAL - Personal Portfolio & Editorial Web Platform
+<h1 align="center">KARTHIK LAL — THE COMIC &amp; 3D PORTFOLIO</h1>
 
-![HitCount](https://komarev.com/ghpvc/?username=karthik558&style=flat-round&color=890F0D&label=PROJECT-VIEWS)
-![Next.js](https://img.shields.io/badge/Next.js-16.2.11-black?style=flat-round&logo=next.js)
-![React](https://img.shields.io/badge/React-19.2.0-149ECA?style=flat-round&logo=react)
-![Tailwind CSS](https://img.shields.io/badge/Tailwind-3.4.17-38B2AC?style=flat-round&logo=tailwind-css)
-
-This repository contains the source code for [karthiklal.in](https://karthiklal.in), a multi-page editorial portfolio built with Next.js 16 (App Router), React 19, and TypeScript. It showcases enterprise IT management, cybersecurity, full-stack software, AI document intelligence projects, technical writing, and interactive stories.
-
-## About
-
-I am an IT Manager at The Indian Hotels Company Limited (IHCL) and a Certified Ethical Hacker based in Kerala, India. Over the past seven years, I have worked across hospitality IT, cybersecurity, full-stack development, and AI engineering using Python, Rust, and TypeScript.
-
-## Key Features
-
-- **Editorial Landing Experience**: Hero composition with scroll-linked orbit animation, dual capabilities marquee, liquid wave preloader, and a custom desktop reading-progress scrollbar (`PortfolioScrollbar`).
-- **About & Principles**: Profile summary, career facts, core practice areas, and design principles.
-- **Projects & Case Studies**: Filterable project showcase (`All`, `Web Development`, `Software Development`, `Extension Development`, `Security Tools`, `Custom Tools`) and dedicated project case study pages (`/projects`, `/projects/[id]`).
-- **Services & Skills**: Expandable service offerings and interactive technical skill categories with tool breakdowns.
-- **Career & Credentials Registry**: Filterable timeline combining professional experience and education alongside inspectable certifications (`All`, `Active`, `Archived`, and year filters).
-- **Journal & Stories**: Live technical blog (`/blog`, `/blog/[id]`) with search, category filters, and reading progress, plus an interactive book-style stories reader (`/stories`, `/stories/[id]`).
-- **Testimonials**: Client and colleague feedback deck with expandable view.
-- **Contact**: Dedicated contact page (`/contact`) backed by an Edge API route (`/api/contact`) with Zod validation, honeypot protection, rate limiting, and Resend email delivery.
-- **Legal & Compliance Pages**: Consistent editorial Privacy Policy (`/privacy-policy`), Cookie Policy (`/cookies`), and Terms of Service (`/terms`) pages.
-- **Theme & Audio Controls**: Light/dark mode switching (`next-themes`) and optional subtle UI sound feedback.
-- **SEO & Performance**: Structured JSON-LD metadata, dynamic sitemap (`/sitemap.ts`), WebP media assets, immutable cache headers for static media, and security headers (`X-Content-Type-Options`, `X-Frame-Options`, `Referrer-Policy`, `Permissions-Policy`).
-
-## Tech Stack
-
-### Core Frameworks & Languages
-- **Next.js 16.2.11**: App Router, Turbopack, Edge runtime routes, and static/SSG generation.
-- **React 19.2.0**: Server and Client Components.
-- **TypeScript 5.8**: Strict type checking across pages, components, and API routes.
-
-### Styling & UI
-- **Tailwind CSS 3.4**: Utility-first styling paired with custom CSS editorial layout tokens in `app/globals.css`.
-- **Radix UI Slot & CVA**: Accessible component primitives and variants.
-- **Lucide React**: Iconography across navigation, registries, and actions.
-- **Sonner**: Toast notifications.
-- **clsx & tailwind-merge**: Conditional class composition.
-
-### Animation & Scrolling
-- **Framer Motion 12**: Reveal transitions, accordions, modals, and scroll-linked transforms.
-- **Lenis**: Smooth scrolling on desktop with reduced-motion support.
-
-### Validation, Email & Tooling
-- **Zod**: Request payload validation for contact submissions.
-- **Resend API**: Transactional email delivery with retry and timeout handling in `app/api/contact/route.ts`.
-- **Next Themes**: Light and dark theme persistence.
-- **Sharp**: Server-side image processing.
-- **ESLint 9 & PostCSS**: Linting and CSS build pipeline.
-
-## Quick Start
-
-### Prerequisites
-- Node.js 20+
-- npm
-
-### Installation
-
-1. **Clone the repository**
-   ```bash
-   git clone https://github.com/karthik558/karthiklal.git
-   cd karthiklal
-   ```
-
-2. **Install dependencies**
-   ```bash
-   npm install
-   ```
-
-3. **Configure environment variables**
-   Create `.env.local` with the required keys (such as `RESEND_API_KEY` for contact form delivery).
-
-4. **Start the development server**
-   ```bash
-   npm run dev
-   ```
-
-5. **Open your browser**
-   Navigate to `http://localhost:3000`
-
-### Available Scripts
-
-- `npm run dev` — Start the Next.js development server
-- `npm run build` — Create an optimized production build
-- `npm run start` — Start the production server
-- `npm run lint` — Run ESLint across the repository
-- `npm run typecheck` — Generate Next.js types and run TypeScript compiler checks
-- `npm run check` — Run `lint`, `typecheck`, and `build`
-
-## Project Structure
-
-- `app/` — App Router pages, layouts, legal routes, API routes (`/api/contact`, `/api/health`, `/api/monitoring`), and `sitemap.ts`
-- `components/` — Page sections, navigation, footer, preloader, custom scrollbar, story reader, and UI primitives
-- `public/data/` — Structured JSON data for profile, projects, blogs, stories, experiences, education, certifications, skills, services, socials, and testimonials
-- `lib/` — Static data loaders, sound effects, rate limiting, and utility helpers
-
-## Contributing
-
-Contributions, issues, and feature requests are welcome. Check the [issues page](https://github.com/karthik558/karthiklal/issues) to report bugs or suggest improvements.
-
-1. Fork the project
-2. Create your feature branch (`git checkout -b feature/your-feature`)
-3. Commit your changes (`git commit -m 'Add your feature'`)
-4. Push to the branch (`git push origin feature/your-feature`)
-5. Open a Pull Request
-
-## License
-
-This project is licensed under the MIT License - see the [LICENSE](LICENSE) file for details.
-
-## Connect With Me
-
-- **Website**: [karthiklal.in](https://karthiklal.in)
-- **LinkedIn**: [linkedin.com/in/karthiklal](https://linkedin.com/in/karthiklal)
-- **GitHub**: [github.com/karthik558](https://github.com/karthik558)
-- **X**: [@_karthiklal](https://x.com/_karthiklal)
+<p align="center">
+  <a href="https://karthiklal.in"><img src="https://img.shields.io/badge/LIVE_SITE-karthiklal.in-e23c29?style=for-the-badge" alt="Live Site" /></a>
+  <img src="https://img.shields.io/badge/NEXT.JS-16.2.11-101225?style=for-the-badge&logo=next.js&logoColor=white" alt="Next.js" />
+  <img src="https://img.shields.io/badge/REACT-19.2.0-13ced3?style=for-the-badge&logo=react&logoColor=101225" alt="React" />
+  <img src="https://img.shields.io/badge/THREE.JS-0.180.0-ffd040?style=for-the-badge&logo=three.js&logoColor=101225" alt="Three.js" />
+  <img src="https://img.shields.io/badge/TAILWIND-3.4.17-101225?style=for-the-badge&logo=tailwind-css&logoColor=13ced3" alt="Tailwind CSS" />
+</p>
 
 ---
 
-Built by [Karthik Lal](https://karthiklal.in)
+## THE ORIGIN STORY
+
+> **"I keep complex systems calm — and make digital work feel playful, fast, and dependable."**
+
+I am **Karthik Lal** — an **IT Manager** at The Indian Hotels Company Limited (IHCL), **Certified Ethical Hacker**, **Full-Stack Developer**, and **AI Engineer** based in **Kerala, India**.
+
+| OPERATE | SECURE | BUILD |
+| :--- | :--- | :--- |
+| Keeping enterprise and hospitality IT running smoothly, from guest Wi-Fi to the front desk. | Hunting vulnerabilities, defending networks, and planning fast incident response. | Turning daily operational tasks into dependable tools with Python, Rust, TypeScript, and AI. |
+
+---
+
+## INSIDE THE COMIC ISSUES (EVERY SECTION)
+
+### PANEL 00 — Takeoff Preloader & Sky Controls
+- **WHOOSH! Preloader**: Opens with an animated biplane (`LoadingFlight`) soaring across a halftone sky before lifting the curtain.
+- **Flight-Path Scrollbar**: Winding margin rail with chapter stops and a live reading percentage counter.
+- **Day Sky & Night Sky**: Switch effortlessly between bright sunny comic paper and starry midnight ink, complete with optional sound effects.
+
+### PANEL 01 — The Cover Page (`#home`)
+- **Halftone Hero Portrait**: Monochrome cutout portrait framed in a bold `#101225` ink border with cream backing, halftone dots, and yellow starburst accents.
+- **3D Sky Stage**: Multi-layered `CloudBank` silhouettes, drifting comic clouds, a rotating 3D cartoon **hot-air balloon**, `Lilita One` outlined headline, `Yellowtail` script intro, and a dashed flight trail.
+- **Chapter Deck**: Four illustrated quick-jump cards (*About me*, *My projects*, *Services*, *The blog*).
+
+### PANEL 02 — Origin Spread (`#about`)
+- **Pinned Profile Poster**: Framed photo card from Kerala, India, set against drifting comic clouds.
+- **Fact File & Practice Grid**: Quick snapshot (`Age`, `Field`, `Based in`, `Studying`) alongside the `01 Operate`, `02 Secure`, and `03 Build` pillars.
+
+### PANEL 03 — The Three Golden Rules (`#principles`)
+Three comic panels paired with interactive, scroll-driven **Three.js 3D cartoon sculptures** featuring thick black ink outlines:
+
+| # | RULE | 3D SCULPTURE | THE IDEA |
+| :--- | :--- | :--- | :--- |
+| **01** | **Make it clear** | **Lightbulb** | Start with the person on the other side of the screen and give every interaction a clear next step. |
+| **02** | **Build in trust** | **Padlock** | Think about what can go wrong before it does — secure defaults and solid foundations from day one. |
+| **03** | **Keep it fast** | **Rocket** | Respect people's time and devices. Build lean, test the real experience, and refine every detail. |
+
+### PANEL 04 — The Invention Vault (`#portfolio` & `/projects`)
+- **3D Computer Showcase**: Topped by a spinning 3D **Computer** sculpture with stacked, comic-framed project cards.
+- **Live Category Filters**: Filter across `Featured`, `All`, `Web Development`, `Software Development`, `Extension Development`, `Security Tools`, and `Custom Tools` (26 projects total), plus a toggleable design gallery and full `/projects/[id]` case studies.
+
+### PANEL 05 — Superpowers for Hire (`#services`)
+Expandable sticker-badged service panels:
+- **Security & Penetration Testing** — Vulnerability assessments, firewalls, and incident response training.
+- **Web Development** — Fast, responsive React & Next.js apps, APIs, and databases.
+- **Cloud & Infrastructure** — Virtualization, Linux administration, backups, and monitoring.
+- **Design & Branding** — Visual identities, prototypes, and digital/print campaigns.
+
+### PANEL 06 — The Gadget Belt (`#skills`)
+Six illustrated toolkit cards with custom `ToolSticker` icons and expandable *"More tools"* drawers covering languages, frameworks, cybersecurity tools, cloud/Linux, databases, and design.
+
+### PANEL 07 — The Timeline (`#experience`)
+Guarded by a spinning 3D **Planet & Moon** sculpture, combining professional roles and education into one filterable registry (`All roles`, `Professional`, `Education`, and year filters).
+
+### PANEL 08 — Trophy Shelf (`#certifications`)
+Topped with a gleaming 3D **Medal** sculpture, featuring `All credentials`, `Active`, and `Archived` filters, year selection, and an interactive credential inspector modal.
+
+### PANEL 09 — Field Notes (`#journal` & `/blog`)
+Paired with a flashing 3D **Camera** sculpture, linking to 9 full technical articles with live search, category chips, and clean reading pages (`/blog/[id]`).
+
+### PANEL 10 — Interactive Storybook (`/stories`)
+A dedicated storybook reader (`/stories/[id]`) built for original Malayalam and creative fiction.
+
+### PANEL 11 — Co-Star Shoutouts (`#testimonials`)
+**Teamwork — In their words**: 14 client and colleague reviews stacked in numbered comic note cards with an expandable view.
+
+### PANEL 12 — Signal Flare & Legal Vault (`/contact`, `/terms`, `/privacy-policy`, `/cookies`)
+- **Contact Dispatch (`/contact`)**: Comic-styled inquiry form backed by Zod validation, rate limiting, and Resend email delivery.
+- **Legal Pages**: Matching comic-book **Terms of Service**, **Privacy Policy**, and **Cookie Policy** pages.
+
+### PANEL 13 — Sunset Takeoff Finale (`Footer` & `BackToTop`)
+Anchored by a full-width **Kerala sunset panorama**, comic wordmark, handwritten signature flourish, and the **Back to top** button that launches the stubby red-and-gold **3D biplane** right across a cloud curtain back to the cover!
+
+---
+
+## UNDER THE INK & 3D HOOD
+
+| LAYER | TOOLS & MAGIC |
+| :--- | :--- |
+| **Core Framework** | Next.js 16.2.11 (App Router, Turbopack, Edge API), React 19.2.0, TypeScript 5.8 |
+| **3D Cartoon Engine** | Three.js 0.180.0 with procedural cel-like shapes & reverse-hull `BackSide` ink outlines |
+| **Comic Typography** | `@fontsource/lilita-one`, `@fontsource/yellowtail`, Plus Jakarta Sans, Bricolage Grotesque |
+| **Styling & Motion** | Tailwind CSS 3.4, custom comic design system (`comic.css`), Framer Motion 12, Lenis |
+| **UI, Validation & Mail** | Lucide React, Radix UI Slot, CVA, Sonner, Recharts, Next Themes, Zod, Resend API |
+
+---
+
+## CONNECT & LICENSE
+
+<p align="center">
+  <a href="https://karthiklal.in"><img src="https://img.shields.io/badge/WEBSITE-karthiklal.in-ffd040?style=for-the-badge&logo=googlechrome&logoColor=101225" alt="Website" /></a>
+  <a href="https://linkedin.com/in/karthiklal"><img src="https://img.shields.io/badge/LINKEDIN-karthiklal-13ced3?style=for-the-badge&logo=linkedin&logoColor=101225" alt="LinkedIn" /></a>
+  <a href="https://github.com/karthik558"><img src="https://img.shields.io/badge/GITHUB-karthik558-101225?style=for-the-badge&logo=github&logoColor=white" alt="GitHub" /></a>
+  <a href="https://x.com/_karthiklal"><img src="https://img.shields.io/badge/X-@__karthiklal-e23c29?style=for-the-badge&logo=x&logoColor=white" alt="X" /></a>
+</p>
+
+Licensed under the **MIT License** — see [LICENSE](LICENSE) for details.  
+Drawn, coded & launched in Kerala, India by **[Karthik Lal](https://karthiklal.in)**.
