@@ -29,16 +29,33 @@ function cutTicket(card: HTMLElement, divider: HTMLElement) {
   card.style.clipPath = `path(evenodd, "M-100 -100H${width + 100}V${height + 100}H-100Z${holes}")`
 }
 
+function isReactHydrated(element: HTMLElement) {
+  return Object.keys(element).some(
+    key => key.startsWith("__reactFiber$") || key.startsWith("__reactProps$")
+  )
+}
+
 export function useTicketCutouts() {
   useEffect(() => {
     const main = document.getElementById("main-content")
     if (!main) return
 
     const tickets = new Map<HTMLElement, () => void>()
+    const pending = new Set<HTMLElement>()
+    let retryFrame = 0
+    let retries = 0
+
     function register(divider: HTMLElement) {
       if (tickets.has(divider)) return
       const card = divider.closest<HTMLElement>(".service-card, .contact-channels") ?? divider.parentElement
       if (!card) return
+      // Wait until React hydrates Suspense / next/dynamic boundaries before mutating class/style.
+      if (!isReactHydrated(card) || !isReactHydrated(divider)) {
+        pending.add(divider)
+        schedulePending()
+        return
+      }
+      pending.delete(divider)
       card.classList.add("ticket-cutout")
       const size = new ResizeObserver(() => cutTicket(card, divider))
       size.observe(card, { box: "border-box" })
@@ -47,6 +64,22 @@ export function useTicketCutouts() {
         size.disconnect()
         card.classList.remove("ticket-cutout")
         card.style.removeProperty("clip-path")
+      })
+    }
+
+    function schedulePending() {
+      if (retryFrame || pending.size === 0 || retries >= 180) return
+      retryFrame = requestAnimationFrame(() => {
+        retryFrame = 0
+        retries += 1
+        for (const divider of Array.from(pending)) {
+          if (!divider.isConnected) {
+            pending.delete(divider)
+            continue
+          }
+          register(divider)
+        }
+        if (pending.size > 0 && retries < 180) schedulePending()
       })
     }
 
@@ -69,6 +102,8 @@ export function useTicketCutouts() {
     })
     content.observe(main, { childList: true, subtree: true })
     return () => {
+      cancelAnimationFrame(retryFrame)
+      pending.clear()
       content.disconnect()
       tickets.forEach(dispose => dispose())
     }
