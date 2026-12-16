@@ -2717,7 +2717,7 @@ article:nth-child(even) .tool-sticker { rotate:7deg; }
 /* Night editions keep the illustrations in colour and print the copy on navy. */
 .dark .profile-sky { color:var(--sheet-ink); }
 .dark .profile-title strong { color:#ff896c; }
-.dark :is(.chapter-card,.profile-sky .cover-actions a:last-child,.landing-return-label) {
+.dark :is(.profile-sky .cover-actions a:last-child,.landing-return-label) {
   background:var(--sheet);
   color:var(--sheet-ink);
   border-color:var(--sheet-edge);
