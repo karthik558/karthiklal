@@ -19,8 +19,29 @@ export default function WorkPreview({ image, title, sizes, panorama = false }: {
       {title} image unavailable
     </div>
   }
-  const thumbnail = <Image src={image} alt={title} fill sizes={sizes} unoptimized={panorama}
-    onError={() => setFailedThumbnail(image)} className="object-contain" />
+  const thumbnail = panorama ? (
+    <Image
+      src={image}
+      alt={title}
+      width={2172}
+      height={724}
+      sizes={sizes}
+      unoptimized
+      loading="eager"
+      style={{ position: "absolute", inset: 0, width: "100%", height: "100%" }}
+      onError={() => setFailedThumbnail(image)}
+      className="object-contain"
+    />
+  ) : (
+    <Image
+      src={image}
+      alt={title}
+      fill
+      sizes={sizes}
+      onError={() => setFailedThumbnail(image)}
+      className="object-contain"
+    />
+  )
   const expand = <Maximize2 size={panorama ? 19 : 16} aria-hidden="true" />
 
   return (
