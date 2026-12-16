@@ -145,7 +145,7 @@ export default async function BlogPostPage({ params }: { params: Promise<{ id: s
   const headings = blog.content.map((block,index) => ({...block,index})).filter(block => block.type === "heading")
   const related = blogs.filter(post => post.id !== blog.id).sort((a,b) => Number(b.category === blog.category)-Number(a.category === blog.category) || Date.parse(b.date)-Date.parse(a.date)).slice(0,2)
 
-  return <div className="article-page page-shell"><div className="section-container">
+  return <div className="article-page page-shell" data-page-tone="blog"><div className="section-container">
     <Link href="/blog" className="studio-text-link page-back"><ArrowLeft size={15} /> BACK TO ALL ARTICLES</Link>
     <article>
       <StructuredData data={{
@@ -158,7 +158,7 @@ export default async function BlogPostPage({ params }: { params: Promise<{ id: s
         articleSection: blog.category,
         author: { "@type": "Person", "@id": personId, name: blog.author, url: siteUrl.href },
       }} />
-      <PageIntro title={blog.title} />
+      <PageIntro tone="blog" title={blog.title} />
       <div className="article-meta"><Link href="/#about" rel="author">{blog.author}</Link><time dateTime={blog.date}>{new Date(blog.date).toLocaleDateString('en-US', { year:'numeric',month:'short',day:'numeric',timeZone:'UTC' })}</time><span>{blog.readTime}</span>{blog.repository && <a href={blog.repository} target="_blank" rel="noopener noreferrer" className="studio-text-link"><Github size={15} /> View source repository</a>}</div>
       <div className="article-cover"><Image src={blog.image} alt={blog.title} fill sizes="(min-width:1280px) 1200px, 100vw" className="object-cover" priority /></div>
       <div className="article-reading-layout">

@@ -20,6 +20,7 @@ const browserLinks = [
 export default function CookiePolicyPage() {
   return (
     <LegalPage
+      tone="cookies"
       title="Cookie"
       outlinedTitle="Policy"
       lastUpdated="25 Dec 2024"

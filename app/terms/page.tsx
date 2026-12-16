@@ -13,6 +13,7 @@ const navItems = [
 export default function TermsPage() {
   return (
     <LegalPage
+      tone="terms"
       title="Terms of"
       outlinedTitle="Service"
       lastUpdated="25 Dec 2024"

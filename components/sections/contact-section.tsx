@@ -147,10 +147,10 @@ export default function ContactSection() {
   }
 
   return (
-    <div className="contact-page page-shell">
+    <div className="contact-page page-shell" data-page-tone="contact">
       <div className="section-container">
 
-        <PageIntro title="Get in touch" accent="Say hello!" />
+        <PageIntro tone="contact" title="Get in touch" accent="Say hello!" />
 
         <div className="contact-layout">
 

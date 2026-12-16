@@ -21,7 +21,7 @@ export default function StoryReaderClient({ story }: StoryReaderClientProps) {
   if (mounted) return <StoryReader key={story.id} story={story} onClose={() => router.push("/stories")} />
 
   return (
-    <div className="page-shell story-detail">
+    <div className="page-shell story-detail" data-page-tone="stories">
       <div className="section-container">
         <Link
           href="/stories"

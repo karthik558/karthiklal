@@ -13,6 +13,7 @@ const navItems = [
 export default function PrivacyPolicyPage() {
   return (
     <LegalPage
+      tone="privacy"
       title="Privacy"
       outlinedTitle="Policy"
       lastUpdated="15 Dec 2026"

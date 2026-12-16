@@ -62,8 +62,8 @@ export default function ProjectsPage() {
 
   const isFiltered = searchQuery.trim() !== "" || filter !== "All"
 
-  return <div className="page-shell project-archive"><div className="section-container">
-    <PageIntro title="Projects" accent="The full collection" />
+  return <div className="page-shell project-archive" data-page-tone="projects"><div className="section-container">
+    <PageIntro tone="projects" title="Projects" accent="The full collection" />
     <div className="archive-switch" role="group" aria-label="Collection">
       <button aria-pressed={!gallery} onClick={() => setGallery(false)}>Projects</button>
       <button aria-pressed={gallery} onClick={() => setGallery(true)}>Design gallery</button>

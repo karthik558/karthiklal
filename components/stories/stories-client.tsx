@@ -47,8 +47,8 @@ export default function StoriesClient({ initialStories }: StoriesClientProps) {
     })
   }, [stories, searchQuery, selectedCategory])
 
-  return <div className="page-shell story-archive"><div className="section-container">
-    <PageIntro title="Stories" accent="Get lost in a tale" />
+  return <div className="page-shell story-archive" data-page-tone="stories"><div className="section-container">
+    <PageIntro tone="stories" title="Stories" accent="Get lost in a tale" />
     <div className="archive-toolbar">
       <CategoryFilter label="Story categories" categories={categories} value={selectedCategory} onChange={setSelectedCategory} />
       <div className="archive-search"><Search size={16} aria-hidden="true" /><input aria-label="Search stories or tags" value={searchQuery} onChange={e => setSearchQuery(e.target.value)} placeholder="Search stories or tags" /></div>

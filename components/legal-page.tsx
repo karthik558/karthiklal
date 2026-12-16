@@ -1,6 +1,6 @@
 "use client"
 
-import PageIntro from "@/components/ui/page-intro"
+import PageIntro, { type PageTone } from "@/components/ui/page-intro"
 import type { ReactNode } from "react"
 import Link from "next/link"
 import { ArrowLeft, ArrowUpRight } from "lucide-react"
@@ -16,22 +16,24 @@ export function LegalPage({
   outlinedTitle,
   lastUpdated,
   navItems,
+  tone = "privacy",
   children,
 }: {
   title: string
   outlinedTitle: string
   lastUpdated: string
   navItems: LegalNavItem[]
+  tone?: Extract<PageTone, "privacy" | "cookies" | "terms">
   children: ReactNode
 }) {
   return (
-    <div className="page-shell legal-page">
+    <div className="page-shell legal-page" data-page-tone={tone}>
       <div className="section-container">
         <Link href="/" className="studio-text-link page-back">
           <ArrowLeft size={15} aria-hidden="true" /> BACK TO HOME
         </Link>
 
-        <PageIntro title={title} accent={outlinedTitle} />
+        <PageIntro tone={tone} title={title} accent={outlinedTitle} />
 
         <div className="grid grid-cols-1 gap-8 lg:grid-cols-[minmax(215px,1fr)_3fr] lg:gap-10">
           <aside className="min-w-0">
