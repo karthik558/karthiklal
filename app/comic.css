@@ -283,8 +283,6 @@ canvas[data-sculpture=gears]:not(.rendered) { background:url("/art/gears.webp") 
 canvas[data-sculpture=bird]:not(.rendered) { background:url("/art/messenger-bird.webp") center / contain no-repeat; }
 .chapter-deck {
   position:relative;
-  /* The plane passes behind the card artwork on its way to About. */
-  z-index:43;
   margin:max(-4%,-72px) auto 0;
   width:min(92%,1700px);
   display:grid;
