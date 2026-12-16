@@ -22,11 +22,12 @@ export default function PageIntro({
   return (
     <header className="page-intro" data-page-tone={tone}>
       <div className="page-tint" aria-hidden="true">
-        <Clouds className="page-clouds" count={4} />
+        <Clouds className="page-clouds" count={2} />
       </div>
       <EditorialHeading title={title} accent={accent} />
       {tone && (
         <div className="page-stage" aria-hidden="true">
+          <Clouds className="stage-clouds" count={2} />
           <div className="page-stage-art" />
         </div>
       )}

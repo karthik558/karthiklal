@@ -158,7 +158,7 @@ export default async function BlogPostPage({ params }: { params: Promise<{ id: s
         articleSection: blog.category,
         author: { "@type": "Person", "@id": personId, name: blog.author, url: siteUrl.href },
       }} />
-      <PageIntro tone="blog" title={blog.title} />
+      <PageIntro title={blog.title} />
       <div className="article-meta"><Link href="/#about" rel="author">{blog.author}</Link><time dateTime={blog.date}>{new Date(blog.date).toLocaleDateString('en-US', { year:'numeric',month:'short',day:'numeric',timeZone:'UTC' })}</time><span>{blog.readTime}</span>{blog.repository && <a href={blog.repository} target="_blank" rel="noopener noreferrer" className="studio-text-link"><Github size={15} /> View source repository</a>}</div>
       <div className="article-cover"><Image src={blog.image} alt={blog.title} fill sizes="(min-width:1280px) 1200px, 100vw" className="object-cover" priority /></div>
       <div className="article-reading-layout">

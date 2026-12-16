@@ -1,14 +1,14 @@
 import { PROFILE_DATA } from "@/lib/static-data"
 import { Clouds } from "@/components/ui/sky-art"
 import Image from "next/image"
-import { ArrowDownRight, ArrowUpRight, MapPin } from "lucide-react"
+import { ArrowDownRight, ArrowUpRight, Cake, GraduationCap, Hotel, MapPin } from "lucide-react"
 import SmoothLink from "@/components/smooth-link"
 
 const profileFacts = [
-  ["Age", "26"],
-  ["Field", "Hospitality IT"],
-  ["Based in", "Keralam, India"],
-  ["Studying", "MCA · 2025–27"],
+  { label: "Age", value: "26", icon: Cake },
+  { label: "Field", value: "Hospitality IT", icon: Hotel },
+  { label: "Based in", value: "Keralam, India", icon: MapPin },
+  { label: "Studying", value: "MCA · 2025–27", icon: GraduationCap },
 ]
 
 const practices = [
@@ -51,7 +51,12 @@ export default function AboutSection() {
       </div>
       <div className="section-container">
         <dl className="profile-facts">
-          {profileFacts.map(([label, value]) => <div key={label}><dt>{label}</dt><dd>{value}</dd></div>)}
+          {profileFacts.map(({ label, value, icon: Icon }) => (
+            <div key={label}>
+              <dt><Icon aria-hidden="true" />{label}</dt>
+              <dd>{value}</dd>
+            </div>
+          ))}
         </dl>
         <div className="about-practice-grid">
           {practices.map((practice, index) => (

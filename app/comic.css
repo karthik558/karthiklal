@@ -867,9 +867,53 @@ canvas[data-sculpture=bird]:not(.rendered) { background:url("/art/messenger-bird
   rotate:-14deg;
   filter:drop-shadow(-2px 3px 0 white) drop-shadow(2px -2px 0 white) drop-shadow(-3px 5px 0 var(--ink));
 }
-.profile-facts { display:grid; grid-template-columns:repeat(4,1fr); gap:24px; padding-top:4vw; text-align:center; }
-.profile-facts dt { font:400 26px/1.5 var(--script); color:hsl(var(--primary)); }
-.profile-facts dd { font:400 clamp(20px,2.1vw,34px)/1.2 var(--headline); }
+.profile-facts {
+  display:grid;
+  grid-template-columns:repeat(4,minmax(0,1fr));
+  padding-top:max(4vw,30px);
+  text-align:center;
+  filter:drop-shadow(0 5px 0 var(--ink));
+}
+.profile-facts > div {
+  position:relative;
+  padding:20px 6px;
+  background:var(--sheet);
+  color:var(--sheet-ink);
+  mask:radial-gradient(circle at 0 0,transparent 8px,black 9px) top left,
+       radial-gradient(circle at 100% 0,transparent 8px,black 9px) top right,
+       radial-gradient(circle at 0 100%,transparent 8px,black 9px) bottom left,
+       radial-gradient(circle at 100% 100%,transparent 8px,black 9px) bottom right;
+  mask-size:51% 51%;
+  mask-repeat:no-repeat;
+}
+.profile-facts > div:first-child { border-radius:20px 0 0 20px; }
+.profile-facts > div:last-child { border-radius:0 20px 20px 0; }
+.profile-facts > div + div::before {
+  content:"";
+  position:absolute;
+  inset:14px auto 14px 0;
+  border-left:2px dashed var(--sheet-rule);
+}
+.profile-facts dt {
+  display:grid;
+  justify-items:center;
+  gap:8px;
+  color:hsl(var(--primary));
+  font:400 clamp(22px,2vw,28px)/1.35 var(--script);
+}
+.profile-facts svg {
+  width:clamp(42px,4vw,56px);
+  height:auto;
+  padding:8px;
+  color:var(--ink);
+  background:var(--panel);
+  border:var(--outline);
+  border-radius:50%;
+  box-shadow:-2px 3px var(--ink);
+  rotate:-8deg;
+}
+.profile-facts > :nth-child(even) svg { rotate:8deg; }
+.profile-facts dd { font:400 clamp(19px,2vw,30px)/1.2 var(--headline); }
 .about-practice-grid { display:grid; grid-template-columns:repeat(3,1fr); margin-top:44px; gap:22px; }
 .about-practice-grid h3 { font-size:clamp(27px,3vw,42px); margin:14px 0 6px; }
 @media(max-width:760px) {
@@ -877,7 +921,12 @@ canvas[data-sculpture=bird]:not(.rendered) { background:url("/art/messenger-bird
   .profile-poster { width:min(74%,360px); }
   .profile-sky { margin-block:46px 56px; }
   .cloud-sky .sky-cloud:nth-child(n+5) { display:none; }
-  .profile-facts { grid-template-columns:repeat(2,1fr); }
+  .profile-facts { grid-template-columns:repeat(2,minmax(0,1fr)); row-gap:16px; }
+  .profile-facts > div { padding:14px 4px; }
+  .profile-facts > :nth-child(odd) { border-radius:18px 0 0 18px; }
+  .profile-facts > :nth-child(even) { border-radius:0 18px 18px 0; }
+  .profile-facts > :nth-child(odd)::before { content:none; }
+  .profile-facts dd { font-size:clamp(17px,5vw,24px); }
   .about-practice-grid { grid-template-columns:1fr; }
   .about-practice-grid h3 { display:inline-block; margin:0 0 12px 12px; }
 }
@@ -1161,8 +1210,8 @@ canvas[data-sculpture=bird]:not(.rendered) { background:url("/art/messenger-bird
   font-weight:400;
   letter-spacing:0;
 }
-/* Per-page sky tint and matching accent colors (Gamehendge-inspired sky + stage art). */
-.page-shell, .page-intro {
+/* Each illustrated page pairs its sky with a contrasting comic sun. */
+.page-shell {
   --page-tint:#5fc2e8;
   --page-tint-2:#d2effa;
   --page-accent:#0284c7;
@@ -1170,7 +1219,7 @@ canvas[data-sculpture=bird]:not(.rendered) { background:url("/art/messenger-bird
   --page-accent-soft:#dff4ff;
   --page-ink:var(--ink);
 }
-.dark .page-shell, .dark .page-intro {
+.dark .page-shell {
   --page-tint:#103258;
   --page-tint-2:#101c3d;
   --page-accent:#38bdf8;
@@ -1179,6 +1228,7 @@ canvas[data-sculpture=bird]:not(.rendered) { background:url("/art/messenger-bird
   --page-ink:#fffaf0;
 }
 [data-page-tone="contact"] {
+  --stage-sun:#ffdc62;
   --page-tint:#ffad78;
   --page-tint-2:#ffe4cb;
   --page-accent:#e23c29;
@@ -1193,6 +1243,7 @@ canvas[data-sculpture=bird]:not(.rendered) { background:url("/art/messenger-bird
   --page-accent-soft:rgba(255,138,91,.16);
 }
 [data-page-tone="projects"] {
+  --stage-sun:#ffd04b;
   --page-tint:#56bee6;
   --page-tint-2:#d0effa;
   --page-accent:#0284c7;
@@ -1207,6 +1258,7 @@ canvas[data-sculpture=bird]:not(.rendered) { background:url("/art/messenger-bird
   --page-accent-soft:rgba(56,189,248,.16);
 }
 [data-page-tone="blog"] {
+  --stage-sun:#ffbf60;
   --page-tint:#b495ff;
   --page-tint-2:#eae0ff;
   --page-accent:#6d28d9;
@@ -1221,6 +1273,7 @@ canvas[data-sculpture=bird]:not(.rendered) { background:url("/art/messenger-bird
   --page-accent-soft:rgba(167,139,250,.16);
 }
 [data-page-tone="stories"] {
+  --stage-sun:#ffe37c;
   --page-tint:#68d4ae;
   --page-tint-2:#cef8e8;
   --page-accent:#0f766e;
@@ -1235,6 +1288,7 @@ canvas[data-sculpture=bird]:not(.rendered) { background:url("/art/messenger-bird
   --page-accent-soft:rgba(52,211,153,.16);
 }
 [data-page-tone="privacy"] {
+  --stage-sun:#a3f1de;
   --page-tint:#62ced8;
   --page-tint-2:#ccf5f8;
   --page-accent:#0e7490;
@@ -1249,6 +1303,7 @@ canvas[data-sculpture=bird]:not(.rendered) { background:url("/art/messenger-bird
   --page-accent-soft:rgba(34,211,238,.15);
 }
 [data-page-tone="cookies"] {
+  --stage-sun:#ff9875;
   --page-tint:#ffca4b;
   --page-tint-2:#fff0c4;
   --page-accent:#b45309;
@@ -1263,6 +1318,7 @@ canvas[data-sculpture=bird]:not(.rendered) { background:url("/art/messenger-bird
   --page-accent-soft:rgba(251,191,36,.16);
 }
 [data-page-tone="terms"] {
+  --stage-sun:#ffd99f;
   --page-tint:#ff96ae;
   --page-tint-2:#ffdee7;
   --page-accent:#be123c;
@@ -1320,38 +1376,37 @@ canvas[data-sculpture=bird]:not(.rendered) { background:url("/art/messenger-bird
 .page-intro .editorial-heading { position:relative; z-index:2; min-width:0; }
 .page-stage {
   position:relative;
-  z-index:2;
-  flex:0 0 clamp(136px,17vw,250px);
+  isolation:isolate;
+  flex:0 0 32%;
   aspect-ratio:1;
-  margin-right:clamp(24px,4.5vw,68px);
+  margin:-4% 7% -5% 0;
   pointer-events:none;
 }
 .page-stage::before {
   content:"";
   position:absolute;
-  inset:-16%;
-  z-index:0;
-  background:radial-gradient(closest-side,rgba(255,255,255,.5),rgba(255,255,255,.14) 55%,transparent 78%);
+  inset:8%;
+  border:var(--outline);
+  border-radius:50%;
+  background:radial-gradient(#10122524 1px,transparent 1.3px) 0 0/6px 6px,var(--stage-sun);
+  box-shadow:inset 0 0 0 5px #fff9,-4px 6px var(--ink);
 }
-.dark .page-stage::before {
-  background:radial-gradient(closest-side,rgba(255,255,255,.1),transparent 72%);
-}
+.stage-clouds .sky-cloud:first-child { width:47%; left:-17%; bottom:12%; }
+.stage-clouds .sky-cloud:last-child { width:35%; right:-13%; top:19%; scale:-1 1; }
 .page-stage-art {
-  position:relative;
-  z-index:2;
-  width:100%;
-  height:100%;
-  transform:rotate(4deg);
-  filter:drop-shadow(-5px 12px 16px rgba(16,18,37,.26));
-  background:url("/art/messenger-bird.webp") center / contain no-repeat;
+  position:absolute;
+  inset:0;
+  background:center / contain no-repeat;
+  filter:drop-shadow(0 4px 0 #10122566);
 }
-.dark .page-stage-art { filter:drop-shadow(-5px 14px 20px rgba(3,6,23,.68)); }
-[data-page-tone="contact"] .page-stage-art { background:url("/art/messenger-bird.webp") center / contain no-repeat; }
-[data-page-tone="projects"] .page-stage-art { background:url("/art/landing/land_1.webp") center / contain no-repeat; }
-[data-page-tone="blog"] .page-stage-art { background:url("/art/landing/land_2.webp") center / contain no-repeat; }
-[data-page-tone="stories"] .page-stage-art { background:url("/art/landing/land_3.webp") center / contain no-repeat; }
-[data-page-tone="privacy"] .page-stage-art { background:url("/art/models.webp") 40% 0 / 600% 100% no-repeat; }
-[data-page-tone="cookies"] .page-stage-art { background:url("/art/gears.webp") center / contain no-repeat; }
+[data-page-tone="contact"] .page-stage-art {
+  background:url("/art/messenger-bird.webp") 50% 26% / 116% no-repeat;
+}
+[data-page-tone="projects"] .page-stage-art { background-image:url("/art/landing/land_1.webp"); }
+[data-page-tone="blog"] .page-stage-art { background-image:url("/art/landing/land_2.webp"); }
+[data-page-tone="stories"] .page-stage-art { background-image:url("/art/landing/land_3.webp"); }
+[data-page-tone="privacy"] .page-stage-art { background-image:url("/art/padlock.svg"); }
+[data-page-tone="cookies"] .page-stage-art { background-image:url("/art/cookie.svg"); }
 [data-page-tone="terms"] .page-stage-art { background:url("/art/crew.webp") 100% 100% / 200% 200% no-repeat; }
 .page-tint {
   position:absolute;
@@ -1370,11 +1425,14 @@ canvas[data-sculpture=bird]:not(.rendered) { background:url("/art/messenger-bird
     linear-gradient(180deg,var(--page-tint) 0%,var(--page-tint-2) 100%);
   border-color:color-mix(in srgb,var(--page-accent) 45%,#658db8);
 }
+.page-intro[data-page-tone] {
+  --ray-origin:calc(50% + min(23vw,335px)) calc(100% - min(16vw,230px));
+}
 .page-tint::before {
   content:"";
   position:absolute;
   inset:0;
-  background:repeating-conic-gradient(from 8deg at 82% calc(100% - 145px),#fff3 0deg 9deg,transparent 9deg 21deg);
+  background:repeating-conic-gradient(from 8deg at var(--ray-origin,82% calc(100% - 145px)),#fff3 0deg 9deg,transparent 9deg 21deg);
   -webkit-mask-image:linear-gradient(100deg,transparent 35%,#000 92%);
   mask-image:linear-gradient(100deg,transparent 35%,#000 92%);
 }
@@ -1382,14 +1440,10 @@ canvas[data-sculpture=bird]:not(.rendered) { background:url("/art/messenger-bird
 .page-clouds { inset:0; }
 .page-clouds .sky-cloud:nth-child(1) { width:clamp(124px,16vw,300px); left:-5%; top:auto; bottom:0; translate:0 44%; }
 .page-clouds .sky-cloud:nth-child(2) { width:clamp(132px,17vw,320px); right:-5%; top:auto; bottom:0; translate:0 44%; scale:-1 1; }
-.page-clouds .sky-cloud:nth-child(3) { width:10%; top:auto; bottom:22%; left:54%; opacity:.85; }
-.page-clouds .sky-cloud:nth-child(4) { width:8%; top:auto; bottom:46%; right:28%; opacity:.75; }
 .page-shell .page-title { max-width:none; overflow-wrap:anywhere; color:var(--page-ink); }
 .page-shell .page-intro .studio-serif { color:var(--page-accent-ink); }
 .page-shell .page-back { margin-bottom:20px; color:var(--page-ink); }
 .page-shell .page-back:hover { color:var(--page-accent-ink); }
-:is(.article-page,.project-case-study) .page-clouds .sky-cloud:nth-child(n+3),
-:is(.article-page,.project-case-study) .page-stage { display:none; }
 .article-page .page-intro { display:block; min-height:0; padding-bottom:clamp(28px,3.2vw,44px); margin-bottom:24px; }
 .page-shell .article-cover { box-shadow:var(--cutout); }
 .page-shell :is(.case-prose h2,.case-technologies h2,.article-prose h2,.article-related h2,.legal-section h2,.journal-browse h2,.design-gallery h2) {
@@ -1578,11 +1632,24 @@ canvas[data-sculpture=bird]:not(.rendered) { background:url("/art/messenger-bird
 .legal-note h3 { flex-basis:100%; }
 .legal-note .registry-kicker { font-size:10px; }
 @media(max-width:760px) {
-  .page-clouds .sky-cloud:nth-child(n+3) { display:none; }
   .page-shell .page-intro { gap:12px; padding-bottom:58px; margin-bottom:44px; }
-  .page-stage { flex-basis:clamp(102px,28vw,148px); margin-right:0; }
   .page-shell .page-title { font-size:clamp(31px,9.2vw,52px); }
+  .page-intro[data-page-tone] .page-title { font-size:6.3vw; }
   .contact-layout { gap:30px; }
+}
+@media(max-width:560px) {
+  .page-intro[data-page-tone] {
+    --ray-origin:50% calc(100% - min(29vw,118px) - 28px);
+    flex-direction:column;
+    text-align:center;
+    gap:20px;
+    padding-bottom:28px;
+  }
+  .page-stage { flex:none; width:min(58vw,236px); margin:0; }
+  .page-intro[data-page-tone] .page-title { font-size:clamp(36px,10.5vw,52px); }
+  .page-intro[data-page-tone] .page-tint::before {
+    mask-image:linear-gradient(transparent 44%,black 92%);
+  }
 }
 @media(prefers-reduced-motion:no-preference) {
   body:not(:has(.editorial-preloader)) .page-intro h1 { animation:ink-in .6s backwards; }
@@ -2090,10 +2157,10 @@ main:has(.tour-plane.flying) + .landing .landing-plane { background:none; }
   .journey-handle { width:18px; }
 }
 /* Framed panels and hand-lettered captions */
-.home-experience :is(.principle-grid, .about-practice-grid, .review-cards) > :nth-child(4n+1) { --panel:var(--peach); }
-.home-experience :is(.principle-grid, .about-practice-grid, .review-cards) > :nth-child(4n+2) { --panel:var(--aqua); }
-.home-experience :is(.principle-grid, .about-practice-grid, .review-cards) > :nth-child(4n+3) { --panel:var(--rose); }
-.home-experience :is(.principle-grid, .about-practice-grid, .review-cards) > :nth-child(4n) { --panel:var(--lime); }
+.home-experience :is(.principle-grid, .about-practice-grid, .profile-facts, .review-cards) > :nth-child(4n+1) { --panel:var(--peach); }
+.home-experience :is(.principle-grid, .about-practice-grid, .profile-facts, .review-cards) > :nth-child(4n+2) { --panel:var(--aqua); }
+.home-experience :is(.principle-grid, .about-practice-grid, .profile-facts, .review-cards) > :nth-child(4n+3) { --panel:var(--rose); }
+.home-experience :is(.principle-grid, .about-practice-grid, .profile-facts, .review-cards) > :nth-child(4n) { --panel:var(--lime); }
 #main-content :is(.principle-grid article,.review-card, .about-practice-grid article) {
   --foreground:232 43% 11%;
   --muted-foreground:232 26% 22%;

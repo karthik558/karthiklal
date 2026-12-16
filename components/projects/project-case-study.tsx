@@ -82,7 +82,7 @@ export default function ProjectCaseStudy({ project, evidence, previousProject, n
           <div className="case-intro" data-compact={/\S{11}/.test(project.title) || undefined}>
             <Link href="/projects" className="studio-text-link page-back"><ArrowLeft size={16} /> All projects</Link>
             <p className="case-category">{evidence ? "Case study" : "Project"} · {project.category}</p>
-            <PageIntro tone="projects" title={project.title} />
+            <PageIntro title={project.title} />
             <p className="case-summary">{evidence?.summary ?? project.description}</p>
             {(project.link || project.github) && <div className="issue-links">
               {project.link && (
