@@ -1308,59 +1308,44 @@ canvas[data-sculpture=bird]:not(.rendered) { background:url("/art/messenger-bird
 .dark #main-content .page-shell :is(.archive-entry,.journal-card) .studio-label { border-color:var(--sheet-edge); }
 
 .page-shell .page-intro {
-  display:grid;
-  grid-template-columns:minmax(0,1fr) auto;
+  display:flex;
   position:relative;
+  justify-content:space-between;
   align-items:center;
-  gap:clamp(16px,3.2vw,48px);
-  min-height:clamp(210px,22vw,320px);
-  padding-bottom:clamp(42px,5vw,76px);
-  margin-bottom:clamp(26px,3.5vw,44px);
+  gap:clamp(14px,3vw,36px);
+  padding-bottom:clamp(56px,7vw,120px);
+  margin-bottom:clamp(44px,5.5vw,84px);
   border:0;
 }
-.page-shell .page-intro:not(:has(.page-stage)) {
-  grid-template-columns:minmax(0,1fr);
-  min-height:0;
-}
-.page-intro .editorial-heading { position:relative; z-index:2; }
+.page-intro .editorial-heading { position:relative; z-index:2; min-width:0; }
 .page-stage {
   position:relative;
   z-index:2;
-  width:clamp(210px,26vw,380px);
+  flex:0 0 clamp(136px,17vw,250px);
   aspect-ratio:1;
-  justify-self:end;
-  margin:-28px 0 -36px;
+  margin-right:clamp(24px,4.5vw,68px);
   pointer-events:none;
 }
 .page-stage::before {
   content:"";
   position:absolute;
-  inset:-18%;
+  inset:-16%;
   z-index:0;
-  background:radial-gradient(closest-side,rgba(255,255,255,.55),rgba(255,255,255,.18) 52%,transparent 76%);
+  background:radial-gradient(closest-side,rgba(255,255,255,.5),rgba(255,255,255,.14) 55%,transparent 78%);
 }
 .dark .page-stage::before {
-  background:radial-gradient(closest-side,rgba(255,255,255,.12),transparent 72%);
+  background:radial-gradient(closest-side,rgba(255,255,255,.1),transparent 72%);
 }
 .page-stage-art {
   position:relative;
   z-index:2;
   width:100%;
   height:100%;
-  transform:rotate(-3deg);
-  filter:drop-shadow(-6px 18px 22px rgba(16,18,37,.28));
+  transform:rotate(4deg);
+  filter:drop-shadow(-5px 12px 16px rgba(16,18,37,.26));
   background:url("/art/messenger-bird.webp") center / contain no-repeat;
 }
-.dark .page-stage-art { filter:drop-shadow(-6px 18px 26px rgba(3,6,23,.65)); }
-.page-stage-cloud {
-  z-index:3;
-  right:-16%;
-  bottom:2%;
-  width:52%;
-  opacity:.92;
-  scale:-1 1;
-}
-.dark .page-stage-cloud { opacity:.42; }
+.dark .page-stage-art { filter:drop-shadow(-5px 14px 20px rgba(3,6,23,.68)); }
 [data-page-tone="contact"] .page-stage-art { background:url("/art/messenger-bird.webp") center / contain no-repeat; }
 [data-page-tone="projects"] .page-stage-art { background:url("/art/landing/land_1.webp") center / contain no-repeat; }
 [data-page-tone="blog"] .page-stage-art { background:url("/art/landing/land_2.webp") center / contain no-repeat; }
@@ -1370,30 +1355,35 @@ canvas[data-sculpture=bird]:not(.rendered) { background:url("/art/messenger-bird
 [data-page-tone="terms"] .page-stage-art { background:url("/art/crew.webp") 100% 100% / 200% 200% no-repeat; }
 .page-tint {
   position:absolute;
-  inset:-360px calc(50% - 50vw) -54px;
-  z-index:-2;
+  inset:-360px calc(50% - 50vw) 0;
+  z-index:-1;
   pointer-events:none;
-  background:linear-gradient(
-    180deg,
-    var(--page-tint) 0%,
-    var(--page-tint-2) 60%,
-    color-mix(in srgb,var(--page-tint-2) 38%,transparent) 84%,
-    transparent 100%
-  );
-  -webkit-mask-image:linear-gradient(180deg,#000 0%,#000 74%,transparent 100%);
-  mask-image:linear-gradient(180deg,#000 0%,#000 74%,transparent 100%);
+  transform:skewY(-1.25deg);
+  border-block:var(--outline);
+  background:
+    radial-gradient(hsl(var(--foreground) / .05) 1px,transparent 1.25px) 0 0 / 8px 8px,
+    linear-gradient(180deg,var(--page-tint) 0%,var(--page-tint-2) 100%);
 }
-.page-clouds {
-  inset:-120px calc(50% - 50vw) -24px;
-  z-index:0;
-  opacity:.9;
+.dark .page-tint {
+  background:
+    var(--sky-pattern),
+    linear-gradient(180deg,var(--page-tint) 0%,var(--page-tint-2) 100%);
+  border-color:color-mix(in srgb,var(--page-accent) 45%,#658db8);
 }
-.dark .page-clouds { opacity:.45; }
-.page-clouds .sky-cloud:nth-child(1) { width:clamp(160px,20vw,340px); left:-4%; top:18%; }
-.page-clouds .sky-cloud:nth-child(2) { width:clamp(170px,22vw,370px); right:-4%; top:12%; scale:-1 1; }
-.page-clouds .sky-cloud:nth-child(3) { width:clamp(95px,11vw,175px); left:45%; top:11%; opacity:.78; }
-.page-clouds .sky-cloud:nth-child(4) { width:clamp(85px,9.5vw,145px); left:21%; bottom:8%; opacity:.7; }
-.page-clouds .sky-cloud:nth-child(5) { width:clamp(110px,12.5vw,195px); right:25%; bottom:6%; opacity:.84; }
+.page-tint::before {
+  content:"";
+  position:absolute;
+  inset:0;
+  background:repeating-conic-gradient(from 8deg at 82% calc(100% - 145px),#fff3 0deg 9deg,transparent 9deg 21deg);
+  -webkit-mask-image:linear-gradient(100deg,transparent 35%,#000 92%);
+  mask-image:linear-gradient(100deg,transparent 35%,#000 92%);
+}
+.dark .page-tint::before { opacity:.28; }
+.page-clouds { inset:0; }
+.page-clouds .sky-cloud:nth-child(1) { width:clamp(124px,16vw,300px); left:-5%; top:auto; bottom:0; translate:0 44%; }
+.page-clouds .sky-cloud:nth-child(2) { width:clamp(132px,17vw,320px); right:-5%; top:auto; bottom:0; translate:0 44%; scale:-1 1; }
+.page-clouds .sky-cloud:nth-child(3) { width:10%; top:auto; bottom:22%; left:54%; opacity:.85; }
+.page-clouds .sky-cloud:nth-child(4) { width:8%; top:auto; bottom:46%; right:28%; opacity:.75; }
 .page-shell .page-title { max-width:none; overflow-wrap:anywhere; color:var(--page-ink); }
 .page-shell .page-intro .studio-serif { color:var(--page-accent-ink); }
 .page-shell .page-back { margin-bottom:20px; color:var(--page-ink); }
@@ -1589,20 +1579,10 @@ canvas[data-sculpture=bird]:not(.rendered) { background:url("/art/messenger-bird
 .legal-note h3 { flex-basis:100%; }
 .legal-note .registry-kicker { font-size:10px; }
 @media(max-width:760px) {
-  .page-clouds .sky-cloud:nth-child(n+4) { display:none; }
-  .page-shell .page-intro {
-    grid-template-columns:minmax(0,1fr);
-    min-height:0;
-    gap:16px;
-    padding-bottom:32px;
-    margin-bottom:24px;
-  }
-  .page-stage {
-    width:clamp(180px,54vw,250px);
-    justify-self:center;
-    margin:-4px 0 -8px;
-  }
-  .page-shell .page-title { font-size:clamp(34px,9.6vw,54px); }
+  .page-clouds .sky-cloud:nth-child(n+3) { display:none; }
+  .page-shell .page-intro { gap:12px; padding-bottom:58px; margin-bottom:44px; }
+  .page-stage { flex-basis:clamp(102px,28vw,148px); margin-right:0; }
+  .page-shell .page-title { font-size:clamp(31px,9.2vw,52px); }
   .contact-layout { gap:30px; }
 }
 @media(prefers-reduced-motion:no-preference) {
@@ -1633,8 +1613,8 @@ canvas[data-sculpture=bird]:not(.rendered) { background:url("/art/messenger-bird
   padding-bottom:clamp(56px,7vw,124px);
   margin-bottom:clamp(44px,6vw,92px);
 }
-.case-masthead .page-intro { display:block; position:static; min-height:0; padding:0; margin:12px 0; }
-.case-masthead .page-tint { inset:-360px calc(50% - 50vw) -20px; }
+.case-masthead .page-intro { display:block; position:static; padding:0; margin:12px 0; }
+.case-masthead .page-tint { inset:-360px calc(50% - 50vw) 0; }
 .case-masthead .page-title { font-size:clamp(44px,5.6vw,84px); }
 .case-intro[data-compact] .page-title { font-size:min(3.8vw,55px); }
 .case-category {
