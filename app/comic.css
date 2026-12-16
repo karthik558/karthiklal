@@ -1591,7 +1591,7 @@ canvas[data-sculpture=bird]:not(.rendered) { background:url("/art/messenger-bird
   body:not(:has(.editorial-preloader)) .page-stage-art {
     animation:page-in .6s backwards, float-art 3.6s .6s ease-in-out infinite alternate;
   }
-  body:not(:has(.editorial-preloader)) :is(.contact-form-panel,.legal-index,.contact-channels,.archive-toolbar,.archive-switch,.journal-browse,.case-summary,.article-cover,.case-cover,.page-back) { animation:page-in .7s .14s backwards; }
+  body:not(:has(.editorial-preloader)) :is(.contact-form-panel,.legal-index,.contact-channels,.archive-toolbar,.archive-switch,.journal-toolbar,.journal-browse .book-filters,.case-summary,.article-cover,.case-cover,.page-back) { animation:page-in .7s .14s backwards; }
   @supports(animation-timeline:view()) {
     .page-shell :is(.archive-entry,.legal-section,.journal-card,.project-issue,.design-gallery figure,.case-prose section,.article-prose h2) {
       animation:ink-rise linear backwards;

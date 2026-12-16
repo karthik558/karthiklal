@@ -7,7 +7,7 @@ import type { Story } from "@/components/stories/story-reader"
 
 const stories = (storiesData.stories || []) as Story[]
 
-export const dynamicParams = true
+export const dynamicParams = false
 
 export function generateStaticParams() {
   return stories.filter((s) => s.published !== false).map((s) => ({ id: s.id }))
