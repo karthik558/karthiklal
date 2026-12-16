@@ -440,12 +440,14 @@ canvas[data-sculpture=bird]:not(.rendered) { background:url("/art/messenger-bird
   .cover-clouds .sky-cloud:nth-child(4) { width:12%; top:auto; right:13%; bottom:7vw; }
 }
 
-/* Chapter spreads and the public archives */
-.public-page-frame > main {
-  background-color:hsl(var(--background));
-  background-image:radial-gradient(hsl(var(--foreground) / .075) 1px,transparent 1px);
-  background-size:8px 8px;
+/* Align the sky texture across the join between page content and footer. */
+.public-page-frame > main, .landing-sky {
+  background:var(--sky-pattern),var(--sky);
+  background-position-y:top;
 }
+.public-page-frame > main { background-position-y:bottom; }
+
+/* Chapter spreads and the public archives */
 :is(#main-content,.admin-studio) .editorial-heading {
   font-family:var(--headline);
   text-transform:uppercase;
@@ -1826,9 +1828,10 @@ canvas[data-sculpture=bird]:not(.rendered) { background:url("/art/messenger-bird
   border-radius:0 0 var(--landing-radius) var(--landing-radius);
   margin-bottom:calc(-1 * var(--landing-radius));
   padding:clamp(60px,8vw,132px) 0 28px;
-  background:var(--sky-pattern),var(--sky);
-  box-shadow:0 8px 16px #04061b38;
+  box-shadow:0 12px 12px -7px #04061b38;
 }
+/* Inner pages already include space below the last card. */
+main:has(.page-shell) + .landing .landing-sky { padding-top:16px; }
 .landing-columns { display:grid; grid-template-columns:1fr .65fr 1.55fr .75fr; gap:5%; }
 .landing-columns nav, .landing-brand, .landing-contact { display:flex; flex-direction:column; align-items:start; }
 .landing-brand { gap:24px; max-width:156px; line-height:1.65; }
@@ -1996,6 +1999,8 @@ main:has(.tour-plane.flying) + .landing .landing-plane { background:none; }
   .landing-columns { grid-template-columns:1fr; justify-items:center; gap:20px; }
   .landing-brand { width:100%; max-width:334px; }
   .landing-brand .comic-logo { display:none; }
+  /* The Contact card ends with the same social links directly above the footer. */
+  main:has(.contact-page) + .landing .landing-brand { display:none; }
   .landing-brand .social-links { width:100%; justify-content:space-between; gap:4px; }
   .landing-columns nav {
     width:min(100%,390px);
