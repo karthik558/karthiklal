@@ -52,8 +52,8 @@ export default function WorkPreview({ image, title, sizes, panorama = false }: {
     <Image
       src={image}
       alt={title}
-      width={2172}
-      height={724}
+      width={1920}
+      height={640}
       sizes={sizes}
       unoptimized
       loading="eager"

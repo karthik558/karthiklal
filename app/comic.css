@@ -1661,12 +1661,12 @@ html:not(.dark) .legal-index { --primary:6 78% 38%; }
 .landing-legal nav a { padding:12px 0; }
 /* The foreground slides over a stationary panorama, including the rounded corners. */
 .landing-poster {
-  --poster-height:clamp(190px,min(32svh,20vw),360px);
+  --poster-height:clamp(145px,min(23svh,14.5vw),260px);
   position:relative;
   height:calc(min(46svh,var(--poster-height)) + var(--landing-radius));
 }
-.landing-poster > img { object-fit:cover; object-position:57% 52%; }
-.landing-poster .book-preview-panorama { width:min(95vw,2172px); padding:0; overflow:hidden; background:var(--ink); }
+.landing-poster > img { object-fit:cover; object-position:57% 86%; }
+.landing-poster .book-preview-panorama { width:min(95vw,1920px); padding:0; overflow:hidden; background:var(--ink); }
 .landing-poster .book-preview-panorama .book-preview-image {
   height:clamp(min(42svh,320px),32vw,76svh);
   overflow:auto;
@@ -1761,7 +1761,7 @@ main:has(.tour-plane.flying) + .landing .landing-plane { background:none; }
   .landing-contact { align-items:center; width:min(100%,390px); gap:6px; }
   .landing-signature { text-align:center; }
   .landing-return-label { padding:10px 15px; font-size:23px; }
-  .landing-poster { --poster-height:clamp(184px,51vw,236px); }
+  .landing-poster { --poster-height:clamp(135px,38vw,180px); }
 }
 @media(max-width:650px) and (max-height:820px) {
   .landing-columns { gap:16px; }
