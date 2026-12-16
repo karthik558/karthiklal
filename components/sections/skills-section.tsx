@@ -1,7 +1,7 @@
 "use client"
 
 import { useState } from "react"
-import { ArrowUpRight } from "lucide-react"
+import { Github } from "lucide-react"
 import { ChapterHeading } from "@/components/sections/section-heading"
 import { ToolSticker } from "@/components/ui/tool-sticker"
 import skillsData from "@/public/data/skills.json"
@@ -15,7 +15,9 @@ export default function SkillsSection() {
     <section id="skills" tabIndex={-1} className="section-shell border-t-2 border-border">
       <div className="section-container">
         <ChapterHeading title="My toolkit" accent="From code to cloud">
-          <a href="https://github.com/karthik558" target="_blank" rel="noopener noreferrer" className="inline-flex min-h-11 w-fit items-center gap-2 text-sm font-semibold underline decoration-primary underline-offset-8 hover:text-primary">Explore my GitHub <ArrowUpRight className="h-4 w-4" /></a>
+          <a href="https://github.com/karthik558" target="_blank" rel="noopener noreferrer" className="collection-button w-fit">
+            Explore my GitHub <Github size={32} aria-hidden="true" />
+          </a>
         </ChapterHeading>
         <div className="toolkit-grid">
           {skillsData.skillCategories.map(({ name, icon, skills }, index) => {
