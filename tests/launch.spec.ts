@@ -157,6 +157,9 @@ test("ticket cutouts follow the service divider through expansion and mobile ref
   const toggle = card.getByRole("button")
   for (const width of [1366, 390]) {
     await page.setViewportSize({ width, height: 900 })
+    // Wait for the responsive layout to settle before focusing the card.
+    // A resize can otherwise restore the old scroll offset during the hit test.
+    await card.scrollIntoViewIfNeeded()
     await toggle.press("Enter")
     await expect(toggle).toHaveAttribute("aria-expanded", String(width === 1366))
     await card.evaluate(el => el.scrollIntoView({ block: "center" }))

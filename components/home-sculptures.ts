@@ -1,8 +1,29 @@
 import {
   AmbientLight, BackSide, ConeGeometry, CylinderGeometry, DirectionalLight, ExtrudeGeometry, Group, Mesh, MeshBasicMaterial,
-  MeshPhongMaterial, PerspectiveCamera, Scene, Shape, SphereGeometry, TorusGeometry, WebGLRenderer,
+  MeshPhongMaterial, PerspectiveCamera, Scene, Shape, SphereGeometry, TorusGeometry, Vector2, WebGLRenderer,
 } from "three"
 import { RoundedBoxGeometry } from "three/examples/jsm/geometries/RoundedBoxGeometry.js"
+
+// Use the same tooth spacing on both wheels so they stay meshed as they turn.
+const toothRadius = .06
+const largeTeeth = 10
+const smallTeeth = 7
+
+function gearGeometry(teeth: number) {
+  const radius = teeth * toothRadius
+  const pitch = 2 * Math.PI / teeth
+  const points: Vector2[] = []
+  const profile = [[-.31, radius - .09], [-.12, radius + .05], [.12, radius + .05], [.31, radius - .09]]
+  for (let i = 0; i < teeth; i++) {
+    for (const [offset, r] of profile) {
+      const angle = (i + offset) * pitch
+      points.push(new Vector2(r * Math.cos(angle), r * Math.sin(angle)))
+    }
+  }
+  return new ExtrudeGeometry(new Shape(points), {
+    depth:.18, bevelThickness:.018, bevelSize:.013, bevelSegments:3,
+  }).translate(0, 0, -.09)
+}
 
 function createSculptures() {
   const colors = { red: 0xe93b23, cream: 0xfff6d5, teal: 0x13ced3, gold: 0xffbc14, ink: 0x111733 }
@@ -18,6 +39,8 @@ function createSculptures() {
   check.lineTo(-.07, -.22)
   check.closePath()
   const shapes = {
+    largeGear: gearGeometry(largeTeeth),
+    smallGear: gearGeometry(smallTeeth),
     check: new ExtrudeGeometry(check, { depth:.05, bevelThickness:.012, bevelSize:.012, bevelSegments:3 }),
     orbit: new TorusGeometry(.92, .125, 16, 80),
     gore: new SphereGeometry(1, 5, 16, 0, Math.PI / 5),
@@ -127,6 +150,20 @@ function createSculptures() {
     part(computer, "block", "cream", i * .16, -.58, .49, .065, .035, .16)
   }
 
+  const gears = new Group()
+  function wheel(shape: "largeGear" | "smallGear", color: "gold" | "red", x: number, hub: number) {
+    const wheel = new Group()
+    wheel.position.x = x
+    part(wheel, shape, color, 0, 0, 0, 1, 1, 1)
+    part(wheel, "drum", "cream", 0, 0, .11, .04, hub, hub).rotation.y = Math.PI / 2
+    part(wheel, "drum", "teal", 0, 0, .15, .045, hub * .68, hub * .68).rotation.y = Math.PI / 2
+    part(wheel, "block", "ink", 0, 0, .2, hub * .39, .025, .01)
+    gears.add(wheel)
+    return wheel
+  }
+  const largeGear = wheel("largeGear", "gold", -smallTeeth * toothRadius, .29)
+  const smallGear = wheel("smallGear", "red", largeTeeth * toothRadius, .2)
+
   const planet = new Group()
   part(planet, "oval", "gold", 0, 0, 0, .63, .63, .63)
   part(planet, "orbit", "red", 0, 0, 0, 1, 1, .36).rotation.x = Math.PI / 2
@@ -169,6 +206,12 @@ function createSculptures() {
   const glint = part(camera, "oval", "cream", -.14, .06, .58, .075, .075, .018)
 
   return {
+    gears(p: number) {
+      gears.rotation.set(-.32, (p - .7) * 1.25, -.43)
+      largeGear.rotation.z = p * Math.PI
+      smallGear.rotation.z = Math.PI + (Math.PI - largeGear.rotation.z * largeTeeth) / smallTeeth
+      return gears
+    },
     balloon(p: number) {
       balloon.rotation.set(.13, p * 2.6, .19 * Math.cos(p * 7))
       return balloon
@@ -265,7 +308,10 @@ export function mountSculptures() {
       const target = canvas.getContext("2d")
       if (!target) continue
       const name = canvas.dataset.sculpture as SculptureName
-      const { top, height, width } = canvas.getBoundingClientRect()
+      // The balloon rises between draws. Base its 3D turn on the stationary
+      // cover so starting to scroll again doesn't snap it to a new angle.
+      const bounds = name === "balloon" ? canvas.parentElement : canvas
+      const { top, height, width } = (bounds ?? canvas).getBoundingClientRect()
       const progress = Math.min(1, Math.max(0, (window.innerHeight - top) / (window.innerHeight + height)))
       const model = name === "plane" ? flyingPlane(canvas) : models[name](progress)
       scene.add(model)

@@ -36,7 +36,7 @@ export default function ServicesSection() {
   return (
     <section id="services" tabIndex={-1} className="section-shell border-t-2 border-border">
       <div className="section-container">
-        <ChapterHeading title="Services" accent="How I can help" />
+        <ChapterHeading title="Services" accent="How I can help" model="gears" />
         <div className="service-list">
           {servicesData.services.map((service) => {
             const details = serviceDetails[service.title] || { title: service.title, outcome: service.description, deliverables: [] }

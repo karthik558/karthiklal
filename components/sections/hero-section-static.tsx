@@ -53,8 +53,8 @@ export default function HeroSectionStatic() {
       <div className="cover-stage">
         <CoverPortrait />
         <CloudBank />
-        <Clouds className="cover-clouds" />
         <Sculpture name="balloon" className="cover-balloon" />
+        <Clouds className="cover-clouds" />
         <div className="cover-copy">
           <p className="cover-script">Hey, I’m</p>
           <h1>Karthik <br/><span>Lal!</span></h1>
