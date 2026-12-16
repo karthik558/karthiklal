@@ -1655,21 +1655,31 @@ html:not(.dark) .legal-index { --primary:6 78% 38%; }
   height:calc(min(46svh,var(--poster-height)) + var(--landing-radius));
 }
 .landing-poster > img { object-fit:cover; object-position:57% 52%; }
-.landing-poster .art-preview-label { inset:auto 18px 18px auto; width:44px; height:44px; }
-.landing-poster .art-preview-label:is(:hover,:focus-visible) { background:var(--aqua); }
-.landing-poster .art-preview-label:focus-visible { outline:3px solid white; outline-offset:4px; }
-.landing-poster .book-preview { width:min(95vw,2172px); }
-.landing-poster .book-preview-image {
-  height:clamp(min(42svh,320px),30vw,75svh);
+.landing-poster .book-preview-panorama { width:min(95vw,2172px); padding:0; overflow:hidden; background:var(--ink); }
+.landing-poster .book-preview-panorama .book-preview-image {
+  height:clamp(min(42svh,320px),32vw,76svh);
   overflow:auto;
 }
-.landing-poster .book-preview-image img { min-width:min(126svh,960px); }
-.panorama-hint { display:none; }
-@media(max-width:1060px) and (orientation:portrait) {
-  .panorama-hint { display:block; margin-top:12px; text-align:center; font-weight:700; }
+.landing-poster .book-preview-panorama .book-preview-image img { min-width:min(126svh,960px); }
+.landing-poster .book-preview-close {
+  position:absolute;
+  top:14px;
+  right:14px;
+  z-index:5;
+  display:grid;
+  place-items:center;
+  width:42px;
+  height:42px;
+  border:var(--outline);
+  border-radius:50%;
+  background:var(--sun);
+  color:var(--ink);
+  box-shadow:-2px 3px var(--ink);
+  cursor:pointer;
 }
+.landing-poster .book-preview-close:is(:hover,:focus-visible) { background:var(--aqua); }
 @media(prefers-reduced-motion:no-preference) {
-  .landing-poster:not(:has(> .art-preview-label:focus-visible)) { position:sticky; bottom:0; }
+  .landing-poster { position:sticky; bottom:0; }
 }
 /* The upper clouds straddle the footer boundary without clipping the page artwork. */
 #main-content #testimonials { padding-bottom:clamp(60px,8vw,126px); }
