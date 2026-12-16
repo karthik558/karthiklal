@@ -516,10 +516,10 @@ canvas[data-sculpture=camera] { background-position:100% 0; }
   background:var(--sun);
   color:var(--ink);
   border:var(--outline);
-  border-radius:40px;
   box-shadow:-4px 5px var(--ink);
   font:800 clamp(16px,1.3vw,20px)/1.25 var(--font-sans),sans-serif;
 }
+#main-content .collection-button { border-radius:999px; }
 .collection-button svg { padding:5px; border-radius:50%; background:var(--ink); color:white; flex:none; }
 .collection-button:focus-visible { outline:3px solid hsl(var(--foreground)); outline-offset:5px; }
 .collection-button:is(:hover,:focus-visible) { background:var(--aqua); }
@@ -2617,6 +2617,28 @@ article:nth-child(even) .tool-sticker { rotate:7deg; }
 #main-content .credential-links > * { font:800 13px/1.2 var(--font-sans); }
 #main-content .credential-links a { background:var(--sun); }
 #main-content .credential-links > :is(button,a):hover { background:var(--aqua); }
+#main-content .contact-confirmation > .receipt-body {
+  padding:0 0 28px;
+  text-align:center;
+}
+.receipt-sky {
+  height:clamp(100px,21vh,160px);
+  background:radial-gradient(#10122521 1px,transparent 1.3px) 0 0/6px 6px,
+    repeating-conic-gradient(from 5deg at 50% 65%,#ffffff59 0deg 10deg,transparent 10deg 24deg),var(--aqua);
+  border-bottom:var(--outline);
+}
+.receipt-sky::before {
+  content:"";
+  display:block;
+  height:100%;
+  background:url("/art/biplane.webp") center / contain no-repeat;
+}
+.receipt-body h2 { margin:24px 20px 10px; }
+.receipt-body p { margin:0 24px 22px; line-height:1.55; }
+@media(prefers-reduced-motion:no-preference) {
+  .contact-confirmation[open] .receipt-sky::before { animation:receipt-arrival .65s cubic-bezier(.2,.9,.3,1.16) both; }
+  @keyframes receipt-arrival { from { transform:translate(-55%,24%) rotate(-12deg); opacity:0; } }
+}
 #main-content :is(.credential-dialog,.contact-confirmation) {
   --foreground:232 43% 11%;
   --card:0 0% 100%;
