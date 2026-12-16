@@ -9,6 +9,9 @@ body {
   --lime:#d2e6a6;
   --sun:#ffd040;
   --tomato:#e23c29;
+  --icon-blue:#45bfea;
+  --icon-cream:#fff6d8;
+  --icon-coral:#ff7043;
   --headline:"Lilita One", var(--font-display), sans-serif;
   --script:"Yellowtail", cursive;
   --light-paper:43 100% 97%;
@@ -266,19 +269,14 @@ body {
 /* Use a still frame until WebGL paints, and retain it when motion is disabled. */
 canvas[data-sculpture]:not(.rendered) {
   background-image:url("/art/models.webp");
-  background-size:600% 100%;
-}
-canvas[data-sculpture=bulb] { background-position:20% 0; }
-canvas[data-sculpture=lock] { background-position:40% 0; }
-canvas[data-sculpture=rocket] { background-position:60% 0; }
-canvas[data-sculpture=computer] { background-position:80% 0; }
-canvas:is([data-sculpture=balloon],[data-sculpture=planet],[data-sculpture=medal],[data-sculpture=camera]):not(.rendered) {
-  background-image:url("/art/sky-models.webp");
   background-size:400% 100%;
 }
-canvas[data-sculpture=planet] { background-position:33.333% 0; }
-canvas[data-sculpture=medal] { background-position:66.667% 0; }
-canvas[data-sculpture=camera] { background-position:100% 0; }
+canvas:is([data-sculpture=balloon],[data-sculpture=planet],[data-sculpture=medal],[data-sculpture=camera]):not(.rendered) {
+  background-image:url("/art/sky-models.webp");
+}
+canvas:is([data-sculpture=lock],[data-sculpture=planet]) { background-position:33.333% 0; }
+canvas:is([data-sculpture=rocket],[data-sculpture=medal]) { background-position:66.667% 0; }
+canvas:is([data-sculpture=computer],[data-sculpture=camera]) { background-position:100% 0; }
 canvas[data-sculpture=gears]:not(.rendered) { background:url("/art/gears.webp") center / contain no-repeat; }
 canvas[data-sculpture=bird]:not(.rendered) { background:url("/art/messenger-bird.webp") center / contain no-repeat; }
 .chapter-deck {
@@ -404,11 +402,11 @@ canvas[data-sculpture=bird]:not(.rendered) { background:url("/art/messenger-bird
   }
   .cover-portrait { animation:portrait-drift 5s ease-in-out infinite alternate; }
   .cover-portrait g { transform-origin:620px 268px; animation:comic-bounce 2.8s ease-in-out infinite; }
-  .illustrated-heading canvas, .principle-mark canvas, .profile-poster .crew, .credential-seal, .messenger-bird {
+  .profile-poster .crew, .credential-seal {
     animation:float-art 3.6s ease-in-out infinite alternate;
   }
   .record-art { animation:record-float 3.6s ease-in-out infinite alternate; }
-  .principle-grid article:nth-child(even) canvas, .record-grid article:nth-child(even) :is(.record-art,.credential-seal) { animation-delay:-2.4s; }
+  .record-grid article:nth-child(even) :is(.record-art,.credential-seal) { animation-delay:-2.4s; }
   .record-grid article:nth-child(3n) .credential-seal { animation-delay:-4s; }
 }
 @keyframes portrait-drift { to { transform:translateY(-.75%) rotate(1.2deg); } }

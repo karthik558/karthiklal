@@ -26,7 +26,16 @@ function gearGeometry(teeth: number) {
 }
 
 function createSculptures() {
-  const colors = { red: 0xe93b23, cream: 0xfff6d5, teal: 0x13ced3, gold: 0xffbc14, ink: 0x111733, orange: 0xff7226 }
+  // The illustrated SVGs and the 3D models use the same ink and pigments in both themes.
+  const style = getComputedStyle(document.body)
+  const colors = {
+    red: style.getPropertyValue("--tomato").trim(),
+    cream: style.getPropertyValue("--icon-cream").trim(),
+    blue: style.getPropertyValue("--icon-blue").trim(),
+    gold: style.getPropertyValue("--sun").trim(),
+    ink: style.getPropertyValue("--ink").trim(),
+    coral: style.getPropertyValue("--icon-coral").trim(),
+  }
   const paint = new Map<string, MeshPhongMaterial>()
   const outline = new MeshBasicMaterial({ color: colors.ink, side: BackSide })
   // One continuous bevel keeps the tick joined as the medal turns.
@@ -64,7 +73,7 @@ function createSculptures() {
     mesh.scale.set(w, h, d)
     if (color !== "ink") {
       const edge = new Mesh(shapes[shape], outline)
-      edge.scale.set(1 + .017 / w, 1 + .017 / h, 1 + .017 / d)
+      edge.scale.set(1 + .022 / w, 1 + .022 / h, 1 + .022 / d)
       mesh.add(edge)
     }
     parent.add(mesh)
@@ -76,7 +85,7 @@ function createSculptures() {
   part(plane, "oval", "red", -.04, 0, 0, .88, .285, .285)
   part(plane, "oval", "gold", -.73, .16, 0, .16, .31, .05).rotation.z = .41
   part(plane, "oval", "red", -.74, .02, 0, .22, .04, .42)
-  part(plane, "oval", "teal", -.14, .22, 0, .27, .225, .2)
+  part(plane, "oval", "blue", -.14, .22, 0, .27, .225, .2)
   part(plane, "oval", "cream", -.23, .36, .126, .076, .023, .02).rotation.z = .26
   part(plane, "drum", "cream", .44, 0, 0, .083, .268, .268)
   part(plane, "drum", "red", .61, 0, 0, .112, .28, .28)
@@ -110,7 +119,7 @@ function createSculptures() {
   part(bulb, "oval", "cream", -.29, .52, .45, .09, .17, .06).rotation.z = -.45
   part(bulb, "block", "gold", 0, -.35, 0, .31, .22, .27)
   for (let i = 0; i < 3; i++) {
-    part(bulb, "oval", "teal", 0, -.56 - i * .12, 0, .35 - i * .04, .1, .3)
+    part(bulb, "oval", "blue", 0, -.56 - i * .12, 0, .35 - i * .04, .1, .3)
   }
   for (const side of [-1, 1]) {
     part(bulb, "block", "ink", .12 * side, -.13, .603, .018, .2, .02).rotation.z = -.42 * side
@@ -119,16 +128,16 @@ function createSculptures() {
 
   const lock = new Group()
   const latch = part(lock, "ring", "cream", 0, .24, 0, .5, .61, .57)
-  part(lock, "block", "teal", 0, -.25, 0, .67, .5, .27)
+  part(lock, "block", "blue", 0, -.25, 0, .67, .5, .27)
   part(lock, "oval", "gold", 0, -.25, .26, .31, .31, .075)
   part(lock, "oval", "ink", 0, -.2, .34, .105, .105, .025)
   part(lock, "cone", "ink", 0, -.32, .34, .08, .11, .02)
 
   const rocket = new Group()
   part(rocket, "oval", "cream", 0, .12, 0, .36, .72, .36)
-  part(rocket, "cone", "red", 0, .72, 0, .313, .26, .313)
+  part(rocket, "oval", "red", 0, .55, 0, .296, .375, .296)
   part(rocket, "oval", "gold", 0, .19, .33, .205, .205, .052)
-  part(rocket, "oval", "teal", 0, .19, .38, .143, .143, .04)
+  part(rocket, "oval", "blue", 0, .19, .38, .143, .143, .04)
   for (const side of [-1, 1]) {
     part(rocket, "oval", "red", side * .34, -.37, 0, .12, .32, .09).rotation.z = side * .54
   }
@@ -138,7 +147,7 @@ function createSculptures() {
   const computer = new Group()
   part(computer, "block", "cream", 0, .1, 0, .68, .54, .42)
   part(computer, "block", "ink", 0, .14, .4, .59, .42, .09)
-  part(computer, "block", "teal", 0, .14, .47, .54, .37, .06)
+  part(computer, "block", "blue", 0, .14, .47, .54, .37, .06)
   for (const side of [-1, 1]) {
     part(computer, "oval", "ink", side * .17, .19, .54, .044, .09, .02)
     part(computer, "oval", "red", side * .69, .06, 0, .13, .25, .22)
@@ -156,7 +165,7 @@ function createSculptures() {
     wheel.position.x = x
     part(wheel, shape, color, 0, 0, 0, 1, 1, 1)
     part(wheel, "drum", "cream", 0, 0, .11, .04, hub, hub).rotation.y = Math.PI / 2
-    part(wheel, "drum", "teal", 0, 0, .15, .045, hub * .68, hub * .68).rotation.y = Math.PI / 2
+    part(wheel, "drum", "blue", 0, 0, .15, .045, hub * .68, hub * .68).rotation.y = Math.PI / 2
     part(wheel, "block", "ink", 0, 0, .2, hub * .39, .025, .01)
     gears.add(wheel)
     return wheel
@@ -167,7 +176,7 @@ function createSculptures() {
   const planet = new Group()
   part(planet, "oval", "gold", 0, 0, 0, .63, .63, .63)
   part(planet, "orbit", "red", 0, 0, 0, 1, 1, .36).rotation.x = Math.PI / 2
-  const moon = part(planet, "oval", "teal", .74, .53, 0, .14, .14, .14)
+  const moon = part(planet, "oval", "blue", .74, .53, 0, .14, .14, .14)
 
   // Individual gores keep the stripes on the curved surface as the balloon turns.
   const balloon = new Group()
@@ -181,7 +190,7 @@ function createSculptures() {
   }
   part(balloon, "block", "gold", 0, -.32, 0, .21, .065, .21)
   part(balloon, "block", "gold", 0, -.74, 0, .2, .15, .17)
-  part(balloon, "block", "teal", 0, -.63, 0, .23, .055, .2)
+  part(balloon, "block", "blue", 0, -.63, 0, .23, .055, .2)
   for (const x of [-.16,.16]) {
     for (const z of [-.12,.12]) part(balloon, "block", "ink", x, -.47, z, .016, .17, .016)
   }
@@ -192,28 +201,28 @@ function createSculptures() {
   }
   part(medal, "drum", "gold", 0, .18, .1, .105, .66, .66).rotation.y = Math.PI / 2
   part(medal, "orbit", "cream", 0, .18, .21, .55, .55, .36)
-  part(medal, "drum", "teal", 0, .18, .20, .03, .46, .46).rotation.y = Math.PI / 2
+  part(medal, "drum", "blue", 0, .18, .20, .03, .46, .46).rotation.y = Math.PI / 2
   part(medal, "check", "cream", 0, .18, .23, 1, 1, 1)
 
   // The messenger carries the letter by its top edge. Each wing turns at the shoulder.
   const bird = new Group()
-  part(bird, "oval", "orange", -.16, -.02, 0, .55, .38, .36).rotation.z = .15
+  part(bird, "oval", "coral", -.16, -.02, 0, .55, .38, .36).rotation.z = .15
   part(bird, "oval", "cream", -.06, -.15, .04, .44, .28, .33).rotation.z = .18
-  part(bird, "oval", "orange", .27, .16, 0, .395, .4, .38)
+  part(bird, "oval", "coral", .27, .16, 0, .395, .4, .38)
   part(bird, "oval", "ink", .39, .23, .354, .057, .085, .042)
   part(bird, "oval", "cream", .404, .263, .39, .013, .015, .012)
   part(bird, "oval", "red", .28, .064, .367, .065, .032, .015)
   part(bird, "cone", "gold", .73, .09, .09, .106, .16, .11).rotation.z = -1.7
   for (const side of [-1, 1]) {
     part(bird, "oval", "red", -.75, .028 + side * .07, 0, .28, .073, .088).rotation.z = -.19 - side * .24
-    part(bird, "oval", "orange", .14 + side * .06, .55, 0, .055, .135, .057).rotation.z = .8 + side * .24
+    part(bird, "oval", "coral", .14 + side * .06, .55, 0, .055, .135, .057).rotation.z = .8 + side * .24
   }
   const wings = [-1, 1].map(side => {
     const wing = new Group()
     wing.position.set(-.12, .02, side * .29)
     bird.add(wing)
     for (let i = 0; i < 3; i++) {
-      part(wing, "oval", i === 0 ? "orange" : "gold", -.34 - i * .036, -.12 + i * .13, side * .095,
+      part(wing, "oval", i === 0 ? "coral" : "gold", -.34 - i * .036, -.12 + i * .13, side * .095,
         .26 + i * .035, .09, .075).rotation.z = .24 - i * .19
     }
     part(wing, "oval", "gold", -.14, 0, side * .12, .244, .206, .108)
@@ -229,22 +238,26 @@ function createSculptures() {
   part(letter, "oval", "red", 0, -.195, .045, .05, .05, .022)
 
   const camera = new Group()
-  part(camera, "block", "teal", 0, -.04, 0, .79, .51, .28)
+  // Recess the body under the top plate so their side faces never share a plane.
+  part(camera, "block", "blue", 0, -.12, 0, .765, .43, .27)
   part(camera, "block", "cream", 0, .35, 0, .79, .15, .29)
   part(camera, "block", "ink", 0, .54, 0, .26, .13, .16)
   part(camera, "block", "red", -.53, .54, 0, .11, .08, .12)
-  part(camera, "block", "gold", .53, .34, .29, .14, .075, .02)
+  part(camera, "block", "gold", .51, .35, .29, .14, .075, .04)
   part(camera, "oval", "ink", -.04, -.04, .33, .46, .46, .26)
   part(camera, "ring", "gold", -.04, -.04, .49, .37, .37, .46)
   const glint = part(camera, "oval", "cream", -.14, .06, .58, .075, .075, .018)
 
   return {
-    bird(p: number, time = 0) {
-      const beat = Math.sin(time * .0045)
+    bird(p: number, distance: number) {
+      // One wingbeat per 360px of travel, even while the heading is pinned.
+      const phase = distance * 2 * Math.PI / 360
+      const beat = Math.sin(phase)
       bird.rotation.set(.08, -.18 + (p - .5) * .6, .055 * Math.cos(p * Math.PI * 2))
+      bird.position.y = .045 * Math.cos(phase)
       wings[0].rotation.z = -1.15 - .47 * beat
       wings[1].rotation.z = -.49 - .63 * beat
-      letter.rotation.z = -.21 + .07 * Math.sin(time * .0045 - .6)
+      letter.rotation.z = -.21 + .07 * Math.sin(phase - .6)
       return bird
     },
     gears(p: number) {
@@ -327,8 +340,6 @@ export function mountSculptures() {
   const canvases = document.querySelectorAll<HTMLCanvasElement>("canvas[data-sculpture]")
   const reviews = document.getElementById("testimonials")
   let frame = 0
-  let redrawAll = false
-  let lastWingFrame = 0
   let bank = 0
   let propAngle = 0
 
@@ -344,27 +355,20 @@ export function mountSculptures() {
     return models.plane(bank, propAngle + t * Math.PI * 10, turn)
   }
 
-  function draw(time: number) {
+  function draw() {
     frame = 0
     if (context?.isContextLost()) return
-    const updateAll = redrawAll
-    redrawAll = false
     for (const canvas of canvases) {
       if (canvas.hidden || !visible.has(canvas)) continue
       const name = canvas.dataset.sculpture as SculptureName
-      if (name === "bird") {
-        // Keep the wings moving only while visible. Leave the other models idle.
-        if (!frame) frame = requestAnimationFrame(draw)
-        if (!updateAll && time - lastWingFrame < 1000 / 30) continue
-        lastWingFrame = time
-      } else if (!updateAll) continue
       const target = canvas.getContext("2d")
       if (!target) continue
       // Use section bounds for the rising balloon and the sticky review heading.
       const bounds = name === "balloon" ? canvas.parentElement : name === "bird" ? reviews : canvas
       const { top, height, width } = (bounds ?? canvas).getBoundingClientRect()
-      const progress = Math.min(1, Math.max(0, (window.innerHeight - top) / (window.innerHeight + height)))
-      const model = name === "plane" ? flyingPlane(canvas) : models[name](progress, time)
+      const distance = window.innerHeight - top
+      const progress = Math.min(1, Math.max(0, distance / (window.innerHeight + height)))
+      const model = name === "plane" ? flyingPlane(canvas) : models[name](progress, distance)
       scene.add(model)
       renderer.render(scene, camera)
       scene.remove(model)
@@ -381,7 +385,6 @@ export function mountSculptures() {
   }
 
   function schedule() {
-    redrawAll = true
     if (!frame) frame = requestAnimationFrame(draw)
   }
   const observer = new IntersectionObserver(entries => {

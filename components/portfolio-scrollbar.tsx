@@ -27,16 +27,16 @@ const route = Array.from({ length: 121 }, (_, i) => {
 
 function Rocket() {
   return (
-    <svg className="journey-rocket" viewBox="0 0 44 64" stroke="#101225" strokeWidth="2.3" strokeLinejoin="round">
+    <svg className="journey-rocket" viewBox="0 0 44 64" stroke="var(--ink)" strokeWidth="2.3" strokeLinejoin="round">
       <g className="rocket-fire">
-        <path fill="#ff9632" d="M15 20Q14 10 22 2Q30 10 29 20Z" />
+        <path fill="var(--icon-coral)" d="M15 20Q14 10 22 2Q30 10 29 20Z" />
         <path fill="#fff499" stroke="none" d="M19 20Q19 15 22 11Q25 15 25 20Z" />
       </g>
       <path fill="#4a87b5" d="M15 18H29L31 26H13Z" />
-      <path fill="#ff4934" d="M14 24Q0 18 3 42L13 36H31L41 42Q44 18 30 24Z" />
-      <path fill="#fffdf5" d="M13 23H31Q39 44 22 61Q5 44 13 23Z" />
-      <path fill="#ff4934" d="M13 48Q22 51 31 48Q29 54 22 61Q15 54 13 48Z" />
-      <circle cx="22" cy="35" r="6.5" fill="#52cef5" />
+      <path fill="var(--tomato)" d="M14 24Q0 18 3 42L13 36H31L41 42Q44 18 30 24Z" />
+      <path fill="var(--icon-cream)" d="M13 23H31Q39 44 22 61Q5 44 13 23Z" />
+      <path fill="var(--tomato)" d="M13 48Q22 51 31 48Q29 54 22 61Q15 54 13 48Z" />
+      <circle cx="22" cy="35" r="6.5" fill="var(--icon-blue)" />
       <path d="M19 35L22 32" stroke="white" strokeLinecap="round" />
       <path d="M12 23H32" strokeWidth="4" />
     </svg>

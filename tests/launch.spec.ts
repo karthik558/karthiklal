@@ -219,3 +219,28 @@ test("Journal artwork and arrows cycle stories without moving the archive link",
   await expect(story).toHaveAttribute("href", first!)
   expect(await archive.evaluate(el => el.getBoundingClientRect().top + window.scrollY)).toBe(position)
 })
+
+test("Teamwork wings and Journal camera hold their pose until the next scroll", async ({ page }) => {
+  await page.setViewportSize({ width: 1366, height: 860 })
+  await page.emulateMedia({ reducedMotion: "no-preference" })
+  await visit(page, "/")
+  test.skip(!await page.evaluate(() => !!document.createElement("canvas").getContext("webgl2")), "Requires WebGL 2")
+  await page.evaluate(() => document.fonts.ready)
+  for (const name of ["camera", "bird"]) {
+    const model = page.locator(`canvas[data-sculpture="${name}"]`)
+    await model.evaluate(el => el.scrollIntoView({ block: "center", behavior: "instant" }))
+    await expect(model).toHaveClass(/rendered/)
+    await expect(model).toBeInViewport()
+    await expect(model).toHaveCSS("animation-name", "none")
+    const start = await page.evaluate(() => scrollY)
+    const snapshot = () => model.evaluate(el => (el as HTMLCanvasElement).toDataURL())
+    const pose = await snapshot()
+    await page.evaluate(() => window.scrollBy({ top: 90, behavior: "instant" }))
+    await expect.poll(async () => (await snapshot()) !== pose).toBe(true)
+    await page.evaluate(top => window.scrollTo({ top, behavior: "instant" }), start)
+    await expect.poll(async () => (await snapshot()) === pose).toBe(true)
+    // Allow several frames to pass without scrolling, including on a 30 Hz display.
+    await page.waitForTimeout(250)
+    expect(await snapshot() === pose).toBe(true)
+  }
+})

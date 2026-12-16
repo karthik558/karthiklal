@@ -26,7 +26,7 @@ export function LoadingFlight() {
         <div className="comic-logo"><Wordmark /></div>
         <svg className="intro-route" viewBox="0 0 520 300" fill="none" stroke="currentColor" strokeLinecap="round">
           <path d={route} strokeWidth="2.5" strokeDasharray="6 8" />
-          <circle cx="36" cy="197" r="5" strokeWidth="2.5" fill="#ffd040" />
+          <circle cx="36" cy="197" r="5" strokeWidth="2.5" fill="var(--sun)" />
           <g style={{ offsetPath: `path("${route}")` }}>
             <path d="M-51 -8h-21m15 9h-32m36 9h-15" strokeWidth="3" />
             <image href="/art/biplane.webp" x="-57" y="-57" width="114" height="114" />
@@ -39,7 +39,7 @@ export function LoadingFlight() {
 
 export function Luminary({ night }: { night: boolean }) {
   return (
-    <svg className="sky-light" viewBox="0 0 160 160" fill="#ffd344" stroke="#101225" strokeWidth="3" strokeLinejoin="round" aria-hidden="true">
+    <svg className="sky-light" viewBox="0 0 160 160" fill="var(--sun)" stroke="var(--ink)" strokeWidth="3" strokeLinejoin="round" aria-hidden="true">
       {night ? <>
         <path fill="#fff2b5" d="M94 15A66 66 0 1 0 145 98C96 130 42 61 94 15Z" />
         <path fill="#e4b75c" stroke="none" d="M22 52Q15 138 112 135C59 165-6 108 22 52Z" />
