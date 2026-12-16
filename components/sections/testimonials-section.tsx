@@ -45,11 +45,7 @@ export default function TestimonialsSection() {
           <CollectionAction
             controls="client-reviews"
             expanded={expanded}
-            onClick={event => {
-              const button = event.currentTarget
-              setExpanded(!expanded)
-              if (expanded) requestAnimationFrame(() => button.scrollIntoView({ block: "center", behavior: "instant" }))
-            }}
+            onExpand={setExpanded}
           >
             {expanded ? "Show fewer" : `View all ${reviews.length}`}
           </CollectionAction>

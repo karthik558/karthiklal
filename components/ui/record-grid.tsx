@@ -1,6 +1,5 @@
 import { useId, type ReactNode } from "react"
 import CollectionAction from "@/components/ui/collection-action"
-import { playClickSound } from "@/lib/sound-fx"
 
 type RecordGridProps<T> = {
   records: T[]
@@ -28,15 +27,7 @@ export default function RecordGrid<T>({ records, preview, expanded, onExpand, em
         <CollectionAction
           controls={gridId}
           expanded={expanded}
-          onClick={event => {
-            playClickSound()
-            const section = event.currentTarget.closest("section")
-            onExpand(!expanded)
-            if (expanded && section) {
-              section.querySelector<HTMLButtonElement>('.registry-tabs [aria-pressed="true"]')?.focus({ preventScroll: true })
-              section.scrollIntoView({ block: "start", behavior: "instant" })
-            }
-          }}
+          onExpand={onExpand}
         >
           {expanded ? "Show fewer" : `Show all ${records.length}`}
         </CollectionAction>

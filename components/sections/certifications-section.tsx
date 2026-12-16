@@ -2,7 +2,7 @@
 
 import { ChapterHeading } from "@/components/sections/section-heading"
 import { useRef, useMemo, useState } from "react"
-import { motion, useReducedMotion } from "framer-motion"
+import { flushSync } from "react-dom"
 import { CredentialSeal } from "@/components/ui/record-art"
 import RecordGrid from "@/components/ui/record-grid"
 import {
@@ -46,7 +46,6 @@ const filterOptions: { label: string; value: CredentialFilter }[] = [
 ]
 
 export default function CertificationsSection() {
-  const reduced = useReducedMotion()
   const [filter, setFilter] = useState<CredentialFilter>("all")
   const [selectedYear, setSelectedYear] = useState<number | null>(null)
   const [showAll, setShowAll] = useState(false)
@@ -122,7 +121,8 @@ export default function CertificationsSection() {
                   onClick={() => {
                     playModalOpenSound()
                     setCopyStatus("idle")
-                    setInspectedCredential(item)
+                    // Mount the title and close control before native dialog focus runs.
+                    flushSync(() => setInspectedCredential(item))
                     dialog.current?.showModal()
                   }}
                 >
@@ -134,16 +134,10 @@ export default function CertificationsSection() {
         </RecordGrid>
       </div>
 
-      <dialog ref={dialog} className="credential-dialog" aria-labelledby="credential-modal-title"
-        onClose={() => setInspectedCredential(null)}
+      <dialog ref={dialog} className="credential-dialog" aria-labelledby="credential-modal-title" data-lenis-prevent=""
         onClick={event => { if (event.target === event.currentTarget) dialog.current?.close() }}>
         {inspectedCredential && (
-            <motion.div
-              initial={reduced ? false : { opacity: 0, y: 10 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.2, ease: [0.16, 1, 0.3, 1] }}
-              className="relative w-full border border-border bg-card p-6 sm:p-8"
-            >
+            <div className="relative w-full border border-border bg-card p-6 sm:p-8">
               <button
                 type="button"
                 onClick={() => {
@@ -220,7 +214,7 @@ export default function CertificationsSection() {
                   </a>
                 )}
               </div>
-            </motion.div>
+            </div>
         )}
       </dialog>
     </section>

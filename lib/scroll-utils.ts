@@ -7,20 +7,22 @@ export function scrollToElement(targetId: string) {
 
   // A focus change or native scroll can happen before Lenis sees its next frame.
   // Use the same live document coordinate for chapter links and native scrolling.
-  const top = target.getBoundingClientRect().top + window.scrollY - 100
-  const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches
+  scrollToPosition(target.getBoundingClientRect().top + window.scrollY - 100)
+  return true
+}
+
+export function scrollToPosition(top: number, immediate = window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
   if (window.lenis) {
     try {
-      // A route change can reach this link before Lenis has measured the new page.
+      // A route change or disclosure may have just changed the page height.
       window.lenis.resize()
-      window.lenis.scrollTo(top, { immediate: reduced })
-      return true
+      window.lenis.scrollTo(top, { immediate })
+      return
     } catch (error) {
-      console.warn("Using native chapter scrolling", error)
+      console.warn("Using native scrolling", error)
     }
   }
-  window.scrollTo({ top, behavior: reduced ? "instant" : "smooth" })
-  return true
+  window.scrollTo({ top, behavior: immediate ? "instant" : "smooth" })
 }
 
 export function scrollToTop() {

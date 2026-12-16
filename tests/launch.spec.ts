@@ -193,6 +193,60 @@ test("ticket cutouts follow the service divider through expansion and mobile ref
   }
 })
 
+for (const reducedMotion of ["no-preference", "reduce"] as const) {
+  test(`expanding and folding collections keeps your reading position (${reducedMotion})`, async ({ page }) => {
+    await page.emulateMedia({ reducedMotion })
+    await page.setViewportSize({ width: reducedMotion === "reduce" ? 390 : 1366, height: 860 })
+    await visit(page, "/")
+    await page.evaluate(() => document.fonts.ready)
+    for (const id of ["experience", "certifications", "testimonials"]) {
+      const section = page.locator(`#${id}`)
+      const toggle = section.locator("button.collection-button")
+      const cards = section.locator(".record-grid > article, .review-card")
+      const preview = await cards.count()
+      const total = Number((await toggle.innerText()).match(/\d+/)?.[0])
+      const center = () => toggle.evaluate(el => el.scrollIntoView({ block: "center", behavior: "instant" }))
+      await center()
+      await toggle.press("Enter")
+      await expect(toggle).toHaveAttribute("aria-expanded", "true")
+      await expect(cards).toHaveCount(total)
+      const firstNew = cards.nth(preview)
+      await expect(firstNew).toBeFocused()
+      await expect.poll(() => firstNew.evaluate(el => {
+        const grid = el.parentElement!
+        return grid.getAnimations().length === 0 && !window.lenis?.isScrolling
+      })).toBe(true)
+      await expect(firstNew).toBeInViewport({ ratio: .95 })
+      await center()
+      await toggle.focus()
+      const top = () => toggle.evaluate(el => el.getBoundingClientRect().top)
+      const before = await top()
+      await page.keyboard.press("Enter")
+      await expect(toggle).toHaveAttribute("aria-expanded", "false")
+      await expect(toggle).toBeFocused()
+      await expect(cards).toHaveCount(preview)
+      await expect.poll(async () => Math.abs(await top() - before)).toBeLessThan(6)
+    }
+  })
+}
+
+test("credential details return focus and can reopen with another record", async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: "no-preference" })
+  await visit(page, "/#certifications")
+  const section = page.locator("#certifications")
+  const dialog = section.getByRole("dialog")
+  for (const index of [0, 1]) {
+    const ticket = section.locator(".credential-ticket").nth(index)
+    const trigger = ticket.getByRole("button")
+    await trigger.press("Enter")
+    await expect(dialog).toHaveAccessibleName(await ticket.locator("h3").innerText())
+    await expect(dialog.getByRole("button", { name: "Close credential details" })).toBeFocused()
+    await page.keyboard.press("Escape")
+    await expect(trigger).toBeFocused()
+    await expect(section.locator("dialog")).toBeHidden()
+  }
+})
+
 test("Journal artwork and arrows cycle stories without moving the archive link", async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 })
   await visit(page, "/#journal")

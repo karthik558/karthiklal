@@ -1427,7 +1427,7 @@ html:has(.credential-dialog[open], .contact-confirmation[open]) { overflow:hidde
        (min-height:680px) and (min-width:900px) and (prefers-reduced-motion:no-preference) {
   .review-cards { grid-template-columns:minmax(0,1fr); isolation:isolate; }
   .review-card { position:sticky; bottom:calc(12svh + var(--deck-edge)); z-index:var(--deck-order); }
-  .review-card:focus-within { z-index:100; }
+  .review-card:focus-within:not(:focus) { z-index:100; }
 }
 @media(max-width:700px) {
  .book-spread { grid-template-columns:1fr; }.book-image-page { min-height:360px; padding:20px; border-right:0; border-bottom:1px solid hsl(var(--border)); }.book-art { min-height:250px; margin-block:20px 35px; }.book-copy-page { padding:25px 22px; }.book-copy-page h3 { margin:18px 0; }.book-controls { padding:12px; gap:10px; }.book-controls > div { gap:10px; }.book-controls > p { font-size:8px; max-width:100px; }.book-binding { padding:16px; font-size:8px; }.book-binding span:last-child { display:none; }

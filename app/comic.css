@@ -515,12 +515,23 @@ canvas[data-sculpture=bird]:not(.rendered) { background:url("/art/messenger-bird
 #portfolio .book-filters button span { color:inherit; }
 .collection-action {
   display:flex;
+  overflow-anchor:none;
   align-items:center;
   justify-content:center;
   gap:clamp(8px,1.2vw,16px);
   margin-top:clamp(38px,4vw,60px);
 }
 .review-layout > .collection-action { grid-column:1/-1; margin-top:0; }
+.review-cards,.record-grid {
+  align-content:start;
+  grid-auto-rows:max-content;
+  transform-origin:bottom center;
+  overflow-clip-margin:14px;
+}
+.review-cards > :focus-visible,.record-grid > :focus-visible {
+  outline:3px solid hsl(var(--foreground));
+  outline-offset:5px;
+}
 .collection-button {
   display:inline-flex;
   align-items:center;
@@ -534,12 +545,15 @@ canvas[data-sculpture=bird]:not(.rendered) { background:url("/art/messenger-bird
 }
 #main-content .collection-button { border-radius:999px; }
 .collection-button svg { padding:5px; border-radius:50%; background:var(--ink); color:white; flex:none; }
+.collection-button[aria-expanded=true] svg { transform:rotate(180deg); }
 .collection-button:focus-visible { outline:3px solid hsl(var(--foreground)); outline-offset:5px; }
 .collection-button:is(:hover,:focus-visible) { background:var(--aqua); }
 .collection-rays { width:clamp(20px,2.3vw,32px); }
 .collection-rays:last-child { scale:-1 1; }
 @media(prefers-reduced-motion:no-preference) {
   .collection-button,.collection-button svg,.collection-rays { transition:translate .24s,rotate .24s,background-color .24s,box-shadow .24s; }
+  .collection-button[aria-expanded] svg { transition:transform .42s cubic-bezier(.2,.85,.3,1.22),rotate .24s; }
+  .collection-button[aria-expanded]:active { scale:.96; }
   .collection-button:is(:hover,:focus-visible) { translate:0 -3px; box-shadow:-4px 8px var(--ink); }
   .collection-button:is(:hover,:focus-visible) svg { rotate:-30deg; }
   .collection-action:has(.collection-button:is(:hover,:focus-visible)) .collection-rays:first-child { translate:-5px 0; }
@@ -2265,9 +2279,22 @@ article:nth-child(even) .tool-sticker { rotate:7deg; }
 .panel-fold[inert] { grid-template-rows:0fr; opacity:0; }
 .panel-fold > * { overflow:hidden; min-height:0; }
 @media(prefers-reduced-motion:no-preference) {
-  .panel-fold { transition:grid-template-rows .32s ease,opacity .24s; }
-  .panel-toggle::after,.tool-sticker { transition:rotate .32s ease,translate .32s ease; }
-  .panel-toggle[aria-expanded=true]::after { rotate:180deg; }
+  .panel-fold {
+    transition:grid-template-rows .42s cubic-bezier(.22,.8,.25,1),opacity .24s,translate .36s;
+  }
+  .panel-fold[inert] { translate:0 -8px; }
+  .panel-toggle::after,.career-card summary::after,.tool-sticker {
+    transition:rotate .38s cubic-bezier(.2,.85,.3,1.25),translate .32s ease,background-color .24s;
+  }
+  .panel-toggle[aria-expanded=true]::after,.career-card details[open] summary::after { rotate:180deg; }
+  .career-card details::details-content {
+    interpolate-size:allow-keywords;
+    overflow:clip;
+    height:0;
+    opacity:0;
+    transition:height .42s cubic-bezier(.22,.8,.25,1),opacity .24s,content-visibility .42s allow-discrete;
+  }
+  .career-card details[open]::details-content { height:auto; opacity:1; }
   :is(.service-card,.toolkit-card):is(:hover,:focus-within) .tool-sticker { rotate:0deg; translate:0 -4px; }
 }
 .service-card .panel-toggle {
@@ -2776,16 +2803,28 @@ article:nth-child(even) .tool-sticker { rotate:7deg; }
 @media(prefers-reduced-motion:no-preference) {
   .section-heading-copy.reveal-arrived h2 { animation:ink-in .68s cubic-bezier(.2,.9,.25,1.08) both; }
   .section-heading-copy.reveal-arrived .studio-serif { animation:draw-line .75s .16s both; }
-  .reveal-arrived:not(.section-heading-copy,.profile-poster,.journal-card,.career-card,.credential-ticket,:focus-within) {
+  .reveal-arrived:not(.section-heading-copy,.profile-poster,.journal-card,.career-card,.credential-ticket,.review-card,:focus-within) {
     animation:panel-in .65s cubic-bezier(.18,.86,.26,1.14) backwards;
   }
-  :is(.principle-grid,.about-practice-grid,.profile-facts,.landing-columns,.journal-grid,.toolkit-grid,.record-grid) > .reveal-arrived:nth-child(3n+2) { animation-delay:.09s; }
-  :is(.principle-grid,.about-practice-grid,.profile-facts,.landing-columns,.journal-grid,.toolkit-grid,.record-grid) > .reveal-arrived:nth-child(3n) { animation-delay:.17s; }
-  :is(.profile-poster,.journal-card,.career-card,.credential-ticket).reveal-arrived { animation:ink-rise .44s ease-out backwards; }
+  :is(.principle-grid,.about-practice-grid,.profile-facts,.landing-columns,.journal-grid,.toolkit-grid) > .reveal-arrived:nth-child(3n+2) { animation-delay:.09s; }
+  :is(.principle-grid,.about-practice-grid,.profile-facts,.landing-columns,.journal-grid,.toolkit-grid) > .reveal-arrived:nth-child(3n) { animation-delay:.17s; }
+  :is(.profile-poster,.journal-card).reveal-arrived { animation:ink-rise .44s ease-out backwards; }
+  /* The reviews overlap while pinned. Keep the paper opaque throughout. */
+  .review-card.reveal-arrived { animation:deal-review .46s cubic-bezier(.2,.85,.3,1.12) backwards; }
+  .record-grid > .reveal-arrived { animation:deal-record .46s cubic-bezier(.2,.85,.3,1.12) backwards; }
+  @media (width > 740px) {
+    #experience .record-grid > .reveal-arrived:nth-child(even) { animation-delay:.055s; }
+  }
+  @media (width > 950px) {
+    #certifications .record-grid > .reveal-arrived:nth-child(3n+2) { animation-delay:.055s; }
+    #certifications .record-grid > .reveal-arrived:nth-child(3n) { animation-delay:.11s; }
+  }
   .profile-poster.reveal-arrived .crew { animation:page-in .6s .45s backwards; }
   #skills article.reveal-arrived li { animation:page-in .48s .2s backwards; }
   #skills article.reveal-arrived li:nth-child(even) { animation-delay:.31s; }
 }
+@keyframes deal-review { from { translate:0 16px; } }
+@keyframes deal-record { from { opacity:.35; translate:0 20px; scale:.975; rotate:-.7deg; } }
 @keyframes panel-in {
   from { opacity:0; transform:perspective(900px) rotateX(-12deg) scale(1.035); }
   to { opacity:1; transform:none; }
@@ -2959,6 +2998,25 @@ article:nth-child(even) .tool-sticker { rotate:7deg; }
   overflow-wrap:anywhere;
 }
 #main-content :is(.credential-dialog,.contact-confirmation) > div { border:0; }
+@media(prefers-reduced-motion:no-preference) {
+  .credential-dialog,.credential-dialog::backdrop {
+    opacity:0;
+    transition:opacity .2s,display .2s allow-discrete,overlay .2s allow-discrete;
+  }
+  .credential-dialog {
+    transform:translateY(16px) rotate(-1deg) scale(.95);
+    transition:opacity .2s,transform .2s ease-in,display .2s allow-discrete,overlay .2s allow-discrete;
+  }
+  .credential-dialog[open],.credential-dialog[open]::backdrop { opacity:1; }
+  .credential-dialog[open] {
+    transform:none;
+    transition:opacity .22s,transform .38s cubic-bezier(.2,.85,.3,1.18);
+  }
+  @starting-style {
+    .credential-dialog[open],.credential-dialog[open]::backdrop { opacity:0; }
+    .credential-dialog[open] { transform:translateY(24px) rotate(-2deg) scale(.93); }
+  }
+}
 #main-content :is(.credential-dialog h3,.contact-confirmation h2) { font:400 clamp(24px,5vw,34px)/1.12 var(--headline); }
 #main-content :is(.credential-dialog,.contact-confirmation) button[aria-label] { border-radius:50%; background:var(--sun); color:var(--ink); border:var(--outline); }
 @media(max-width:390px) {
