@@ -21,10 +21,15 @@ export default function PageIntro({
 }) {
   return (
     <header className="page-intro" data-page-tone={tone}>
-      <div className="page-tint" aria-hidden="true">
-        <Clouds className="page-clouds" count={4} />
-      </div>
+      <div className="page-tint" aria-hidden="true" />
+      <Clouds className="page-clouds" count={5} />
       <EditorialHeading title={title} accent={accent} />
+      {tone && (
+        <div className="page-stage" aria-hidden="true">
+          <div className="page-stage-art" />
+          <i className="sky-cloud page-stage-cloud" />
+        </div>
+      )}
     </header>
   )
 }
