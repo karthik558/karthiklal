@@ -34,7 +34,7 @@ export default function ServicesSection() {
   const [expandedId, setExpandedId] = useState<number | null>(null)
 
   return (
-    <section id="services" className="section-shell border-t-2 border-border">
+    <section id="services" tabIndex={-1} className="section-shell border-t-2 border-border">
       <div className="section-container">
         <ChapterHeading title="Services" accent="How I can help" />
         <div className="service-list">

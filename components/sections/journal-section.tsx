@@ -8,7 +8,7 @@ import data from "@/public/data/blogs.json"
 export default function JournalSection() {
   const posts = [...data.blogs].sort((a, b) => Date.parse(b.date) - Date.parse(a.date)).slice(0, 3)
   return (
-    <section className="section-shell journal-preview" id="journal">
+    <section className="section-shell journal-preview" id="journal" tabIndex={-1}>
       <div className="section-container">
         <ChapterHeading title="The journal" accent="Notes from the field" model="camera" />
         <div className="journal-grid">

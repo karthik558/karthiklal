@@ -15,7 +15,7 @@ export default function TestimonialsSection() {
   const visibleReviews = expanded ? reviews : reviews.slice(0, previewCount)
 
   return (
-    <section id="testimonials" className="section-shell border-t border-border">
+    <section id="testimonials" tabIndex={-1} className="section-shell border-t border-border">
       <div className="section-container review-layout">
         <div className="review-intro">
           <SectionHeading title="Teamwork" accent="In their words" />

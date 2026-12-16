@@ -6,7 +6,7 @@ const principles = [
   { sculpture: "rocket", title: "Keep it fast", text: "Respect people’s time and devices. Build lean, test the real experience, and refine the details that make everyday use feel effortless." },
 ] as const
 export default function PrinciplesSection() {
-  return <section id="principles" className="section-shell studio-principles">
+  return <section id="principles" tabIndex={-1} className="section-shell studio-principles">
     <div className="section-container">
       <ChapterHeading title="How I build" accent="Three principles" />
       <div className="principle-grid">

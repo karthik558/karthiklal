@@ -14,7 +14,7 @@ const footerLinks = [
 
 export default function Footer() {
   return (
-    <footer id="landing" className="landing">
+    <footer id="landing" tabIndex={-1} className="landing">
       <div className="landing-sky">
         <Clouds className="landing-edge" count={2} />
         <div className="section-container">

@@ -1,5 +1,6 @@
 "use client"
 
+import SmoothLink from "@/components/smooth-link"
 import { type RefObject, useEffect, useRef } from "react"
 
 const homeStops = [
@@ -196,12 +197,11 @@ export default function PortfolioScrollbar({ home = false, scrollRef }: {
         </span>
       </div>
       {home && <nav aria-label="Portfolio chapters">
-        {homeStops.map(([id, label], i) => (
-          <a key={id} href={`#${id}`} className="journey-stop" aria-label={label}
-            onClick={event => { event.preventDefault(); go(positions.current[i] ?? 0) }}>
+        {homeStops.map(([id, label]) => (
+          <SmoothLink key={id} href={`/#${id}`} className="journey-stop" aria-label={label}>
             <span aria-hidden="true" className="journey-dot" />
             <span className="stop-label">{label}</span>
-          </a>
+          </SmoothLink>
         ))}
       </nav>}
     </div>

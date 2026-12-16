@@ -87,7 +87,7 @@ export default function CertificationsSection() {
   }
 
   return (
-    <section id="certifications" className="section-shell overflow-hidden border-t border-border">
+    <section id="certifications" tabIndex={-1} className="section-shell overflow-hidden border-t border-border">
       <div className="section-container">
         {/* Section Header */}
         <ChapterHeading title="Certifications" accent="& credentials" model="medal" />

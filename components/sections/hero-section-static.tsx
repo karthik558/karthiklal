@@ -1,6 +1,6 @@
 import Sculpture from "@/components/ui/sculpture"
 import { Clouds } from "@/components/ui/sky-art"
-import { ArrowDownRight, Download, Facebook, Github, Instagram, Linkedin } from "lucide-react"
+import { ArrowDownRight, ArrowUpRight, Facebook, Github, Instagram, Linkedin } from "lucide-react"
 import SmoothLink from "@/components/smooth-link"
 import { SOCIALS_DATA } from "@/lib/static-data"
 
@@ -54,7 +54,7 @@ function CoverPortrait() {
 
 export default function HeroSectionStatic() {
   return (
-    <section id="home" className="comic-cover">
+    <section id="home" tabIndex={-1} className="comic-cover">
       <div className="cover-stage">
         <CoverPortrait />
         <CloudBank />
@@ -67,7 +67,7 @@ export default function HeroSectionStatic() {
           <div className="cover-actions">
             <SmoothLink href="/#portfolio">Explore work <ArrowDownRight /></SmoothLink>
             <a href="https://drive.google.com/file/d/1y1PklhkLbM9iFLGCOP4dFPj6DzDIzd7u/view?usp=drive_link" target="_blank" rel="noopener noreferrer">
-              Download CV <Download />
+              View CV <ArrowUpRight aria-hidden="true" />
             </a>
           </div>
           <div className="cover-socials">

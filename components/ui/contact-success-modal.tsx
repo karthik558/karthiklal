@@ -8,7 +8,7 @@ export function ContactSuccessModal({ onClose, name }: { onClose: () => void; na
   useEffect(() => { dialog.current?.showModal() }, [])
 
   return (
-    <dialog ref={dialog} aria-labelledby="contact-confirmation" onClose={onClose}
+    <dialog ref={dialog} aria-labelledby="contact-confirmation" aria-describedby="contact-receipt" onClose={onClose}
       className="contact-confirmation"
       onClick={event => { if (event.target === event.currentTarget) dialog.current?.close() }}>
       <div className="relative border border-border p-8 md:p-10">
@@ -32,7 +32,7 @@ export function ContactSuccessModal({ onClose, name }: { onClose: () => void; na
             Thank you for reaching out{name ? `, ${name}` : ""}.
           </h2>
 
-          <p className="mb-6 border-y border-border py-4 text-sm leading-relaxed text-muted-foreground">
+          <p id="contact-receipt" className="mb-6 border-y border-border py-4 text-sm leading-relaxed text-muted-foreground">
             Your message has been received safely.
           </p>
 

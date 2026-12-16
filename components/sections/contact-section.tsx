@@ -1,13 +1,13 @@
 "use client"
 
 import PageIntro from "@/components/ui/page-intro"
-import { useState, useRef } from "react"
-import dynamic from "next/dynamic"
+import { useEffect, useRef, useState } from "react"
+import { ContactSuccessModal } from "@/components/ui/contact-success-modal"
 import { Send, Check, Copy, LoaderCircle } from "lucide-react"
 import { toast } from "sonner"
 import SocialLinks from "@/components/ui/social-links"
 import SiteSelect from "@/components/ui/site-select"
-import { isValidMobile, mobileError } from "@/lib/contact"
+import { contactSchema } from "@/lib/contact"
 import { PROFILE_DATA } from "@/lib/static-data"
 
 const CUSTOM_SUBJECT = "Other / Custom subject"
@@ -43,10 +43,7 @@ const quickMessages: Record<string, { label: string; text: string }[]> = {
 }
 const SUBJECT_OPTIONS = Object.keys(quickMessages).map(label => ({ label, value: label }))
 
-const ContactSuccessModal = dynamic(
-  () => import("@/components/ui/contact-success-modal").then((mod) => mod.ContactSuccessModal),
-  { ssr: false },
-)
+type FieldError = { id: string; message: string }
 
 export default function ContactSection() {
   const [isLoading, setIsLoading] = useState(false)
@@ -54,16 +51,30 @@ export default function ContactSection() {
   const [senderName, setSenderName] = useState("")
   const [copied, setCopied] = useState(false)
   const [selectedSubject, setSelectedSubject] = useState("")
-  const [subjectMissing, setSubjectMissing] = useState(false)
+  const [error, setError] = useState<FieldError | null>(null)
+  const [sendError, setSendError] = useState("")
+  const pending = useRef(false)
+  const submit = useRef<HTMLButtonElement>(null)
   const [customSubject, setCustomSubject] = useState("")
   const [draft, setDraft] = useState("")
   const [template, setTemplate] = useState<string | null>(null)
   const messageText = template ?? draft
   const messageLength = messageText.length
-  const customInputRef = useRef<HTMLInputElement>(null)
-  const nameInputRef = useRef<HTMLInputElement>(null)
-  const emailInputRef = useRef<HTMLInputElement>(null)
-  const messageInputRef = useRef<HTMLTextAreaElement>(null)
+
+  useEffect(() => {
+    if (error) document.getElementById(error.id)?.focus()
+    else if (sendError) submit.current?.focus()
+  }, [error, sendError])
+
+  const fieldError = (id: string) => error?.id === id && (
+    <p id={`${id}-error`} role="alert" className="mt-2 text-sm font-semibold text-primary">{error.message}</p>
+  )
+
+  const fieldProps = (id: string) => ({
+    id,
+    "aria-invalid": error?.id === id,
+    "aria-describedby": error?.id === id ? `${id}-error` : undefined,
+  })
 
   const email = PROFILE_DATA.personalInfo.email || "contact@karthiklal.in"
 
@@ -79,97 +90,58 @@ export default function ContactSection() {
 
   const handleSubmit = async (event: React.FormEvent<HTMLFormElement>) => {
     event.preventDefault()
-    if (isLoading) return
+    if (pending.current) return
 
     const form = event.currentTarget
-    const formData = new FormData(form)
-    const name = (formData.get("name") as string)?.trim() || ""
-    const emailValue = (formData.get("email") as string)?.trim() || ""
-    const message = (formData.get("message") as string)?.trim() || ""
-    const mobile = String(formData.get("mobile") ?? "").trim()
-    const website = (formData.get("website") as string) || ""
-
-    const effectiveSubject =
-      selectedSubject === CUSTOM_SUBJECT
-        ? customSubject.trim()
-        : selectedSubject.trim()
-
-    if (name.length < 2) {
-      nameInputRef.current?.focus()
-      toast.error("Name is required", {
-        description: "Please enter your full name (minimum 2 characters).",
+    const fields = new FormData(form)
+    const parsed = contactSchema.safeParse({
+      name: fields.get("name"),
+      email: fields.get("email"),
+      mobile: fields.get("mobile") || undefined,
+      subject: selectedSubject === CUSTOM_SUBJECT ? customSubject : selectedSubject,
+      message: fields.get("message"),
+      website: fields.get("website"),
+    })
+    setSendError("")
+    if (!parsed.success) {
+      const issue = parsed.error.issues[0]
+      const field = issue.path[0]
+      const custom = field === "subject" && selectedSubject === CUSTOM_SUBJECT
+      setError({
+        id: custom ? "custom-subject" : `contact-${field}`,
+        message: field === "subject" && !selectedSubject ? "Please select a subject." : issue.message,
       })
       return
     }
 
-    if (!emailValue || !emailValue.includes("@")) {
-      emailInputRef.current?.focus()
-      toast.error("Valid email is required", {
-        description: "Please enter a valid email address.",
-      })
-      return
-    }
-
-    if (!selectedSubject) {
-      setSubjectMissing(true)
-      form.querySelector<HTMLButtonElement>("#contact-subject")?.focus()
-      return
-    }
-
-    if (selectedSubject === CUSTOM_SUBJECT && effectiveSubject.length < 2) {
-      customInputRef.current?.focus()
-      toast.error("Custom subject required", {
-        description: "Please enter your custom subject (minimum 2 characters).",
-      })
-      return
-    }
-
-    if (message.length < 10) {
-      messageInputRef.current?.focus()
-      toast.error("Message is too short", {
-        description: "Please provide at least 10 characters describing your inquiry.",
-      })
-      return
-    }
-
+    setError(null)
+    pending.current = true
     setIsLoading(true)
-
     try {
-      const data = {
-        name,
-        email: emailValue,
-        mobile: mobile || undefined,
-        subject: effectiveSubject,
-        message,
-        website,
-      }
-
       const controller = new AbortController()
       const timeout = window.setTimeout(() => controller.abort(), 15_000)
       const response = await fetch("/api/contact", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(data),
+        body: JSON.stringify(parsed.data),
         signal: controller.signal,
       }).finally(() => window.clearTimeout(timeout))
 
-      const responseData = await response.json().catch(() => ({}))
-      if (!response.ok) {
-        throw new Error(responseData.error || "Failed to submit message")
+      const result = await response.json().catch(() => null)
+      if (!response.ok || !result?.message) {
+        setSendError(typeof result?.error === "string" && result.error ? result.error : "Please try again or email me directly.")
+        return
       }
 
-      setSenderName(name)
+      setSenderName(parsed.data.name)
       setShowSuccessModal(true)
       form.reset()
     } catch (error) {
-      toast.error("Message not sent", {
-        description: error instanceof DOMException && error.name === "AbortError"
-          ? "The request timed out. Please try again."
-          : error instanceof Error
-            ? error.message
-            : "Failed to send message. Please try again later.",
-      })
+      setSendError(error instanceof DOMException && error.name === "AbortError"
+        ? "The request timed out. Please try again."
+        : "Please try again or email me directly.")
     } finally {
+      pending.current = false
       setIsLoading(false)
     }
   }
@@ -189,7 +161,7 @@ export default function ContactSection() {
                 <div className="space-y-4">
                   <div className="contact-channel">
                     <div className="text-muted-foreground uppercase">Email me</div>
-                    <div className="font-bold text-foreground text-sm uppercase">{email}</div>
+                    <a href={`mailto:${email}`} className="block font-bold text-foreground text-sm hover:underline">{email}</a>
                     <button
                       onClick={copyEmail}
                       className="inline-flex items-center gap-1.5 pt-2 text-foreground hover:underline font-bold uppercase"
@@ -220,11 +192,15 @@ export default function ContactSection() {
             <h2>Send a message</h2>
             <div className="relative z-10">
               <form
+                noValidate
                 onSubmit={handleSubmit}
+                onInput={event => {
+                  if (error && (event.target as HTMLElement).id === error.id) setError(null)
+                }}
                 aria-busy={isLoading}
                 onReset={() => {
                   setSelectedSubject("")
-                  setSubjectMissing(false)
+                  setError(null)
                   setCustomSubject("")
                   setDraft("")
                   setTemplate(null)
@@ -239,8 +215,7 @@ export default function ContactSection() {
                 <div>
                   <label htmlFor="contact-name" className="block uppercase tracking-wider text-muted-foreground mb-2 font-mono text-xs">Your name *</label>
                   <input
-                    ref={nameInputRef}
-                    id="contact-name"
+                    {...fieldProps("contact-name")}
                     name="name"
                     required
                     type="text"
@@ -250,13 +225,13 @@ export default function ContactSection() {
                     placeholder="Enter your full name"
                     className="w-full bg-background border-2 border-border p-3.5 text-foreground focus:outline-none focus:border-foreground"
                   />
+                  {fieldError("contact-name")}
                 </div>
 
                 <div>
                   <label htmlFor="contact-email" className="block uppercase tracking-wider text-muted-foreground mb-2 font-mono text-xs">Your email *</label>
                   <input
-                    ref={emailInputRef}
-                    id="contact-email"
+                    {...fieldProps("contact-email")}
                     name="email"
                     required
                     type="email"
@@ -265,23 +240,21 @@ export default function ContactSection() {
                     placeholder="Enter your email address"
                     className="w-full bg-background border-2 border-border p-3.5 text-foreground focus:outline-none focus:border-foreground"
                   />
+                  {fieldError("contact-email")}
                 </div>
 
                 <div>
                   <label htmlFor="contact-mobile" className="block mb-2">Mobile number (optional)</label>
                   <input
-                    id="contact-mobile"
+                    {...fieldProps("contact-mobile")}
                     name="mobile"
                     type="tel"
                     autoComplete="tel"
                     maxLength={32}
                     placeholder="+91 98765 43210"
-                    onChange={event => {
-                      const field = event.currentTarget
-                      field.setCustomValidity(isValidMobile(field.value.trim()) ? "" : mobileError)
-                    }}
                     className="w-full text-foreground"
                   />
+                  {fieldError("contact-mobile")}
                 </div>
 
                 <div>
@@ -297,17 +270,18 @@ export default function ContactSection() {
                     label="Subject"
                     placeholder="Select a subject"
                     required
-                    invalid={subjectMissing}
+                    invalid={error?.id === "contact-subject"}
+                    describedBy={error?.id === "contact-subject" ? "contact-subject-error" : undefined}
                     value={selectedSubject}
                     options={SUBJECT_OPTIONS}
                     onChange={value => {
-                      setSubjectMissing(false)
+                      if (error?.id === "contact-subject" || error?.id === "custom-subject") setError(null)
                       if (value === selectedSubject) return
                       setSelectedSubject(value)
                       setTemplate(draft.trim() ? null : quickMessages[value][0].text)
                     }}
                   />
-                  {subjectMissing && <p role="alert" className="mt-3 text-sm font-semibold text-primary">Please select a subject.</p>}
+                  {fieldError("contact-subject")}
                 </div>
               </div>
 
@@ -320,8 +294,7 @@ export default function ContactSection() {
                     Your subject *
                   </label>
                   <input
-                    ref={customInputRef}
-                    id="custom-subject"
+                    {...fieldProps("custom-subject")}
                     name="custom_subject"
                     required
                     type="text"
@@ -334,6 +307,7 @@ export default function ContactSection() {
                     placeholder="Enter your custom subject..."
                     className="w-full bg-background border-2 border-border p-3.5 text-foreground font-mono text-xs focus:outline-none focus:border-foreground"
                   />
+                  {fieldError("custom-subject")}
                 </div>
               )}
 
@@ -352,7 +326,7 @@ export default function ContactSection() {
                   <div className="quick-messages" role="group" aria-label="Quick messages">
                     {quickMessages[selectedSubject].map(({ label, text }) => (
                       <button key={label} type="button" aria-pressed={template === text}
-                        onClick={() => setTemplate(text)}>
+                        onClick={() => { setTemplate(text); if (error?.id === "contact-message") setError(null) }}>
                         {template === text && <Check size={16} aria-hidden="true" />}
                         {label}
                       </button>
@@ -363,9 +337,8 @@ export default function ContactSection() {
                   </div>
                 )}
                 <textarea
-                  ref={messageInputRef}
-                  id="contact-message"
-                  aria-describedby="message-count"
+                  {...fieldProps("contact-message")}
+                  aria-describedby={error?.id === "contact-message" ? "message-count contact-message-error" : "message-count"}
                   name="message"
                   required
                   minLength={10}
@@ -379,23 +352,31 @@ export default function ContactSection() {
                   placeholder="What are you working on? Tell me a little about it."
                   className="w-full bg-background border-2 border-border p-3.5 text-foreground focus:outline-none focus:border-foreground"
                 />
+                {fieldError("contact-message")}
               </div>
 
               <button
+                ref={submit}
                 type="submit"
+                aria-describedby={sendError ? "send-error" : undefined}
                 disabled={isLoading}
                 className="paper-button w-full py-4 bg-foreground text-background font-mono text-xs font-bold uppercase tracking-wider border-2 border-foreground hover:bg-background hover:text-foreground transition-all duration-300 flex items-center justify-center gap-2 select-none cursor-pointer"
               >
                   <span aria-live="polite">{isLoading ? "Sending…" : "Send message"}</span>
                   {isLoading ? <LoaderCircle aria-hidden="true" className="h-4 w-4 motion-safe:animate-spin" /> : <Send aria-hidden="true" className="h-4 w-4" />}
               </button>
+              {sendError && (
+                <p id="send-error" role="alert" className="text-sm font-semibold">
+                  Message not sent. {sendError} <a className="underline" href={`mailto:${email}`}>{email}</a>
+                </p>
+              )}
             </form>
             </div>
           </div>
         </div>
 
         {showSuccessModal && <ContactSuccessModal
-          onClose={() => setShowSuccessModal(false)}
+          onClose={() => { setShowSuccessModal(false); submit.current?.focus() }}
           name={senderName}
         />}
       </div>

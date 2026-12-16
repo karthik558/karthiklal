@@ -12,7 +12,15 @@ export default function WorkPreview({ image, title, sizes, panorama = false }: {
 }) {
   const dialog = useRef<HTMLDialogElement>(null)
   const [opened, setOpened] = useState(false)
-  const thumbnail = <Image src={image} alt={title} fill sizes={sizes} unoptimized={panorama} className="object-contain" />
+  const [failedThumbnail, setFailedThumbnail] = useState<string | null>(null)
+  const [failedPreview, setFailedPreview] = useState(false)
+  if (failedThumbnail === image) {
+    return <div className={panorama ? "preview-unavailable" : "work-preview preview-unavailable"}>
+      {title} image unavailable
+    </div>
+  }
+  const thumbnail = <Image src={image} alt={title} fill sizes={sizes} unoptimized={panorama}
+    onError={() => setFailedThumbnail(image)} className="object-contain" />
   const expand = <Maximize2 size={panorama ? 19 : 16} aria-hidden="true" />
 
   return (
@@ -20,7 +28,7 @@ export default function WorkPreview({ image, title, sizes, panorama = false }: {
       {panorama && thumbnail}
       <button type="button" className={panorama ? "art-preview-label" : "work-preview"}
         aria-label={`View ${title} full screen`} aria-haspopup="dialog"
-        onClick={() => { setOpened(true); dialog.current?.showModal() }}>
+        onClick={() => { setFailedPreview(false); setOpened(true); dialog.current?.showModal() }}>
         {panorama ? expand : <>{thumbnail}<span className="art-preview-label">{expand}</span></>}
       </button>
       <dialog ref={dialog} className="book-preview" aria-label={title} data-lenis-prevent=""
@@ -29,10 +37,13 @@ export default function WorkPreview({ image, title, sizes, panorama = false }: {
           <span>{title}</span>
           <button onClick={() => dialog.current?.close()} aria-label="Close preview"><X size={22} /></button>
         </div>
-        {opened && <div className="book-preview-image" tabIndex={panorama ? 0 : undefined}>
-          <Image src={image} alt={title} fill sizes="95vw" unoptimized={panorama} className="object-contain" />
-        </div>}
-        {panorama && <p className="panorama-hint">Swipe sideways to explore</p>}
+        {failedPreview ? <p role="alert">The full-size image could not be loaded.</p> : opened && (
+          <div className="book-preview-image" tabIndex={panorama ? 0 : undefined}>
+            <Image src={image} alt={title} fill sizes="95vw" unoptimized={panorama}
+              onError={() => setFailedPreview(true)} className="object-contain" />
+          </div>
+        )}
+        {panorama && !failedPreview && <p className="panorama-hint">Swipe sideways to explore</p>}
       </dialog>
     </>
   )

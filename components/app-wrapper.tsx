@@ -1,6 +1,6 @@
 "use client"
 
-import { useCallback, useEffect, useRef, useState } from "react"
+import { useCallback, useEffect, useState } from "react"
 import { usePathname } from "next/navigation"
 import PortfolioScrollbar from "@/components/portfolio-scrollbar"
 import Preloader from "@/components/preloader"
@@ -10,7 +10,6 @@ import Footer from "@/components/footer"
 import ClientEnhancements from "@/components/client-enhancements"
 import { Analytics } from "@/components/analytics"
 import { scrollToElement } from "@/lib/scroll-utils"
-import { HomeSection } from "@/components/smooth-link"
 import NetworkStatus from "@/components/network-status"
 
 interface AppWrapperProps {
@@ -23,35 +22,39 @@ export default function AppWrapper({ children }: AppWrapperProps) {
   const isAdmin = pathname?.startsWith('/admin') ?? false
   const handlePreloaderComplete = useCallback(() => setShowPreloader(false), [])
 
-  const pendingSection = useRef<string | null>(null)
   useEffect(() => {
-    if (pathname !== "/") {
-      pendingSection.current = null
-      return
-    }
-    const target = pendingSection.current || window.location.hash.slice(1)
-    if (!target) return
-
-    // Sections may arrive after the route. Stop listening on arrival or navigation.
+    if (pathname !== "/") return
+    // Restore chapter focus on direct visits, route changes and Back/Forward.
+    // A streamed chapter may not exist yet when the route first commits.
     const observer = new MutationObserver(reveal)
     function reveal() {
-      if (!scrollToElement(target)) return
-      pendingSection.current = null
-      observer.disconnect()
+      const id = window.location.hash.slice(1)
+      if (!id || id === "main-content" || scrollToElement(id)) observer.disconnect()
     }
-    const frame = requestAnimationFrame(() => {
+    let frame = requestAnimationFrame(() => {
       const main = document.getElementById("main-content")
       if (main) observer.observe(main, { childList: true, subtree: true })
       reveal()
     })
+    function restore() {
+      if (window.location.pathname !== "/") return
+      // WebKit can restore the old scroll position after dispatching hashchange.
+      cancelAnimationFrame(frame)
+      frame = requestAnimationFrame(() => {
+        if (window.location.hash) reveal()
+        else document.getElementById("main-content")?.focus({ preventScroll: true })
+      })
+    }
+    window.addEventListener("hashchange", restore)
     return () => {
       cancelAnimationFrame(frame)
       observer.disconnect()
+      window.removeEventListener("hashchange", restore)
     }
   }, [pathname])
 
   return (
-    <HomeSection.Provider value={pendingSection}>
+    <>
       <div className="paper-noise-canvas" aria-hidden="true" />
       {!isAdmin && (
         <a
@@ -78,6 +81,6 @@ export default function AppWrapper({ children }: AppWrapperProps) {
       {!isAdmin && <ClientEnhancements />}
       {!isAdmin && <NetworkStatus />}
       <Analytics />
-    </HomeSection.Provider>
+    </>
   )
 }

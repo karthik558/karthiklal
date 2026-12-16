@@ -3,6 +3,7 @@
 export function scrollToElement(targetId: string) {
   const target = document.getElementById(targetId)
   if (!target) return false
+  target.focus({ preventScroll: true })
 
   // A focus change or native scroll can happen before Lenis sees its next frame.
   // Use the same live document coordinate for chapter links and native scrolling.

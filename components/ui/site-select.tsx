@@ -9,12 +9,13 @@ interface SiteSelectProps {
   placeholder?: string
   required?: boolean
   invalid?: boolean
+  describedBy?: string
   value: string
   options: { value: string; label: string }[]
   onChange: (value: string) => void
 }
 
-export default function SiteSelect({ id: inputId, label, placeholder, required, invalid, value, options, onChange }: SiteSelectProps) {
+export default function SiteSelect({ id: inputId, label, placeholder, required, invalid, describedBy, value, options, onChange }: SiteSelectProps) {
   const generatedId = useId()
   const id = inputId ?? generatedId
   const root = useRef<HTMLDivElement>(null)
@@ -93,6 +94,7 @@ export default function SiteSelect({ id: inputId, label, placeholder, required, 
         aria-label={label}
         aria-required={required}
         aria-invalid={invalid}
+        aria-describedby={describedBy}
         aria-expanded={open}
         aria-controls={open ? `${id}-list` : undefined}
         aria-haspopup="listbox"

@@ -19,7 +19,7 @@ const practices = [
 
 export default function AboutSection() {
   return (
-    <section id="about" className="section-shell">
+    <section id="about" tabIndex={-1} className="section-shell">
       <div className="profile-sky">
         <Clouds className="cloud-sky" count={6} />
         <div className="section-container profile-spread">

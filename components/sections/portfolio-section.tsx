@@ -22,7 +22,7 @@ export default function PortfolioSection() {
   const projects = data.projects.filter(project => matchesCategory(project, filter))
 
   return (
-    <section id="portfolio" className="section-shell border-t border-border">
+    <section id="portfolio" tabIndex={-1} className="section-shell border-t border-border">
       <div className="section-container">
         <ChapterHeading title="Selected projects" accent="Systems & tools" model="computer" />
         <ProjectFilters includeFeatured value={filter} onChange={setFilter} />

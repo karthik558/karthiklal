@@ -12,7 +12,7 @@ export default function SkillsSection() {
   const [expanded, setExpanded] = useState<Record<string, boolean>>({})
 
   return (
-    <section id="skills" className="section-shell border-t-2 border-border">
+    <section id="skills" tabIndex={-1} className="section-shell border-t-2 border-border">
       <div className="section-container">
         <ChapterHeading title="My toolkit" accent="From code to cloud">
           <a href="https://github.com/karthik558" target="_blank" rel="noopener noreferrer" className="inline-flex min-h-11 w-fit items-center gap-2 text-sm font-semibold underline decoration-primary underline-offset-8 hover:text-primary">Explore my GitHub <ArrowUpRight className="h-4 w-4" /></a>

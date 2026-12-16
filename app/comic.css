@@ -556,6 +556,17 @@ canvas[data-sculpture=camera] { background-position:100% 0; }
   box-shadow:-5px 7px var(--ink);
 }
 #main-content .issue-art .work-preview:focus-visible { outline:4px solid #2849bd; outline-offset:3px; }
+.work-preview.preview-unavailable,.landing-poster .preview-unavailable {
+  display:grid;
+  place-items:center;
+  padding:20px;
+  text-align:center;
+  background:var(--sheet);
+  color:var(--sheet-ink);
+  font-weight:700;
+  cursor:inherit;
+}
+.landing-poster .preview-unavailable { height:100%; }
 .issue-art::after {
   content:attr(data-number);
   position:absolute;
@@ -1319,7 +1330,7 @@ canvas[data-sculpture=camera] { background-position:100% 0; }
   text-transform:none;
   letter-spacing:0;
 }
-.contact-channel > div:nth-child(2) { font-weight:650; }
+.contact-channel > :is(div,a):nth-child(2) { font-weight:650; }
 .contact-channel > button {
   padding:9px 14px;
   border:var(--outline);
@@ -1332,6 +1343,8 @@ canvas[data-sculpture=camera] { background-position:100% 0; }
 .contact-page form label { font:750 15px/1.4 var(--font-sans),sans-serif; letter-spacing:0; color:hsl(var(--foreground)); text-transform:none; }
 #main-content .contact-page button[type=submit] { background:#c63323; color:white; font-size:17px; text-transform:none; border-radius:32px; }
 .contact-page button[type=submit]:hover { translate:0 -3px; }
+.contact-page form :is(input,textarea,[role=combobox]) { scroll-margin-top:34px; }
+.contact-page form [role=alert] { overflow-wrap:anywhere; }
 .legal-index { padding:clamp(16px,1.6vw,24px); background:hsl(var(--gold-paper)); }
 .legal-index .studio-label { font:400 21px/1.2 var(--headline); letter-spacing:0; }
 .legal-index dl { display:flex; flex-wrap:wrap; justify-content:space-between; }

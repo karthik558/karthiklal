@@ -108,7 +108,7 @@ export default function ExperienceSection() {
   }
 
   return (
-    <section id="experience" className="section-shell overflow-hidden border-t border-border">
+    <section id="experience" tabIndex={-1} className="section-shell overflow-hidden border-t border-border">
       <div className="section-container">
         <ChapterHeading title="Experience" accent="& education" model="planet" />
 

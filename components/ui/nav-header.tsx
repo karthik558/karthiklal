@@ -111,7 +111,9 @@ export default function NavHeader() {
       document.removeEventListener("keydown", handleKeyDown)
       document.body.style.overflow = previousOverflow
       desktop.removeEventListener("change", closeOnDesktop)
-      menuButton?.focus({ preventScroll: true })
+      if (drawer.contains(document.activeElement) || document.activeElement === document.body) {
+        menuButton?.focus({ preventScroll: true })
+      }
     }
   }, [isOpen])
 

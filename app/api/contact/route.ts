@@ -1,18 +1,8 @@
 import { NextRequest, NextResponse } from "next/server"
-import { z } from "zod"
-import { isValidMobile, mobileError } from "@/lib/contact"
+import { contactSchema } from "@/lib/contact"
 import { getClientKey, rateLimit } from "@/lib/rate-limit"
 
 export const runtime = "edge"
-
-const contactSchema = z.object({
-  name: z.string().trim().min(2, "Name must be at least 2 characters").max(80, "Name cannot exceed 80 characters"),
-  email: z.string().trim().email("Please provide a valid email address").max(254),
-  mobile: z.string().trim().max(32).refine(isValidMobile, mobileError).optional(),
-  subject: z.string().trim().min(2, "Please enter a subject").max(120),
-  message: z.string().trim().min(10, "Message must be at least 10 characters long").max(5000, "Message cannot exceed 5000 characters"),
-  website: z.string().max(200).optional().default(""),
-})
 
 const escapeHtml = (value: string) =>
   value.replace(/[&<>"']/g, (character) => ({
@@ -27,6 +17,8 @@ const wait = (milliseconds: number) =>
   new Promise((resolve) => setTimeout(resolve, milliseconds))
 
 async function sendWithRetry(payload: Record<string, unknown>) {
+  // Resend can accept a message even if its response times out.
+  const idempotencyKey = crypto.randomUUID()
   let lastStatus = 503
   let lastErrorMessage = ""
 
@@ -40,6 +32,7 @@ async function sendWithRetry(payload: Record<string, unknown>) {
         headers: {
           Authorization: `Bearer ${process.env.RESEND_API_KEY}`,
           "Content-Type": "application/json",
+          "Idempotency-Key": idempotencyKey,
         },
         body: JSON.stringify(payload),
         signal: controller.signal,

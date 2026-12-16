@@ -74,6 +74,7 @@ export default function BackToTop() {
         return
       }
       event.preventDefault()
+      if (window.location.hash) window.history.pushState(null, "", pathname + window.location.search)
       flyHome(start)
     }}>
       <span ref={launch} className="landing-plane" aria-hidden="true" />

@@ -2,51 +2,46 @@
 
 import React from "react"
 import Link from "next/link"
-import { usePathname, useRouter } from "next/navigation"
+import { usePathname } from "next/navigation"
 import { scrollToElement, scrollToTop } from "@/lib/scroll-utils"
-
-// Keep section intent out of the router's cached URL for the home page.
-export const HomeSection = React.createContext<React.RefObject<string | null> | null>(null)
 
 interface SmoothLinkProps {
   href: string
   children: React.ReactNode
   className?: string
   onClick?: () => void
+  "aria-label"?: string
   "aria-current"?: React.AriaAttributes["aria-current"]
 }
 
-export default function SmoothLink({ href, children, className, onClick, "aria-current": ariaCurrent }: SmoothLinkProps) {
+export default function SmoothLink({ href, children, onClick, ...props }: SmoothLinkProps) {
   const pathname = usePathname()
-  const router = useRouter()
-  const sectionRef = React.useContext(HomeSection)
-  
+  const chapter = href.startsWith("/#")
   const handleClick = (e: React.MouseEvent) => {
     if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return
     onClick?.()
-    if (sectionRef) sectionRef.current = null
-
-    if (href === pathname || href === "#main-content") {
+    if (chapter && pathname === "/") {
+      // A bare fragment navigation loses the App Router history entry when
+      // returning from a subpage. pushState keeps it and preserves the query.
+      const id = href.slice(2)
+      if (!document.getElementById(id)) return
       e.preventDefault()
-      if (href === "#main-content") document.getElementById("main-content")?.focus({ preventScroll: true })
-      scrollToTop()
-      return
-    }
-
-    if (!href.startsWith("/#")) return
-    const id = href.slice(2)
-    if (pathname === "/") {
-      e.preventDefault()
+      const hash = href.slice(1)
+      if (window.location.hash !== hash) window.history.pushState(null, "", hash)
       scrollToElement(id)
-    } else if (sectionRef) {
+    } else if (href === pathname) {
       e.preventDefault()
-      sectionRef.current = id
-      router.push("/")
+      if (window.location.hash) window.history.pushState(null, "", pathname + window.location.search)
+      scrollToTop()
     }
   }
 
+  if (chapter && pathname === "/") {
+    return <a href={href.slice(1)} {...props} onClick={handleClick}>{children}</a>
+  }
+
   return (
-    <Link href={href} className={className} onClick={handleClick} aria-current={ariaCurrent}>
+    <Link href={href} scroll={!chapter} {...props} onClick={handleClick}>
       {children}
     </Link>
   )
