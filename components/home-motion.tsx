@@ -20,7 +20,7 @@ const revealSelector = [
   "#portfolio .book-filters",
   ".landing-columns > *",
   ".review-card",
-  "#journal .journal-card",
+  ".journal-showcase",
 ].join(",")
 
 const mix = (a: number, b: number, t: number) => a + (b - a) * t

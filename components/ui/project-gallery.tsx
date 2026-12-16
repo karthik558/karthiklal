@@ -60,6 +60,7 @@ export default function ProjectGallery({ entries, stacked = false }: { entries: 
               <WorkPreview image={image} title={title} sizes="(min-width: 801px) 50vw, 100vw" />
             </div>
           )}
+          <span className="ticket-divider" aria-hidden="true" />
           <div className="issue-copy">
             <span>{category}</span>
             <Heading><Link href={`/projects/${id}`}>{title}</Link></Heading>

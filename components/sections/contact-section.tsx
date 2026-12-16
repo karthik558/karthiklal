@@ -173,12 +173,12 @@ export default function ContactSection() {
 
                   <div className="contact-channel">
                     <div className="text-muted-foreground uppercase">Based in</div>
-                    <div className="font-bold text-foreground text-sm uppercase">Kerala, India · IST (UTC+5:30)</div>
+                    <div className="font-bold text-foreground text-sm uppercase">Keralam, India · IST (UTC+5:30)</div>
                   </div>
                 </div>
               </div>
 
-              <div className="space-y-3 pt-6 border-t border-border">
+              <div className="space-y-3 pt-6 ticket-divider">
                 <div className="font-bold uppercase tracking-widest text-muted-foreground">
                   Find me online
                 </div>
@@ -190,7 +190,7 @@ export default function ContactSection() {
           {/* Message form */}
           <div className="contact-form-panel">
             <h2>Send a message</h2>
-            <div className="relative z-10">
+            <div className="relative z-10 ticket-divider pt-5">
               <form
                 noValidate
                 onSubmit={handleSubmit}
@@ -207,170 +207,170 @@ export default function ContactSection() {
                 }}
                 className="space-y-6 font-mono text-xs"
               >
-              <div className="opacity-0 absolute -z-50 pointer-events-none select-none h-0 w-0 overflow-hidden" aria-hidden="true" tabIndex={-1}>
-                <label htmlFor="website">Website</label>
-                <input id="website" name="website" type="text" tabIndex={-1} autoComplete="new-password" />
-              </div>
-              <div className="contact-fields">
-                <div>
-                  <label htmlFor="contact-name" className="block uppercase tracking-wider text-muted-foreground mb-2 font-mono text-xs">Your name *</label>
-                  <input
-                    {...fieldProps("contact-name")}
-                    name="name"
-                    required
-                    type="text"
-                    autoComplete="name"
-                    minLength={2}
-                    maxLength={80}
-                    placeholder="Enter your full name"
-                    className="w-full bg-background border-2 border-border p-3.5 text-foreground focus:outline-none focus:border-foreground"
-                  />
-                  {fieldError("contact-name")}
+                <div className="opacity-0 absolute -z-50 pointer-events-none select-none h-0 w-0 overflow-hidden" aria-hidden="true" tabIndex={-1}>
+                  <label htmlFor="website">Website</label>
+                  <input id="website" name="website" type="text" tabIndex={-1} autoComplete="new-password" />
+                </div>
+                <div className="contact-fields">
+                  <div>
+                    <label htmlFor="contact-name" className="block uppercase tracking-wider text-muted-foreground mb-2 font-mono text-xs">Your name *</label>
+                    <input
+                      {...fieldProps("contact-name")}
+                      name="name"
+                      required
+                      type="text"
+                      autoComplete="name"
+                      minLength={2}
+                      maxLength={80}
+                      placeholder="Enter your full name"
+                      className="w-full bg-background border-2 border-border p-3.5 text-foreground focus:outline-none focus:border-foreground"
+                    />
+                    {fieldError("contact-name")}
+                  </div>
+
+                  <div>
+                    <label htmlFor="contact-email" className="block uppercase tracking-wider text-muted-foreground mb-2 font-mono text-xs">Your email *</label>
+                    <input
+                      {...fieldProps("contact-email")}
+                      name="email"
+                      required
+                      type="email"
+                      autoComplete="email"
+                      maxLength={254}
+                      placeholder="Enter your email address"
+                      className="w-full bg-background border-2 border-border p-3.5 text-foreground focus:outline-none focus:border-foreground"
+                    />
+                    {fieldError("contact-email")}
+                  </div>
+
+                  <div>
+                    <label htmlFor="contact-mobile" className="block mb-2">Mobile number (optional)</label>
+                    <input
+                      {...fieldProps("contact-mobile")}
+                      name="mobile"
+                      type="tel"
+                      autoComplete="tel"
+                      maxLength={32}
+                      placeholder="+91 98765 43210"
+                      className="w-full text-foreground"
+                    />
+                    {fieldError("contact-mobile")}
+                  </div>
+
+                  <div>
+                    <label
+                      id="contact-subject-label"
+                      htmlFor="contact-subject"
+                      className="block uppercase tracking-wider text-muted-foreground mb-2 font-mono text-xs cursor-pointer select-none"
+                    >
+                      Subject *
+                    </label>
+                    <SiteSelect
+                      id="contact-subject"
+                      label="Subject"
+                      placeholder="Select a subject"
+                      required
+                      invalid={error?.id === "contact-subject"}
+                      describedBy={error?.id === "contact-subject" ? "contact-subject-error" : undefined}
+                      value={selectedSubject}
+                      options={SUBJECT_OPTIONS}
+                      onChange={value => {
+                        if (error?.id === "contact-subject" || error?.id === "custom-subject") setError(null)
+                        if (value === selectedSubject) return
+                        setSelectedSubject(value)
+                        setTemplate(draft.trim() ? null : quickMessages[value][0].text)
+                      }}
+                    />
+                    {fieldError("contact-subject")}
+                  </div>
                 </div>
 
-                <div>
-                  <label htmlFor="contact-email" className="block uppercase tracking-wider text-muted-foreground mb-2 font-mono text-xs">Your email *</label>
-                  <input
-                    {...fieldProps("contact-email")}
-                    name="email"
-                    required
-                    type="email"
-                    autoComplete="email"
-                    maxLength={254}
-                    placeholder="Enter your email address"
-                    className="w-full bg-background border-2 border-border p-3.5 text-foreground focus:outline-none focus:border-foreground"
-                  />
-                  {fieldError("contact-email")}
-                </div>
-
-                <div>
-                  <label htmlFor="contact-mobile" className="block mb-2">Mobile number (optional)</label>
-                  <input
-                    {...fieldProps("contact-mobile")}
-                    name="mobile"
-                    type="tel"
-                    autoComplete="tel"
-                    maxLength={32}
-                    placeholder="+91 98765 43210"
-                    className="w-full text-foreground"
-                  />
-                  {fieldError("contact-mobile")}
-                </div>
-
-                <div>
-                  <label
-                    id="contact-subject-label"
-                    htmlFor="contact-subject"
-                    className="block uppercase tracking-wider text-muted-foreground mb-2 font-mono text-xs cursor-pointer select-none"
-                  >
-                    Subject *
-                  </label>
-                  <SiteSelect
-                    id="contact-subject"
-                    label="Subject"
-                    placeholder="Select a subject"
-                    required
-                    invalid={error?.id === "contact-subject"}
-                    describedBy={error?.id === "contact-subject" ? "contact-subject-error" : undefined}
-                    value={selectedSubject}
-                    options={SUBJECT_OPTIONS}
-                    onChange={value => {
-                      if (error?.id === "contact-subject" || error?.id === "custom-subject") setError(null)
-                      if (value === selectedSubject) return
-                      setSelectedSubject(value)
-                      setTemplate(draft.trim() ? null : quickMessages[value][0].text)
-                    }}
-                  />
-                  {fieldError("contact-subject")}
-                </div>
-              </div>
-
-              {selectedSubject === CUSTOM_SUBJECT && (
-                <div className="mt-3 animate-in fade-in-0 slide-in-from-top-1 duration-150">
-                  <label
-                    htmlFor="custom-subject"
-                    className="block uppercase tracking-wider text-muted-foreground mb-1.5 font-mono text-[11px]"
-                  >
-                    Your subject *
-                  </label>
-                  <input
-                    {...fieldProps("custom-subject")}
-                    name="custom_subject"
-                    required
-                    type="text"
-                    minLength={2}
-                    maxLength={120}
-                    value={customSubject}
-                    onChange={(e) => {
-                      setCustomSubject(e.target.value)
-                    }}
-                    placeholder="Enter your custom subject..."
-                    className="w-full bg-background border-2 border-border p-3.5 text-foreground font-mono text-xs focus:outline-none focus:border-foreground"
-                  />
-                  {fieldError("custom-subject")}
-                </div>
-              )}
-
-              <div>
-                <div className="flex items-center justify-between mb-2">
-                  <label htmlFor="contact-message" className="block uppercase tracking-wider text-muted-foreground font-mono text-xs">
-                    Your message *
-                  </label>
-                  <span id="message-count" className={`font-mono text-[11px] ${messageLength > 0 && messageLength < 10 ? "text-destructive font-bold" : "text-muted-foreground"}`}>
-                    {messageLength > 0 && messageLength < 10
-                      ? `MIN 10 CHARS (${messageLength}/10)`
-                      : `${messageLength}/5000`}
-                  </span>
-                </div>
-                {selectedSubject && (
-                  <div className="quick-messages" role="group" aria-label="Quick messages">
-                    {quickMessages[selectedSubject].map(({ label, text }) => (
-                      <button key={label} type="button" aria-pressed={template === text}
-                        onClick={() => { setTemplate(text); if (error?.id === "contact-message") setError(null) }}>
-                        {template === text && <Check size={16} aria-hidden="true" />}
-                        {label}
-                      </button>
-                    ))}
-                    {draft && template && (
-                      <button type="button" onClick={() => setTemplate(null)}>Restore my draft</button>
-                    )}
+                {selectedSubject === CUSTOM_SUBJECT && (
+                  <div className="mt-3 animate-in fade-in-0 slide-in-from-top-1 duration-150">
+                    <label
+                      htmlFor="custom-subject"
+                      className="block uppercase tracking-wider text-muted-foreground mb-1.5 font-mono text-[11px]"
+                    >
+                      Your subject *
+                    </label>
+                    <input
+                      {...fieldProps("custom-subject")}
+                      name="custom_subject"
+                      required
+                      type="text"
+                      minLength={2}
+                      maxLength={120}
+                      value={customSubject}
+                      onChange={(e) => {
+                        setCustomSubject(e.target.value)
+                      }}
+                      placeholder="Enter your custom subject..."
+                      className="w-full bg-background border-2 border-border p-3.5 text-foreground font-mono text-xs focus:outline-none focus:border-foreground"
+                    />
+                    {fieldError("custom-subject")}
                   </div>
                 )}
-                <textarea
-                  {...fieldProps("contact-message")}
-                  aria-describedby={error?.id === "contact-message" ? "message-count contact-message-error" : "message-count"}
-                  name="message"
-                  required
-                  minLength={10}
-                  maxLength={5000}
-                  rows={6}
-                  value={messageText}
-                  onChange={event => {
-                    setTemplate(null)
-                    setDraft(event.target.value)
-                  }}
-                  placeholder="What are you working on? Tell me a little about it."
-                  className="w-full bg-background border-2 border-border p-3.5 text-foreground focus:outline-none focus:border-foreground"
-                />
-                {fieldError("contact-message")}
-              </div>
 
-              <button
-                ref={submit}
-                type="submit"
-                aria-describedby={sendError ? "send-error" : undefined}
-                disabled={isLoading}
-                className="paper-button w-full py-4 bg-foreground text-background font-mono text-xs font-bold uppercase tracking-wider border-2 border-foreground hover:bg-background hover:text-foreground transition-all duration-300 flex items-center justify-center gap-2 select-none cursor-pointer"
-              >
+                <div>
+                  <div className="flex items-center justify-between mb-2">
+                    <label htmlFor="contact-message" className="block uppercase tracking-wider text-muted-foreground font-mono text-xs">
+                      Your message *
+                    </label>
+                    <span id="message-count" className={`font-mono text-[11px] ${messageLength > 0 && messageLength < 10 ? "text-destructive font-bold" : "text-muted-foreground"}`}>
+                      {messageLength > 0 && messageLength < 10
+                        ? `MIN 10 CHARS (${messageLength}/10)`
+                        : `${messageLength}/5000`}
+                    </span>
+                  </div>
+                  {selectedSubject && (
+                    <div className="quick-messages" role="group" aria-label="Quick messages">
+                      {quickMessages[selectedSubject].map(({ label, text }) => (
+                        <button key={label} type="button" aria-pressed={template === text}
+                          onClick={() => { setTemplate(text); if (error?.id === "contact-message") setError(null) }}>
+                          {template === text && <Check size={16} aria-hidden="true" />}
+                          {label}
+                        </button>
+                      ))}
+                      {draft && template && (
+                        <button type="button" onClick={() => setTemplate(null)}>Restore my draft</button>
+                      )}
+                    </div>
+                  )}
+                  <textarea
+                    {...fieldProps("contact-message")}
+                    aria-describedby={error?.id === "contact-message" ? "message-count contact-message-error" : "message-count"}
+                    name="message"
+                    required
+                    minLength={10}
+                    maxLength={5000}
+                    rows={6}
+                    value={messageText}
+                    onChange={event => {
+                      setTemplate(null)
+                      setDraft(event.target.value)
+                    }}
+                    placeholder="What are you working on? Tell me a little about it."
+                    className="w-full bg-background border-2 border-border p-3.5 text-foreground focus:outline-none focus:border-foreground"
+                  />
+                  {fieldError("contact-message")}
+                </div>
+
+                <button
+                  ref={submit}
+                  type="submit"
+                  aria-describedby={sendError ? "send-error" : undefined}
+                  disabled={isLoading}
+                  className="paper-button w-full py-4 bg-foreground text-background font-mono text-xs font-bold uppercase tracking-wider border-2 border-foreground hover:bg-background hover:text-foreground transition-all duration-300 flex items-center justify-center gap-2 select-none cursor-pointer"
+                >
                   <span aria-live="polite">{isLoading ? "Sending…" : "Send message"}</span>
                   {isLoading ? <LoaderCircle aria-hidden="true" className="h-4 w-4 motion-safe:animate-spin" /> : <Send aria-hidden="true" className="h-4 w-4" />}
-              </button>
-              {sendError && (
-                <p id="send-error" role="alert" className="text-sm font-semibold">
-                  Message not sent. {sendError} <a className="underline" href={`mailto:${email}`}>{email}</a>
-                </p>
-              )}
-            </form>
+                </button>
+                {sendError && (
+                  <p id="send-error" role="alert" className="text-sm font-semibold">
+                    Message not sent. {sendError} <a className="underline" href={`mailto:${email}`}>{email}</a>
+                  </p>
+                )}
+              </form>
             </div>
           </div>
         </div>

@@ -167,6 +167,6 @@ export default async function BlogPostPage({ params }: { params: Promise<{ id: s
       </div>
       <footer className="article-share"><ShareButton title={blog.title} excerpt={blog.excerpt} /><Link href="/blog" className="studio-text-link">VIEW ALL ARTICLES <ArrowUpRight size={16} /></Link></footer>
     </article>
-    <section className="article-related"><h2>Another rabbit hole.</h2><div>{related.map(post => <Link key={post.id} href={`/blog/${post.id}`}><span className="studio-label">{post.category} / {post.readTime}</span><h3>{post.title} ↗</h3></Link>)}</div></section>
+    <section className="article-related"><h2>Another rabbit hole.</h2><div>{related.map(post => <Link key={post.id} href={`/blog/${post.id}`}><span className="studio-label">{post.category} / {post.readTime}</span><h3 className="ticket-divider">{post.title} ↗</h3></Link>)}</div></section>
   </div></div>
 }

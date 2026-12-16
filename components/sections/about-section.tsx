@@ -7,7 +7,7 @@ import SmoothLink from "@/components/smooth-link"
 const profileFacts = [
   ["Age", "26"],
   ["Field", "Hospitality IT"],
-  ["Based in", "Kerala, India"],
+  ["Based in", "Keralam, India"],
   ["Studying", "MCA · 2025–27"],
 ]
 
@@ -44,7 +44,7 @@ export default function AboutSection() {
             <div className="poster-print">
               <Image fill className="object-cover" src="/user/about.jpg" alt="Karthik Lal leaning over a white wall under a blue sky" loading="lazy" sizes="(min-width: 1280px) 440px, (min-width: 761px) 36vw, 80vw" />
             </div>
-            <figcaption><strong>Karthik Lal</strong><span><MapPin aria-hidden="true" /> Kerala, India</span></figcaption>
+            <figcaption><strong>Karthik Lal</strong><span><MapPin aria-hidden="true" /> Keralam, India</span></figcaption>
             <i className="crew" aria-hidden="true" />
           </figure>
         </div>
@@ -58,7 +58,7 @@ export default function AboutSection() {
             <article key={practice.title}>
               <span>0{index + 1}</span>
               <h3>{practice.title}</h3>
-              <p>{practice.text}</p>
+              <p className="ticket-divider">{practice.text}</p>
             </article>
           ))}
         </div>

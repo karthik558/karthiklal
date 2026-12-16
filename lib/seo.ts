@@ -7,7 +7,7 @@ export const personId = new URL("#person", siteUrl).href
 
 export const siteKeywords = [
   "Karthik Lal",
-  "IT Manager Kerala",
+  "IT Manager Keralam",
   "Certified Ethical Hacker India",
   "Full Stack Developer India",
   "AI Engineer",

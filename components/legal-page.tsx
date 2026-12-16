@@ -50,7 +50,7 @@ export function LegalPage({
                 </dl>
               </div>
 
-              <div className="min-w-0">
+              <div className="min-w-0 ticket-divider pt-5">
                 <p className="studio-label mb-3">ON THIS PAGE</p>
                 <nav aria-label="On this page" className="divide-y divide-border border-y border-border">
                   {navItems.map((item) => (
@@ -97,7 +97,7 @@ export function LegalSection({
     <section id={id} className="legal-section scroll-mt-24">
       <h2><span>{number}</span>{title}</h2>
       {intro && <p className="mt-3 text-base leading-7 text-muted-foreground">{intro}</p>}
-      <div className="mt-6">{children}</div>
+      <div className="ticket-divider mt-6 pt-5">{children}</div>
     </section>
   )
 }
@@ -117,7 +117,7 @@ export function LegalCard({ title, children, tag }: { title: string; children: R
         <h3 className="font-display text-lg font-semibold tracking-tight text-foreground sm:text-xl">{title}</h3>
         {tag && <span className="registry-kicker shrink-0 text-primary">{tag}</span>}
       </div>
-      <div className="mt-2.5 text-sm leading-6 text-muted-foreground">{children}</div>
+      <div className="ticket-divider mt-3 pt-3 text-sm leading-6 text-muted-foreground">{children}</div>
     </article>
   )
 }

@@ -55,6 +55,7 @@ export default function ServicesSection() {
                     aria-describedby={`${panelId}-outcome`}
                   >
                     <span className="sticker-panel"><ToolSticker icon={service.icon} /></span>
+                    <span className="ticket-divider" aria-hidden="true" />
                     <span id={`${panelId}-title`} className="service-title">{details.title}</span>
                     <span id={`${panelId}-outcome`} className="service-outcome">{details.outcome}</span>
                   </button>

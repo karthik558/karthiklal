@@ -32,7 +32,7 @@ export default function Footer() {
                 {PROFILE_DATA.personalInfo.email}<ArrowRight aria-hidden="true" />
               </a>
             </div>
-            <div className="landing-signature">From Kerala, India
+            <div className="landing-signature">From Keralam, India
               <span>
                 Karthik Lal
                 <svg aria-hidden="true" viewBox="0 0 180 16" fill="none">
@@ -51,7 +51,7 @@ export default function Footer() {
         </div>
       </div>
       <div className="landing-poster">
-        <WorkPreview image="/art/panorama.webp" title="Kerala at sunset" sizes="100vw" panorama />
+        <WorkPreview image="/art/panorama.webp" title="Keralam at sunset" sizes="100vw" panorama />
       </div>
     </footer>
   )

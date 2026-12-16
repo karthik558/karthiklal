@@ -17,7 +17,7 @@ export default function PrinciplesSection() {
               <Sculpture name={sculpture} />
             </div>
             <h3>{title}</h3>
-            <p>{text}</p>
+            <p className="ticket-divider">{text}</p>
           </article>
         ))}
       </div>

@@ -110,7 +110,7 @@ export default function HeroSectionStatic() {
               <span className="chapter-art">
                 <span className="crew" aria-hidden="true" />
               </span>
-              <span>{title}</span>
+              <span className="ticket-divider">{title}</span>
             </span>
           </SmoothLink>
         ))}

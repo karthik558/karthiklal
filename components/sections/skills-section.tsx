@@ -35,6 +35,7 @@ export default function SkillsSection() {
                 </ul>
                 {extra.length > 0 && (
                   <>
+                    <span className="ticket-divider" aria-hidden="true" />
                     <button
                       type="button"
                       className="panel-toggle"

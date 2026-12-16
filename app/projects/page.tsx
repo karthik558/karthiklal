@@ -72,7 +72,7 @@ export default function ProjectsPage() {
       {featuredDesigns.map(design => (
         <figure key={design.image}>
           <WorkPreview image={design.image} title={design.title} sizes="(min-width: 900px) 33vw, (min-width: 600px) 50vw, 100vw" />
-          <figcaption>
+          <figcaption className="ticket-divider">
             <p className="studio-label">{design.discipline}</p>
             <h2>{design.title}</h2>
             <p>{design.description}</p>

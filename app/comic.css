@@ -288,7 +288,8 @@ canvas[data-sculpture=camera] { background-position:100% 0; }
   background:white;
   border:3px solid var(--ink);
   border-radius:clamp(18px,2vw,36px);
-  padding:4%;
+  --ticket-pad:clamp(6px,.9vw,17px);
+  padding:var(--ticket-pad);
   box-shadow:-6px 8px var(--ink);
   text-align:center;
   color:var(--ink);
@@ -388,7 +389,7 @@ canvas[data-sculpture=camera] { background-position:100% 0; }
   .flight-origin { top:calc(85px + 22vw); left:61%; width:36%; z-index:2; }
   .flight-path { top:calc(85px + 34vw); left:45%; width:20%; z-index:1; }
   .chapter-deck { grid-template-columns:repeat(2,1fr); gap:6vw 4vw; margin-top:-5%; }
-  .chapter-card { border-width:2px; font-size:clamp(15px,4.5vw,22px); }
+  .chapter-card { --ticket-pad:1.7vw; border-width:2px; font-size:clamp(15px,4.5vw,22px); }
   .cover-socials { margin-top:9px; }
 }
 
@@ -469,11 +470,12 @@ canvas[data-sculpture=camera] { background-position:100% 0; }
   color:white;
 }
 #main-content #services, #main-content #skills {
-  background:var(--sky-pattern),color-mix(in srgb,hsl(var(--card)) 70%,hsl(var(--gold-paper)));
+  --ticket-paper:color-mix(in srgb,hsl(var(--card)) 70%,hsl(var(--gold-paper)));
+  background:var(--sky-pattern),var(--ticket-paper);
   color:hsl(var(--foreground));
 }
 .dark #main-content :is(#services,#skills) {
-  background-color:hsl(var(--blue-paper));
+  --ticket-paper:hsl(var(--blue-paper));
 }
 #main-content :is(#services,#skills):focus-visible { outline:none; }
 #main-content :is(#services,#skills):focus-visible .section-heading-copy {
@@ -541,13 +543,14 @@ canvas[data-sculpture=camera] { background-position:100% 0; }
 }
 .project-stack .project-issue {
   display:grid;
-  grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);
+  --ticket-pad:clamp(26px,3.2vw,50px);
+  grid-template-columns:minmax(0,1.15fr) auto minmax(0,1fr);
   align-items:center;
   background:radial-gradient(#10122518 1px,transparent 1.3px) 0 0/7px 7px,var(--panel);
   border:var(--outline);
   box-shadow:inset 0 0 0 7px var(--sheet-edge),-5px 7px #04071b;
-  padding:clamp(26px,3.2vw,50px);
-  gap:clamp(30px,4vw,65px);
+  padding:var(--ticket-pad);
+  gap:clamp(16px,2vw,32px);
 }
 .project-stack .project-issue:nth-child(4) { --panel:var(--rose); }
 .issue-art {
@@ -606,7 +609,7 @@ canvas[data-sculpture=camera] { background-position:100% 0; }
 .project-stack .issue-links a:focus-visible,.project-stack h3 a:focus-visible { outline:3px solid #2849bd; outline-offset:4px; }
 @media(max-width:800px) {
   .project-stack { max-width:560px; margin-inline:auto; }
-  .project-stack .project-issue { grid-template-columns:minmax(0,1fr); align-content:center; gap:18px; padding:26px 22px; }
+  .project-stack .project-issue { grid-template-columns:minmax(0,1fr); align-content:center; gap:14px; --ticket-pad:22px; padding-block:26px; }
   .project-stack .issue-copy h3 { font-size:clamp(33px,8.5vw,47px); margin:12px 0 8px; }
   .project-stack .issue-copy p { font-size:16px; }
   .project-stack .issue-copy ul { margin:12px 0 18px; }
@@ -671,7 +674,7 @@ canvas[data-sculpture=camera] { background-position:100% 0; }
 .project-gallery .project-issue:first-child {
   grid-column:1/-1;
   display:grid;
-  grid-template-columns:1.35fr 1fr;
+  grid-template-columns:1.35fr auto 1fr;
   background:var(--sky-pattern),var(--sky);
   border-radius:34px;
 }
@@ -914,13 +917,13 @@ canvas[data-sculpture=camera] { background-position:100% 0; }
   background:var(--sun);
   box-shadow:-2px 3px var(--ink);
 }
-#main-content :is(.archive-entry,.journal-card) { padding:clamp(12px,1.4vw,22px); }
+#main-content :is(.archive-entry,.journal-card) { --ticket-pad:clamp(12px,1.4vw,22px); padding:var(--ticket-pad); }
 #main-content :is(.archive-entry-image,.journal-card-image,.article-cover) {
   border:var(--outline);
   border-radius:14px;
   overflow:hidden;
 }
-#main-content .contact-form-panel { padding:clamp(18px,3vw,42px); }
+#main-content .contact-form-panel { --ticket-pad:clamp(18px,3vw,42px); padding:var(--ticket-pad); }
 #main-content .contact-page :is(input:not([name=website]),select,textarea) {
   border:var(--outline);
   border-radius:14px;
@@ -1131,7 +1134,7 @@ canvas[data-sculpture=camera] { background-position:100% 0; }
   border:var(--outline);
   border-radius:20px;
   box-shadow:var(--cutout);
-  padding:clamp(14px,1.6vw,26px);
+  --ticket-pad:clamp(14px,1.6vw,26px); padding:var(--ticket-pad);
   min-width:0;
   overflow-wrap:anywhere;
 }
@@ -1319,7 +1322,7 @@ canvas[data-sculpture=camera] { background-position:100% 0; }
   .quick-messages button:hover { translate:0 -2px; }
 }
 .contact-channels,.legal-index,.legal-section {
-  padding:clamp(20px,2.4vw,40px);
+  --ticket-pad:clamp(20px,2.4vw,40px); padding:var(--ticket-pad);
   border:var(--outline);
   box-shadow:var(--cutout);
   border-radius:24px;
@@ -1353,7 +1356,7 @@ canvas[data-sculpture=camera] { background-position:100% 0; }
 .contact-page button[type=submit]:hover { translate:0 -3px; }
 .contact-page form :is(input,textarea,[role=combobox]) { scroll-margin-top:34px; }
 .contact-page form [role=alert] { overflow-wrap:anywhere; }
-.legal-index { padding:clamp(16px,1.6vw,24px); background:hsl(var(--gold-paper)); }
+.legal-index { --ticket-pad:clamp(16px,1.6vw,24px); padding:var(--ticket-pad); background:hsl(var(--gold-paper)); }
 .legal-index .studio-label { font:400 21px/1.2 var(--headline); letter-spacing:0; }
 .legal-index dl { display:flex; flex-wrap:wrap; justify-content:space-between; }
 .legal-index nav a { font-weight:650; gap:6px; overflow-wrap:anywhere; }
@@ -1551,6 +1554,7 @@ html:not(.dark) .legal-index { --primary:6 78% 38%; }
   .case-prose h2 { gap:12px; font-size:30px; }
   .case-pagination { grid-template-columns:1fr; gap:16px; }
   .case-pagination-link img { display:block; }
+  .case-pagination-link { gap:12px; }
 }
 
 /* The route ends at a full-bleed poster beneath the night sky. */
@@ -1891,7 +1895,7 @@ main:has(.tour-plane.flying) + .landing .landing-plane { background:none; }
 .home-experience :is(.principle-grid, .about-practice-grid, .review-cards) > :nth-child(4n+2) { --panel:var(--aqua); }
 .home-experience :is(.principle-grid, .about-practice-grid, .review-cards) > :nth-child(4n+3) { --panel:var(--rose); }
 .home-experience :is(.principle-grid, .about-practice-grid, .review-cards) > :nth-child(4n) { --panel:var(--lime); }
-#main-content :is(.principle-grid article,.review-card, .about-practice-grid article,#journal .journal-card) {
+#main-content :is(.principle-grid article,.review-card, .about-practice-grid article) {
   --foreground:232 43% 11%;
   --muted-foreground:232 26% 22%;
   --primary:6 74% 39%;
@@ -1934,8 +1938,8 @@ main:has(.tour-plane.flying) + .landing .landing-plane { background:none; }
   border-radius:24px;
   box-shadow:var(--cutout);
 }
-.sticker-panel,.panel-toggle::after,.career-card summary::after,.record-grid header,.journal-byline > span,
-#journal .ticket-divider svg,.review-card figcaption a,.issue-art::after { color:var(--ink); }
+.sticker-panel,.panel-toggle::after,.career-card summary::after,.record-grid header,
+.review-card figcaption a,.issue-art::after { color:var(--ink); }
 .sticker-panel {
   display:flex;
   align-items:center;
@@ -1991,7 +1995,7 @@ article:nth-child(even) .tool-sticker { rotate:7deg; }
 }
 .service-card .panel-toggle {
   display:grid;
-  grid-template-columns:clamp(118px,14vw,210px) 1fr 1.2fr auto;
+  grid-template-columns:clamp(118px,14vw,210px) auto 1fr 1.2fr auto;
   gap:clamp(16px,2.5vw,42px);
   width:100%;
   padding-right:clamp(10px,1.6vw,28px);
@@ -2066,18 +2070,17 @@ article:nth-child(even) .tool-sticker { rotate:7deg; }
 .toolkit-card .panel-toggle {
   margin-inline:var(--gutter);
   min-height:60px;
-  border-top:2px dashed var(--sheet-rule);
   font-weight:800;
   font-size:14px;
 }
 .toolkit-card .panel-fold ul::after { content:""; width:100%; height:7px; }
 @media(max-width:1080px) {
   .toolkit-grid { grid-template-columns:repeat(2,minmax(0,1fr)); }
-  .service-card .panel-toggle { grid-template-columns:120px 1fr auto; gap:6px 18px; }
+  .service-card .panel-toggle { grid-template-columns:120px auto 1fr auto; gap:6px 14px; }
   .service-card .sticker-panel { grid-area:1/1/3/2; }
-  .service-outcome { grid-area:2/2; align-self:start; padding-bottom:8px; }
+  .service-outcome { grid-area:2/3; align-self:start; padding-bottom:8px; }
   .service-title { align-self:end; padding-top:8px; }
-  .service-card .panel-toggle::after { grid-area:1/3/3/4; }
+  .service-card .panel-toggle::after { grid-area:1/4/3/5; }
 }
 @media(max-width:700px) {
   .toolkit-grid { grid-template-columns:minmax(0,1fr); }
@@ -2086,29 +2089,95 @@ article:nth-child(even) .tool-sticker { rotate:7deg; }
   .service-card .panel-toggle { grid-template-columns:1fr auto; padding:0; gap:10px 6px; font-size:clamp(26px,7vw,32px); }
   .service-card .sticker-panel { grid-area:1/1/2/-1; min-height:98px; }
   .service-card .tool-sticker { width:84px; }
+  .service-card .ticket-divider { grid-area:2/1/3/-1; margin-block:4px; }
   .service-title { padding:0 0 0 10px; align-self:center; }
-  .service-card .panel-toggle::after { grid-area:2/2; width:36px; height:36px; margin-right:10px; }
-  .service-outcome { grid-area:3/1/4/-1; padding:0 10px 12px; font-size:16px; }
+  .service-card .panel-toggle::after { grid-area:3/2; width:36px; height:36px; margin-right:10px; }
+  .service-outcome { grid-area:4/1/5/-1; padding:0 10px 12px; font-size:16px; }
 }
-/* Center each punch on the outer edge, across both the inset and card frame. */
+/* The dashed seam and both punches follow the card's writing direction.
+   --frame includes the border and any padding outside the divider. */
 .ticket-divider {
-  --punch-offset:calc(-1 * (var(--inset) + var(--frame) + 10px));
+  --punch-radius:10px;
+  --ticket-edge:var(--frame,calc(2px + var(--ticket-pad,0px)));
+  --punch-offset:calc(-1 * (var(--inset,0px) + var(--ticket-edge) + var(--punch-radius)));
   position:relative;
-  margin-inline:var(--inset);
-  border-top:2px dashed var(--sheet-rule);
+  margin-inline:var(--inset,0px);
+  border-block-start:2px dashed var(--sheet-rule);
 }
 .ticket-divider::before,.ticket-divider::after {
   content:"";
   position:absolute;
-  width:20px;
-  height:20px;
+  width:calc(2 * var(--punch-radius));
+  height:calc(2 * var(--punch-radius));
   border-radius:50%;
-  top:-11px;
-  background:var(--sky);
+  inset-block-start:calc(-1px - var(--punch-radius));
+  background:var(--ticket-paper,var(--sky));
   pointer-events:none;
 }
-.ticket-divider::before { left:var(--punch-offset); }
-.ticket-divider::after { right:var(--punch-offset); }
+.ticket-divider::before { inset-inline-start:var(--punch-offset); }
+.ticket-divider::after { inset-inline-end:var(--punch-offset); }
+.ticket-divider:empty { display:block; align-self:stretch; pointer-events:none; }
+.page-shell { --ticket-paper:hsl(var(--background)); }
+.chapter-card .ticket-divider {
+  --punch-radius:clamp(6px,.8vw,10px);
+  --frame:calc(var(--ticket-pad) + 3px);
+  --sheet-rule:#10122555;
+  display:block;
+  padding-top:5%;
+}
+.about-practice-grid .ticket-divider { --frame:33px; }
+.principle-grid .ticket-divider { --frame:39px; }
+:is(.principle-grid,.about-practice-grid) .ticket-divider { margin-top:14px; padding-top:14px; }
+@media(max-width:900px) {
+  .principle-grid .ticket-divider { --frame:31px; }
+}
+@media(max-width:700px) {
+  #principles .principle-grid .ticket-divider { --frame:25px; grid-column:1/-1; margin-top:4px; }
+  #principles .principle-mark { grid-row:1; margin:0; }
+  #principles .principle-grid h3 { align-self:center; }
+}
+.service-card .ticket-divider,.toolkit-card .ticket-divider { --frame:10px; }
+.toolkit-card .ticket-divider { --inset:var(--gutter); }
+.service-card .ticket-divider { --inset:8px; }
+.project-gallery .ticket-divider { --frame:9px; --inset:14px; margin-top:18px; }
+.journal-showcase .ticket-divider { --frame:2px; --inset:16px; z-index:1; }
+@media(min-width:768px) {
+  .journal-showcase .ticket-divider { grid-area:1/2; writing-mode:vertical-lr; }
+}
+@media(min-width:801px) {
+  .project-stack .ticket-divider { writing-mode:vertical-lr; }
+  /* The sticky covers overlap. Cut through the paper at the seam instead of
+     painting page-coloured circles over the preceding cover. */
+  @supports (mask-composite:intersect) {
+    .project-stack .project-issue {
+      --seam:53%;
+      mask:radial-gradient(circle at var(--seam) top,transparent 9px,black 10px) no-clip,
+           radial-gradient(circle at var(--seam) bottom,transparent 9px,black 10px) no-clip;
+      mask-composite:intersect;
+    }
+    .project-stack .ticket-divider::before,
+    .project-stack .ticket-divider::after { content:none; }
+  }
+}
+@media(min-width:951px) {
+  .project-gallery .project-issue:first-child .ticket-divider { writing-mode:vertical-lr; margin:14px 0 14px 20px; }
+}
+@media(min-width:701px) {
+  .service-card .ticket-divider { writing-mode:vertical-lr; grid-column:2; grid-row:1; }
+}
+@media(min-width:701px) and (max-width:1080px) {
+  .service-card .ticket-divider { grid-row:1/3; }
+}
+.design-gallery .ticket-divider { margin-top:18px; }
+.article-related .ticket-divider { padding-top:12px; }
+.case-pagination-link .ticket-divider { writing-mode:vertical-lr; flex:none; }
+@media(min-width:561px) and (max-width:899px) {
+  .case-pagination-link { display:grid; gap:12px; }
+  .case-pagination-link .ticket-divider { writing-mode:horizontal-tb; grid-row:2; }
+  .case-pagination-link > span:last-child { display:contents; }
+  .case-pagination-link strong { grid-row:3; margin:0; }
+}
+.legal-note .ticket-divider { --frame:20px; --punch-radius:8px; --ticket-paper:hsl(var(--card)); }
 /* Illustrated career panels and perforated credential tickets. */
 #main-content .registry-toolbar {
   position:relative;
@@ -2301,102 +2370,112 @@ article:nth-child(even) .tool-sticker { rotate:7deg; }
 @media(max-width:370px) {
   .review-card .letter-monogram { display:none; }
 }
-/* Taped photographs and ruled paper on the journal spread. */
-#main-content #journal .journal-card {
-  --inset:clamp(16px,1.6vw,25px);
-  --frame:2px;
-  --panel:var(--peach);
+/* A rotating print and its article share a single frame. */
+.journal-spread { z-index:43; }
+.journal-showcase {
+  display:grid;
+  grid-template-columns:48fr auto 52fr;
+  border:var(--outline);
+  border-radius:32px;
+  background:hsl(var(--background));
+  box-shadow:var(--cutout);
+}
+.dark .journal-showcase { background:var(--sheet); border-color:var(--sheet-edge); }
+.story-stage {
   position:relative;
-  padding:0;
-  border:var(--outline);
-  border-radius:17px;
-  background:repeating-linear-gradient(transparent 0 28px,#6492ae22 28px 29px),#fffdf5;
-  box-shadow:0 5px 0 -1px var(--panel),0 7px 0 var(--ink),0 11px 0 -1px var(--sheet-edge),0 15px 0 #03061b;
+  isolation:isolate;
+  grid-column:3;
+  display:grid;
+  align-content:center;
+  justify-items:center;
+  gap:clamp(28px,3vw,46px);
+  padding:clamp(34px,4vw,56px) 0 30px;
+  background:var(--sky-pattern),var(--aqua);
+  border-radius:0 30px 30px 0;
+  overflow:clip;
 }
-#main-content #journal .journal-card:nth-child(2) { --panel:var(--aqua); }
-#main-content #journal .journal-card:nth-child(3) { --panel:var(--rose); }
-#journal .journal-card::before {
-  content:"";
+.dark .story-stage { background:var(--sky-pattern),var(--sky); }
+.story-clouds { z-index:-1; }
+.story-clouds i:first-child { top:1%; left:-5%; width:38%; }
+.story-clouds i:last-child { bottom:0; right:-6%; width:35%; }
+#journal .story-poster {
+  position:relative;
+  width:81%;
+  aspect-ratio:1.68;
+  perspective:1400px;
+  transform-style:preserve-3d;
+  container-type:inline-size;
+  rotate:-3deg;
+  border-radius:18px;
+}
+.story-print {
+  /* The three covers form an equilateral prism, inset by its inradius. */
+  --depth:28.87cqw;
   position:absolute;
-  z-index:1;
-  top:-11px;
-  left:35%;
-  width:30%;
-  height:34px;
-  rotate:-5deg;
-  background:repeating-linear-gradient(115deg,#fff5 0 5px,transparent 5px 10px),var(--panel);
-  clip-path:polygon(0 0,100% 0,97% 25%,100% 50%,97% 75%,100% 100%,0 100%,3% 75%,0 50%,3% 25%);
+  inset:0;
+  border:7px solid white;
+  border-radius:16px;
+  outline:var(--outline);
+  box-shadow:-5px 7px var(--ink);
+  background:var(--ink);
+  overflow:hidden;
+  backface-visibility:hidden;
 }
-#journal .journal-card:nth-child(2)::before { rotate:5deg; }
-#main-content #journal .journal-card-image { margin:12px 12px 0; aspect-ratio:1.65; border-radius:10px; }
-.journal-byline {
-  display:flex;
-  align-items:center;
-  flex-wrap:wrap;
-  gap:9px;
-  margin:20px var(--inset) 12px;
-  font-size:12px;
-  font-weight:750;
-}
-.journal-byline > span {
-  padding:4px 9px;
-  border:1.5px solid var(--ink);
-  border-radius:6px;
-  background:var(--panel);
-}
-#main-content #journal .journal-card h3 {
-  margin:0 var(--inset) 22px;
-  font-size:clamp(23px,2vw,32px);
-  line-height:1.1;
-  text-wrap:pretty;
-  overflow-wrap:anywhere;
-}
-#journal .ticket-divider {
-  display:flex;
-  justify-content:space-between;
-  align-items:center;
-  gap:10px;
-  padding:15px 0;
-  margin-top:auto;
-  font-weight:750;
-  font-size:13px;
-}
-#journal .ticket-divider span:last-child {
-  display:flex;
-  align-items:center;
-  gap:6px;
-  font-weight:800;
-}
-#journal .ticket-divider svg {
-  width:34px;
-  height:34px;
-  padding:5px;
-  border:var(--outline);
+.story-print[data-active=false] { visibility:hidden; }
+.story-turn {
+  position:absolute;
+  right:-12px;
+  bottom:-14px;
   background:var(--sun);
+  color:var(--ink);
+  padding:7px;
+  border:var(--outline);
   border-radius:50%;
-  box-shadow:-2px 2px var(--ink);
+  box-shadow:-2px 3px var(--ink);
 }
-#journal .journal-card:focus-visible { outline:3px solid var(--sun); outline-offset:5px; }
-#journal .journal-grid { margin:14px 0 18px; }
-@media(min-width:601px) and (max-width:900px) {
-  #journal .journal-card:first-child {
-    display:grid;
-    grid-template-columns:45% 1fr;
-    grid-template-rows:auto 1fr auto;
-  }
-  #journal .journal-card:first-child::before { left:14%; width:18%; }
-  #main-content #journal .journal-card:first-child .journal-card-image {
-    grid-row:1/3;
-    margin:12px 0 16px 12px;
-    aspect-ratio:auto;
-    min-height:165px;
-  }
-  #journal .journal-card:first-child .ticket-divider { grid-column:1/-1; }
+.story-controls { display:flex; align-items:center; gap:16px; font:400 21px var(--headline); }
+#journal .story-controls button {
+  display:grid;
+  place-items:center;
+  width:46px;
+  height:46px;
+  border:var(--outline);
+  border-radius:50%;
+  color:var(--ink);
+  background:white;
+  box-shadow:-3px 4px var(--ink);
 }
+.story-controls span { min-width:5ch; text-align:center; }
+#journal .story-controls button:is(:hover,:focus-visible) { background:var(--sun); }
+#journal .story-stage button:focus-visible { outline:3px solid currentColor; outline-offset:8px; }
+.dark #journal .story-stage button:focus-visible { outline-color:white; }
+/* Stack all three text panels so the frame stays the same height. */
+.story-copy { display:grid; grid-area:1/1; padding:clamp(24px,3.3vw,52px); }
+.story-copy article { grid-area:1/1; min-width:0; align-self:center; overflow-wrap:anywhere; }
+.story-copy article[aria-hidden=true] { visibility:hidden; }
+.story-meta { display:flex; align-items:center; gap:12px; flex-wrap:wrap; font-size:13px; font-weight:750; }
+.story-meta span { background:var(--aqua); border:var(--outline); color:var(--ink); padding:4px 10px; border-radius:18px; }
+.story-copy h3 { font:400 clamp(28px,2.9vw,44px)/1.06 var(--headline); margin:18px 0 14px; text-wrap:balance; }
+.story-copy p { margin-bottom:24px; line-height:1.55; }
 @media(prefers-reduced-motion:no-preference) {
-  #journal .journal-card,#journal .ticket-divider svg { transition:translate .28s,rotate .28s; }
-  #journal .journal-card:is(:hover,:focus-visible) { translate:0 -6px; }
-  #journal .journal-card:is(:hover,:focus-visible) .ticket-divider svg { rotate:12deg; }
+  .story-print { transition:transform .72s cubic-bezier(.22,.72,.2,1),visibility .72s; }
+  .story-copy article[aria-hidden=false] { animation:page-in .38s ease-out; }
+  .story-turn,.story-controls button { transition:rotate .25s,translate .2s,background-color .2s; }
+  .story-poster:is(:hover,:focus-visible) .story-turn { rotate:25deg; }
+  .story-controls button:hover { translate:0 -3px; }
+  .story-controls button:active { translate:0 2px; }
+}
+@media(max-width:767px) {
+  #journal .section-title { font-size:min(9.7vw,54px); }
+  .journal-showcase { grid-template-columns:100%; border-radius:24px; }
+  .story-stage { grid-column:1; border-radius:22px 22px 0 0; padding:30px 0 18px; }
+  #journal .story-poster { width:min(81%,420px); }
+  .story-print { border-width:5px; border-radius:12px; }
+  .story-turn { width:36px; height:36px; padding:5px; }
+  .story-copy { grid-area:auto; padding:22px 18px 28px; }
+  .story-copy h3 { font-size:clamp(25px,6.8vw,32px); margin:14px 0 10px; }
+  .story-copy p { font-size:15px; margin-bottom:18px; }
+  .story-meta { gap:8px; font-size:12px; }
 }
 #main-content .review-toggle span { color:inherit; }
 @media(max-width:767px) {
@@ -2404,7 +2483,6 @@ article:nth-child(even) .tool-sticker { rotate:7deg; }
   #services .section-heading-row::after { width:27%; flex:none; margin:0; }
   #principles .principle-grid p, #about .about-practice-grid p, .career-copy > p, .career-card ul { font-size:16px; }
   #principles .principle-grid h3 { font-size:clamp(25px,7vw,32px); }
-  #main-content #journal .journal-card h3 { font-size:clamp(25px,6.8vw,32px); }
   #main-content .home-experience .studio-text-link { font-size:15px; }
   #principles .principle-grid { margin-top:32px; }
   #principles .principle-grid article { text-align:left; padding-top:18px; }
@@ -2675,7 +2753,7 @@ article:nth-child(even) .tool-sticker { rotate:7deg; }
   color:var(--ink);
 }
 .dark .project-stack .project-issue,
-.dark #main-content :is(.principle-grid article,.about-practice-grid article,.review-card,#journal .journal-card) {
+.dark #main-content :is(.principle-grid article,.about-practice-grid article,.review-card) {
   --foreground:42 100% 97%;
   --muted-foreground:220 35% 84%;
   --primary:45 100% 61%;

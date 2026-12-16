@@ -63,6 +63,7 @@ function ProjectLink({ project, next = false }: { project: CaseStudyProject; nex
   return (
     <Link href={`/projects/${project.id}`} className="case-pagination-link">
       <Image src={project.image} width={104} height={65} alt="" />
+      <span className="ticket-divider" aria-hidden="true" />
       <span>
         <span className="studio-label">
           {next ? <>Next project <ArrowRight size={16} /></> : <><ArrowLeft size={16} /> Previous project</>}

@@ -18,7 +18,7 @@
 
 > **"I keep complex systems calm — and make digital work feel playful, fast, and dependable."**
 
-I am **Karthik Lal** — an **IT Manager** at The Indian Hotels Company Limited (IHCL), **Certified Ethical Hacker**, **Full-Stack Developer**, and **AI Engineer** based in **Kerala, India**.
+I am **Karthik Lal** — an **IT Manager** at The Indian Hotels Company Limited (IHCL), **Certified Ethical Hacker**, **Full-Stack Developer**, and **AI Engineer** based in **Keralam, India**.
 
 | OPERATE | SECURE | BUILD |
 | :--- | :--- | :--- |
@@ -39,7 +39,7 @@ I am **Karthik Lal** — an **IT Manager** at The Indian Hotels Company Limited 
 - **Chapter Deck**: Four illustrated quick-jump cards (*About me*, *My projects*, *Services*, *The blog*).
 
 ### PANEL 02 — Origin Spread (`#about`)
-- **Pinned Profile Poster**: Framed photo card from Kerala, India, set against drifting comic clouds.
+- **Pinned Profile Poster**: Framed photo card from Keralam, India, set against drifting comic clouds.
 - **Fact File & Practice Grid**: Quick snapshot (`Age`, `Field`, `Based in`, `Studying`) alongside the `01 Operate`, `02 Secure`, and `03 Build` pillars.
 
 ### PANEL 03 — The Three Golden Rules (`#principles`)
@@ -85,7 +85,7 @@ A dedicated storybook reader (`/stories/[id]`) built for original Malayalam and 
 - **Legal Pages**: Matching comic-book **Terms of Service**, **Privacy Policy**, and **Cookie Policy** pages.
 
 ### PANEL 13 — Sunset Takeoff Finale (`Footer` & `BackToTop`)
-Anchored by a full-width **Kerala sunset panorama**, comic wordmark, handwritten signature flourish, and the **Back to top** button that launches the stubby red-and-gold **3D biplane** right across a cloud curtain back to the cover!
+Anchored by a full-width **Keralam sunset panorama**, comic wordmark, handwritten signature flourish, and the **Back to top** button that launches the stubby red-and-gold **3D biplane** right across a cloud curtain back to the cover!
 
 ---
 
@@ -111,4 +111,4 @@ Anchored by a full-width **Kerala sunset panorama**, comic wordmark, handwritten
 </p>
 
 Licensed under the **MIT License** — see [LICENSE](LICENSE) for details.  
-Drawn, coded & launched in Kerala, India by **[Karthik Lal](https://karthiklal.in)**.
+Drawn, coded & launched in Keralam, India by **[Karthik Lal](https://karthiklal.in)**.
