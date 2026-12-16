@@ -266,15 +266,17 @@ canvas[data-sculpture=bulb] { background-position:20% 0; }
 canvas[data-sculpture=lock] { background-position:40% 0; }
 canvas[data-sculpture=rocket] { background-position:60% 0; }
 canvas[data-sculpture=computer] { background-position:80% 0; }
-canvas[data-sculpture=planet] { background-position:100% 0; }
-canvas:is([data-sculpture=balloon],[data-sculpture=medal],[data-sculpture=camera]):not(.rendered) {
+canvas:is([data-sculpture=balloon],[data-sculpture=planet],[data-sculpture=medal],[data-sculpture=camera]):not(.rendered) {
   background-image:url("/art/sky-models.webp");
-  background-size:300% 100%;
+  background-size:400% 100%;
 }
-canvas[data-sculpture=medal] { background-position:50% 0; }
+canvas[data-sculpture=planet] { background-position:33.333% 0; }
+canvas[data-sculpture=medal] { background-position:66.667% 0; }
 canvas[data-sculpture=camera] { background-position:100% 0; }
 .chapter-deck {
   position:relative;
+  /* The plane passes behind the card artwork on its way to About. */
+  z-index:43;
   margin:max(-4%,-72px) auto 0;
   width:min(92%,1700px);
   display:grid;
@@ -287,29 +289,37 @@ canvas[data-sculpture=camera] { background-position:100% 0; }
   position:relative;
   color:var(--ink);
   text-align:center;
-  font:800 clamp(15px,1.35vw,25px)/1 var(--font-sans),sans-serif;
+  font:400 clamp(16px,1.65vw,29px)/1 var(--headline);
 }
-.chapter-card svg {
+.chapter-card > svg {
   display:block;
   width:100%;
   overflow:visible;
   pointer-events:none;
 }
-.chapter-card > span {
+.chapter-caption {
   position:absolute;
   inset:82% 0 1%;
   display:grid;
   place-items:center;
 }
-.chapter-shadow { fill:var(--ink); translate:-13px 14px; }
-.chapter-face { fill:white; stroke:var(--ink); stroke-width:5; }
-.chapter-art { pointer-events:visiblePainted; transform-origin:50% 82%; filter:saturate(.92) contrast(.97); }
+.chapter-shadow { fill:var(--ink); translate:-6px 7px; }
+.chapter-face { fill:white; stroke:var(--ink); stroke-width:2.2; }
+/* Let the transparent tops extend past the frame, and keep the caption clear. */
+.chapter-art {
+  position:absolute;
+  left:5.1%;
+  bottom:18.4%;
+  width:89.8%;
+  height:auto;
+  transform-origin:50% 100%;
+}
 @media(prefers-reduced-motion:no-preference) {
   .chapter-card,.chapter-shadow { transition:translate .3s cubic-bezier(.22,.85,.35,1.12); }
   .chapter-art { transition:transform .35s ease-out; }
   .chapter-link:is(:hover,:focus-visible) .chapter-card { translate:0 -2.7%; }
-  .chapter-link:is(:hover,:focus-visible) .chapter-shadow { translate:-20px 22px; }
-  .chapter-link:is(:hover,:focus-visible) .chapter-art { transform:scale(1.025); }
+  .chapter-link:is(:hover,:focus-visible) .chapter-shadow { translate:-9px 10px; }
+  .chapter-link:is(:hover,:focus-visible) .chapter-art { transform:scale(1.018); }
 }
 .crew {
   display:block;
@@ -363,7 +373,7 @@ canvas[data-sculpture=camera] { background-position:100% 0; }
   .flight-origin { top:calc(85px + 22vw); left:61%; width:36%; z-index:2; }
   .flight-path { top:calc(85px + 34vw); left:45%; width:20%; z-index:1; }
   .chapter-deck { grid-template-columns:repeat(2,1fr); gap:11vw 4vw; }
-  .chapter-card { font-size:clamp(14px,3.9vw,21px); }
+  .chapter-card { font-size:clamp(16px,4.5vw,23px); }
   .cover-socials { margin-top:9px; }
 }
 
@@ -383,13 +393,24 @@ canvas[data-sculpture=camera] { background-position:100% 0; }
   .cover-balloon { animation:balloon-rise 4s ease-in-out infinite alternate; }
   .cover-portrait { animation:portrait-drift 5s ease-in-out infinite alternate; }
   .cover-portrait g { transform-origin:620px 268px; animation:comic-bounce 2.8s ease-in-out infinite; }
-  .illustrated-heading canvas, .principle-mark canvas, .profile-poster .crew, #services .section-heading-row::after {
+  .illustrated-heading canvas, .principle-mark canvas, .profile-poster .crew, #services .section-heading-row::after, .credential-seal, .messenger-bird {
     animation:float-art 3.6s ease-in-out infinite alternate;
   }
-  .principle-grid article:nth-child(even) canvas { animation-delay:-2.4s; }
+  .bird-streaks { animation:bird-wind 1.1s ease-out infinite; }
+  .bird-wing { transform-origin:101px 59px; animation:bird-flap .7s ease-in-out infinite alternate; }
+  .record-art { animation:record-float 3.6s ease-in-out infinite alternate; }
+  .principle-grid article:nth-child(even) canvas, .record-grid article:nth-child(even) :is(.record-art,.credential-seal) { animation-delay:-2.4s; }
+  .record-grid article:nth-child(3n) .credential-seal { animation-delay:-4s; }
 }
 @keyframes portrait-drift { to { transform:translateY(-.75%) rotate(1.2deg); } }
 @keyframes comic-bounce { 75%,100% { scale:1; } 84% { scale:1.09; } 92% { scale:.96; } }
+@keyframes record-float { to { translate:0 -54%; } }
+@keyframes bird-wind {
+  from { translate:10px 0; opacity:0; }
+  35% { opacity:.8; }
+  to { translate:-12px 0; opacity:0; }
+}
+@keyframes bird-flap { from { rotate:7deg; } to { rotate:-39deg; } }
 @keyframes float-art { from { translate:0 2%; } to { translate:0 -4%; } }
 @keyframes balloon-rise { from { translate:-5% 4%; rotate:-4deg; } to { translate:6% -7%; rotate:5deg; } }
 @media(max-width:620px) {
@@ -817,7 +838,7 @@ canvas[data-sculpture=camera] { background-position:100% 0; }
 .profile-poster .crew {
   position:absolute;
   width:42%;
-  bottom:8%;
+  bottom:13%;
   left:-17%;
   --sprite:100% 0;
   rotate:-14deg;
@@ -1036,7 +1057,7 @@ canvas[data-sculpture=camera] { background-position:100% 0; }
   left:5%;
   width:20%;
   rotate:-12deg;
-  background:url("/art/sky-models.webp") 0 0/300% 100% no-repeat;
+  background:url("/art/sky-models.webp") 0 0/400% 100% no-repeat;
 }
 .intro-clouds .sky-cloud:first-child { width:21%; left:-1%; top:37%; }
 .intro-clouds .sky-cloud:last-child { width:18%; right:7%; top:29%; }
@@ -1046,7 +1067,7 @@ canvas[data-sculpture=camera] { background-position:100% 0; }
 @media(prefers-reduced-motion:no-preference) {
   .intro-flight .comic-logo { animation:logo-pop .58s cubic-bezier(.15,.8,.28,1.35) both; }
   .intro-light { animation:sunrise .72s cubic-bezier(.25,.85,.25,1.2) both; }
-  .intro-balloon { animation:balloon-rise 1.55s ease-out both; }
+  .intro-balloon { animation:intro-balloon-rise 1.55s ease-out both; }
   .intro-route > path { animation:route-dashes 2s linear infinite; }
   .intro-route g { animation:intro-run 1.32s cubic-bezier(.28,.18,.62,.9) both; }
   .route-loading .intro-route g { animation-duration:2.2s; animation-iteration-count:infinite; }
@@ -1061,7 +1082,7 @@ canvas[data-sculpture=camera] { background-position:100% 0; }
 @keyframes sunrise {
   from { opacity:0; translate:0 55%; rotate:-25deg; scale:.6; }
 }
-@keyframes balloon-rise {
+@keyframes intro-balloon-rise {
   from { opacity:0; translate:0 45%; rotate:4deg; }
   35% { opacity:1; }
   to { translate:0 -10%; }
@@ -1893,6 +1914,10 @@ main:has(.tour-plane.flying) + .landing .landing-plane { background:none; }
 #principles .principle-mark { margin:-58px 0 5px; }
 #principles .principle-mark > span { display:none; }
 #principles .principle-grid p, #about .about-practice-grid p { font-size:15px; line-height:1.65; }
+.messenger-bird { display:none; }
+@media(min-width:900px) and (min-height:680px) and (prefers-reduced-motion:no-preference) {
+  .messenger-bird { display:block; justify-self:center; width:min(17vw,208px); pointer-events:none; filter:drop-shadow(-2px 3px 0 #10122533); }
+}
 #services .section-heading-row::after {
   content:"";
   width:min(22vw,230px);
@@ -2170,8 +2195,7 @@ article:nth-child(even) .tool-sticker { rotate:7deg; }
   padding:20px 36% 20px var(--inset);
   border:var(--outline);
   border-radius:17px;
-  background:radial-gradient(#10122521 1px,transparent 1.3px) 0 0/6px 6px,
-    repeating-conic-gradient(from -15deg at 82% 58%,#ffffff45 0deg 10deg,transparent 10deg 23deg),var(--panel);
+  background:var(--panel);
 }
 .career-card header span {
   width:fit-content;
@@ -2183,9 +2207,9 @@ article:nth-child(even) .tool-sticker { rotate:7deg; }
 }
 .record-art {
   position:absolute;
-  right:1.5%;
-  width:34%;
-  max-height:116%;
+  right:3%;
+  width:30%;
+  max-height:90%;
   top:50%;
   translate:0 -50%;
   filter:drop-shadow(-3px 4px 0 white) drop-shadow(-2px 3px 0 var(--ink));
@@ -2230,12 +2254,13 @@ article:nth-child(even) .tool-sticker { rotate:7deg; }
   gap:8px;
   min-height:102px;
   padding:14px var(--inset);
-  background:radial-gradient(#10122519 .85px,transparent 1.2px) 0 0/6px 6px,var(--panel);
+  background:var(--panel);
   border-radius:14px 14px 0 0;
   border-bottom:var(--outline);
 }
 .credential-ticket header p { font:400 clamp(25px,2.2vw,34px)/1.06 var(--headline); margin-bottom:5px; }
-.credential-seal { flex:none; width:clamp(50px,5vw,74px); rotate:10deg; margin-block:-6px; }
+.credential-ticket header > div { min-width:0; overflow-wrap:anywhere; }
+.credential-seal { flex:none; width:clamp(50px,5vw,70px); rotate:8deg; filter:drop-shadow(-1px 2px var(--ink)); }
 .credential-ticket h3 { font-size:clamp(24px,2.2vw,34px); line-height:1.13; padding:var(--inset); flex:1; }
 .credential-ticket > p { margin:0 var(--inset) 15px; font-weight:650; font-size:14px; }
 .credential-ticket footer {

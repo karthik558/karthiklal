@@ -3,6 +3,7 @@
 import { type CSSProperties, useState } from "react"
 import { ArrowUpRight } from "lucide-react"
 import CollectionAction from "@/components/ui/collection-action"
+import { MessengerBird } from "@/components/ui/sky-art"
 import SectionHeading from "@/components/sections/section-heading"
 import data from "@/public/data/testimonials.json"
 
@@ -19,6 +20,7 @@ export default function TestimonialsSection() {
       <div className="section-container review-layout">
         <div className="review-intro">
           <SectionHeading title="Teamwork" accent="In their words" />
+          <MessengerBird />
         </div>
         <div className="review-cards" id="client-reviews">
           {visibleReviews.map((review, index) => (

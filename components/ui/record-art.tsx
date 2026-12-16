@@ -10,18 +10,9 @@ export function RecordArt({ track }: { track: "work" | "education" }) {
           <path d="M26 78v26q0 11 11 11h96" stroke="#be3829" strokeWidth="7" />
           <path d="M20 48q0-18 15-18h98q16 0 16 16v17l-65 17-65-17Z" fill="#ff864b" />
           <path d="M28 52v-8q0-7 9-7h67" stroke="white" strokeWidth="5" />
-          <path d="M42 31h13v90H42zm72 0h13v90h-13z" fill="#793f42" />
-          <rect x="38" y="63" width="21" height="23" rx="4" fill="#ffdc52" />
-          <rect x="110" y="63" width="21" height="23" rx="4" fill="#ffdc52" />
-          <path d="M45 74h7m65 0h7" />
-          <path d="m129 75 13-12 23 12-13 26-25-13Z" fill="#fff3d6" />
-          <path d="m136 83 15 8m-9-12 12 6M142 70q11-21-14-21" strokeWidth="2.5" />
-          <g transform="rotate(16 84 87)">
-            <circle cx="84" cy="87" r="25" fill="white" />
-            <circle cx="84" cy="87" r="20" fill="#65cef2" strokeWidth="2" />
-            <path d="M69 89l31-14-11 26-6-10Z" fill="white" strokeWidth="2.5" />
-            <path d="m83 91 17-16" strokeWidth="2" />
-          </g>
+          <rect x="65" y="62" width="38" height="35" rx="7" fill="#ffcc39" />
+          <path d="M72 70h19" stroke="#fff3d6" strokeWidth="5" />
+          <path d="M84 80v7" strokeWidth="7" />
         </g>
       ) : (
         <g transform="rotate(7 90 72)">
@@ -50,9 +41,9 @@ export function CredentialSeal() {
   return (
     <svg className="credential-seal" viewBox="0 0 84 102" stroke="#101225" strokeWidth="3" strokeLinejoin="round" aria-hidden="true">
       <path d="m23 48-12 47 15-8 9 11 9-48m17-2 12 47-15-8-9 11-9-48" fill="#ed5337" />
-      <path d="m42 3 8 6 10-1 5 9 10 4v11l6 8-6 9v10l-10 4-5 10-10-1-8 6-8-6-10 1-5-10-10-4V49l-6-9 6-8V21l10-4 5-9 10 1Z" fill="#ffcb39" />
-      <circle cx="42" cy="40" r="25" fill="#ffed97" />
-      <path d="m29 40 9 9 17-19" strokeWidth="7" strokeLinecap="round" fill="none" />
+      <circle cx="42" cy="40" r="37" fill="#ffcb39" />
+      <circle cx="42" cy="40" r="27" fill="#098c92" />
+      <path d="m29 40 9 9 17-19" stroke="#fff9de" strokeWidth="8" strokeLinecap="round" fill="none" />
     </svg>
   )
 }

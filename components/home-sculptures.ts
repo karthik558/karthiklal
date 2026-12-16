@@ -1,6 +1,6 @@
 import {
-  AmbientLight, BackSide, ConeGeometry, CylinderGeometry, DirectionalLight, Group, Mesh, MeshBasicMaterial,
-  MeshPhongMaterial, PerspectiveCamera, Scene, SphereGeometry, TorusGeometry, WebGLRenderer,
+  AmbientLight, BackSide, ConeGeometry, CylinderGeometry, DirectionalLight, ExtrudeGeometry, Group, Mesh, MeshBasicMaterial,
+  MeshPhongMaterial, PerspectiveCamera, Scene, Shape, SphereGeometry, TorusGeometry, WebGLRenderer,
 } from "three"
 import { RoundedBoxGeometry } from "three/examples/jsm/geometries/RoundedBoxGeometry.js"
 
@@ -8,7 +8,18 @@ function createSculptures() {
   const colors = { red: 0xe93b23, cream: 0xfff6d5, teal: 0x13ced3, gold: 0xffbc14, ink: 0x111733 }
   const paint = new Map<string, MeshPhongMaterial>()
   const outline = new MeshBasicMaterial({ color: colors.ink, side: BackSide })
+  // One continuous bevel keeps the tick joined as the medal turns.
+  const check = new Shape()
+  check.moveTo(-.29, .005)
+  check.lineTo(-.21, .09)
+  check.lineTo(-.07, -.05)
+  check.lineTo(.21, .23)
+  check.lineTo(.29, .145)
+  check.lineTo(-.07, -.22)
+  check.closePath()
   const shapes = {
+    check: new ExtrudeGeometry(check, { depth:.05, bevelThickness:.012, bevelSize:.012, bevelSegments:3 }),
+    orbit: new TorusGeometry(.92, .125, 16, 80),
     gore: new SphereGeometry(1, 5, 16, 0, Math.PI / 5),
     oval: new SphereGeometry(1, 36, 24),
     drum: new CylinderGeometry(1, 1, 2, 48).rotateZ(Math.PI / 2),
@@ -118,8 +129,7 @@ function createSculptures() {
 
   const planet = new Group()
   part(planet, "oval", "gold", 0, 0, 0, .63, .63, .63)
-  part(planet, "ring", "red", 0, 0, 0, 1.07, 1.07, .16).rotation.x = Math.PI / 2
-  part(planet, "oval", "cream", -.25, .31, .49, .08, .15, .05).rotation.z = -.55
+  part(planet, "orbit", "red", 0, 0, 0, 1, 1, .36).rotation.x = Math.PI / 2
   const moon = part(planet, "oval", "teal", .74, .53, 0, .14, .14, .14)
 
   // Individual gores keep the stripes on the curved surface as the balloon turns.
@@ -143,11 +153,10 @@ function createSculptures() {
   for (const side of [-1, 1]) {
     part(medal, "block", "red", side * .26, -.4, 0, .19, .45, .055).rotation.z = side * .33
   }
-  part(medal, "oval", "gold", 0, .18, .1, .66, .66, .12)
-  part(medal, "ring", "cream", 0, .18, .2, .56, .56, .23)
-  part(medal, "oval", "teal", 0, .18, .2, .45, .45, .07)
-  part(medal, "block", "cream", -.14, .105, .29, .056, .14, .044).rotation.z = .8
-  part(medal, "block", "cream", .089, .19, .29, .056, .25, .044).rotation.z = -.64
+  part(medal, "drum", "gold", 0, .18, .1, .105, .66, .66).rotation.y = Math.PI / 2
+  part(medal, "orbit", "cream", 0, .18, .21, .55, .55, .36)
+  part(medal, "drum", "teal", 0, .18, .20, .03, .46, .46).rotation.y = Math.PI / 2
+  part(medal, "check", "cream", 0, .18, .23, 1, 1, 1)
 
   const camera = new Group()
   part(camera, "block", "teal", 0, -.04, 0, .79, .51, .28)
@@ -165,7 +174,7 @@ function createSculptures() {
       return balloon
     },
     medal(p: number) {
-      medal.rotation.set(.1, 2.4 * (p - .55), -.24 + p * .7)
+      medal.rotation.set(.08, 1.65 * (p - .55), -.2 + p * .46)
       return medal
     },
     camera(p: number) {
@@ -179,8 +188,8 @@ function createSculptures() {
       return computer
     },
     planet(p: number) {
-      planet.rotation.set(.4, 0, -.8 + p * 1.7, "ZXY")
-      moon.position.set(.78 * Math.cos(7 * p), .57, .78 * Math.sin(7 * p))
+      planet.rotation.set(.32, 0, -.65 + p * 1.3, "ZXY")
+      moon.position.set(.65 * Math.cos(7 * p), .76, .48 * Math.sin(7 * p))
       return planet
     },
     plane(bank: number, propAngle = 0, turn = 0) {
