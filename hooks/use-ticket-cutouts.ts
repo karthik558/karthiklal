@@ -17,8 +17,7 @@ function cutTicket(card: HTMLElement, divider: HTMLElement) {
     node = parent
   }
 
-  const radius = card.matches(".chapter-card") ? Math.min(10, Math.max(6, innerWidth * 0.008))
-    : card.matches(".legal-note") ? 8 : 10
+  const radius = card.matches(".legal-note") ? 8 : 10
   const width = card.offsetWidth
   const height = card.offsetHeight
   const holes = vertical

@@ -130,7 +130,8 @@ body {
 }
 .cover-stage {
   position:relative;
-  height:clamp(700px,56vw,1100px);
+  /* Limit the hero by viewport height so the first row peeks above the fold. */
+  height:clamp(610px,min(55.5vw,98svh),1050px);
   isolation:isolate;
 }
 .sky-cloud {
@@ -165,7 +166,7 @@ body {
 }
 .cover-portrait {
   position:absolute;
-  width:max(105%,540px);
+  width:clamp(610px,105%,110svh);
   left:57%;
   top:41%;
   translate:-46% -27%;
@@ -183,6 +184,7 @@ body {
   inset:0;
   width:100%;
   height:100%;
+  overflow:visible;
   stroke:var(--ink);
   stroke-width:2.5;
   color:hsl(var(--card));
@@ -196,7 +198,7 @@ body {
 }
 .cover-script {
   width:fit-content;
-  font:400 clamp(50px,5.1vw,100px)/1 var(--script);
+  font:400 clamp(50px,min(5.1vw,8.7svh),100px)/1 var(--script);
   transform:rotate(-8deg) translateX(-.12em);
   margin-bottom:.18em;
 }
@@ -209,7 +211,7 @@ body {
   inset:auto 0 -.18em 33%;
 }
 .cover-copy h1 {
-  font:400 min(9.5vw,188px)/.81 var(--headline);
+  font:400 clamp(96px,min(9.5vw,16svh),188px)/.81 var(--headline);
   text-transform:uppercase;
   letter-spacing:-.025em;
   transform:rotate(-1.5deg);
@@ -217,7 +219,7 @@ body {
 .cover-copy h1 span { color:var(--tomato); font-size:1.11em; }
 
 .cover-intro {
-  font-size:clamp(19px,1.7vw,32px);
+  font-size:clamp(19px,min(1.7vw,2.8svh),32px);
   font-weight:600;
   line-height:1.45;
   max-width:20em;
@@ -235,7 +237,7 @@ body {
   background:white;
   box-shadow:-3px 4px 0 var(--ink);
   color:var(--ink);
-  font-size:clamp(14px,1.2vw,22px);
+  font-size:clamp(14px,min(1.2vw,2svh),22px);
   padding:.85em 1.35em;
   font-weight:800;
   border-radius:60px;
@@ -273,80 +275,52 @@ canvas[data-sculpture=medal] { background-position:50% 0; }
 canvas[data-sculpture=camera] { background-position:100% 0; }
 .chapter-deck {
   position:relative;
-  margin:-4% auto 0;
-  width:min(90%,1700px);
+  margin:max(-4%,-72px) auto 0;
+  width:min(92%,1700px);
   display:grid;
-  grid-template-columns:repeat(4,1fr);
-  gap:3%;
-  perspective:1200px;
+  grid-template-columns:repeat(4,minmax(0,1fr));
+  gap:2.5%;
 }
-.chapter-link { --tilt:-4deg; display:block; }
-.chapter-link:nth-child(even) { --tilt:3deg; }
-.chapter-link:nth-child(3) { --tilt:-2deg; }
+.chapter-link { display:block; border-radius:10%; }
 .chapter-card {
   display:block;
-  background:white;
-  border:3px solid var(--ink);
-  border-radius:clamp(18px,2vw,36px);
-  --ticket-pad:clamp(6px,.9vw,17px);
-  padding:var(--ticket-pad);
-  box-shadow:-6px 8px var(--ink);
-  text-align:center;
-  color:var(--ink);
-  font:400 clamp(18px,1.8vw,34px)/1.1 var(--headline);
-  transform:perspective(800px) rotateZ(var(--tilt));
-  transition:transform .35s cubic-bezier(.2,.85,.3,1.3);
-}
-.chapter-art {
-  display:block;
   position:relative;
-  aspect-ratio:1;
-  margin-bottom:8%;
-  border-radius:clamp(10px,1.2vw,24px);
-  background:radial-gradient(#fff5 .8px,transparent 1px) 0 0/6px 6px,var(--panel);
+  color:var(--ink);
+  text-align:center;
+  font:800 clamp(15px,1.35vw,25px)/1 var(--font-sans),sans-serif;
 }
-.chapter-link:nth-child(1) { --panel:var(--aqua); --sprite:0 0; }
-.chapter-link:nth-child(2) { --panel:var(--peach); --sprite:100% 0; }
-.chapter-link:nth-child(3) { --panel:var(--lime); --sprite:0 100%; }
-.chapter-link:nth-child(4) { --panel:var(--rose); --sprite:100% 100%; }
+.chapter-card svg {
+  display:block;
+  width:100%;
+  overflow:visible;
+  pointer-events:none;
+}
+.chapter-card > span {
+  position:absolute;
+  inset:82% 0 1%;
+  display:grid;
+  place-items:center;
+}
+.chapter-shadow { fill:var(--ink); translate:-13px 14px; }
+.chapter-face { fill:white; stroke:var(--ink); stroke-width:5; }
+.chapter-art { pointer-events:visiblePainted; transform-origin:50% 82%; filter:saturate(.92) contrast(.97); }
+@media(prefers-reduced-motion:no-preference) {
+  .chapter-card,.chapter-shadow { transition:translate .3s cubic-bezier(.22,.85,.35,1.12); }
+  .chapter-art { transition:transform .35s ease-out; }
+  .chapter-link:is(:hover,:focus-visible) .chapter-card { translate:0 -2.7%; }
+  .chapter-link:is(:hover,:focus-visible) .chapter-shadow { translate:-20px 22px; }
+  .chapter-link:is(:hover,:focus-visible) .chapter-art { transform:scale(1.025); }
+}
 .crew {
   display:block;
   aspect-ratio:1;
   background:url("/art/crew.webp") var(--sprite,0 0) / 200% 200% no-repeat;
   pointer-events:none;
 }
-/* Printed panels and cutouts move at different depths. */
-.chapter-art::before {
-  content:"";
-  position:absolute;
-  inset:0;
-  border-radius:inherit;
-  background:url("/art/chapters.webp") var(--sprite) / 200% 200% no-repeat;
-  border:var(--outline);
-}
-.chapter-art .crew {
-  width:46%;
-  position:absolute;
-  right:-9%;
-  bottom:-7%;
-  filter:drop-shadow(2px -2px 0 white) drop-shadow(-2px 2px 0 white) drop-shadow(-2px 2px 0 var(--ink));
-}
-@media(prefers-reduced-motion:no-preference) {
-  .chapter-link:is(:hover,:focus-visible) .chapter-card {
-    transform:perspective(800px) translateY(-8%) rotateY(-9deg) rotateX(6deg) scale(1.04);
-  }
-  @supports (animation-timeline:view()) {
-    .chapter-link { animation:deal linear both; animation-timeline:view(); animation-range:entry 0% cover 75%; }
-  }
-}
-@keyframes deal {
-  from { transform:translateY(5%) rotateX(24deg) rotateZ(var(--tilt)); }
-  50% { transform:none; }
-  to { transform:translateY(-5%) rotateX(-12deg); }
-}
 @media(min-width:621px) and (max-width:1000px) {
   .cover-stage { height:630px; }
   .cover-copy { left:4%; width:46%; }
+  .cover-copy h1 { font-size:9.5vw; }
   .flight-origin { top:35%; left:37%; width:17%; }
   .flight-path { left:24%; top:43%; }
   .cover-actions { gap:10px; }
@@ -388,8 +362,8 @@ canvas[data-sculpture=camera] { background-position:100% 0; }
   .cover-actions :is(a,button) { font-size:clamp(12px,3.35vw,18px); padding:1em; min-height:44px; }
   .flight-origin { top:calc(85px + 22vw); left:61%; width:36%; z-index:2; }
   .flight-path { top:calc(85px + 34vw); left:45%; width:20%; z-index:1; }
-  .chapter-deck { grid-template-columns:repeat(2,1fr); gap:6vw 4vw; margin-top:-5%; }
-  .chapter-card { --ticket-pad:1.7vw; border-width:2px; font-size:clamp(15px,4.5vw,22px); }
+  .chapter-deck { grid-template-columns:repeat(2,1fr); gap:11vw 4vw; }
+  .chapter-card { font-size:clamp(14px,3.9vw,21px); }
   .cover-socials { margin-top:9px; }
 }
 
@@ -407,8 +381,6 @@ canvas[data-sculpture=camera] { background-position:100% 0; }
 .cover-clouds .sky-cloud:nth-child(4) { width:8%; right:8%; top:76%; }
 @media(prefers-reduced-motion:no-preference) {
   .cover-balloon { animation:balloon-rise 4s ease-in-out infinite alternate; }
-  .chapter-art .crew { animation:sticker-bob 3.4s ease-in-out infinite alternate; }
-  .chapter-link:nth-child(even) .crew { animation-delay:-2.4s; }
   .cover-portrait { animation:portrait-drift 5s ease-in-out infinite alternate; }
   .cover-portrait g { transform-origin:620px 268px; animation:comic-bounce 2.8s ease-in-out infinite; }
   .illustrated-heading canvas, .principle-mark canvas, .profile-poster .crew, #services .section-heading-row::after {
@@ -420,7 +392,6 @@ canvas[data-sculpture=camera] { background-position:100% 0; }
 @keyframes comic-bounce { 75%,100% { scale:1; } 84% { scale:1.09; } 92% { scale:.96; } }
 @keyframes float-art { from { translate:0 2%; } to { translate:0 -4%; } }
 @keyframes balloon-rise { from { translate:-5% 4%; rotate:-4deg; } to { translate:6% -7%; rotate:5deg; } }
-@keyframes sticker-bob { to { translate:0 -8%; rotate:5deg; } }
 @media(max-width:620px) {
   .cover-balloon { left:2%; top:auto; bottom:35vw; width:21vw; }
   .cover-clouds .sky-cloud:nth-child(1) { width:29%; top:auto; left:-6%; bottom:9vw; }
@@ -2112,11 +2083,6 @@ article:nth-child(even) .tool-sticker { rotate:7deg; }
   border-block-start:2px dashed var(--sheet-rule);
 }
 .ticket-divider:empty { display:block; align-self:stretch; pointer-events:none; }
-.chapter-card .ticket-divider {
-  --sheet-rule:#10122555;
-  display:block;
-  padding-top:5%;
-}
 :is(.principle-grid,.about-practice-grid) .ticket-divider { margin-top:14px; padding-top:14px; }
 @media(max-width:700px) {
   #principles .principle-grid .ticket-divider { grid-column:1/-1; margin-top:4px; }
@@ -2464,8 +2430,6 @@ article:nth-child(even) .tool-sticker { rotate:7deg; }
 }
 
 @media(prefers-reduced-motion:no-preference) {
-  .chapter-art .crew { transition:transform .45s cubic-bezier(.24,.85,.28,1.4); }
-  .chapter-link:is(:hover,:focus-visible) .crew { transform:translateY(-8%) rotate(-5deg); }
   .issue-copy a,.issue-copy > span,.landing-return-label {
     transition:transform .4s cubic-bezier(.2,.9,.3,1.2);
   }
