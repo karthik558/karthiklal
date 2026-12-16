@@ -77,7 +77,7 @@ export default function RootLayout({
           fontDisplay.variable,
         )}
       >
-        <ThemeProvider attribute="class" defaultTheme="light" enableSystem disableTransitionOnChange={false}>
+        <ThemeProvider attribute="class" defaultTheme="light" enableSystem={false} disableTransitionOnChange={false}>
           <AppWrapper>
             {children}
           </AppWrapper>
