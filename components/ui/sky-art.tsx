@@ -11,26 +11,6 @@ export function Clouds({ className, count = 4 }: { className: string; count?: nu
   )
 }
 
-export function MessengerBird() {
-  return (
-    <svg className="messenger-bird" viewBox="0 0 196 132" fill="none" stroke="#101225" strokeWidth="3.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-      <path className="bird-streaks" d="M18 63h18M8 75h24m-4 12h14" />
-      <path fill="#2676bd" d="M99 52Q91 18 117 6q8 10 0 23 9-7 14-1l-12 25Z" />
-      <path fill="#59c9ef" d="M92 55c7-35 57-30 58 5 2 41-62 61-94 17L27 50l31 6-6-15Z" />
-      <path fill="#fff9e8" stroke="none" d="M77 89c36-2 24-29 69-32 5 32-42 51-69 32Z" />
-      <path className="bird-wing" fill="#388edb" d="M99 65Q63 79 41 23q2-8 29 4-3-21 19 1 13 14 16 27" />
-      <path d="M126 50v5" strokeWidth="6" />
-      <path d="M114 62h8" stroke="#ff8265" strokeWidth="6" />
-      <g transform="rotate(14 156 68)">
-        <rect x="128" y="68" width="56" height="39" rx="4" fill="#fffaf0" />
-        <path d="m131 71 25 20 25-20" />
-        <circle cx="156" cy="89" r="5" fill="#f65838" />
-      </g>
-      <path fill="#ffd040" d="m144 52 24 12-23 8Z" />
-    </svg>
-  )
-}
-
 export function LoadingFlight() {
   const route = "M36 197 C145 153 169 278 289 225 S407 235 490 153"
   return (

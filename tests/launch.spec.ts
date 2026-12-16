@@ -22,6 +22,24 @@ async function expectChapter(page: Page, id: string) {
   )).toBeGreaterThanOrEqual(0)
 }
 
+test("fixed navigation stays clickable over the landing cards and journal", async ({ page }) => {
+  await visit(page, "/")
+  const controls = page.locator(".comic-header :is(a,button):visible")
+  for (const width of [1366, 390]) {
+    await page.setViewportSize({ width, height: 810 })
+    await expect(controls.first()).toBeVisible()
+    for (const selector of [".chapter-deck", ".journal-spread"]) {
+      await page.locator(selector).evaluate(el => {
+        window.scrollTo({ top: scrollY + el.getBoundingClientRect().top + 70, behavior: "instant" })
+      })
+      await expect.poll(() => controls.evaluateAll(items => items.every(item => {
+        const box = item.getBoundingClientRect()
+        return item.contains(document.elementFromPoint(box.x + box.width / 2, box.y + box.height / 2))
+      }))).toBe(true)
+    }
+  }
+})
+
 test("keyboard chapter navigation, preview focus and archive history", async ({ page, browserName }) => {
   await visit(page, "/")
   // macOS WebKit uses Option+Tab to include links in keyboard navigation.

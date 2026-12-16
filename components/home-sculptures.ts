@@ -26,7 +26,7 @@ function gearGeometry(teeth: number) {
 }
 
 function createSculptures() {
-  const colors = { red: 0xe93b23, cream: 0xfff6d5, teal: 0x13ced3, gold: 0xffbc14, ink: 0x111733 }
+  const colors = { red: 0xe93b23, cream: 0xfff6d5, teal: 0x13ced3, gold: 0xffbc14, ink: 0x111733, orange: 0xff7226 }
   const paint = new Map<string, MeshPhongMaterial>()
   const outline = new MeshBasicMaterial({ color: colors.ink, side: BackSide })
   // One continuous bevel keeps the tick joined as the medal turns.
@@ -195,6 +195,39 @@ function createSculptures() {
   part(medal, "drum", "teal", 0, .18, .20, .03, .46, .46).rotation.y = Math.PI / 2
   part(medal, "check", "cream", 0, .18, .23, 1, 1, 1)
 
+  // The messenger carries the letter by its top edge. Each wing turns at the shoulder.
+  const bird = new Group()
+  part(bird, "oval", "orange", -.16, -.02, 0, .55, .38, .36).rotation.z = .15
+  part(bird, "oval", "cream", -.06, -.15, .04, .44, .28, .33).rotation.z = .18
+  part(bird, "oval", "orange", .27, .16, 0, .395, .4, .38)
+  part(bird, "oval", "ink", .39, .23, .354, .057, .085, .042)
+  part(bird, "oval", "cream", .404, .263, .39, .013, .015, .012)
+  part(bird, "oval", "red", .28, .064, .367, .065, .032, .015)
+  part(bird, "cone", "gold", .73, .09, .09, .106, .16, .11).rotation.z = -1.7
+  for (const side of [-1, 1]) {
+    part(bird, "oval", "red", -.75, .028 + side * .07, 0, .28, .073, .088).rotation.z = -.19 - side * .24
+    part(bird, "oval", "orange", .14 + side * .06, .55, 0, .055, .135, .057).rotation.z = .8 + side * .24
+  }
+  const wings = [-1, 1].map(side => {
+    const wing = new Group()
+    wing.position.set(-.12, .02, side * .29)
+    bird.add(wing)
+    for (let i = 0; i < 3; i++) {
+      part(wing, "oval", i === 0 ? "orange" : "gold", -.34 - i * .036, -.12 + i * .13, side * .095,
+        .26 + i * .035, .09, .075).rotation.z = .24 - i * .19
+    }
+    part(wing, "oval", "gold", -.14, 0, side * .12, .244, .206, .108)
+    return wing
+  })
+  const letter = new Group()
+  bird.add(letter)
+  letter.position.set(.735, .04, .11)
+  part(letter, "block", "cream", 0, -.19, 0, .27, .19, .032)
+  for (const side of [-1, 1]) {
+    part(letter, "block", "ink", side * .12, -.115, .034, .148, .014, .008).rotation.z = side * .6
+  }
+  part(letter, "oval", "red", 0, -.195, .045, .05, .05, .022)
+
   const camera = new Group()
   part(camera, "block", "teal", 0, -.04, 0, .79, .51, .28)
   part(camera, "block", "cream", 0, .35, 0, .79, .15, .29)
@@ -206,6 +239,14 @@ function createSculptures() {
   const glint = part(camera, "oval", "cream", -.14, .06, .58, .075, .075, .018)
 
   return {
+    bird(p: number, time = 0) {
+      const beat = Math.sin(time * .0045)
+      bird.rotation.set(.08, -.18 + (p - .5) * .6, .055 * Math.cos(p * Math.PI * 2))
+      wings[0].rotation.z = -1.15 - .47 * beat
+      wings[1].rotation.z = -.49 - .63 * beat
+      letter.rotation.z = -.21 + .07 * Math.sin(time * .0045 - .6)
+      return bird
+    },
     gears(p: number) {
       gears.rotation.set(-.32, (p - .7) * 1.25, -.43)
       largeGear.rotation.z = p * Math.PI
@@ -284,7 +325,10 @@ export function mountSculptures() {
   const models = createSculptures()
   const visible = new Set<Element>()
   const canvases = document.querySelectorAll<HTMLCanvasElement>("canvas[data-sculpture]")
+  const reviews = document.getElementById("testimonials")
   let frame = 0
+  let redrawAll = false
+  let lastWingFrame = 0
   let bank = 0
   let propAngle = 0
 
@@ -300,20 +344,27 @@ export function mountSculptures() {
     return models.plane(bank, propAngle + t * Math.PI * 10, turn)
   }
 
-  function draw() {
+  function draw(time: number) {
     frame = 0
     if (context?.isContextLost()) return
+    const updateAll = redrawAll
+    redrawAll = false
     for (const canvas of canvases) {
       if (canvas.hidden || !visible.has(canvas)) continue
+      const name = canvas.dataset.sculpture as SculptureName
+      if (name === "bird") {
+        // Keep the wings moving only while visible. Leave the other models idle.
+        if (!frame) frame = requestAnimationFrame(draw)
+        if (!updateAll && time - lastWingFrame < 1000 / 30) continue
+        lastWingFrame = time
+      } else if (!updateAll) continue
       const target = canvas.getContext("2d")
       if (!target) continue
-      const name = canvas.dataset.sculpture as SculptureName
-      // The balloon rises between draws. Base its 3D turn on the stationary
-      // cover so starting to scroll again doesn't snap it to a new angle.
-      const bounds = name === "balloon" ? canvas.parentElement : canvas
+      // Use section bounds for the rising balloon and the sticky review heading.
+      const bounds = name === "balloon" ? canvas.parentElement : name === "bird" ? reviews : canvas
       const { top, height, width } = (bounds ?? canvas).getBoundingClientRect()
       const progress = Math.min(1, Math.max(0, (window.innerHeight - top) / (window.innerHeight + height)))
-      const model = name === "plane" ? flyingPlane(canvas) : models[name](progress)
+      const model = name === "plane" ? flyingPlane(canvas) : models[name](progress, time)
       scene.add(model)
       renderer.render(scene, camera)
       scene.remove(model)
@@ -330,6 +381,7 @@ export function mountSculptures() {
   }
 
   function schedule() {
+    redrawAll = true
     if (!frame) frame = requestAnimationFrame(draw)
   }
   const observer = new IntersectionObserver(entries => {
