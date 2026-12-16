@@ -12,6 +12,7 @@ declare global {
 
 export default function SmoothScroll() {
   const pathname = usePathname()
+  const lastPath = useRef(pathname)
   const lenisRef = useRef<Lenis | null>(null)
 
   useEffect(() => {
@@ -67,7 +68,11 @@ export default function SmoothScroll() {
   }, [])
 
   useEffect(() => {
-    lenisRef.current?.scrollTo(0, { immediate: true })
+    // A late idle mount must preserve the browser's initial fragment or scroll position.
+    if (lastPath.current !== pathname && !window.location.hash) {
+      lenisRef.current?.scrollTo(0, { immediate: true })
+    }
+    lastPath.current = pathname
   }, [pathname])
 
   return null

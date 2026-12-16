@@ -5,8 +5,8 @@ import { motion, AnimatePresence, useReducedMotion } from "framer-motion"
 import { createPortal } from "react-dom"
 import { ThemeToggleAnimated } from "@/components/theme-toggle-animated"
 import { SoundToggle } from "@/components/ui/sound-toggle"
-import Flower from "@/components/ui/flower"
-import { Menu, X, ArrowUpRight } from "lucide-react"
+import { Wordmark } from "@/components/ui/sky-art"
+import { Menu, X, ArrowUpRight, Send } from "lucide-react"
 import { cn } from "@/lib/utils"
 import { usePathname } from 'next/navigation'
 import SmoothLink from "@/components/smooth-link"
@@ -14,7 +14,13 @@ import { useActiveSection } from "@/hooks/use-active-section"
 
 const subscribeToClient = () => () => undefined
 
+function subscribeToScroll(update: () => void) {
+  window.addEventListener("scroll", update, { passive: true })
+  return () => window.removeEventListener("scroll", update)
+}
+
 export default function NavHeader() {
+  const floating = useSyncExternalStore(subscribeToScroll, () => window.scrollY > 12, () => false)
   const reduced = useReducedMotion()
   const [isOpen, setIsOpen] = useState(false)
   const mounted = useSyncExternalStore(subscribeToClient, () => true, () => false)
@@ -25,12 +31,12 @@ export default function NavHeader() {
   const activeSection = useActiveSection(['home', 'about', 'portfolio', 'services', 'journal'])
 
   const navItems = [
-    { number: '01', label: 'HOME', href: '/', sectionId: 'home' },
-    { number: '02', label: 'ABOUT', href: '/#about', sectionId: 'about' },
-    { number: '03', label: 'PROJECTS', href: '/#portfolio', sectionId: 'portfolio' },
-    { number: '04', label: 'SERVICES', href: '/#services', sectionId: 'services' },
-    { number: '05', label: 'BLOG', href: '/#journal', sectionId: 'journal' },
-    { number: '06', label: 'CONTACT', href: '/contact', sectionId: '' }
+    { number: '01', label: 'Home', href: '/', sectionId: 'home' },
+    { number: '02', label: 'About', href: '/#about', sectionId: 'about' },
+    { number: '03', label: 'Projects', href: '/#portfolio', sectionId: 'portfolio' },
+    { number: '04', label: 'Services', href: '/#services', sectionId: 'services' },
+    { number: '05', label: 'Blog', href: '/#journal', sectionId: 'journal' },
+    { number: '06', label: 'Contact', href: '/contact', sectionId: '' }
   ]
 
   const isItemActive = (item: typeof navItems[0]) => {
@@ -105,48 +111,34 @@ export default function NavHeader() {
       document.removeEventListener("keydown", handleKeyDown)
       document.body.style.overflow = previousOverflow
       desktop.removeEventListener("change", closeOnDesktop)
-      menuButton?.focus({ preventScroll: true })
+      if (drawer.contains(document.activeElement) || document.activeElement === document.body) {
+        menuButton?.focus({ preventScroll: true })
+      }
     }
   }, [isOpen])
 
   return (
-    <div className="relative flex w-full items-center justify-center font-mono text-xs uppercase pointer-events-none">
-      {/* Unified Desktop Navigation Island (Centered, Paper Style, Compact & Slim) */}
-      <div className="studio-navigation pointer-events-auto hidden lg:flex items-center gap-2 px-2 py-0.5">
-        <nav aria-label="Desktop navigation">
-          <ul className="flex items-center gap-1">
-            {navItems.map((item) => {
-              const active = isItemActive(item)
-              return (
-                <li key={item.href}>
-                  <SmoothLink
-                    href={item.href}
-                    aria-current={active ? "page" : undefined}
-                    className={cn(
-                      "nav-item relative isolate h-[30px] px-3 flex items-center justify-center font-mono text-[10px] font-bold uppercase tracking-wider transition-colors select-none",
-                      active
-                        ? "text-background font-black"
-                        : "text-muted-foreground hover:text-foreground hover:bg-background/80"
-                    )}
-                  >
-                    {active && <motion.span aria-hidden="true" layoutId="nav-selection"
-                      className="absolute inset-x-0 bottom-0 h-0.5 bg-primary"
-                      transition={{ duration: reduced ? 0 : 0.28, ease: [0.22, 1, 0.36, 1] }} />}
-                    <span className="nav-item-index">{item.number}</span>
-                    <span>{item.label}</span>
-                  </SmoothLink>
-                </li>
-              )
-            })}
-          </ul>
-        </nav>
-
-        <div className="h-4 w-px bg-border/80 mx-1" aria-hidden="true" />
-
-        <div className="nav-utilities flex items-center gap-1.5">
-          <SoundToggle size="sm" />
-          <ThemeToggleAnimated size="sm" />
-        </div>
+    <div
+      data-floating={floating || undefined}
+      className="comic-header relative flex w-full items-center font-mono text-xs uppercase pointer-events-none"
+    >
+      <SmoothLink href="/" className="comic-logo pointer-events-auto">
+        <Wordmark />
+      </SmoothLink>
+      <nav className="cover-nav pointer-events-auto hidden lg:flex" aria-label="Desktop navigation">
+        {navItems.filter(item => item.sectionId && item.sectionId !== "home").map(item => (
+          <SmoothLink key={item.href} href={item.href} aria-current={isItemActive(item) ? "page" : undefined}>
+            {item.label}
+          </SmoothLink>
+        ))}
+      </nav>
+      <div className="cover-controls pointer-events-auto ml-auto flex">
+        <SoundToggle size="sm" />
+        <ThemeToggleAnimated />
+        <SmoothLink className="cover-contact" href="/contact">
+          <span className="sr-only sm:not-sr-only">Contact</span>
+          <Send size={22} aria-hidden="true" />
+        </SmoothLink>
       </div>
 
       <button
@@ -158,7 +150,7 @@ export default function NavHeader() {
         aria-haspopup="dialog"
         aria-expanded={isOpen}
         aria-controls="mobile-navigation"
-        className="pointer-events-auto ml-auto grid size-11 cursor-pointer place-items-center rounded-none border border-border bg-card text-primary transition-transform active:scale-95 motion-reduce:transition-none lg:hidden"
+        className="pointer-events-auto grid size-11 cursor-pointer place-items-center rounded-none border border-border bg-card text-primary transition-transform active:scale-95 motion-reduce:transition-none lg:hidden"
       >
         <Menu size={22} aria-hidden="true" />
       </button>
@@ -208,16 +200,13 @@ export default function NavHeader() {
                         <span aria-hidden="true" className="text-primary">{item.number}</span>
                         <span className="font-display text-2xl font-bold tracking-tight">{item.label}</span>
                         {active
-                          ? <svg viewBox="-24 -24 48 48" className="ml-auto size-5" aria-hidden="true"><Flower /></svg>
+                          ? <Send className="ml-auto size-5 fill-yellow-300 text-slate-950" aria-hidden="true" />
                           : <ArrowUpRight className="ml-auto size-4 text-muted-foreground" aria-hidden="true" />}
                       </SmoothLink>
                     )
                   })}
                 </nav>
-                <div className="flex items-center justify-between px-4 py-3">
-                  <SoundToggle size="default" />
-                  <ThemeToggleAnimated size="default" />
-                </div>
+
               </motion.div>
             </motion.div>
           )}

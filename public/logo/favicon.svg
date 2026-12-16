@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" width="64" height="64">
+  <title>KL!</title>
+  <g transform="rotate(-8 16 16)" fill="#101225">
+    <defs>
+      <path id="k" transform="translate(-.4 0) scale(.96 1)" d="M3 6Q3 5 4 5H7Q8 5 8 6V12L11 5.7Q11.3 5 12 5H16L11.3 14.5 15.6 25H11.4Q10.7 25 10.4 24.2L8 17.8V24Q8 25 7 25H4Q3 25 3 24Z"/>
+      <path id="l" d="M16 6Q16 5 17 5H19.5Q20.5 5 20.5 6V20H23V25H17Q16 25 16 24Z"/>
+      <path id="bang" d="M24 6Q24 5 25 5H29Q30 5 30 6L28.7 18H24.9ZM29.3 22.6a2.4 2.4 0 1 1-4.8 0 2.4 2.4 0 1 1 4.8 0"/>
+    </defs>
+    <g stroke="#101225" stroke-width="3" stroke-linejoin="round">
+      <use href="#k"/><use href="#l"/><use href="#bang"/>
+      <g transform="translate(0 1.5)"><use href="#k"/><use href="#l"/><use href="#bang"/></g>
+    </g>
+    <use href="#k" fill="#ffd040"/>
+    <use href="#l" fill="#ff6241"/>
+    <use href="#bang" fill="#fff8de"/>
+  </g>
+</svg>

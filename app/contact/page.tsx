@@ -8,15 +8,15 @@ export const metadata = pageMetadata({
     "contact Karthik Lal",
     "hire Karthik Lal",
     "Karthik Lal services",
-    "IT consulting Kerala",
+    "IT consulting Keralam",
     "cybersecurity services India",
     "web development services",
     "IT Manager for hire",
     "ethical hacker services",
-    "freelance developer Kerala",
+    "freelance developer Keralam",
     "IT consultation India",
   ],
-  description: "Contact Karthik Lal in Kerala, India about cybersecurity, web development, infrastructure or a project collaboration.",
+  description: "Contact Karthik Lal in Keralam, India about cybersecurity, web development, infrastructure or a project collaboration.",
 })
 
 export default function ContactPage() {

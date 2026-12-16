@@ -1,6 +1,6 @@
 "use client"
 
-import PageIntro from "@/components/ui/page-intro"
+import PageIntro, { type PageTone } from "@/components/ui/page-intro"
 import type { ReactNode } from "react"
 import Link from "next/link"
 import { ArrowLeft, ArrowUpRight } from "lucide-react"
@@ -16,27 +16,29 @@ export function LegalPage({
   outlinedTitle,
   lastUpdated,
   navItems,
+  tone = "privacy",
   children,
 }: {
   title: string
   outlinedTitle: string
   lastUpdated: string
   navItems: LegalNavItem[]
+  tone?: Extract<PageTone, "privacy" | "cookies" | "terms">
   children: ReactNode
 }) {
   return (
-    <div className="page-shell">
+    <div className="page-shell legal-page" data-page-tone={tone}>
       <div className="section-container">
         <Link href="/" className="studio-text-link page-back">
           <ArrowLeft size={15} aria-hidden="true" /> BACK TO HOME
         </Link>
 
-        <PageIntro title={title} accent={outlinedTitle} />
+        <PageIntro tone={tone} title={title} accent={outlinedTitle} />
 
-        <div className="grid gap-12 lg:grid-cols-12 lg:gap-16">
-          <aside className="lg:col-span-3">
-            <div className="lg:sticky lg:top-28 space-y-6">
-              <div className="border-t border-border pt-4">
+        <div className="grid grid-cols-1 gap-8 lg:grid-cols-[minmax(215px,1fr)_3fr] lg:gap-10">
+          <aside className="min-w-0">
+            <div className="legal-index lg:sticky lg:top-28 space-y-6">
+              <div className="min-w-0">
                 <p className="studio-label mb-3">DOCUMENT DETAILS</p>
                 <dl className="grid grid-cols-2 gap-4 text-xs">
                   <div>
@@ -50,7 +52,7 @@ export function LegalPage({
                 </dl>
               </div>
 
-              <div className="border-t border-border pt-4">
+              <div className="min-w-0 ticket-divider pt-5">
                 <p className="studio-label mb-3">ON THIS PAGE</p>
                 <nav aria-label="On this page" className="divide-y divide-border border-y border-border">
                   {navItems.map((item) => (
@@ -71,7 +73,7 @@ export function LegalPage({
             </div>
           </aside>
 
-          <div className="space-y-14 lg:col-span-9 lg:space-y-16">
+          <div className="min-w-0 space-y-9">
             {children}
           </div>
         </div>
@@ -94,19 +96,10 @@ export function LegalSection({
   children: ReactNode
 }) {
   return (
-    <section id={id} className="scroll-mt-32 border-t border-border pt-8 first:border-t-0 first:pt-0">
-      <div className="grid gap-6 md:grid-cols-12">
-        <div className="md:col-span-2">
-          <span className="font-mono text-xs text-primary">{number}</span>
-        </div>
-        <div className="md:col-span-10">
-          <h2 className="font-display text-2xl font-bold tracking-tight text-foreground sm:text-3xl">
-            {title}
-          </h2>
-          {intro && <p className="mt-3 text-base leading-7 text-muted-foreground">{intro}</p>}
-          <div className="mt-6">{children}</div>
-        </div>
-      </div>
+    <section id={id} className="legal-section scroll-mt-24">
+      <h2><span>{number}</span>{title}</h2>
+      {intro && <p className="mt-3 text-base leading-7 text-muted-foreground">{intro}</p>}
+      <div className="ticket-divider mt-6 pt-5">{children}</div>
     </section>
   )
 }
@@ -121,12 +114,12 @@ export function LegalGrid({ children, columns = 2 }: { children: ReactNode; colu
 
 export function LegalCard({ title, children, tag }: { title: string; children: ReactNode; tag?: string }) {
   return (
-    <article className="border border-border bg-card/60 p-5 sm:p-6">
-      <div className="flex items-start justify-between gap-4">
+    <article className="legal-note">
+      <div className="flex flex-wrap-reverse items-center gap-2">
         <h3 className="font-display text-lg font-semibold tracking-tight text-foreground sm:text-xl">{title}</h3>
         {tag && <span className="registry-kicker shrink-0 text-primary">{tag}</span>}
       </div>
-      <div className="mt-2.5 text-sm leading-6 text-muted-foreground">{children}</div>
+      <div className="ticket-divider mt-3 pt-3 text-sm leading-6 text-muted-foreground">{children}</div>
     </article>
   )
 }

@@ -2,6 +2,7 @@
 
 import dynamic from "next/dynamic"
 import { useEffect, useState } from "react"
+import { useTicketCutouts } from "@/hooks/use-ticket-cutouts"
 import {
   playClickSound,
   playProfileHoverSound,
@@ -17,6 +18,7 @@ const SmoothScroll = dynamic(() => import("@/components/smooth-scroll"), {
 
 export default function ClientEnhancements() {
   const [enabled, setEnabled] = useState(false)
+  useTicketCutouts()
 
   useEffect(() => {
     const enable = () => setEnabled(true)

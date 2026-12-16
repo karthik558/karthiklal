@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 640" fill="none">
+  <defs>
+    <pattern id="dots" width="12" height="12" patternUnits="userSpaceOnUse">
+      <circle cx="6" cy="6" r="2" fill="#174982" opacity=".28"/>
+    </pattern>
+    <linearGradient id="sky" x2="0" y2="1">
+      <stop stop-color="#5ebcf4"/>
+      <stop offset="1" stop-color="#cbf2ff"/>
+    </linearGradient>
+    <g id="screen" stroke="#101225" stroke-width="8" stroke-linejoin="round">
+      <rect x="-195" y="-128" width="380" height="270" rx="24" fill="#101225"/>
+      <rect x="-190" y="-138" width="380" height="270" rx="24" fill="#fffaf0"/>
+      <rect x="-169" y="-88" width="338" height="194" rx="10" fill="currentColor"/>
+      <path d="M-145 -112h210" stroke-linecap="round"/>
+      <path d="M111 -112h1m19 0h1m19 0h1" stroke-width="12" stroke-linecap="round"/>
+      <path d="M-167 61l121-147h-58l-63 76M-95 101L62-85H36l-158 186" fill="white" opacity=".22" stroke="none"/>
+    </g>
+    <g id="cube" stroke="#101225" stroke-width="7" stroke-linejoin="round">
+      <path d="M0-63 66-29 0 6-66-29Z" fill="#fff"/>
+      <path d="M-66-29 0 6v74l-66-36Z" fill="#a7e4f7"/>
+      <path d="M66-29 0 6v74l66-36Z" fill="#4870c6"/>
+      <path d="M-34-46 33-12" stroke-width="5"/>
+    </g>
+  </defs>
+  <rect width="1200" height="640" fill="url(#sky)"/>
+  <path d="M600 330 0 0h241Zm0 0L415 0h145Zm0 0L749 0h191Zm0 0L1200 0v155Zm0 0 600-20v140Zm0 0 600 310H960Zm0 0 167 310H596Zm0 0L380 640H164Zm0 0L0 573V439Zm0 0L0 266V130Z" fill="#fff" opacity=".3"/>
+  <rect width="1200" height="640" fill="url(#dots)"/>
+  <g stroke="#101225" stroke-linecap="round" stroke-width="7">
+    <path d="M356 360v146q0 32 32 32h424q32 0 32-32V360M600 385v153" stroke-dasharray="13 17"/>
+    <g fill="#ffd040">
+      <circle cx="467" cy="538" r="15"/><circle cx="731" cy="538" r="15"/>
+      <path d="m562 96-32-53 29-9Zm45-5 1-65 30 6Zm43 10 32-51 20 21Z" stroke-width="5" stroke-linejoin="round"/>
+    </g>
+  </g>
+  <g transform="translate(328 325) rotate(-13) scale(.88)">
+    <use href="#screen" color="#ff7654"/>
+    <use href="#cube" x="-20"/>
+  </g>
+  <g transform="translate(872 325) rotate(13) scale(.88)">
+    <use href="#screen" color="#8fd9a4"/>
+    <use href="#cube" x="20"/>
+  </g>
+  <g transform="translate(600 306) scale(1.17)">
+    <use href="#screen" color="#ffd040"/>
+    <use href="#cube"/>
+  </g>
+  <g stroke="#101225" stroke-width="7" fill="#fffaf0">
+    <rect x="539" y="510" width="122" height="58" rx="14"/>
+    <path d="M562 539h36" stroke-linecap="round"/>
+    <circle cx="630" cy="539" r="9" fill="#7ed485"/>
+  </g>
+</svg>

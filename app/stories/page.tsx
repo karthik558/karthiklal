@@ -1,7 +1,6 @@
-import { promises as fs } from "fs"
-import path from "path"
 import { pageMetadata } from "@/lib/seo"
 import StoriesClient from "@/components/stories/stories-client"
+import storiesData from "@/public/data/stories.json"
 import type { Story } from "@/components/stories/story-reader"
 
 export const metadata = pageMetadata({
@@ -11,19 +10,10 @@ export const metadata = pageMetadata({
   image: "/stories/images/before-twelve-o-clock.webp",
 })
 
-export default async function StoriesPage() {
-  let stories: Story[] = []
+const publishedStories = ((storiesData.stories || []) as Story[]).filter(
+  (s) => s.published !== false
+)
 
-  try {
-    const filePath = path.join(process.cwd(), "public", "data", "stories.json")
-    const fileContents = await fs.readFile(filePath, "utf8")
-    const parsed = JSON.parse(fileContents)
-    const allStories: Story[] = parsed.stories || []
-    // Only pass published stories to the public client
-    stories = allStories.filter((s) => s.published !== false)
-  } catch (err) {
-    console.error("Failed to read stories.json on server:", err)
-  }
-
-  return <StoriesClient initialStories={stories} />
+export default function StoriesPage() {
+  return <StoriesClient initialStories={publishedStories} />
 }

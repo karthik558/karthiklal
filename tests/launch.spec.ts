@@ -1,0 +1,221 @@
+import { expect, test, type Page } from "@playwright/test"
+
+test.use({
+  baseURL: process.env.PLAYWRIGHT_BASE_URL || "http://127.0.0.1:3000",
+  contextOptions: { reducedMotion: "reduce", serviceWorkers: "block" },
+})
+
+async function visit(page: Page, path: string) {
+  await page.goto(path)
+  await expect(page.locator(".editorial-preloader")).toHaveCount(0)
+}
+
+async function expectChapter(page: Page, id: string) {
+  const section = page.locator(`#${id}`)
+  await expect(page).toHaveURL(new RegExp(`/#${id}$`))
+  await expect(section).toBeFocused()
+  await expect(section).toHaveAttribute("tabindex", "-1")
+  const heading = section.locator("h2").first()
+  await expect(heading).toBeInViewport()
+  await expect.poll(() => heading.evaluate(el =>
+    el.getBoundingClientRect().top - document.querySelector(".comic-header")!.getBoundingClientRect().bottom
+  )).toBeGreaterThanOrEqual(0)
+}
+
+test("fixed navigation stays clickable over the landing cards and journal", async ({ page }) => {
+  await visit(page, "/")
+  const controls = page.locator(".comic-header :is(a,button):visible")
+  for (const width of [1366, 390]) {
+    await page.setViewportSize({ width, height: 810 })
+    await expect(controls.first()).toBeVisible()
+    for (const selector of [".chapter-deck", ".journal-spread"]) {
+      await page.locator(selector).evaluate(el => {
+        window.scrollTo({ top: scrollY + el.getBoundingClientRect().top + 70, behavior: "instant" })
+      })
+      await expect.poll(() => controls.evaluateAll(items => items.every(item => {
+        const box = item.getBoundingClientRect()
+        return item.contains(document.elementFromPoint(box.x + box.width / 2, box.y + box.height / 2))
+      }))).toBe(true)
+    }
+  }
+})
+
+test("keyboard chapter navigation, preview focus and archive history", async ({ page, browserName }) => {
+  await visit(page, "/")
+  // macOS WebKit uses Option+Tab to include links in keyboard navigation.
+  await page.keyboard.press(browserName === "webkit" && process.platform === "darwin" ? "Alt+Tab" : "Tab")
+  await expect(page.getByText("Skip to content")).toBeFocused()
+  await page.keyboard.press("Enter")
+  await expect(page.locator("main")).toBeFocused()
+  await visit(page, "/")
+  const explore = page.getByRole("link", { name: "Explore work" })
+  await expect(explore).toHaveAttribute("href", "#portfolio")
+  await explore.press("Enter")
+  await expectChapter(page, "portfolio")
+  await page.keyboard.press("Tab")
+  await expect(page.locator("#portfolio :focus")).toHaveCount(1)
+  const preview = page.locator("#portfolio button.work-preview").first()
+  await preview.press("Enter")
+  await expect(page.getByRole("dialog")).toBeVisible()
+  await page.keyboard.press("Escape")
+  await expect(preview).toBeFocused()
+  await page.getByRole("link", { name: "View all projects" }).click()
+  await expect(page).toHaveURL(/\/projects$/)
+  await page.goBack()
+  await expectChapter(page, "portfolio")
+  await page.goForward()
+  await expect(page.locator(".project-archive")).toBeVisible()
+})
+
+test("direct and cross-page chapter URLs restore focus", async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: "no-preference" })
+  await visit(page, "/#portfolio")
+  await expectChapter(page, "portfolio")
+  await visit(page, "/contact")
+  const nav = page.getByRole("navigation", { name: "Desktop navigation" })
+  await nav.getByText("Services").click()
+  await expectChapter(page, "services")
+  await nav.getByText("Projects").click()
+  await expectChapter(page, "portfolio")
+  await page.goBack()
+  await expectChapter(page, "services")
+  await page.goForward()
+  await expectChapter(page, "portfolio")
+})
+
+test("an unavailable project image leaves its case study accessible", async ({ page }) => {
+  await page.route(/clario\.webp/i, route => route.abort())
+  await visit(page, "/#portfolio")
+  const card = page.locator("#portfolio article").filter({ hasText: "Clario" }).first()
+  await card.scrollIntoViewIfNeeded()
+  await expect(card.getByText("Clario image unavailable")).toBeVisible()
+  await expect(card.getByRole("button", { name: /full screen/ })).toHaveCount(0)
+  await card.getByRole("link", { name: "Case study" }).press("Enter")
+  await expect(page.getByRole("heading", { name: "Clario", level: 1 })).toBeVisible()
+})
+
+for (const theme of ["light", "dark"]) {
+  test(`contact keyboard validation and retry in ${theme} mode`, async ({ page }) => {
+    await page.addInitScript(value => localStorage.setItem("theme", value), theme)
+    let requests = 0
+    let release!: () => void
+    const pending = new Promise<void>(resolve => { release = resolve })
+    await page.route("**/api/contact", async route => {
+      if (++requests === 1) {
+        await pending
+        return route.fulfill({ status: 503, json: { error: "Try again later." } })
+      }
+      await route.fulfill({ json: { message: "Message sent successfully." } })
+    })
+    await visit(page, "/contact")
+    const form = page.locator("form")
+    const send = form.locator("button[type=submit]")
+    const name = form.getByLabel("Your name")
+    const email = form.getByLabel("Your email")
+    const mobile = form.getByLabel("Mobile number")
+    const subject = form.getByRole("combobox", { name: "Subject" })
+    const message = form.getByLabel("Your message")
+    await send.press("Enter")
+    await expect(name).toBeFocused()
+    await expect(name).toHaveAccessibleDescription(/at least 2/)
+    await name.fill("QA Tester")
+    await page.keyboard.press("Tab")
+    await expect(email).toBeFocused()
+    await email.fill("invalid")
+    await send.press("Enter")
+    await expect(email).toBeFocused()
+    await expect(email).toHaveAccessibleDescription(/email address/)
+    await email.fill("qa@example.com")
+    await mobile.fill("123")
+    await send.press("Enter")
+    await expect(mobile).toBeFocused()
+    await mobile.clear()
+    await send.press("Enter")
+    await expect(subject).toBeFocused()
+    await expect(subject).toHaveAccessibleDescription(/select a subject/)
+    await subject.press("Enter")
+    await page.keyboard.press("ArrowDown")
+    await page.keyboard.press("Enter")
+    await expect(subject).toHaveText("Web development")
+    await expect(message).not.toHaveValue("")
+    await message.fill("Short")
+    await send.press("Enter")
+    await expect(message).toBeFocused()
+    await expect(message).toHaveAccessibleDescription(/at least 10/)
+    const draft = "Can we discuss a website redesign?"
+    await message.fill(draft)
+    await page.keyboard.press("Tab")
+    await expect(send).toBeFocused()
+    await page.keyboard.press("Enter")
+    await expect(send).toBeDisabled()
+    await page.keyboard.press("Enter")
+    await form.evaluate(el => (el as HTMLFormElement).requestSubmit())
+    release()
+    await expect(form.getByRole("alert")).toContainText("Try again later")
+    await expect(form.locator('a[href^="mailto:"]')).toBeVisible()
+    await expect(name).toHaveValue("QA Tester")
+    await expect(email).toHaveValue("qa@example.com")
+    await expect(subject).toHaveText("Web development")
+    await expect(message).toHaveValue(draft)
+    await expect(send).toBeFocused()
+    expect(requests).toBe(1)
+    await page.keyboard.press("Enter")
+    const dialog = page.getByRole("dialog")
+    await expect(dialog).toHaveAccessibleDescription(/message has been received/)
+    await page.keyboard.press("Escape")
+    await expect(send).toBeFocused()
+    await expect(name).toHaveValue("")
+    expect(requests).toBe(2)
+  })
+}
+
+test("ticket cutouts follow the service divider through expansion and mobile reflow", async ({ page }) => {
+  await visit(page, "/#services")
+  const card = page.locator(".service-card").first()
+  const toggle = card.getByRole("button")
+  for (const width of [1366, 390]) {
+    await page.setViewportSize({ width, height: 900 })
+    // Wait for the responsive layout to settle before focusing the card.
+    // A resize can otherwise restore the old scroll offset during the hit test.
+    await card.scrollIntoViewIfNeeded()
+    await toggle.press("Enter")
+    await expect(toggle).toHaveAttribute("aria-expanded", String(width === 1366))
+    await card.evaluate(el => el.scrollIntoView({ block: "center" }))
+    // Both holes should pass hit tests through to the page, with solid paper beside them.
+    await expect.poll(() => card.evaluate((el, vertical) => {
+      const box = el.getBoundingClientRect()
+      const seam = el.querySelector(".ticket-divider")!.getBoundingClientRect()
+      const hits = (x: number, y: number) => document.elementsFromPoint(x, y).includes(el)
+      return vertical
+        ? [box.top + 4, box.bottom - 4].map(y => [hits(seam.left + 1, y), hits(seam.left + 16, y)])
+        : [box.left + 4, box.right - 4].map(x => [hits(x, seam.top + 1), hits(x, seam.top + 16)])
+    }, width === 1366)).toEqual([[false, true], [false, true]])
+  }
+})
+
+test("Journal artwork and arrows cycle stories without moving the archive link", async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 })
+  await visit(page, "/#journal")
+  const journal = page.locator("#journal")
+  const story = journal.getByRole("link", { name: /Read story/ })
+  const archive = journal.getByRole("link", { name: "Read all articles" })
+  const poster = journal.getByRole("button", { name: /Rotate artwork/ })
+  const previous = journal.getByRole("button", { name: "Previous article" })
+  const next = journal.getByRole("button", { name: "Next article", exact: true })
+  await expect(story).toHaveCount(1)
+  await expect(archive).toHaveAttribute("href", "/blog")
+  await page.evaluate(() => document.fonts.ready)
+  const first = await story.getAttribute("href")
+  const position = await archive.evaluate(el => el.getBoundingClientRect().top + window.scrollY)
+  await poster.press("Enter")
+  await expect(story).not.toHaveAttribute("href", first!)
+  await expect(poster).toBeFocused()
+  await expect(journal.getByRole("article")).toHaveCount(1)
+  await previous.click()
+  await expect(story).toHaveAttribute("href", first!)
+  await previous.click()
+  await expect(story).not.toHaveAttribute("href", first!)
+  await next.click()
+  await expect(story).toHaveAttribute("href", first!)
+  expect(await archive.evaluate(el => el.getBoundingClientRect().top + window.scrollY)).toBe(position)
+})

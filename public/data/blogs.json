@@ -1,6 +1,345 @@
 {
   "blogs": [
     {
+      "id": "clario-ai-document-intelligence-workbench",
+      "title": "Building Clario: Local-First AI Document Intelligence with Hybrid RRF and Version Diffing",
+      "excerpt": "How I engineered a private contract and policy analysis workbench combining Okapi BM25, dense vector embeddings, Reciprocal Rank Fusion, and zero-latency extractive synthesis.",
+      "author": "Karthik Lal",
+      "date": "2026-07-25",
+      "category": "AI Development",
+      "tags": [
+        "Clario",
+        "RAG",
+        "Hybrid RRF",
+        "FastAPI",
+        "React",
+        "TypeScript",
+        "Local LLM"
+      ],
+      "image": "/project/clario.webp",
+      "readTime": "9 min read",
+      "featured": true,
+      "repository": "https://github.com/karthik558/Clario",
+      "content": [
+        {
+          "type": "paragraph",
+          "text": "Reviewing contracts, vendor agreements, and internal security policies usually forces teams into an uncomfortable trade-off: either manually Ctrl+F across dozens of PDFs, or upload sensitive legal text into third-party cloud chatbots. I built Clario to eliminate that compromise—a local-first AI Document Intelligence Workbench where ingestion, retrieval, comparison, and compliance auditing happen inside a workspace you control."
+        },
+        {
+          "type": "heading",
+          "level": 2,
+          "text": "Why Naive Vector RAG Breaks on Contracts"
+        },
+        {
+          "type": "paragraph",
+          "text": "Dense vector embeddings alone struggle with legal and technical agreements. Semantic similarity can easily miss an exact clause reference like Section 14.2(b), a dollar cap, or a 30-day termination notice window. Conversely, pure keyword search misses paraphrases such as limitation of liability when the contract calls it consequential damages waiver."
+        },
+        {
+          "type": "paragraph",
+          "text": "Clario solves both problems by pairing sparse lexical matching (Okapi BM25) with dense Sentence Transformers embeddings and merging their ranked candidate lists through Reciprocal Rank Fusion (RRF). Exact identifiers stay pinned at the top while conceptually related passages still surface."
+        },
+        {
+          "type": "quote",
+          "text": "Every answer in Clario is grounded in bracketed verbatim citations like [1] and [2] that open directly in the Source Drawer—even if no local LLM is running."
+        },
+        {
+          "type": "heading",
+          "level": 2,
+          "text": "System Architecture: Python 3.12 + FastAPI & React 18"
+        },
+        {
+          "type": "paragraph",
+          "text": "The backend is built with Python 3.12+, FastAPI, Uvicorn, and SQLite via SQLAlchemy ORM, handling automatic schema creation without heavyweight external infrastructure. Multi-format document ingestion parses PDFs with PyMuPDF (fitz) and PyPDF, Word documents via python-docx, and spreadsheets via openpyxl into indexed passages."
+        },
+        {
+          "type": "list",
+          "items": [
+            "Document Library: Drag-and-drop ingestion for PDF, DOCX, TXT, and Excel files with instant passage indexing, word analysis, and a side-by-side Source Drawer.",
+            "Ask Clario (Grounded Q&A): Combines Hybrid RRF retrieval with either local LLM synthesis (Ollama, LM Studio, or vLLM) or deterministic zero-latency Extractive Synthesis.",
+            "Compare Versions: Side-by-side multi-version diffing with automated similarity scoring, added/removed/modified passage highlighting, and risk-delta inspection.",
+            "Clause Redline Playbooks: Evaluates commercial language across four negotiation stances—Balanced, Customer Protective, Vendor Favorable, and Strict Compliance.",
+            "Obligations Timeline & Radar: Extracts active covenants, renewal windows, and notice deadlines with one-click .ics calendar export.",
+            "Compliance Matrix & Knowledge Graph: Maps covenants against EU AI Act, GDPR, HIPAA, and SOC 2 frameworks while detecting entity contradictions across the corpus."
+          ]
+        },
+        {
+          "type": "heading",
+          "level": 2,
+          "text": "Hybrid RRF & Extractive Synthesis Pipeline"
+        },
+        {
+          "type": "paragraph",
+          "text": "When a query enters Ask Clario, lexical BM25 scores and cosine similarity vector scores are fused using the reciprocal rank constant before reranking passages. By defaulting to Extractive Synthesis when Ollama or LM Studio is offline, Clario guarantees zero-latency, hallucination-free answers with zero outbound network calls."
+        },
+        {
+          "type": "code",
+          "language": "python",
+          "code": "def reciprocal_rank_fusion(bm25_ranks, dense_ranks, k=60):\n    scores = {}\n    for rank, doc_id in enumerate(bm25_ranks, start=1):\n        scores[doc_id] = scores.get(doc_id, 0.0) + 1.0 / (k + rank)\n    for rank, doc_id in enumerate(dense_ranks, start=1):\n        scores[doc_id] = scores.get(doc_id, 0.0) + 1.0 / (k + rank)\n    return sorted(scores.items(), key=lambda item: item[1], reverse=True)"
+        },
+        {
+          "type": "heading",
+          "level": 2,
+          "text": "Frontend Workspace & Testing Discipline"
+        },
+        {
+          "type": "paragraph",
+          "text": "On the frontend, Clario pairs React 18.3, TypeScript 5.5, Vite 5, TanStack Query v5, React Router v6, and Tailwind CSS into a high-contrast editorial interface (Slate/Navy palette) backed by Vitest, React Testing Library, and backend Pytest suites. Cross-platform setup scripts (init_mac.sh, init_linux.sh, and initialize.bat) bootstrap both servers with a single start command."
+        },
+        {
+          "type": "heading",
+          "level": 2,
+          "text": "Key Takeaway"
+        },
+        {
+          "type": "paragraph",
+          "text": "Useful AI tools for high-stakes documents shouldn’t act as black boxes. Pairing deterministic Hybrid RRF retrieval with strict passage citations, version diffing, and optional local LLMs turns document review into a verifiable engineering workflow."
+        }
+      ]
+    },
+    {
+      "id": "rustping-network-monitoring",
+      "title": "Inside RustPing: Engineering a Self-Hosted Enterprise Network Monitor in Rust and Vue 3",
+      "excerpt": "How Rust, Rocket, Tokio, and Vue 3 power a full infrastructure monitoring console with 19 core probes, a 364-sensor lab, SNMPv3, topology mapping, HA failover, and remote branch probes.",
+      "author": "Karthik Lal",
+      "date": "2026-07-18",
+      "category": "Software Development",
+      "tags": [
+        "RustPing",
+        "Rust",
+        "Rocket",
+        "Vue 3",
+        "Network Monitoring",
+        "SNMPv3",
+        "SQLite"
+      ],
+      "image": "/project/rust-ping-v2.webp",
+      "readTime": "10 min read",
+      "featured": true,
+      "repository": "https://github.com/karthik558/RustPing",
+      "content": [
+        {
+          "type": "paragraph",
+          "text": "Enterprise monitoring suites often ship as bloated appliances tied to cloud subscriptions or steep licensing tiers. Inspired by PRTG, I built RustPing—a self-hosted network device monitoring and operations console powered by Rust (Rocket 0.5.1 + Tokio), SQLite (rusqlite), and a fast Vue 3.5 SPA—designed to monitor complex properties with minimal memory overhead and zero cloud dependency."
+        },
+        {
+          "type": "heading",
+          "level": 2,
+          "text": "The Monitoring Engine: 19 Core Sensors & 364-Entry Sensor Lab"
+        },
+        {
+          "type": "paragraph",
+          "text": "At the core of RustPing is a multi-threaded Tokio async polling loop that schedules 19 continuous device sensor types alongside a 364-entry reference registry and interactive Sensor Lab (src/sensor_lab.rs). Rather than shelling out blindly or fabricating placeholder green lights, 18 shared protocol adapters run real network checks across the stack."
+        },
+        {
+          "type": "list",
+          "items": [
+            "Core Reachability & Web Probes: 3-attempt majority-vote ICMP Ping, Ping Jitter and MOS, Traceroute hops, TCP port checks, HTTP/HTTPS response and TTFB latency, DNS resolution, NTP UDP/123 sync checks, and WebSocket 101 handshakes.",
+            "SSL & Application Security: Real certificate expiration countdowns via openssl s_client plus REST JSON path extraction and HTTP content verification.",
+            "SNMPv2c, SNMPv3 & Infrastructure: Full SNMPv3 authentication (MD5/SHA-1/SHA-256) and encryption (DES/AES-128/AES-256), bandwidth throughput deltas, SSH, Windows WMI/WinRM, VMware, Hyper-V, AWS CloudWatch, and Redfish/Proxmox.",
+            "Industrial, Healthcare & Mail Protocols: PostgreSQL and MySQL wire checks, SMTP/IMAP/POP3, LDAP, RADIUS, SIP, MQTT, Modbus TCP, OPC UA, HL7 MLLP, and DICOM."
+          ]
+        },
+        {
+          "type": "quote",
+          "text": "Strict honesty is a design rule in RustPing: missing OS dependencies or external targets explicitly report blocked rather than inventing healthy metrics, and custom script execution stays disabled unless opted in via environment policy."
+        },
+        {
+          "type": "heading",
+          "level": 2,
+          "text": "Deep Auto-Discovery, Flow Telemetry & Visual Topology"
+        },
+        {
+          "type": "paragraph",
+          "text": "Adding hundreds of switches, servers, and access points one by one doesn’t scale. RustPing includes CIDR subnet sweeps paired with deep inspection for SNMPv3 interfaces, Docker containers, VMware/Hyper-V VMs, and Windows WMI targets—provisioning devices and sensors in a single action."
+        },
+        {
+          "type": "paragraph",
+          "text": "Once devices are mapped, the console ingests NetFlow v5/v9, IPFIX, sFlow, and Syslog/Traps, tracks interface LLDP neighbor links, and renders an interactive SVG Topology Map supporting Ring, Star Hub, Grid Mesh, and Tree Hierarchy layouts with parent-device alert suppression to stop cascading alert storms."
+        },
+        {
+          "type": "heading",
+          "level": 2,
+          "text": "Distributed Remote Probes & High Availability Failover"
+        },
+        {
+          "type": "paragraph",
+          "text": "Multi-site environments require visibility across segmented LANs and branch offices. RustPing supports deploying lightweight remote probe nodes via CLI that pull assigned device inventories over TLS and stream check results back to the central server, alongside active/standby High Availability cluster failover using lease heartbeats."
+        },
+        {
+          "type": "code",
+          "language": "bash",
+          "code": "./target/release/RustPing --probe \\\n  --server http://central-rustping:8000 \\\n  --probe-id probe-branch-1 \\\n  --probe-token <YOUR_PROBE_TOKEN> \\\n  --name \"Branch NYC\" \\\n  --location \"New York\""
+        },
+        {
+          "type": "heading",
+          "level": 2,
+          "text": "Operations Console, Custom Wallboards & Encrypted Alerting"
+        },
+        {
+          "type": "paragraph",
+          "text": "Beyond live diagnostics, operators get RBAC roles (Owner, Admin, Operator, Viewer), OIDC PKCE SSO, public status pages (/status/<slug>), maintenance windows with alert suppression, publishable custom dashboards (#/boards), AES-256-GCM encrypted SMTP alert configuration, and scheduled HTML/CSV SLA reports—all bundled into a single binary with one-click run.sh and run.bat launchers."
+        }
+      ]
+    },
+    {
+      "id": "morphagent-browser-privacy",
+      "title": "Inside MorphAgent v5: Building a 4-Layer MV3 Anti-Fingerprinting & Hyper-Blocker Suite",
+      "excerpt": "How MorphAgent v5.0.3 synchronizes HTTP DNR headers, MAIN-world DOM APIs, Web Workers, and 27,182+ blocking rules across Chrome and Firefox without breaking web apps.",
+      "author": "Karthik Lal",
+      "date": "2026-07-11",
+      "category": "Extension Development",
+      "tags": [
+        "MorphAgent",
+        "Manifest V3",
+        "Privacy",
+        "Anti-Fingerprinting",
+        "Chrome Extension",
+        "Firefox"
+      ],
+      "image": "/project/morphagent.webp",
+      "readTime": "9 min read",
+      "featured": true,
+      "repository": "https://github.com/karthik558/MorphAgent",
+      "content": [
+        {
+          "type": "paragraph",
+          "text": "Most user-agent switchers fail the simplest bot check on the modern web: they rewrite the HTTP User-Agent header while leaving navigator.platform, Sec-CH-UA client hints, screen dimensions, touch points, WebGL renderers, and Web Workers exposing your real machine. That mismatch makes your browser stand out even more than an unmasked default."
+        },
+        {
+          "type": "paragraph",
+          "text": "I engineered MorphAgent v5.0.3 to solve identity parity end-to-end across both Chromium browsers (Chrome, Edge, Brave, Opera, Vivaldi) and Firefox—combining 113 curated device profiles, a dual-engine Manifest V3 architecture, and a 27,182-rule Hyper-Blocker inside a compact 410px quick-nav shell."
+        },
+        {
+          "type": "heading",
+          "level": 2,
+          "text": "The 4-Layer Identity Spoofing Engine"
+        },
+        {
+          "type": "paragraph",
+          "text": "Every layer of the browser runtime must agree on the active persona simultaneously. MorphAgent coordinates four synchronized layers across Global Defaults, Website Rules, Site Groups, and isolated Tab Personas:"
+        },
+        {
+          "type": "list",
+          "items": [
+            "Layer 1 — Zero-Latency HTTP Headers (MV3 declarativeNetRequest): Rewrites User-Agent, Sec-CH-UA*, and Accept-Language before packets leave the browser, stripping Chromium client hints whenever emulating Safari or Firefox.",
+            "Layer 2 — Page MAIN-World Guards (js/inject.js): Harmonizes navigator fields, userAgentData.getHighEntropyValues(), screen geometry, pointer/hover media queries, WebGL 1/2 vendor and renderer strings, WebGPU adapters, Canvas/Audio noise, ClientRects, deterministic battery status, and timezone alignment.",
+            "Layer 3 — Synchronized Web Workers & SharedWorkers: Wraps classic, blob:, and data: Worker scripts with a matching identity prelude so background threads never leak host cores, memory, or platform values.",
+            "Layer 4 — Hardware Auth & Integrity Shields: Cloaks Function.prototype.toString, masks navigator.webdriver, scrubs ChromeDriver cdc_* artifacts, isolates peripheral APIs (USB/HID/Bluetooth/XR), and adds configurable WebAuthn and SafetyNet guards."
+          ]
+        },
+        {
+          "type": "quote",
+          "text": "Spoofing a single header without matching Client Hints, WebGL, and Worker APIs creates a louder fingerprint than doing nothing at all. Identity parity is the only defense that holds up."
+        },
+        {
+          "type": "heading",
+          "level": 2,
+          "text": "Hyper-Blocker, Custom Filter Compiler & Live Request Firewall"
+        },
+        {
+          "type": "paragraph",
+          "text": "Fingerprinting often arrives riding alongside third-party ad and telemetry beacons. MorphAgent ships 27,182 static MV3 declarativeNetRequest rules compiled from EasyList (18,000 rules), EasyPrivacy (9,000 rules), and NoCoin (182 rules), alongside granular shields for CNAME trackers, malware, bounce tracking parameters ($removeparam), and beacon requests."
+        },
+        {
+          "type": "paragraph",
+          "text": "From the popup or Advanced Settings console, users can inspect per-tab requests live, apply exact-domain or exact-URL Allow/Block firewall overrides, lock down resource matrices per site (3P Scripts, 3P Frames, Fonts, Media, Cosmetics), and compile custom uBO or AdGuard filter lists directly into bounded DNR rules via js/network-rules.mjs."
+        },
+        {
+          "type": "heading",
+          "level": 2,
+          "text": "Fail-Closed Privacy Guarantees & Automated Parity Lab"
+        },
+        {
+          "type": "paragraph",
+          "text": "A key engineering principle inside MorphAgent is fail-closed safety: if spoofed geolocation settings fail to load, the API fails closed with POSITION_UNAVAILABLE instead of leaking real host GPS coordinates. Inside the extension, the built-in Spoof & Stealth Lab (spoof_test.html) runs live 9-surface parity audits across HTTP headers, MAIN-world DOM, and Worker contexts."
+        },
+        {
+          "type": "code",
+          "language": "bash",
+          "code": "npm run build:manifest   # Generate target manifests for Chrome & Firefox MV3\nnpm test                 # Run 47 unit, DNR rule compiler, CSP, and parity checks"
+        },
+        {
+          "type": "heading",
+          "level": 2,
+          "text": "Distribution & Testing Boundaries"
+        },
+        {
+          "type": "paragraph",
+          "text": "Alongside 47 unit and CSP/DNR validation checks, MorphAgent runs isolated Chromium Puppeteer end-to-end suites covering request blocking, MAIN-world + Worker parity, and custom location persistence—packaging cleanly for both Chrome Web Store MV3 builds and the published Firefox Add-ons extension."
+        }
+      ]
+    },
+    {
+      "id": "building-sams-asset-management",
+      "title": "Building a Smart Asset Management System with React and Supabase",
+      "excerpt": "How I built SAMS to streamline asset tracking across departments using modern web technologies.",
+      "content": [
+        {
+          "type": "paragraph",
+          "text": "Managing physical assets across multiple properties can be a logistical nightmare. That's why I built SAMS (Smart Asset Management System) – to bring efficiency and accountability to asset tracking."
+        },
+        {
+          "type": "heading",
+          "level": 2,
+          "text": "The Problem"
+        },
+        {
+          "type": "paragraph",
+          "text": "Traditional asset tracking often involves spreadsheets, manual entry, and a lot of human error. I wanted to create a solution that was automated, easy to use, and accessible from anywhere."
+        },
+        {
+          "type": "heading",
+          "level": 2,
+          "text": "The Tech Stack"
+        },
+        {
+          "type": "list",
+          "items": [
+            "**React & TypeScript** for a robust and type-safe frontend",
+            "**Supabase** for the backend database and authentication",
+            "**Tailwind CSS** for rapid and responsive UI development",
+            "**Cloudflare** for performance and security"
+          ]
+        },
+        {
+          "type": "heading",
+          "level": 2,
+          "text": "Key Features"
+        },
+        {
+          "type": "list",
+          "items": [
+            "QR-code based asset tagging for instant lookup",
+            "Real-time tracking of asset location and ownership",
+            "Audit workflows to ensure data accuracy"
+          ]
+        },
+        {
+          "type": "quote",
+          "text": "SAMS isn't just a database; it's a workflow improver that saves hours of manual work every week."
+        },
+        {
+          "type": "image",
+          "src": "/project/samsproject.webp",
+          "alt": "SAMS Dashboard Interface",
+          "caption": "The SAMS dashboard providing a high-level overview of asset status."
+        }
+      ],
+      "author": "Karthik Lal",
+      "date": "2025-06-15",
+      "category": "Web Development",
+      "tags": [
+        "react",
+        "supabase",
+        "asset-management",
+        "full-stack",
+        "typescript"
+      ],
+      "image": "/project/samsproject.webp",
+      "readTime": "5 min read",
+      "featured": false
+    },
+    {
       "id": "kernel-development-for-developers",
       "title": "Why Every Developer Should Explore Kernel Development",
       "excerpt": "If you're a developer who likes to dig deep, kernel development gives you full control over how the system interacts with hardware.",
@@ -67,7 +406,7 @@
       ],
       "image": "/blog/1/kernel-2.png",
       "readTime": "8 min read",
-      "featured": true
+      "featured": false
     },
     {
       "id": "virtualization-tools-comparison",
@@ -146,474 +485,9 @@
         "parallels",
         "development-tools"
       ],
-      "image": "https://images.unsplash.com/photo-1461749280684-dccba630e2f6?w=800&h=400&fit=crop&crop=center&auto=format&q=80",
-      "readTime": "6 min read",
-      "featured": true
-    },
-    {
-      "id": "building-sams-asset-management",
-      "title": "Building a Smart Asset Management System with React and Supabase",
-      "excerpt": "How I built SAMS to streamline asset tracking across departments using modern web technologies.",
-      "content": [
-        {
-          "type": "paragraph",
-          "text": "Managing physical assets across multiple properties can be a logistical nightmare. That's why I built SAMS (Smart Asset Management System) – to bring efficiency and accountability to asset tracking."
-        },
-        {
-          "type": "heading",
-          "level": 2,
-          "text": "The Problem"
-        },
-        {
-          "type": "paragraph",
-          "text": "Traditional asset tracking often involves spreadsheets, manual entry, and a lot of human error. I wanted to create a solution that was automated, easy to use, and accessible from anywhere."
-        },
-        {
-          "type": "heading",
-          "level": 2,
-          "text": "The Tech Stack"
-        },
-        {
-          "type": "list",
-          "items": [
-            "**React & TypeScript** for a robust and type-safe frontend",
-            "**Supabase** for the backend database and authentication",
-            "**Tailwind CSS** for rapid and responsive UI development",
-            "**Cloudflare** for performance and security"
-          ]
-        },
-        {
-          "type": "heading",
-          "level": 2,
-          "text": "Key Features"
-        },
-        {
-          "type": "list",
-          "items": [
-            "QR-code based asset tagging for instant lookup",
-            "Real-time tracking of asset location and ownership",
-            "Audit workflows to ensure data accuracy"
-          ]
-        },
-        {
-          "type": "quote",
-          "text": "SAMS isn't just a database; it's a workflow improver that saves hours of manual work every week."
-        },
-        {
-          "type": "image",
-          "src": "/project/samsproject.webp",
-          "alt": "SAMS Dashboard Interface",
-          "caption": "The SAMS dashboard providing a high-level overview of asset status."
-        }
-      ],
-      "author": "Karthik Lal",
-      "date": "2025-06-15",
-      "category": "Web Development",
-      "tags": [
-        "react",
-        "supabase",
-        "asset-management",
-        "full-stack",
-        "typescript"
-      ],
-      "image": "/project/samsproject.webp",
-      "readTime": "5 min read",
-      "featured": false
-    },
-    {
-      "id": "morphagent-browser-privacy",
-      "title": "Enhancing Browser Privacy: The Story Behind MorphAgent",
-      "excerpt": "Take control of your digital fingerprint. MorphAgent allows you to instantly spoof your user agent and touch points.",
-      "content": [
-        {
-          "type": "paragraph",
-          "text": "Privacy on the web is becoming increasingly difficult to maintain. Browser fingerprinting is a common technique used to track users across sites. MorphAgent was born out of the need for a simple, effective tool to counter this."
-        },
-        {
-          "type": "heading",
-          "level": 2,
-          "text": "What is MorphAgent?"
-        },
-        {
-          "type": "paragraph",
-          "text": "MorphAgent is a Firefox extension that lets you spoof your User Agent string and touch capability settings. This makes your browser appear as a different device or browser to websites."
-        },
-        {
-          "type": "heading",
-          "level": 2,
-          "text": "Under the Hood"
-        },
-        {
-          "type": "list",
-          "items": [
-            "**70+ Profiles**: Choose from a wide range of device and browser profiles",
-            "**Per-Site Rules**: Customize settings for specific websites",
-            "**Privacy Focused**: Runs locally with no data collection"
-          ]
-        },
-        {
-          "type": "quote",
-          "text": "Privacy shouldn't be complicated. MorphAgent puts control back in the user's hands with a single click."
-        },
-        {
-          "type": "paragraph",
-          "text": "Building a browser extension comes with its own set of challenges, particularly around ensuring compatibility and performance without breaking web pages. MorphAgent addresses this by being lightweight and user-configurable."
-        },
-        {
-          "type": "image",
-          "src": "/project/morphagent.webp",
-          "alt": "MorphAgent Extension Interface",
-          "caption": "MorphAgent's clean interface for selecting user agent profiles."
-        }
-      ],
-      "author": "Karthik Lal",
-      "date": "2025-07-10",
-      "category": "Extension Development",
-      "tags": [
-        "privacy",
-        "firefox-extension",
-        "javascript",
-        "security",
-        "open-source"
-      ],
-      "image": "/project/morphagent.webp",
-      "readTime": "4 min read",
-      "featured": false
-    },
-    {
-      "id": "rustping-network-monitoring",
-      "title": "Why Rust is Perfect for Network Monitoring Tools",
-      "excerpt": "Exploring the development of RustPing, a high-performance network monitoring tool inspired by PRTG.",
-      "content": [
-        {
-          "type": "paragraph",
-          "text": "When it comes to network monitoring, speed and reliability are non-negotiable. That's why I chose Rust to build RustPing, a modern alternative to traditional monitoring tools."
-        },
-        {
-          "type": "heading",
-          "level": 2,
-          "text": "Why Rust?"
-        },
-        {
-          "type": "paragraph",
-          "text": "Rust's memory safety guarantees and zero-cost abstractions make it an ideal choice for system-level programming. It allows RustPing to handle high-throughput network tasks with minimal resource usage."
-        },
-        {
-          "type": "heading",
-          "level": 2,
-          "text": "RustPing Features"
-        },
-        {
-          "type": "list",
-          "items": [
-            "**Real-time Monitoring**: Track network health with live updates",
-            "**Low Latency**: Optimized for speed and efficiency",
-            "**Modern UI**: Built with React and Vite for a smooth user experience"
-          ]
-        },
-        {
-          "type": "quote",
-          "text": "Rust allows us to write code that is both safe and incredibly fast, a perfect combination for network tools."
-        },
-        {
-          "type": "paragraph",
-          "text": "Combining a Rust backend with a modern React frontend provides the best of both worlds: raw performance where it counts and a responsive, interactive interface for the user."
-        },
-        {
-          "type": "image",
-          "src": "/project/rust-ping-v2.webp",
-          "alt": "RustPing Dashboard",
-          "caption": "Monitoring network status in real-time with RustPing."
-        }
-      ],
-      "author": "Karthik Lal",
-      "date": "2025-08-05",
-      "category": "Software Development",
-      "tags": [
-        "rust",
-        "network-monitoring",
-        "react",
-        "performance",
-        "system-programming"
-      ],
-      "image": "/project/rust-ping-v2.webp",
+      "image": "/blog/2/virtual-machines.svg",
       "readTime": "6 min read",
       "featured": false
-    },
-    {
-      "id": "github-burner-ai-profile-analysis",
-      "title": "Building GitHub Burner: Turning Repository Data into an AI-Powered Developer Roast",
-      "excerpt": "How GitHub Burner combines live profile analysis, Gemini-generated commentary, exports, and social sharing in one developer-focused experience.",
-      "content": [
-        {
-          "type": "paragraph",
-          "text": "GitHub profiles contain more than repository names. Languages, activity, project descriptions, and public statistics together reveal patterns in how a developer works. GitHub Burner turns those signals into a playful, personalized roast instead of presenting another conventional analytics dashboard."
-        },
-        {
-          "type": "heading",
-          "level": 2,
-          "text": "From Profile URL to Personalized Output"
-        },
-        {
-          "type": "paragraph",
-          "text": "The application fetches repositories, language usage, profile statistics, and coding patterns from GitHub. That structured context is then passed to Gemini to generate commentary based on the developer's actual public work rather than a generic template."
-        },
-        {
-          "type": "heading",
-          "level": 2,
-          "text": "Product Features"
-        },
-        {
-          "type": "list",
-          "items": [
-            "Deep analysis of repositories, languages, and public profile statistics",
-            "Gemini-powered roasts grounded in the collected GitHub context",
-            "Dark and light themes with focused micro-interactions",
-            "One-click sharing for professional and social platforms",
-            "PDF and JSON export options",
-            "Optional user-provided API keys to manage rate limits"
-          ]
-        },
-        {
-          "type": "heading",
-          "level": 2,
-          "text": "Architecture and Deployment"
-        },
-        {
-          "type": "paragraph",
-          "text": "GitHub Burner uses a Vite-powered React and TypeScript frontend with an Express service layer. Production deployments keep primary API credentials in hosting secrets, while local users can supply a Gemini key through the interface when they want direct control."
-        },
-        {
-          "type": "quote",
-          "text": "The interesting engineering problem was not generating a joke—it was collecting enough relevant context to make the result feel specific to one developer."
-        },
-        {
-          "type": "image",
-          "src": "/project/github-burner.webp",
-          "alt": "GitHub Burner interface across desktop and mobile screens",
-          "caption": "GitHub Burner transforms repository data into a shareable AI-generated profile roast."
-        }
-      ],
-      "author": "Karthik Lal",
-      "date": "2026-07-25",
-      "category": "AI Development",
-      "tags": [
-        "github-api",
-        "gemini",
-        "react",
-        "typescript",
-        "express"
-      ],
-      "image": "/project/github-burner.webp",
-      "readTime": "7 min read",
-      "featured": true,
-      "repository": "https://github.com/karthik558/GithubBurner"
-    },
-    {
-      "id": "rust-crypt-aes-argon2-file-encryption",
-      "title": "Designing Rust-Crypt with AES-256-GCM and Argon2",
-      "excerpt": "A look at the authenticated-encryption pipeline, password-based key derivation, portable file format, and CLI design behind Rust-Crypt.",
-      "content": [
-        {
-          "type": "paragraph",
-          "text": "Rust-Crypt is a cross-platform command-line utility for encrypting and decrypting files with a password. The goal was to keep the workflow approachable while using modern cryptographic building blocks and a file format that contains everything required for safe decryption except the password."
-        },
-        {
-          "type": "heading",
-          "level": 2,
-          "text": "The Encryption Pipeline"
-        },
-        {
-          "type": "list",
-          "items": [
-            "Generate a unique random salt for every encrypted file",
-            "Derive a 256-bit encryption key from the password with Argon2",
-            "Generate a random 12-byte nonce",
-            "Encrypt and authenticate the file with AES-256-GCM",
-            "Store the salt length, salt, nonce, and encrypted payload in a portable binary format"
-          ]
-        },
-        {
-          "type": "heading",
-          "level": 2,
-          "text": "Why Authenticated Encryption Matters"
-        },
-        {
-          "type": "paragraph",
-          "text": "AES-GCM does more than conceal file contents. Its authentication tag also allows the application to detect corrupted or modified ciphertext instead of returning silently altered data. Argon2 makes password guessing more expensive by applying a dedicated password-based key derivation process."
-        },
-        {
-          "type": "heading",
-          "level": 2,
-          "text": "A Small, Portable CLI"
-        },
-        {
-          "type": "paragraph",
-          "text": "Clap provides clear encrypt and decrypt commands, while anyhow keeps error propagation readable. The resulting binary works across Windows, macOS, and Linux and can be compiled with Cargo in release mode."
-        },
-        {
-          "type": "quote",
-          "text": "A security tool should make the safe path understandable: one password, authenticated encryption, explicit commands, and errors that fail clearly."
-        },
-        {
-          "type": "image",
-          "src": "/project/rust-crypt.webp",
-          "alt": "Rust-Crypt file encryption project",
-          "caption": "Rust-Crypt packages salt, nonce, and authenticated ciphertext into a portable encrypted file."
-        }
-      ],
-      "author": "Karthik Lal",
-      "date": "2026-07-18",
-      "category": "Security Engineering",
-      "tags": [
-        "rust",
-        "aes-256-gcm",
-        "argon2",
-        "cryptography",
-        "cli"
-      ],
-      "image": "/project/rust-crypt.webp",
-      "readTime": "7 min read",
-      "featured": false,
-      "repository": "https://github.com/karthik558/Rust-Crypt"
-    },
-    {
-      "id": "guestit-portal-hospitality-support-workflows",
-      "title": "Building GuestIT Portal for Faster Hospitality Support",
-      "excerpt": "How a React and Supabase portal connects hotel guests with IT teams through real-time requests, dashboards, authentication, and reporting.",
-      "content": [
-        {
-          "type": "paragraph",
-          "text": "Technology issues in a hotel room directly affect the guest experience, but Wi-Fi, smart TV, and digital-service complaints often travel through several departments before reaching IT. GuestIT Portal creates a direct workflow for submitting, tracking, and resolving those requests."
-        },
-        {
-          "type": "heading",
-          "level": 2,
-          "text": "Designing for Guests and IT Teams"
-        },
-        {
-          "type": "paragraph",
-          "text": "The guest-facing experience prioritizes a responsive request flow that works comfortably on phones and tablets. The staff side adds authenticated access, current request data, dashboard summaries, and reporting tools so the IT team can manage work from one interface."
-        },
-        {
-          "type": "heading",
-          "level": 2,
-          "text": "Core Capabilities"
-        },
-        {
-          "type": "list",
-          "items": [
-            "Supabase authentication for protected staff workflows",
-            "Real-time request synchronization across active sessions",
-            "Dashboards with operational metrics and summaries",
-            "PDF reporting for request and guest records",
-            "Browser notifications for newly submitted assistance requests",
-            "Responsive light and dark themes built with Shadcn UI"
-          ]
-        },
-        {
-          "type": "heading",
-          "level": 2,
-          "text": "A Typed Full-Stack Workflow"
-        },
-        {
-          "type": "paragraph",
-          "text": "React and TypeScript power the interface, while Supabase provides PostgreSQL, authentication, and real-time data. TanStack Query manages server state, React Hook Form handles form workflows, and Zod validates input before it reaches the backend."
-        },
-        {
-          "type": "quote",
-          "text": "The value of the portal is operational: fewer handoffs, clearer request ownership, and faster visibility for the team responsible for resolving the issue."
-        },
-        {
-          "type": "image",
-          "src": "/project/guest-wifi.webp",
-          "alt": "GuestIT Portal hospitality support interface",
-          "caption": "GuestIT Portal provides a direct request channel between hotel guests and IT operations."
-        }
-      ],
-      "author": "Karthik Lal",
-      "date": "2026-07-11",
-      "category": "Hospitality Technology",
-      "tags": [
-        "hospitality",
-        "react",
-        "supabase",
-        "realtime",
-        "typescript"
-      ],
-      "image": "/project/guest-wifi.webp",
-      "readTime": "6 min read",
-      "featured": false,
-      "repository": "https://github.com/karthik558/GuestIT-Portal"
-    },
-    {
-      "id": "invoicely-studio-private-browser-invoicing",
-      "title": "Building a Privacy-First Invoice Studio in the Browser",
-      "excerpt": "Inside Invoicely Studio's account-free architecture, local persistence, customizable templates, payment QR codes, and high-fidelity PDF exports.",
-      "content": [
-        {
-          "type": "paragraph",
-          "text": "Freelancers and small businesses often need professional invoices without adopting a full accounting platform. Invoicely Studio is designed as a focused workspace that runs entirely in the browser, requires no account, and keeps client and financial data under the user's control."
-        },
-        {
-          "type": "heading",
-          "level": 2,
-          "text": "Privacy as an Architecture Decision"
-        },
-        {
-          "type": "paragraph",
-          "text": "Invoice details, client lists, financial settings, and signatures are not sent to an application server. The project uses browser storage for automatic persistence and provides JSON import and export so users can create their own portable backups."
-        },
-        {
-          "type": "heading",
-          "level": 2,
-          "text": "Features for Real Billing Work"
-        },
-        {
-          "type": "list",
-          "items": [
-            "Custom invoice themes and brand color palettes",
-            "Digital signatures embedded into documents",
-            "Payment QR codes for faster settlement",
-            "Multiple currencies and configurable GST calculations",
-            "Local persistence with JSON backup and restore",
-            "Print-ready PDF generation with compact layout options"
-          ]
-        },
-        {
-          "type": "heading",
-          "level": 2,
-          "text": "Generating Reliable PDFs"
-        },
-        {
-          "type": "paragraph",
-          "text": "The interface is built with React, TypeScript, Vite, Tailwind CSS, and targeted vanilla CSS. The PDF workflow uses @react-pdf/renderer to translate invoice state into consistent downloadable documents while keeping the editing experience responsive."
-        },
-        {
-          "type": "quote",
-          "text": "Keeping invoicing data client-side turns privacy from a promise into a property of the product's architecture."
-        },
-        {
-          "type": "image",
-          "src": "/project/invoicely.webp",
-          "alt": "Invoicely Studio invoice editing interface",
-          "caption": "Invoicely Studio combines local-first data handling with customizable, print-ready invoices."
-        }
-      ],
-      "author": "Karthik Lal",
-      "date": "2026-07-04",
-      "category": "Web Development",
-      "tags": [
-        "react",
-        "typescript",
-        "privacy",
-        "pdf",
-        "local-first"
-      ],
-      "image": "/project/invoicely.webp",
-      "readTime": "6 min read",
-      "featured": false,
-      "repository": "https://github.com/karthik558/InvoicelyStudio"
     }
   ]
 }

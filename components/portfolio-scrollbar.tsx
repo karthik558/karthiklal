@@ -1,26 +1,47 @@
 "use client"
 
+import SmoothLink from "@/components/smooth-link"
 import { type RefObject, useEffect, useRef } from "react"
-import Flower from "@/components/ui/flower"
 
 const homeStops = [
   ["home", "Hello"],
   ["about", "About me"],
-  ["principles", "Principles"],
-  ["portfolio", "Selected work"],
+  ["principles", "How I build"],
+  ["portfolio", "Projects"],
   ["services", "Services"],
   ["skills", "Toolkit"],
   ["experience", "Experience"],
   ["certifications", "Credentials"],
   ["journal", "Journal"],
   ["testimonials", "Testimonials"],
+  ["landing", "Contact"],
 ] as const
 
-const point = (p: number) => ({ x: 28 + 9 * Math.sin(p * Math.PI * 4), y: 20 + p * 360 })
-const path = Array.from({ length: 121 }, (_, i) => {
-  const { x, y } = point(i / 120)
-  return `${i ? "L" : "M"}${x.toFixed(2)},${y.toFixed(2)}`
+// Share a single curve between the inked contrail, stops and draggable rocket.
+const bends = Math.PI * 4
+const routeX = (progress: number) => 50 + 26 * Math.sin(progress * bends)
+const route = Array.from({ length: 121 }, (_, i) => {
+  const p = i / 120
+  return `${i ? "L" : "M"}${routeX(p).toFixed(2)} ${(p * 400).toFixed(2)}`
 }).join(" ")
+
+function Rocket() {
+  return (
+    <svg className="journey-rocket" viewBox="0 0 44 64" stroke="#101225" strokeWidth="2.3" strokeLinejoin="round">
+      <g className="rocket-fire">
+        <path fill="#ff9632" d="M15 20Q14 10 22 2Q30 10 29 20Z" />
+        <path fill="#fff499" stroke="none" d="M19 20Q19 15 22 11Q25 15 25 20Z" />
+      </g>
+      <path fill="#4a87b5" d="M15 18H29L31 26H13Z" />
+      <path fill="#ff4934" d="M14 24Q0 18 3 42L13 36H31L41 42Q44 18 30 24Z" />
+      <path fill="#fffdf5" d="M13 23H31Q39 44 22 61Q5 44 13 23Z" />
+      <path fill="#ff4934" d="M13 48Q22 51 31 48Q29 54 22 61Q15 54 13 48Z" />
+      <circle cx="22" cy="35" r="6.5" fill="#52cef5" />
+      <path d="M19 35L22 32" stroke="white" strokeLinecap="round" />
+      <path d="M12 23H32" strokeWidth="4" />
+    </svg>
+  )
+}
 
 /** One passive scroll listener; no React renders or layout reads on scroll. */
 export default function PortfolioScrollbar({ home = false, scrollRef }: {
@@ -30,6 +51,8 @@ export default function PortfolioScrollbar({ home = false, scrollRef }: {
   const root = useRef<HTMLElement>(null)
   const rail = useRef<HTMLDivElement>(null)
   const handle = useRef<HTMLSpanElement>(null)
+  const trail = useRef<SVGPathElement>(null)
+  const readout = useRef<HTMLSpanElement>(null)
   const dragOffset = useRef(0)
   const slider = useRef<HTMLDivElement>(null)
   const positions = useRef<number[]>([0])
@@ -45,9 +68,11 @@ export default function PortfolioScrollbar({ home = false, scrollRef }: {
     const scroller = container ?? window
     const links = Array.from(root.current!.querySelectorAll<HTMLAnchorElement>(".journey-stop"))
     let frame = 0
+    let width = 0
+    let height = 0
+    let lastScroll = 0
     let lastPercent = -1
     let lastSegment = -1
-    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)")
     const update = () => {
       frame = 0
       const scroll = Math.max(0, Math.min(container?.scrollTop ?? window.scrollY, limit.current))
@@ -55,56 +80,73 @@ export default function PortfolioScrollbar({ home = false, scrollRef }: {
       const offsets = positions.current
       let segment = 0
       while (segment + 1 < offsets.length && scroll >= offsets[segment + 1] - 1) segment++
-      const start = offsets[segment]
-      const end = offsets[segment + 1] ?? limit.current
-      const withinChapter = Math.max(0, Math.min(1, (scroll - start) / Math.max(1, end - start)))
-      const railProgress = (segment + withinChapter) / offsets.length
-      const { x, y } = point(railProgress)
+      // The rocket, paint and drag target use the same continuous page fraction.
+      const x = (routeX(progress) - 50) * width / 100
+      const slope = .26 * width * bends * Math.cos(progress * bends)
       if (handle.current) {
-        handle.current.style.left = `${x / 56 * 100}%`
-        handle.current.style.top = `${y / 400 * 100}%`
-        handle.current.style.setProperty("--spin", `${reduced.matches ? 0 : progress * 540}deg`)
+        // Ignore tiny reversals as scrolling settles, but accumulate slow movement.
+        const delta = scroll - lastScroll
+        if (delta && (Math.abs(delta) >= 4 || scroll === 0 || scroll === limit.current)) {
+          handle.current.toggleAttribute("data-ascending", delta < 0)
+          lastScroll = scroll
+        }
+        handle.current.style.transform = `translate3d(${x}px,${progress * height}px,0)`
+        handle.current.style.setProperty("--heading", `${-Math.atan2(slope, height)}rad`)
       }
+      trail.current?.style.setProperty("--progress", `${progress * 100}%`)
       const percent = Math.round(progress * 100)
       if (percent !== lastPercent || lastSegment !== segment) {
         lastPercent = percent
         slider.current?.setAttribute("aria-valuenow", String(percent))
-        slider.current?.setAttribute("aria-valuetext", home ? `${homeStops[segment][1]}, ${percent}%` : `${percent}%`)
+        const value = home ? `${homeStops[segment][1]} · ${percent}%` : `${percent}%`
+        slider.current?.setAttribute("aria-valuetext", value)
+        if (readout.current) readout.current.textContent = value
       }
       if (segment === lastSegment) return
       lastSegment = segment
       links.forEach((link, i) => {
+        link.toggleAttribute("data-passed", i < segment)
         if (i === segment) link.setAttribute("aria-current", "location")
         else link.removeAttribute("aria-current")
       })
     }
-    const schedule = () => { if (!frame) frame = requestAnimationFrame(update) }
+    const schedule = () => { if (width && !frame) frame = requestAnimationFrame(update) }
     const measure = () => {
+      if (!rail.current) return
       const distance = container
         ? container.scrollHeight - container.clientHeight
         : document.documentElement.scrollHeight - window.innerHeight
       if (root.current) root.current.hidden = distance <= 0
+      const rect = rail.current.getBoundingClientRect()
+      width = rect.width
+      height = rect.height
+      // ResizeObserver measures the rail again when it becomes visible.
+      if (!width) return
       limit.current = Math.max(1, distance)
       // A page without homepage chapters is one continuous scroll range.
       positions.current = home ? homeStops.map(([id]) => {
         const section = document.getElementById(id)
         const top = section ? section.getBoundingClientRect().top + window.scrollY - 100 : 0
-        return Math.min(limit.current, Math.max(0, top))
+        return id === "landing" ? limit.current : Math.min(limit.current, Math.max(0, top))
       }) : [0]
+      links.forEach((link, i) => {
+        const p = positions.current[i] / limit.current
+        link.style.top = `${p * 100}%`
+        link.style.left = `${routeX(p)}%`
+      })
       schedule()
     }
     const resize = new ResizeObserver(measure)
     resize.observe(container ?? document.body)
+    if (rail.current) resize.observe(rail.current)
     if (container?.firstElementChild) resize.observe(container.firstElementChild)
     window.addEventListener("resize", measure)
     scroller.addEventListener("scroll", schedule, { passive: true })
-    reduced.addEventListener("change", schedule)
     measure()
     return () => {
       resize.disconnect()
       window.removeEventListener("resize", measure)
       scroller.removeEventListener("scroll", schedule)
-      reduced.removeEventListener("change", schedule)
       cancelAnimationFrame(frame)
     }
   }, [home, scrollRef])
@@ -112,18 +154,17 @@ export default function PortfolioScrollbar({ home = false, scrollRef }: {
   const scrub = (clientY: number) => {
     const bounds = rail.current?.getBoundingClientRect()
     if (!bounds) return
-    const p = Math.max(0, Math.min(1, ((clientY - bounds.top) / bounds.height * 400 - 20) / 360))
-    const chapter = p * positions.current.length
-    const index = Math.min(Math.floor(chapter), positions.current.length - 1)
-    const start = positions.current[index]
-    const end = positions.current[index + 1] ?? limit.current
-    go(start + (end - start) * (chapter - index), true)
+    const p = Math.max(0, Math.min(1, (clientY - bounds.top) / bounds.height))
+    go(p * limit.current, true)
   }
 
   return <aside ref={root} className="portfolio-journey" aria-label="Portfolio reading progress">
     <div ref={rail} className="journey-rail">
-      <svg viewBox="0 0 56 400" preserveAspectRatio="none" aria-hidden="true" className="journey-art">
-        <path d={path} className="journey-track" />
+      <svg aria-hidden="true" viewBox="0 0 100 400" preserveAspectRatio="none" className="journey-track" fill="none" strokeLinecap="round">
+        <path d={route} stroke="white" strokeWidth="6" />
+        <path d={route} stroke="var(--ink)" strokeWidth="3.5" />
+        <path ref={trail} d={route} className="journey-trail" stroke="var(--sun)" strokeWidth="3" />
+        <path d={route} stroke="white" strokeDasharray="1 9" strokeWidth="2" />
       </svg>
       <div ref={slider} className="journey-scrubber" role="slider" tabIndex={0} aria-label={home ? "Scroll through portfolio" : "Scroll through page"} aria-orientation="vertical" aria-valuemin={0} aria-valuemax={100} aria-valuenow={0}
         onPointerDown={event => {
@@ -151,16 +192,16 @@ export default function PortfolioScrollbar({ home = false, scrollRef }: {
           if (event.key in actions) { event.preventDefault(); go(actions[event.key], true) }
         }}>
         <span ref={handle} className="journey-handle" aria-hidden="true">
-          <svg viewBox="-24 -24 48 48"><Flower /></svg>
+          <Rocket />
+          <span ref={readout} className="stop-label" />
         </span>
       </div>
       {home && <nav aria-label="Portfolio chapters">
-        {homeStops.map(([id, label], i) => (
-          <a key={id} href={`#${id}`} className="journey-stop" aria-label={label}
-            style={{ left: `${point(i / homeStops.length).x / 56 * 100}%`, top: `${point(i / homeStops.length).y / 400 * 100}%` }}
-            onClick={event => { event.preventDefault(); go(positions.current[i] ?? 0) }}>
-            <span className="journey-dot" />
-          </a>
+        {homeStops.map(([id, label]) => (
+          <SmoothLink key={id} href={`/#${id}`} className="journey-stop" aria-label={label}>
+            <span aria-hidden="true" className="journey-dot" />
+            <span className="stop-label">{label}</span>
+          </SmoothLink>
         ))}
       </nav>}
     </div>

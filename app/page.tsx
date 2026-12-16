@@ -1,3 +1,5 @@
+import Sculpture from "@/components/ui/sculpture"
+import { Clouds } from "@/components/ui/sky-art"
 import { PROFILE_DATA, PUBLIC_SOCIAL_LINKS } from "@/lib/static-data"
 import { pageMetadata, personId, siteKeywords, siteUrl } from "@/lib/seo"
 import StructuredData from "@/components/structured-data"
@@ -5,7 +7,6 @@ import dynamic from 'next/dynamic'
 import JournalSection from '@/components/sections/journal-section'
 import HomeMotion from '@/components/home-motion'
 import HeroSectionStatic from "@/components/sections/hero-section-static"
-import MarqueeSection from "@/components/sections/marquee-section"
 
 // Dynamically import below-the-fold sections to optimize initial load
 const AboutSection = dynamic(() => import("@/components/sections/about-section"))
@@ -28,18 +29,18 @@ export const metadata = pageMetadata({
     "Karthik Lal IT Manager",
     "Karthik Lal Certified Ethical Hacker",
     "Karthik Lal Full Stack Developer",
-    "Karthik Lal Kerala",
+    "Karthik Lal Keralam",
     "Karthik Lal India",
     "Karthik Lal IHCL",
     "Karthik Lal Cybersecurity",
     "Karthik Lal Portfolio",
     "Karthik Lal Developer",
     "Karthik Lal Website",
-    "Cybersecurity Expert Kerala",
-    "Web Developer Kerala",
+    "Cybersecurity Expert Keralam",
+    "Web Developer Keralam",
     "Threat Intelligence Specialist",
     "IHCL IT Manager",
-    "React Developer Kerala",
+    "React Developer Keralam",
     "Next.js Developer India",
     "TypeScript Developer",
     "Rust Developer",
@@ -54,7 +55,7 @@ export const metadata = pageMetadata({
     "Hotel IT Solutions Expert",
     "Infrastructure Management",
     "CEH Certified Professional",
-    "BCA Graduate Kerala",
+    "BCA Graduate Keralam",
     "MCA Student",
     "IT Manager",
     "Certified Ethical Hacker",
@@ -63,7 +64,7 @@ export const metadata = pageMetadata({
     "Web Developer",
     "Network Security",
     "Threat Intelligence",
-    "Kerala India",
+    "Keralam India",
     "React Developer",
     "Next.js Developer",
     "TypeScript",
@@ -83,15 +84,15 @@ export const metadata = pageMetadata({
     "Next.js",
     "Rust",
     "Python",
-    "Kerala",
+    "Keralam",
     "portfolio",
     "developer",
     "designer",
     "3D",
     "web development",
     "UI/UX",
-    "Kerala hacker",
-    "Ethical hacker Kerala",
+    "Keralam hacker",
+    "Ethical hacker Keralam",
     "Karthik Lal ethical hacker",
   ],
   description: seoDescription,
@@ -123,7 +124,7 @@ const profile = {
       description: seoDescription,
       image: new URL("/user/hero.webp", siteUrl).href,
       sameAs: PUBLIC_SOCIAL_LINKS.map(link => link.href),
-      address: { "@type": "PostalAddress", addressRegion: "Kerala", addressCountry: "IN" },
+      address: { "@type": "PostalAddress", addressRegion: "Keralam", addressCountry: "IN" },
       knowsAbout: ["Ethical hacking", "Network security", "Incident response", "Full-stack development", "Document search"],
       knowsLanguage: PROFILE_DATA.languages,
       alumniOf: { "@type": "CollegeOrUniversity", name: "Bharathiar University" },
@@ -136,8 +137,11 @@ export default function Home() {
     <div className="relative home-experience">
       <HomeMotion />
       <StructuredData data={profile} />
+      <div className="return-sky sky-screen" aria-hidden="true">
+        <Clouds className="sky-border" />
+      </div>
+      <Sculpture className="tour-plane" name="plane" />
       <HeroSectionStatic />
-      <MarqueeSection />
       <AboutSection />
       <PrinciplesSection />
       <PortfolioSection />

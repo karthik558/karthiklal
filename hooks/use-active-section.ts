@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react"
 
-export function useActiveSection(sectionIds: string[]) {
+export function useActiveSection(sectionIds: string[], anchorOffset?: number) {
   const [activeSection, setActiveSection] = useState("")
   const sectionKey = sectionIds.join("|")
 
@@ -10,7 +10,7 @@ export function useActiveSection(sectionIds: string[]) {
     const update = () => {
       frame = 0
       const ids = sectionKey.split("|").filter(Boolean)
-      const anchor = window.innerHeight * 0.32
+      const anchor = anchorOffset ?? window.innerHeight * 0.32
       let active = ""
       let nearestAbove = Number.NEGATIVE_INFINITY
       let nearestDistance = Number.POSITIVE_INFINITY
@@ -49,7 +49,7 @@ export function useActiveSection(sectionIds: string[]) {
       window.removeEventListener("scroll", scheduleUpdate)
       window.removeEventListener("resize", scheduleUpdate)
     }
-  }, [sectionKey])
+  }, [sectionKey, anchorOffset])
 
   return activeSection
 }

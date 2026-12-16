@@ -9,7 +9,7 @@ export const metadata = pageMetadata({
     "cybersecurity blog",
     "web development blog",
     "IT management blog",
-    "technology blog Kerala",
+    "technology blog Keralam",
     "ethical hacking tutorials",
     "security insights",
     "tech tutorials India",

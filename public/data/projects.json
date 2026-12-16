@@ -57,7 +57,7 @@
       "image": "/project/deviproject.webp",
       "category": "Web Development",
       "link": "https://deviproject.org",
-      "github": "https://github.com/karthik558/DeviProject",
+      "github": "",
       "technologies": [
         "React",
         "TypeScript",
@@ -128,7 +128,7 @@
       "image": "/project/namashivalaya_web.webp",
       "category": "Web Development",
       "link": "https://namashivalaya.org",
-      "github": "https://github.com",
+      "github": "",
       "technologies": [
         "HTML",
         "CSS",
@@ -194,7 +194,7 @@
       "description": "The ultimate AI-powered roaster for developers. Github Burner deeply analyzes your repositories, languages, and coding habits to deliver a ruthless, nuclear-level roast.",
       "image": "/project/github-burner.webp",
       "category": "Web Development",
-      "link": "https://github.com/karthik558/GithubBurner",
+      "link": "",
       "github": "https://github.com/karthik558/GithubBurner",
       "technologies": [
         "React",
@@ -228,7 +228,7 @@
       "description": "A simple yet powerful file encryption tool built with Rust. Securely encrypt and decrypt files using AES-256-GCM encryption with password-based key derivation.",
       "image": "/project/rust-crypt.webp",
       "category": "Security Tools",
-      "link": "https://github.com/karthik558/Rust-Crypt",
+      "link": "",
       "github": "https://github.com/karthik558/Rust-Crypt",
       "technologies": [
         "Rust"
@@ -241,7 +241,7 @@
       "description": "Unofficial dark mode support for GPM Software (Supports Firefox and Chromium based browsers). This tool enables dark mode, enhancing UI accessibility.",
       "image": "/project/gpm.webp",
       "category": "Extension Development",
-      "link": "https://github.com/karthik558/GPM-DarkMode",
+      "link": "",
       "github": "https://github.com/karthik558/GPM-DarkMode",
       "technologies": [
         "HTML",
@@ -272,7 +272,7 @@
       "description": "LogAnalyzerPro is a versatile tool for analyzing log files with features like filtering, search, and export, ideal for developers and sysadmins.",
       "image": "/project/log-analyzer.webp",
       "category": "Software Development",
-      "link": "https://github.com/karthik558/LogAnalyzerPro",
+      "link": "",
       "github": "https://github.com/karthik558/LogAnalyzerPro",
       "technologies": [
         "Python"
@@ -285,8 +285,8 @@
       "description": "Customize your phone with euclidOS: a beautiful, open-source Android skin. Built with modern web technologies for a stunning user experience.",
       "image": "/project/euclidos.webp",
       "category": "Web Development",
-      "link": "https://euclidos.org",
-      "github": "https://euclidos.org",
+      "link": "",
+      "github": "",
       "technologies": [
         "React",
         "NextJS",
@@ -301,7 +301,7 @@
       "image": "/project/password-generator.webp",
       "category": "Web Development",
       "link": "https://password.karthiklal.in",
-      "github": "https://password.karthiklal.in",
+      "github": "",
       "technologies": [
         "React",
         "TypeScript",
@@ -316,7 +316,7 @@
       "image": "/project/cherishos.webp",
       "category": "Web Development",
       "link": "https://cherishos.vercel.app",
-      "github": "https://cherishos.vercel.app",
+      "github": "",
       "technologies": [
         "React",
         "NextJS",
@@ -365,7 +365,7 @@
       "description": "A Python script that captures key events of Windows, Mac or Linux machines and outputs the log as code.txt on the script file directory. Educational purpose only.",
       "image": "/project/codelogger.webp",
       "category": "Security Tools",
-      "link": "https://github.com/karthik558/CodeLogger",
+      "link": "",
       "github": "https://github.com/karthik558/CodeLogger",
       "technologies": [
         "Python"
@@ -378,7 +378,7 @@
       "description": "This educational script simulates a DDoS attack to help users understand its mechanics, but should not be used for malicious purposes.",
       "image": "/project/ddos.webp",
       "category": "Security Tools",
-      "link": "https://github.com/karthik558/DDOS-ATTACK",
+      "link": "",
       "github": "https://github.com/karthik558/DDOS-ATTACK",
       "technologies": [
         "Python"
@@ -391,7 +391,7 @@
       "description": "Optimize Windows system performance and stability with this script designed to clean junk files and repair corrupted system files. Achieve better efficiency with ease.",
       "image": "/project/cleanwindowspro.webp",
       "category": "Custom Tools",
-      "link": "https://github.com/karthik558/CleanWindowsPro",
+      "link": "",
       "github": "https://github.com/karthik558/CleanWindowsPro",
       "technologies": [
         "Bash"

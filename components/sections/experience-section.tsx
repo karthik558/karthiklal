@@ -1,9 +1,9 @@
 "use client"
 
-import SectionHeading from "@/components/sections/section-heading"
+import { ChapterHeading } from "@/components/sections/section-heading"
 import { useMemo, useState } from "react"
-import { AnimatePresence, motion, useReducedMotion } from "framer-motion"
-import { Briefcase, CalendarRange, GraduationCap } from "lucide-react"
+import { RecordArt } from "@/components/ui/record-art"
+import RecordGrid from "@/components/ui/record-grid"
 import RegistryFilters from "@/components/ui/registry-filters"
 import experiencesData from "@/public/data/experiences.json"
 import educationData from "@/public/data/education.json"
@@ -22,7 +22,7 @@ type TimelineItem = {
   current?: boolean
 }
 
-const years = Array.from({ length: 10 }, (_, index) => 2018 + index)
+const currentYear = new Date().getFullYear()
 
 const combinedRecords = [
   ...experiencesData.experiences.map((item) => ({ ...item, type: "work" as const, uid: `exp-${item.id}` })),
@@ -39,7 +39,7 @@ const timeline: TimelineItem[] = combinedRecords.map((item) => {
     type: item.type,
     highlights: item.type === "work" ? item.highlights : undefined,
     startYear: yearMatches[0],
-    endYear: item.duration.includes("Present") ? 2027 : yearMatches.at(-1) ?? yearMatches[0],
+    endYear: item.duration.includes("Present") ? currentYear : yearMatches.at(-1) ?? yearMatches[0],
     current: item.duration.includes("Present") || item.duration.includes("Pursuing"),
   }
 })
@@ -52,8 +52,13 @@ const trackOptions: { value: Track; label: string }[] = [
 
 const INITIAL_ITEMS = 2
 
+function CareerStatus({ item }: { item: TimelineItem }) {
+  const work = item.type === "work"
+  const label = item.current ? (work ? "Current role" : "Pursuing") : (work ? "Past role" : "Past studies")
+  return <span className="record-status" data-archived={!item.current || undefined}>{label}</span>
+}
+
 export default function ExperienceSection() {
-  const reduced = useReducedMotion()
   const [track, setTrack] = useState<Track>("all")
   const [selectedYear, setSelectedYear] = useState<number | null>(null)
   const [showAll, setShowAll] = useState(false)
@@ -77,6 +82,10 @@ export default function ExperienceSection() {
     [track]
   )
 
+  const years = [...new Set(filtered.flatMap(({ startYear, endYear }) =>
+    Array.from({ length: endYear - startYear + 1 }, (_, index) => startYear + index)
+  ))].sort((a, b) => a - b)
+
   const selectedRoles = useMemo(
     () =>
       selectedYear === null
@@ -85,113 +94,60 @@ export default function ExperienceSection() {
     [filtered, selectedYear]
   )
 
-  const visible =
-    selectedYear !== null || showAll
-      ? selectedRoles
-      : selectedRoles.slice(0, INITIAL_ITEMS)
-  const hiddenCount = selectedRoles.length - visible.length
-
   const selectTrack = (nextTrack: Track) => {
     playClickSound()
     setTrack(nextTrack)
+    setSelectedYear(null)
     setShowAll(false)
   }
 
   const selectYear = (year: number | null) => {
     playClickSound()
-    setSelectedYear((current) => (current === year ? null : year))
+    setSelectedYear(year)
     setShowAll(false)
   }
 
   return (
-    <section id="experience" className="section-shell overflow-hidden border-t border-border">
+    <section id="experience" tabIndex={-1} className="section-shell overflow-hidden border-t border-border">
       <div className="section-container">
-        <div className="section-heading-row">
-          <div>
-            <SectionHeading title="Learning by doing." accent="Growing with every role." />
-          </div>
-        </div>
+        <ChapterHeading title="Experience" accent="& education" model="planet" />
 
-        <RegistryFilters label="Career track" options={trackOptions} value={track} onChange={selectTrack} years={years} selectedYear={selectedYear} onYearChange={selectYear} count={selectedRoles.length} />
+        <RegistryFilters label="Career track" options={trackOptions} value={track} onChange={selectTrack} years={years} selectedYear={selectedYear} onYearChange={selectYear} />
 
-        {/* Roles List */}
-        <AnimatePresence mode="wait">
-          {visible.length > 0 ? (
-            <motion.div
-              key={`${track}-${selectedYear ?? "all"}`}
-              initial={{ opacity: 0, y: reduced ? 0 : 6 }}
-              animate={{ opacity: 1, y: 0 }}
-              exit={{ opacity: 0, y: reduced ? 0 : -6 }}
-              className="registry-list"
-            >
-              {visible.map((item) => {
-                const Icon = item.type === "work" ? Briefcase : GraduationCap
-
-                return (
-                  <article
-                    key={item.id}
-                    className="registry-entry"
-                    data-current={item.current || undefined}
-                  >
-                    <div className="registry-entry-meta">
-                      <span className="registry-node"><Icon className="h-4 w-4" /></span>
-                      <span>{item.duration}</span>
-                      {item.current && <span className="registry-status">Current</span>}
-                    </div>
-                    <div className="registry-entry-detail">
-                      <p className="registry-kicker">{item.type === "work" ? "PROFESSIONAL EXPERIENCE" : "EDUCATION"}</p>
-                      <h3>{item.title}</h3>
-                      <p>{item.organization}</p>
-                      {item.highlights && (
-                        <details className="mt-3">
-                          <summary className="w-fit cursor-pointer py-2 text-sm font-semibold text-primary">
-                            Role highlights<span className="sr-only"> for {item.title} at {item.organization}</span>
-                          </summary>
-                          <ul className="max-w-prose list-disc space-y-2 pl-5 pt-1 text-sm leading-relaxed marker:text-primary">
-                            {item.highlights.map(highlight => <li key={highlight}>{highlight}</li>)}
-                          </ul>
-                        </details>
-                      )}
-                    </div>
-                  </article>
-                )
-              })}
-            </motion.div>
-          ) : (
-            <motion.div
-              key="empty"
-              initial={{ opacity: 0 }}
-              animate={{ opacity: 1 }}
-              className="grid min-h-[220px] place-items-center border border-border bg-card/50 p-8 text-center"
-            >
-              <div>
-                <CalendarRange className="mx-auto h-6 w-6 text-muted-foreground" />
-                <h3 className="mt-4 font-display text-2xl font-semibold tracking-tight text-foreground">
-                  No roles recorded in {selectedYear}
-                </h3>
-                <p className="mt-2 text-sm text-muted-foreground">
-                  Select another year or choose all roles.
-                </p>
+        <RecordGrid
+          records={selectedRoles}
+          preview={selectedYear === null ? INITIAL_ITEMS : selectedRoles.length}
+          expanded={showAll}
+          onExpand={setShowAll}
+          empty={selectedYear ? `No entries in ${selectedYear}` : "No matching entries"}
+        >
+          {item => (
+            <article key={item.id} className="career-card" data-track={item.type}>
+              <header>
+                <span>{item.type === "work" ? "Professional" : "Education"}</span>
+                <p>{item.duration.replace(" (Pursuing)", "").replace(" - ", " – ")}</p>
+                <RecordArt track={item.type} />
+              </header>
+              <div className="career-copy">
+                <h3>{item.title}</h3>
+                <p>{item.organization}</p>
               </div>
-            </motion.div>
+              {item.highlights?.length ? (
+                <details className="ticket-divider">
+                  <summary>
+                    <CareerStatus item={item} />
+                    <span>Highlights<span className="sr-only"> for {item.title} at {item.organization}</span></span>
+                  </summary>
+                  <ul>
+                    {item.highlights.map(highlight => <li key={highlight}>{highlight}</li>)}
+                  </ul>
+                </details>
+              ) : (
+                <footer className="ticket-divider"><CareerStatus item={item} /></footer>
+              )}
+            </article>
           )}
-        </AnimatePresence>
-
-        {/* Load More Button */}
-        {(hiddenCount > 0 || showAll) && selectedRoles.length > INITIAL_ITEMS && selectedYear === null && (
-          <div className="mt-6 flex justify-end">
-            <button
-              type="button"
-              className="review-toggle"
-              onClick={() => {
-                playClickSound()
-                setShowAll((current) => !current)
-              }}
-            >
-              {showAll ? "Show fewer" : "Load more"} <span>{showAll ? "−" : `(${hiddenCount})`}</span>
-            </button>
-          </div>
-        )}
+        </RecordGrid>
       </div>
     </section>
   )

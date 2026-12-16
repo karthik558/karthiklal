@@ -1,4 +1,5 @@
 "use client"
+import CategoryFilter from "@/components/ui/category-filter"
 import PageIntro from "@/components/ui/page-intro"
 import { useMemo, useState } from "react"
 import Image from "next/image"
@@ -14,12 +15,13 @@ export default function BlogPage() {
   const filtered = useMemo(() => posts.filter(p => (category === "All" || p.category === category) && `${p.title} ${p.excerpt} ${p.tags.join(" ")}`.toLowerCase().includes(query.toLowerCase().trim())), [query,category])
   const filtering = query.trim() !== "" || category !== "All"
   const visible = filtered
-  return <div className="page-shell"><div className="studio-journal section-container">
-    <PageIntro title="Notes from" accent="the workbench." />
-    <section aria-label="Browse articles" className="journal-browse"><div className="journal-toolbar"><h2>All articles<span> / {posts.length.toString().padStart(2,"0")}</span></h2><div className="journal-search"><Search size={18} aria-hidden="true"/><input aria-label="Search articles or tags" placeholder="Search articles or tags" value={query} onChange={e => setQuery(e.target.value)}/>{query && <button aria-label="Clear search" onClick={() => setQuery("")}><X size={16}/></button>}</div></div><div className="journal-filters">{categories.map(c => <button key={c} aria-pressed={category===c} onClick={() => setCategory(c)}>{c}</button>)}</div>
+  return <div className="page-shell" data-page-tone="blog"><div className="studio-journal section-container">
+    <PageIntro tone="blog" title="The journal" accent="Notes from the field" />
+    <section aria-label="Browse articles" className="journal-browse"><div className="journal-toolbar"><h2>All articles<span> / {posts.length.toString().padStart(2,"0")}</span></h2><div className="journal-search"><Search size={18} aria-hidden="true"/><input aria-label="Search articles or tags" placeholder="Search articles or tags" value={query} onChange={e => setQuery(e.target.value)}/>{query && <button aria-label="Clear search" onClick={() => setQuery("")}><X size={16}/></button>}</div></div>
+      <CategoryFilter label="Article categories" categories={categories} value={category} onChange={setCategory} />
     <p role="status" className="studio-label journal-results">{filtered.length} {filtered.length===1 ? "article" : "articles"}{filtering ? " found" : " in the journal"}</p>
-    <div className="journal-grid archive-journal-grid">{visible.map(post => <article key={post.id} className="journal-card"><Link href={`/blog/${post.id}`} className="journal-card-image group/cardimg" aria-label={`Read ${post.title}`}><Image src={post.image} alt="" fill sizes="(min-width: 600px) 50vw, 100vw" className="object-cover"/></Link><p className="studio-label">{post.category} · {post.readTime}</p><h3><Link href={`/blog/${post.id}`}>{post.title}</Link></h3><p className="journal-excerpt">{post.excerpt}</p><Link href={`/blog/${post.id}`} className="journal-card-bottom"><time dateTime={post.date}>{date(post.date)}</time><ArrowUpRight size={20}/><span className="sr-only">Read {post.title}</span></Link></article>)}</div>
+    <div className="journal-grid archive-journal-grid">{visible.map(post => <article key={post.id} className="journal-card"><Link href={`/blog/${post.id}`} className="journal-card-image group/cardimg" aria-label={`Read ${post.title}`}><Image src={post.image} alt="" fill sizes="(min-width: 600px) 50vw, 100vw" className="object-cover"/></Link><p className="studio-label">{post.category} · {post.readTime}</p><h3><Link href={`/blog/${post.id}`}>{post.title}</Link></h3><p className="journal-excerpt">{post.excerpt}</p><Link href={`/blog/${post.id}`} className="journal-card-bottom ticket-divider"><time dateTime={post.date}>{date(post.date)}</time><ArrowUpRight size={20}/><span className="sr-only">Read {post.title}</span></Link></article>)}</div>
     {filtered.length===0 && <div className="journal-empty"><h2>No notes on that. Yet.</h2><p>Try another topic or clear your filters to explore the journal.</p><button className="studio-text-link" onClick={() => {setQuery("");setCategory("All")}}>RESET FILTERS <ArrowUpRight size={18}/></button></div>}
-    </section><div className="journal-endnote"><span aria-hidden="true">✳</span><p>Always learning.<br /><em>Occasionally writing it down.</em></p><Link href="/contact" className="studio-text-link">LET’S EXCHANGE IDEAS <ArrowUpRight size={18}/></Link></div>
+    </section><div className="journal-endnote"><p>Always learning.<br /><em>Occasionally writing it down.</em></p><Link href="/contact" className="studio-text-link">LET’S EXCHANGE IDEAS <ArrowUpRight size={18}/></Link></div>
   </div></div>
 }

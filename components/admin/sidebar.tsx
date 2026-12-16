@@ -1,6 +1,7 @@
 "use client"
 
 import { useState, useEffect } from "react"
+import ModalPanel from "@/components/ui/modal-panel"
 import Link from "next/link"
 import { usePathname } from "next/navigation"
 import { 
@@ -14,6 +15,7 @@ import {
 } from "lucide-react"
 import { cn } from "@/lib/utils"
 import { getModelIcon } from "@/lib/admin-utils"
+import { Wordmark } from "@/components/ui/sky-art"
 import { ThemeToggleAnimated } from "@/components/theme-toggle-animated"
 
 interface ModelItem {
@@ -70,37 +72,24 @@ export default function AdminSidebar({ models = [] }: { models?: string[] }) {
   const knownModelIds = new Set(navGroups.flatMap(g => g.items.map(i => i.id)))
   const extraModels = (models || []).filter(m => !knownModelIds.has(m))
 
-  return (
-    <>
-      {/* Mobile Floating Menu Button */}
-      <button 
-        onClick={() => setMobileOpen(true)}
-        className="md:hidden fixed bottom-6 right-6 z-40 px-4 py-3 border border-border/80 bg-card/95 text-foreground font-mono text-[11px] font-bold uppercase tracking-wider shadow-xl backdrop-blur-md flex items-center gap-2"
-        aria-label="Open Admin Menu"
-      >
-        <Menu className="w-4 h-4 text-primary" />
-        <span>MENU</span>
-      </button>
+  useEffect(() => {
+    const desktop = window.matchMedia("(min-width: 768px)")
+    const close = () => setMobileOpen(false)
+    desktop.addEventListener("change", close)
+    return () => desktop.removeEventListener("change", close)
+  }, [])
 
-      {/* Mobile Backdrop */}
-      {mobileOpen && (
-        <div 
-          className="md:hidden fixed inset-0 bg-background/80 backdrop-blur-sm z-40 transition-opacity" 
-          onClick={() => setMobileOpen(false)}
-        />
-      )}
-
-      {/* Sidebar Shell */}
-      <aside 
+  const sidebar = (
+      <aside
         className={cn(
-          "fixed inset-y-0 left-0 z-50 flex flex-col h-[100dvh] border-r border-border/80 bg-card/90 dark:bg-card/80 backdrop-blur-md transition-all duration-300 font-mono text-xs uppercase shrink-0 md:relative md:translate-x-0 select-none",
-          mobileOpen ? "translate-x-0 w-72 shadow-2xl" : "-translate-x-full md:w-64",
-          !mobileOpen && collapsed && "md:w-16"
+          "relative flex-col h-[100dvh] border-r border-border/80 bg-card/90 dark:bg-card/80 backdrop-blur-md transition-all duration-300 font-mono text-xs uppercase shrink-0 select-none",
+          mobileOpen ? "flex w-72 max-w-full" : "hidden md:flex",
+          !mobileOpen && (collapsed ? "md:w-24" : "md:w-64")
         )}
       >
         {/* Header Bar */}
         <div className={cn(
-          "flex items-center border-b border-border/80 h-14 shrink-0 transition-all",
+          "flex items-center border-b border-border/80 h-16 shrink-0 transition-all",
           (!collapsed || mobileOpen) ? "justify-between px-4" : "justify-center px-2"
         )}>
           {(!collapsed || mobileOpen) && (
@@ -109,9 +98,7 @@ export default function AdminSidebar({ models = [] }: { models?: string[] }) {
               className="flex items-center gap-2 group"
               title="Admin Dashboard"
             >
-              <span className="font-mono text-xs font-bold tracking-widest text-foreground uppercase">
-                ADMIN
-              </span>
+              <span className="comic-logo"><Wordmark /></span>
             </Link>
           )}
           
@@ -148,6 +135,7 @@ export default function AdminSidebar({ models = [] }: { models?: string[] }) {
             <Link
               href="/admin"
               title="Dashboard"
+              aria-current={pathname === "/admin" ? "page" : undefined}
               className={cn(
                 "nav-item flex items-center border transition-all text-[11px] font-bold tracking-wider",
                 (!collapsed || mobileOpen) ? "gap-2.5 px-3 py-2" : "justify-center p-2.5",
@@ -183,6 +171,7 @@ export default function AdminSidebar({ models = [] }: { models?: string[] }) {
                         <Link
                           href={`/admin/${item.id}`}
                           title={item.label}
+                          aria-current={isActive ? "page" : undefined}
                           className={cn(
                             "nav-item flex items-center border transition-all text-[11px] font-medium tracking-wider",
                             (!collapsed || mobileOpen) ? "gap-2.5 px-3 py-2" : "justify-center p-2.5",
@@ -192,7 +181,7 @@ export default function AdminSidebar({ models = [] }: { models?: string[] }) {
                           )}
                         >
                           {(!collapsed || mobileOpen) && (
-                            <span className="text-[9px] font-mono opacity-60 w-4">{indexStr}</span>
+                            <span className="text-[11px] font-mono w-4">{indexStr}</span>
                           )}
                           <Icon className={cn("w-3.5 h-3.5 shrink-0", isActive ? "text-background" : "text-primary")} />
                           {(!collapsed || mobileOpen) && (
@@ -227,6 +216,7 @@ export default function AdminSidebar({ models = [] }: { models?: string[] }) {
                       <Link
                         href={`/admin/${model}`}
                         title={model.replace("-", " ")}
+                        aria-current={isActive ? "page" : undefined}
                         className={cn(
                           "nav-item flex items-center border transition-all text-[11px] font-medium tracking-wider",
                           (!collapsed || mobileOpen) ? "gap-2.5 px-3 py-2" : "justify-center p-2.5",
@@ -290,6 +280,25 @@ export default function AdminSidebar({ models = [] }: { models?: string[] }) {
           </button>
         </div>
       </aside>
+  )
+
+  return (
+    <>
+      <button
+        type="button"
+        aria-label="Open Admin Menu"
+        aria-haspopup="dialog"
+        aria-expanded={mobileOpen}
+        className="studio-action md:hidden fixed top-3 left-4 z-40 size-10 grid place-items-center"
+        onClick={() => setMobileOpen(true)}
+      >
+        <Menu size={20} />
+      </button>
+      {mobileOpen ? (
+        <ModalPanel className="panel-left" label="Admin navigation" onDismiss={() => setMobileOpen(false)}>
+          {sidebar}
+        </ModalPanel>
+      ) : sidebar}
     </>
   )
 }

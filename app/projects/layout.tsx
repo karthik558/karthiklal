@@ -15,7 +15,7 @@ export const metadata = pageMetadata({
     "full stack applications",
     "cybersecurity tools",
     "IT solutions portfolio",
-    "web applications Kerala",
+    "web applications Keralam",
     "developer portfolio India",
   ],
   description: "Explore Karthik Lal’s projects in network monitoring, AI document search, cybersecurity and web development, including RustPing, Clario and Vistora.",

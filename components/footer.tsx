@@ -1,60 +1,57 @@
+import { Clouds, Wordmark } from "@/components/ui/sky-art"
 import Link from "next/link"
-import { ArrowUpRight } from "lucide-react"
-import { PROFILE_DATA, PUBLIC_SOCIAL_LINKS } from "@/lib/static-data"
+import { ArrowRight } from "lucide-react"
+import BackToTop from "@/components/back-to-top"
+import WorkPreview from "@/components/projects/work-preview"
+import SmoothLink from "@/components/smooth-link"
+import SocialLinks from "@/components/ui/social-links"
+import { PROFILE_DATA } from "@/lib/static-data"
 
 const footerLinks = [
   ["Home", "/"], ["About", "/#about"], ["Projects", "/projects"],
-  ["Services", "/#services"],
-  ["Blog", "/#journal"], ["Stories", "/stories"], ["Contact", "/contact"],
+  ["Services", "/#services"], ["Blog", "/blog"], ["Stories", "/stories"], ["Contact", "/contact"],
 ] as const
 
 export default function Footer() {
   return (
-    <footer className="editorial-footer">
-      <div className="footer-panel">
+    <footer id="landing" tabIndex={-1} className="landing">
+      <div className="landing-sky">
+        <Clouds className="landing-edge" count={2} />
         <div className="section-container">
-          <div className="footer-columns">
-            <div className="footer-contact">
-              <Link href="/contact" className="footer-invite">Let’s talk <ArrowUpRight aria-hidden="true" /></Link>
-              <a href={`mailto:${PROFILE_DATA.personalInfo.email}`} className="footer-email">
-                <span>{PROFILE_DATA.personalInfo.email}</span><ArrowUpRight size={18} aria-hidden="true" />
-              </a>
+          <div className="landing-columns">
+            <div className="landing-brand">
+              <SmoothLink href="/" className="comic-logo"><Wordmark /></SmoothLink>
+              <SocialLinks />
             </div>
             <nav aria-label="Footer navigation">
-              <p className="studio-label">EXPLORE</p>
-              <div className="footer-links">
-                {footerLinks.map(([label, href]) => <Link key={href} href={href}>{label}</Link>)}
-              </div>
+              {footerLinks.map(([label, href]) => <SmoothLink key={href} href={href}>{label}</SmoothLink>)}
             </nav>
-            <div>
-              <p className="studio-label">ELSEWHERE</p>
-              <div className="footer-socials">
-                {PUBLIC_SOCIAL_LINKS.map(link => (
-                  <a key={link.name} href={link.href} target="_blank" rel="noopener noreferrer">
-                    <span>{link.name}</span><ArrowUpRight size={14} aria-hidden="true" />
-                  </a>
-                ))}
-              </div>
+            <div className="landing-contact">
+              <Link href="/contact">Let’s work together</Link>
+              <a href={`mailto:${PROFILE_DATA.personalInfo.email}`}>
+                {PROFILE_DATA.personalInfo.email}<ArrowRight aria-hidden="true" />
+              </a>
+            </div>
+            <div className="landing-signature">From Keralam, India
+              <span>
+                Karthik Lal
+                <svg aria-hidden="true" viewBox="0 0 180 16" fill="none">
+                  <path d="M3 11Q76 -2 176 5Q108 6 78 14" stroke="currentColor" strokeWidth="3.5" strokeLinecap="round" strokeLinejoin="round" />
+                </svg>
+              </span>
             </div>
           </div>
-          <div className="footer-bottom">
+          <div className="landing-legal">
             <span>© {new Date().getFullYear()} Karthik Lal</span>
             <nav aria-label="Legal">
-              <Link href="/privacy-policy">Privacy</Link>
-              <Link href="/cookies">Cookies</Link>
-              <Link href="/terms">Terms</Link>
+              <Link href="/terms">Terms</Link><Link href="/privacy-policy">Privacy</Link><Link href="/cookies">Cookies</Link>
             </nav>
+            <BackToTop />
           </div>
         </div>
-        <div className="footer-wordmark-mask" aria-hidden="true">
-          <div className="footer-wordmark">
-            <div className="footer-marquee">
-              {Array.from({ length: 8 }, (_, index) => (
-                <span key={index}>Karthik Lal<i>✳</i></span>
-              ))}
-            </div>
-          </div>
-        </div>
+      </div>
+      <div className="landing-poster">
+        <WorkPreview image="/art/panorama.webp" title="Keralam at sunset" sizes="100vw" panorama />
       </div>
     </footer>
   )
