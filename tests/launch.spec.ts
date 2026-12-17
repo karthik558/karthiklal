@@ -169,18 +169,29 @@ for (const theme of ["light", "dark"]) {
   })
 }
 
-test("ticket cutouts follow the service divider through expansion and mobile reflow", async ({ page }) => {
+test("service choices update one ticket without scrolling or moving the contact link", async ({ page }) => {
   await visit(page, "/#services")
-  const card = page.locator(".service-card").first()
-  const toggle = card.getByRole("button")
+  await page.evaluate(() => document.fonts.ready)
+  const card = page.locator(".service-card")
+  const choices = card.getByRole("radio")
+  const contact = card.getByRole("link", { name: "Let’s talk" })
+  await expect(contact).toHaveAttribute("href", "/contact")
+  await expect(choices).toHaveCount(4)
   for (const width of [1366, 390]) {
     await page.setViewportSize({ width, height: 900 })
-    // Wait for the responsive layout to settle before focusing the card.
-    // A resize can otherwise restore the old scroll offset during the hit test.
     await card.scrollIntoViewIfNeeded()
-    await toggle.press("Enter")
-    await expect(toggle).toHaveAttribute("aria-expanded", String(width === 1366))
-    await card.evaluate(el => el.scrollIntoView({ block: "center" }))
+    await card.evaluate(el => el.scrollIntoView({ block: "center", behavior: "instant" }))
+    await expect(contact).toBeInViewport()
+    await choices.first().focus()
+    const position = () => contact.evaluate(el => [window.scrollY, el.getBoundingClientRect().top])
+    const before = await position()
+    for (const service of ["Web development", "Cloud & infrastructure", "Design & branding", "Security & penetration testing"]) {
+      await page.keyboard.press("ArrowRight")
+      await expect(card.getByRole("heading")).toHaveText(service)
+      await expect(card.getByRole("listitem")).toHaveCount(3)
+      expect(await position()).toEqual(before)
+    }
+    await expect(choices.first()).toBeChecked()
     // Both holes should pass hit tests through to the page, with solid paper beside them.
     await expect.poll(() => card.evaluate((el, vertical) => {
       const box = el.getBoundingClientRect()
