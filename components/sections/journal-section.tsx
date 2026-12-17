@@ -16,8 +16,10 @@ export default function JournalSection() {
 
   return (
     <section className="section-shell" id="journal" tabIndex={-1}>
-      <div className="section-container journal-spread">
+      <div className="section-container">
         <ChapterHeading title="The journal" accent="Notes from the field" />
+      </div>
+      <div className="section-container journal-spread">
         {posts.length > 0 && <JournalShowcase posts={posts} />}
         <CollectionAction href="/blog">Read all articles</CollectionAction>
       </div>

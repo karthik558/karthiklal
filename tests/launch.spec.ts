@@ -40,6 +40,30 @@ test("fixed navigation stays clickable over the landing cards and journal", asyn
   }
 })
 
+test("the flight passes over the Journal without intercepting clicks", async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: "no-preference" })
+  await visit(page, "/")
+  const plane = page.locator(".tour-plane.flying")
+  await expect(plane).toHaveCSS("pointer-events", "none")
+  for (const width of [1366, 390]) {
+    await page.setViewportSize({ width, height: 860 })
+    const story = page.locator(".story-stage")
+    await story.scrollIntoViewIfNeeded()
+    await story.evaluate(el => el.scrollIntoView({ block: "start", behavior: "instant" }))
+    await expect.poll(() => plane.evaluate(el => {
+      const box = el.getBoundingClientRect()
+      const x = box.left + box.width / 2
+      const y = box.top + box.height / 2
+      if (!document.elementFromPoint(x, y)?.closest(".story-stage")) return false
+      // Include the decorative canvas in hit testing just long enough to check paint order.
+      el.style.pointerEvents = "auto"
+      const front = document.elementFromPoint(x, y)
+      el.style.removeProperty("pointer-events")
+      return front === el
+    })).toBe(true)
+  }
+})
+
 test("keyboard chapter navigation, preview focus and archive history", async ({ page, browserName }) => {
   await visit(page, "/")
   // macOS WebKit uses Option+Tab to include links in keyboard navigation.

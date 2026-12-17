@@ -2664,7 +2664,10 @@ article:nth-child(even) .tool-sticker { rotate:7deg; }
   .review-card .letter-monogram { display:none; }
 }
 /* The cover fades into the same ink behind the story and its controls. */
-.journal-spread { z-index:43; }
+@media (min-width:1024px) {
+  /* Keep the chapter rail clear as the framed story grows to 1520px. */
+  #journal .journal-spread { max-width:min(1568px,93%,100% - 88px); }
+}
 .journal-showcase { position:relative; isolation:isolate; }
 .story-clouds { z-index:-1; }
 .story-clouds i:first-child { width:clamp(120px,19vw,280px); left:-9%; bottom:-14%; }

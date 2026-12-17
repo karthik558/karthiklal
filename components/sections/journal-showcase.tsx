@@ -35,7 +35,7 @@ export default function JournalShowcase({ posts }: { posts: Story[] }) {
         >
           {posts.map((item, index) => (
             <Image key={item.id} src={item.image} alt="" fill data-active={index === active}
-              sizes="(max-width: 767px) 94vw, (min-width: 1384px) 850px, 64vw" />
+              sizes="(max-width: 767px) 94vw, (min-width: 1686px) 1040px, 64vw" />
           ))}
         </button>
         <div className="story-copy" aria-live="polite" aria-atomic="true">
