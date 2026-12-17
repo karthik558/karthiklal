@@ -1,12 +1,10 @@
 "use client"
 
-import { useState } from "react"
+import { Fragment, useState } from "react"
 import { Github } from "lucide-react"
 import { ChapterHeading } from "@/components/sections/section-heading"
 import { ToolSticker } from "@/components/ui/tool-sticker"
 import skillsData from "@/public/data/skills.json"
-
-const VISIBLE_SKILLS = 5
 
 export default function SkillsSection() {
   const [expanded, setExpanded] = useState<Record<string, boolean>>({})
@@ -20,39 +18,39 @@ export default function SkillsSection() {
           </a>
         </ChapterHeading>
         <div className="toolkit-grid">
-          {skillsData.skillCategories.map(({ name, icon, skills }, index) => {
+          {skillsData.skillCategories.map(({ name, icon, summary, skills }, index) => {
             const isExpanded = Boolean(expanded[name])
             const panelId = `skill-tools-${index}`
-            const extra = skills.slice(VISIBLE_SKILLS)
             return (
-              <article key={name} className="toolkit-card">
-                <header className="sticker-panel">
-                  <h3>{name}</h3>
-                  <ToolSticker icon={icon} />
-                </header>
-                <ul aria-label={`${name} core tools`}>
-                  {skills.slice(0, VISIBLE_SKILLS).map(skill => <li key={skill}>{skill}</li>)}
-                </ul>
-                {extra.length > 0 && (
-                  <>
-                    <span className="ticket-divider" aria-hidden="true" />
-                    <button
-                      type="button"
-                      className="panel-toggle"
-                      aria-expanded={isExpanded}
-                      aria-controls={panelId}
-                      onClick={() => setExpanded(current => ({ ...current, [name]: !current[name] }))}
-                    >
-                      <span>{isExpanded ? "Fewer tools" : `More tools (+${extra.length})`}<span className="sr-only"> — {name}</span></span>
-                    </button>
-                    <div id={panelId} className="panel-fold" inert={!isExpanded}>
-                      <ul aria-label={`More ${name} tools`}>
-                        {extra.map(skill => <li key={skill}>{skill}</li>)}
+              <Fragment key={name}>
+                <article className="toolkit-card">
+                  <header>
+                    <ToolSticker icon={icon} />
+                    <h3>{name}</h3>
+                  </header>
+                  <p>{summary}</p>
+                  <span className="ticket-divider" aria-hidden="true" />
+                  <button
+                    type="button"
+                    className="panel-toggle"
+                    aria-expanded={isExpanded}
+                    aria-controls={panelId}
+                    onClick={() => setExpanded(current => ({ ...current, [name]: !current[name] }))}
+                  >
+                    <span>{isExpanded ? "Hide tools" : `All ${skills.length} tools`}<span className="sr-only"> — {name}</span></span>
+                  </button>
+                </article>
+                <div id={panelId} className="panel-fold" inert={!isExpanded}>
+                  <div>
+                    <div className="toolkit-list">
+                      <h4>{name}</h4>
+                      <ul aria-label={`${name} tools`}>
+                        {skills.map(skill => <li key={skill}>{skill}</li>)}
                       </ul>
                     </div>
-                  </>
-                )}
-              </article>
+                  </div>
+                </div>
+              </Fragment>
             )
           })}
         </div>

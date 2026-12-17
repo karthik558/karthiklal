@@ -2,6 +2,7 @@
   "skillCategories": [
     {
       "name": "Full-Stack & Languages",
+      "summary": "I build web apps and APIs with TypeScript, Python and Rust.",
       "icon": "Code2",
       "color": "text-blue-500",
       "bgColor": "bg-blue-500/10",
@@ -41,6 +42,7 @@
     {
       "icon": "BrainCircuit",
       "name": "AI & LLM Engineering",
+      "summary": "I use local AI and vector search to find answers in documents.",
       "skills": [
         "Retrieval-Augmented Generation (RAG)",
         "Dense Vector Search",
@@ -54,6 +56,7 @@
     },
     {
       "name": "Cybersecurity & Tools",
+      "summary": "I investigate incidents and trace network traffic with Wireshark.",
       "icon": "Shield",
       "color": "text-accent",
       "bgColor": "bg-accent/10",
@@ -86,6 +89,7 @@
     {
       "icon": "Cloud",
       "name": "Cloud & Automation",
+      "summary": "I automate builds and deployments with Docker and GitHub Actions.",
       "skills": [
         "AWS",
         "Cloudflare",
@@ -99,6 +103,7 @@
     },
     {
       "name": "Systems & Infrastructure",
+      "summary": "I manage Linux and Windows servers, networks and backups.",
       "icon": "Cpu",
       "color": "text-purple-500",
       "bgColor": "bg-purple-500/10",
@@ -122,6 +127,7 @@
     },
     {
       "name": "Enterprise & Hospitality IT",
+      "summary": "I support hotel teams using Oracle OPERA and MICROS Simphony.",
       "icon": "Wrench",
       "color": "text-orange-500",
       "bgColor": "bg-orange-500/10",

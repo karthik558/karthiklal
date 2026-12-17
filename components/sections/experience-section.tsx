@@ -128,23 +128,24 @@ export default function ExperienceSection() {
                 <p>{item.duration.replace(" (Pursuing)", "").replace(" - ", " – ")}</p>
                 <RecordArt track={item.type} />
               </header>
+              <span className="ticket-divider" aria-hidden="true" />
               <div className="career-copy">
                 <h3>{item.title}</h3>
                 <p>{item.organization}</p>
+                {item.highlights?.length ? (
+                  <details>
+                    <summary>
+                      <CareerStatus item={item} />
+                      <span>Highlights<span className="sr-only"> for {item.title} at {item.organization}</span></span>
+                    </summary>
+                    <ul>
+                      {item.highlights.map(highlight => <li key={highlight}>{highlight}</li>)}
+                    </ul>
+                  </details>
+                ) : (
+                  <footer><CareerStatus item={item} /></footer>
+                )}
               </div>
-              {item.highlights?.length ? (
-                <details className="ticket-divider">
-                  <summary>
-                    <CareerStatus item={item} />
-                    <span>Highlights<span className="sr-only"> for {item.title} at {item.organization}</span></span>
-                  </summary>
-                  <ul>
-                    {item.highlights.map(highlight => <li key={highlight}>{highlight}</li>)}
-                  </ul>
-                </details>
-              ) : (
-                <footer className="ticket-divider"><CareerStatus item={item} /></footer>
-              )}
             </article>
           )}
         </RecordGrid>

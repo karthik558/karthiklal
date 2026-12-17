@@ -7,7 +7,6 @@ import { CredentialSeal } from "@/components/ui/record-art"
 import RecordGrid from "@/components/ui/record-grid"
 import {
   ArrowUpRight,
-  Award,
   Check,
   Copy,
   X,
@@ -19,6 +18,7 @@ import { playClickSound, playModalOpenSound, playSuccessSound } from "@/lib/soun
 interface Certification {
   id: number
   title: string
+  emblem?: string
   issuer: string
   date: string
   expiryDate: string
@@ -107,7 +107,7 @@ export default function CertificationsSection() {
                   <p>{item.issuer}</p>
                   <span>Issued {item.date}</span>
                 </div>
-                <CredentialSeal />
+                <CredentialSeal emblem={item.emblem} />
               </header>
               <h3>{item.title}</h3>
               {item.expiryDate !== "No Expiry" && <p>{item.status === "expired" ? "Expired" : "Expires"} {item.expiryDate}</p>}
@@ -150,7 +150,7 @@ export default function CertificationsSection() {
                 <X className="h-4 w-4" />
               </button>
 
-              <p className="credential-label"><Award size={20} aria-hidden="true" />Credential details</p>
+              <p className="credential-label"><CredentialSeal emblem={inspectedCredential.emblem} />Credential details</p>
 
               <h3
                 id="credential-modal-title"

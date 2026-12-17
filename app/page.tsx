@@ -3,6 +3,7 @@ import { Clouds } from "@/components/ui/sky-art"
 import { PROFILE_DATA, PUBLIC_SOCIAL_LINKS } from "@/lib/static-data"
 import { pageMetadata, personId, siteKeywords, siteUrl } from "@/lib/seo"
 import StructuredData from "@/components/structured-data"
+import { projectEvidence } from "@/lib/project-evidence"
 import dynamic from 'next/dynamic'
 import JournalSection from '@/components/sections/journal-section'
 import HomeMotion from '@/components/home-motion'
@@ -144,7 +145,9 @@ export default function Home() {
       <HeroSectionStatic />
       <AboutSection />
       <PrinciplesSection />
-      <PortfolioSection />
+      <PortfolioSection summaries={Object.fromEntries(
+        Object.entries(projectEvidence).map(([title, evidence]) => [title, evidence?.summary])
+      )} />
       <ServicesSection />
       <SkillsSection />
       <ExperienceSection />

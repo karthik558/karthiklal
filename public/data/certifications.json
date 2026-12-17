@@ -2,6 +2,7 @@
   "certifications": [
     {
       "id": 1,
+      "emblem": "search",
       "title": "Incident Response and Systems Forensics",
       "issuer": "IBM",
       "date": "Apr 2026",
@@ -12,6 +13,7 @@
     },
     {
       "id": 2,
+      "emblem": "radar",
       "title": "Security Operations and Management",
       "issuer": "IBM",
       "date": "Apr 2026",
@@ -22,6 +24,7 @@
     },
     {
       "id": 3,
+      "emblem": "cloud",
       "title": "Cloud Security",
       "issuer": "IBM",
       "date": "Apr 2026",
@@ -32,6 +35,7 @@
     },
     {
       "id": 4,
+      "emblem": "network",
       "title": "System and Network Security",
       "issuer": "IBM",
       "date": "Apr 2026",
@@ -42,6 +46,7 @@
     },
     {
       "id": 5,
+      "emblem": "shield",
       "title": "Vulnerability Management",
       "issuer": "IBM",
       "date": "Apr 2026",
@@ -52,6 +57,7 @@
     },
     {
       "id": 6,
+      "emblem": "privacy",
       "title": "Governance, Risk, Compliance, and Data Privacy",
       "issuer": "IBM",
       "date": "Dec 2025",
@@ -62,6 +68,7 @@
     },
     {
       "id": 7,
+      "emblem": "branch",
       "title": "Git Certified Specialist by GitKraken",
       "issuer": "GitKraken",
       "date": "Apr 2023",
@@ -72,6 +79,7 @@
     },
     {
       "id": 8,
+      "emblem": "terminal",
       "title": "LFD103: A Beginner's Guide to Linux Kernel Development",
       "issuer": "The Linux Foundation",
       "date": "Feb 2023",
@@ -82,6 +90,7 @@
     },
     {
       "id": 9,
+      "emblem": "design",
       "title": "Diploma in Web Designing and Animation (DWA)",
       "issuer": "G-Tec Computer Education",
       "date": "Aug 2019",
@@ -92,6 +101,7 @@
     },
     {
       "id": 10,
+      "emblem": "code",
       "title": "Programming in C and Object Oriented Programming using C++",
       "issuer": "NIST Computer Education Center",
       "date": "Dec 2021",
@@ -102,6 +112,7 @@
     },
     {
       "id": 11,
+      "emblem": "bug",
       "title": "Certified Ethical Hacker (CEH)",
       "issuer": "EC-Council",
       "date": "Jun 2021",

@@ -1418,15 +1418,21 @@ html:has(.credential-dialog[open], .contact-confirmation[open]) { overflow:hidde
 .review-card figcaption > div { min-width:0; overflow-wrap:anywhere; }
 .review-card figcaption p { font-size:13px; color:hsl(var(--muted-foreground)); }
 .review-card figcaption a { margin-left:auto; }
-/* Later reviews wait beneath the front card until scrolling uncovers them. */
+/* Desktop reviews wait beneath the front card until scrolling uncovers them. */
 @media (min-width:900px) and (min-height:680px) and (prefers-reduced-motion:no-preference) {
   .review-layout { grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr); align-items:start; }
   .review-intro { position:sticky; top:100px; display:grid; justify-items:start; gap:28px; }
+  .review-card { bottom:calc(12svh + var(--deck-edge)); z-index:var(--deck-order); }
+}
+/* On small screens let each quote enter from the bottom, starting with its first line. */
+@media (min-height:500px) and (max-width:899px) and (prefers-reduced-motion:no-preference) {
+  #client-reviews { grid-auto-rows:1fr; gap:clamp(26px,6svh,60px); }
+  .review-card { top:calc(108px - var(--deck-edge)); }
 }
 @media (min-height:500px) and (max-width:899px) and (prefers-reduced-motion:no-preference),
        (min-height:680px) and (min-width:900px) and (prefers-reduced-motion:no-preference) {
   .review-cards { grid-template-columns:minmax(0,1fr); isolation:isolate; }
-  .review-card { position:sticky; bottom:calc(12svh + var(--deck-edge)); z-index:var(--deck-order); }
+  .review-card { position:sticky; }
   .review-card:focus-within:not(:focus) { z-index:100; }
 }
 @media(max-width:700px) {

@@ -107,6 +107,57 @@ test("direct and cross-page chapter URLs restore focus", async ({ page }) => {
   await expectChapter(page, "portfolio")
 })
 
+test("homepage project picker and toolkit lists work across breakpoints", async ({ page }) => {
+  await visit(page, "/#portfolio")
+  const picker = page.getByRole("combobox", { name: "Project categories" })
+  const projects = page.locator("#portfolio .project-issue")
+  const cards = page.locator(".toolkit-card")
+  const toggle = cards.first().getByRole("button")
+  const panel = page.locator(`#${await toggle.getAttribute("aria-controls")}`)
+  const toolCount = Number((await toggle.innerText()).match(/\d+/)?.[0])
+  for (const [width, columns] of [[1366, 3], [768, 2], [360, 1]]) {
+    await page.setViewportSize({ width, height: 844 })
+    await picker.evaluate(el => el.scrollIntoView({ block: "center" }))
+    await picker.press("Enter")
+    await page.getByRole("option", { name: "Software Development" }).click()
+    await expect(picker).toBeFocused()
+    await expect(projects.first()).toContainText("RustPing")
+    await picker.press("Enter")
+    await picker.press("Home")
+    await picker.press("Enter")
+    await expect(projects).toHaveCount(4)
+    await expect(projects.first()).toContainText("Clario")
+
+    await toggle.press("Enter")
+    await expect(toggle).toHaveAttribute("aria-expanded", "true")
+    await expect(panel.getByRole("listitem")).toHaveCount(toolCount)
+    const tools = (await panel.boundingBox())!
+    expect(tools.y + tools.height).toBeLessThanOrEqual((await cards.nth(columns).boundingBox())!.y)
+    await toggle.press("Enter")
+    await expect(panel).toHaveAttribute("inert", "")
+    await expect(toggle).toBeFocused()
+  }
+})
+
+test("mobile testimonials enter in reading order and stack below the header", async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 })
+  await page.emulateMedia({ reducedMotion: "no-preference" })
+  await visit(page, "/#testimonials")
+  await page.evaluate(() => document.fonts.ready)
+  const cards = page.locator(".review-card")
+  await expect(cards.first()).toHaveCSS("position", "sticky")
+  await expect.poll(() => cards.evaluateAll(([first, second]) =>
+    second.getBoundingClientRect().top >= first.getBoundingClientRect().bottom
+  )).toBe(true)
+  await cards.nth(1).evaluate(el => el.scrollIntoView({ block: "start", behavior: "instant" }))
+  await expect.poll(() => cards.evaluateAll(([first, second]) => {
+    const header = document.querySelector(".comic-header")!.getBoundingClientRect()
+    const rect = second.getBoundingClientRect()
+    return rect.top >= header.bottom && rect.top < first.getBoundingClientRect().bottom &&
+      second.contains(document.elementFromPoint(rect.left + rect.width / 2, rect.top + 40))
+  })).toBe(true)
+})
+
 test("an unavailable project image leaves its case study accessible", async ({ page }) => {
   await page.route(/clario\.webp/i, route => route.abort())
   await visit(page, "/#portfolio")

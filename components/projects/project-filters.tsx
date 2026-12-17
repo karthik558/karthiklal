@@ -24,7 +24,7 @@ export default function ProjectFilters({ value, onChange, projects = data.projec
       categories={options}
       value={value}
       onChange={onChange}
-      count={category => projects.filter(project => matchesCategory(project, category)).length}
+      count={includeFeatured ? undefined : category => projects.filter(project => matchesCategory(project, category)).length}
     />
   )
 }
