@@ -7,7 +7,12 @@ export default function JournalSection() {
   const posts = [...data.blogs]
     .sort((a, b) => Date.parse(b.date) - Date.parse(a.date))
     .slice(0, 3)
-    .map(({ id, title, category, readTime, excerpt, image }) => ({ id, title, category, readTime, excerpt, image }))
+    .map(({ id, title, excerpt, image, author, journal }) => ({
+      id, image, author,
+      title: journal?.title ?? title,
+      summary: journal?.summary ?? excerpt,
+      icon: journal?.icon ?? "Code2",
+    }))
 
   return (
     <section className="section-shell" id="journal" tabIndex={-1}>

@@ -2,6 +2,11 @@
   "blogs": [
     {
       "id": "clario-ai-document-intelligence-workbench",
+      "journal": {
+        "title": "Building Clario",
+        "summary": "How I built a tool to search and compare contracts without sending them to the cloud.",
+        "icon": "BrainCircuit"
+      },
       "title": "Building Clario: Local-First AI Document Intelligence with Hybrid RRF and Version Diffing",
       "excerpt": "How I engineered a private contract and policy analysis workbench combining Okapi BM25, dense vector embeddings, Reciprocal Rank Fusion, and zero-latency extractive synthesis.",
       "author": "Karthik Lal",
@@ -98,6 +103,11 @@
     },
     {
       "id": "rustping-network-monitoring",
+      "journal": {
+        "title": "Inside RustPing",
+        "summary": "I built a dashboard in Rust to track network health and spot outages at a glance.",
+        "icon": "Cpu"
+      },
       "title": "Inside RustPing: Engineering a Self-Hosted Enterprise Network Monitor in Rust and Vue 3",
       "excerpt": "How Rust, Rocket, Tokio, and Vue 3 power a full infrastructure monitoring console with 19 core probes, a 364-sensor lab, SNMPv3, topology mapping, HA failover, and remote branch probes.",
       "author": "Karthik Lal",
@@ -183,6 +193,11 @@
     },
     {
       "id": "morphagent-browser-privacy",
+      "journal": {
+        "title": "Inside MorphAgent",
+        "summary": "A look inside my browser extension that blocks trackers and limits fingerprinting.",
+        "icon": "Shield"
+      },
       "title": "Inside MorphAgent v5: Building a 4-Layer MV3 Anti-Fingerprinting & Hyper-Blocker Suite",
       "excerpt": "How MorphAgent v5.0.3 synchronizes HTTP DNR headers, MAIN-world DOM APIs, Web Workers, and 27,182+ blocking rules across Chrome and Firefox without breaking web apps.",
       "author": "Karthik Lal",

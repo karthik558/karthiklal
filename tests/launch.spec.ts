@@ -258,7 +258,7 @@ test("credential details return focus and can reopen with another record", async
   }
 })
 
-test("Journal artwork and arrows cycle stories without moving the archive link", async ({ page }) => {
+test("Journal artwork, arrows and dots switch stories without moving the archive link", async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 })
   await visit(page, "/#journal")
   const journal = page.locator("#journal")
@@ -267,6 +267,8 @@ test("Journal artwork and arrows cycle stories without moving the archive link",
   const poster = journal.getByRole("button", { name: /Rotate artwork/ })
   const previous = journal.getByRole("button", { name: "Previous article" })
   const next = journal.getByRole("button", { name: "Next article", exact: true })
+  const dots = journal.getByRole("button", { name: /^Show / })
+  await expect(dots).toHaveCount(3)
   await expect(story).toHaveCount(1)
   await expect(archive).toHaveAttribute("href", "/blog")
   await page.evaluate(() => document.fonts.ready)
@@ -274,6 +276,8 @@ test("Journal artwork and arrows cycle stories without moving the archive link",
   const position = await archive.evaluate(el => el.getBoundingClientRect().top + window.scrollY)
   await poster.press("Enter")
   await expect(story).not.toHaveAttribute("href", first!)
+  const second = await story.getAttribute("href")
+  await expect(dots.nth(1)).toHaveAttribute("aria-current", "true")
   await expect(poster).toBeFocused()
   await expect(journal.getByRole("article")).toHaveCount(1)
   await previous.click()
@@ -282,7 +286,14 @@ test("Journal artwork and arrows cycle stories without moving the archive link",
   await expect(story).not.toHaveAttribute("href", first!)
   await next.click()
   await expect(story).toHaveAttribute("href", first!)
+  await dots.nth(1).click()
+  await expect(story).toHaveAttribute("href", second!)
+  const title = (await dots.nth(1).getAttribute("aria-label"))!.replace(/^Show /, "")
+  await expect(journal.getByRole("heading", { level: 3 })).toHaveText(title)
+  await expect(story).toHaveAccessibleName(`Read story: ${title}`)
   expect(await archive.evaluate(el => el.getBoundingClientRect().top + window.scrollY)).toBe(position)
+  await story.click()
+  await expect(page).toHaveURL(second!)
 })
 
 test("Teamwork wings and Journal camera hold their pose until the next scroll", async ({ page }) => {

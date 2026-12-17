@@ -3,23 +3,29 @@
 import { useState } from "react"
 import Image from "next/image"
 import Link from "next/link"
-import { ArrowLeft, ArrowRight, ArrowUpRight, Rotate3D } from "lucide-react"
+import { ArrowLeft, ArrowRight, ArrowUpRight } from "lucide-react"
 import { Clouds } from "@/components/ui/sky-art"
-import type data from "@/public/data/blogs.json"
+import { ToolSticker } from "@/components/ui/tool-sticker"
 
-type Story = Pick<typeof data.blogs[number], "id" | "title" | "category" | "readTime" | "excerpt" | "image">
+type Story = {
+  id: string
+  title: string
+  summary: string
+  author: string
+  icon: string
+  image: string
+}
 
 export default function JournalShowcase({ posts }: { posts: Story[] }) {
-  // Keep the rotation cumulative so the last cover turns straight to the first.
-  const [turn, setTurn] = useState(0)
+  const [active, setActive] = useState(0)
   const count = posts.length
-  const active = ((turn % count) + count) % count
-  const next = () => setTurn(value => value + 1)
+  const next = () => setActive(index => (index + 1) % count)
+  const post = posts[active]
 
   return (
     <div className="journal-showcase" role="group" aria-label="Latest articles" aria-roledescription="carousel">
+      <Clouds className="story-clouds" count={2} />
       <div className="story-stage">
-        <Clouds className="story-clouds" count={2} />
         <button
           type="button"
           className="story-poster"
@@ -27,38 +33,38 @@ export default function JournalShowcase({ posts }: { posts: Story[] }) {
           disabled={count === 1}
           onClick={next}
         >
-          {posts.map((post, index) => (
-            <span key={post.id} className="story-print" aria-hidden="true" data-active={index === active}
-              style={{ transform: `translateZ(calc(-1 * var(--depth))) rotateY(${(index - turn) * 360 / count}deg) translateZ(var(--depth))` }}>
-              <Image src={post.image} alt="" fill sizes="(min-width: 768px) 44vw, 85vw" className="object-cover" />
-            </span>
+          {posts.map((item, index) => (
+            <Image key={item.id} src={item.image} alt="" fill data-active={index === active}
+              sizes="(max-width: 767px) 94vw, (min-width: 1384px) 850px, 64vw" />
           ))}
-          {count > 1 && <Rotate3D className="story-turn" size={42} aria-hidden="true" />}
         </button>
+        <div className="story-copy" aria-live="polite" aria-atomic="true">
+          {posts.map((item, index) => (
+            <article key={item.id} inert={active !== index}>
+              <h3>{item.title}</h3>
+              <p>{item.summary}</p>
+              <span>{item.author}</span>
+            </article>
+          ))}
+        </div>
+        <Link className="story-link" href={`/blog/${post.id}`} aria-label={`Read story: ${post.title}`}>
+          <ToolSticker icon={post.icon} />
+          <span>Read story <ArrowUpRight size={16} strokeWidth={3} aria-hidden="true" /></span>
+        </Link>
         {count > 1 && (
           <div className="story-controls">
-            <button type="button" aria-label="Previous article" onClick={() => setTurn(value => value - 1)}>
+            <button type="button" aria-label="Previous article" onClick={() => setActive(index => (index + count - 1) % count)}>
               <ArrowLeft aria-hidden="true" />
             </button>
-            <span>{active + 1} / {count}</span>
+            {posts.map((item, index) => (
+              <button key={item.id} type="button" aria-label={`Show ${item.title}`}
+                aria-current={index === active || undefined} onClick={() => setActive(index)} />
+            ))}
             <button type="button" aria-label="Next article" onClick={next}>
               <ArrowRight aria-hidden="true" />
             </button>
           </div>
         )}
-      </div>
-      <span className="ticket-divider" aria-hidden="true" />
-      <div className="story-copy" aria-live="polite" aria-atomic="true">
-        {posts.map((post, index) => (
-          <article key={post.id} inert={active !== index} aria-hidden={active !== index}>
-            <div className="story-meta"><span>{post.category}</span>{post.readTime}</div>
-            <h3>{post.title}</h3>
-            <p>{post.excerpt}</p>
-            <Link className="collection-button" href={`/blog/${post.id}`} aria-label={`Read story: ${post.title}`}>
-              Read story <ArrowUpRight size={32} aria-hidden="true" />
-            </Link>
-          </article>
-        ))}
       </div>
     </div>
   )
