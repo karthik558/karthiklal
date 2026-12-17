@@ -1,6 +1,5 @@
 import { PROFILE_DATA } from "@/lib/static-data"
 import { Clouds } from "@/components/ui/sky-art"
-import { ToolSticker } from "@/components/ui/tool-sticker"
 import Image from "next/image"
 import { ArrowDownRight, ArrowUpRight, Cake, GraduationCap, Hotel, MapPin } from "lucide-react"
 import SmoothLink from "@/components/smooth-link"
@@ -13,9 +12,9 @@ const profileFacts = [
 ]
 
 const practices = [
-  { title: "Operate", icon: "Bell", text: "From guest Wi-Fi to the front desk, I keep the systems behind a hotel stay running." },
-  { title: "Secure", icon: "Shield", text: "I help teams protect their networks and respond when something goes wrong." },
-  { title: "Build", icon: "Terminal", text: "I turn daily tasks like tracking devices and searching documents into tools my colleagues can use." },
+  { title: "Operate", text: "From guest Wi-Fi to the front desk, I keep the systems behind a hotel stay running." },
+  { title: "Secure", text: "I help teams protect their networks and respond when something goes wrong." },
+  { title: "Build", text: "I turn daily tasks like tracking devices and searching documents into tools my colleagues can use." },
 ]
 
 export default function AboutSection() {
@@ -65,7 +64,6 @@ export default function AboutSection() {
               <header>
                 <span aria-hidden="true">0{index + 1}</span>
                 <h3>{practice.title}</h3>
-                <ToolSticker icon={practice.icon} />
               </header>
               <p className="ticket-divider">{practice.text}</p>
             </article>

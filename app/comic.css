@@ -933,18 +933,11 @@ canvas[data-sculpture=bird]:not(.rendered) { background:url("/art/messenger-bird
 .profile-facts > :nth-child(even) svg { rotate:8deg; }
 .profile-facts dd { font:400 clamp(19px,2vw,30px)/1.2 var(--headline); }
 .about-practice-grid { display:grid; grid-template-columns:repeat(3,1fr); margin-top:44px; gap:22px; }
-.about-practice-grid header {
-  display:grid;
-  grid-template-columns:minmax(0,1fr) 33%;
-  align-items:center;
-  gap:8px;
-}
-.about-practice-grid h3 { font-size:clamp(27px,3vw,42px); line-height:1; }
-.about-practice-grid .tool-sticker {
-  grid-area:1/2/3/3;
-  justify-self:end;
-  width:min(100%,106px);
-  color:var(--ink);
+.about-practice-grid header { display:flex; align-items:center; gap:14px; }
+.about-practice-grid h3 {
+  font-size:clamp(29px,3vw,42px);
+  line-height:1;
+  transform:skewX(-6deg);
 }
 @media(max-width:760px) {
   .profile-spread { grid-template-columns:1fr; gap:52px; }
@@ -958,7 +951,6 @@ canvas[data-sculpture=bird]:not(.rendered) { background:url("/art/messenger-bird
   .profile-facts > :nth-child(odd)::before { content:none; }
   .profile-facts dd { font-size:clamp(17px,5vw,24px); }
   .about-practice-grid { grid-template-columns:1fr; }
-  .about-practice-grid .tool-sticker { width:min(100%,86px); }
 }
 #main-content :is(.journal-card-image,.archive-entry-image,.work-preview) img { filter:none; }
 #about .about-practice-grid article { padding:clamp(16px,1.65vw,26px); }
@@ -2248,7 +2240,7 @@ main:has(.tour-plane.flying) + .landing .landing-plane { background:none; }
   border-radius:15px 15px 0 0;
   height:clamp(106px,11vw,158px);
   background:radial-gradient(currentColor 1px,transparent 1.3px) 0 0/6px 6px;
-  mask-image:radial-gradient(ellipse 65% 92% at 88% 25%,black,transparent);
+  mask-image:radial-gradient(ellipse 44% 50% at 100% 0,black,transparent);
   opacity:.2;
 }
 .principle-grid article::before {
@@ -2299,7 +2291,6 @@ main:has(.tour-plane.flying) + .landing .landing-plane { background:none; }
   /* Fill each row with cards, with their full-width tool lists directly below. */
   grid-auto-flow:row dense;
   column-gap:clamp(20px,2vw,30px);
-  padding-top:42px;
   color:var(--ink);
 }
 .service-card,.toolkit-card {
@@ -2359,6 +2350,10 @@ article:nth-of-type(even) .tool-sticker { rotate:7deg; }
 .panel-fold { display:grid; grid-template-rows:1fr; }
 .panel-fold[inert] { grid-template-rows:0fr; opacity:0; }
 .panel-fold > * { overflow:hidden; min-height:0; }
+/* The previous list must collapse synchronously when toggleTools measures the new row. */
+@media(prefers-reduced-motion:reduce) {
+  .toolkit-grid :is(.panel-fold,.toolkit-card) { transition-property:none; }
+}
 @media(prefers-reduced-motion:no-preference) {
   .panel-fold {
     transition:grid-template-rows .42s cubic-bezier(.22,.8,.25,1),opacity .24s,translate .36s;
@@ -2378,7 +2373,6 @@ article:nth-of-type(even) .tool-sticker { rotate:7deg; }
     transition:height .42s cubic-bezier(.22,.8,.25,1),opacity .24s,content-visibility .42s allow-discrete;
   }
   .career-card details[open]::details-content { height:auto; opacity:1; }
-  :is(.about-practice-grid article,.toolkit-card):is(:hover,:focus-within) .tool-sticker { rotate:0deg; translate:0 -4px; }
   .toolkit-card { transition:rotate .32s ease,box-shadow .28s ease; }
 }
 /* One ticket, with a perforated stub for the service selector. */
@@ -2477,21 +2471,15 @@ article:nth-of-type(even) .tool-sticker { rotate:7deg; }
   .service-options label { padding-inline:5px; gap:6px; font-size:16px; }
 }
 .toolkit-card {
-  rotate:-1.25deg;
-  --gutter:clamp(18px,1.6vw,26px);
-  background:var(--panel);
-  color:var(--ink);
-  border:7px solid var(--sheet-edge);
+  --gutter:clamp(18px,1.7vw,26px);
   display:flex;
   flex-direction:column;
-  text-align:center;
+  rotate:-1deg;
 }
-.toolkit-card:nth-of-type(even) { rotate:1.45deg; }
-.toolkit-card:nth-of-type(3n) { rotate:-.6deg; }
-.toolkit-card:nth-of-type(6n) { rotate:.85deg; }
-.dark .toolkit-card { background:color-mix(in srgb,var(--panel) 10%,var(--sheet)); color:var(--sheet-ink); }
-.dark .toolkit-card h3 { color:var(--panel); }
-.toolkit-card:nth-of-type(n+4) { margin-top:72px; }
+.toolkit-card:nth-of-type(even) { rotate:1deg; }
+.toolkit-card:nth-of-type(3n) { rotate:-.5deg; }
+.toolkit-card:nth-of-type(6n) { rotate:.6deg; }
+.toolkit-card:nth-of-type(n+4) { margin-top:32px; }
 .toolkit-grid .panel-fold { grid-column:1/-1; }
 .toolkit-list {
   margin:20px 5px 8px;
@@ -2505,36 +2493,16 @@ article:nth-of-type(even) .tool-sticker { rotate:7deg; }
 .toolkit-list h4 { font:400 23px/1.1 var(--headline); margin-bottom:14px; }
 .toolkit-card:has([aria-expanded=true]) { box-shadow:0 0 0 3px var(--ink),-5px 7px var(--ink); }
 .dark .toolkit-card:has([aria-expanded=true]) { box-shadow:0 0 0 3px var(--panel),-5px 7px var(--ink); }
-.toolkit-card header {
-  --art-size:clamp(94px,8vw,122px);
-  position:relative;
-  margin:-48px var(--gutter) 0;
+.toolkit-card h3 {
+  margin:var(--gutter) var(--gutter) 0;
+  font:400 clamp(25px,2.1vw,34px)/1.08 var(--headline);
+  text-wrap:balance;
 }
-@media(min-width:701px) {
-  .toolkit-card header::after {
-    content:"";
-    position:absolute;
-    left:calc(50% + var(--art-size) * .56);
-    top:calc(var(--art-size) * .24);
-    width:24px;
-    height:32px;
-    clip-path:polygon(0 40%,35% 0,49% 9%,0 40%,82% 26%,86% 43%,0 53%,75% 76%,65% 92%,0 57%);
-    background:hsl(var(--foreground));
-    rotate:-14deg;
-  }
-  .toolkit-card:nth-of-type(even) header::after { left:auto; right:calc(50% + var(--art-size) * .56); scale:-1 1; }
-}
-.toolkit-card .tool-sticker {
-  width:var(--art-size);
-  margin:0 auto 10px;
-  color:var(--ink);
-}
-.toolkit-card h3 { font:400 clamp(26px,2.15vw,34px)/1.08 var(--headline); text-wrap:balance; }
 .toolkit-card > p {
   flex:1;
-  margin:12px var(--gutter) 22px;
-  font:600 clamp(16px,1.16vw,18px)/1.5 var(--font-sans),sans-serif;
-  text-wrap:balance;
+  margin:10px var(--gutter) 18px;
+  font:550 clamp(16px,1.16vw,18px)/1.5 var(--font-sans),sans-serif;
+  text-wrap:pretty;
 }
 .toolkit-list ul { display:flex; flex-wrap:wrap; gap:8px; }
 .toolkit-list li {
@@ -2549,24 +2517,26 @@ article:nth-of-type(even) .tool-sticker { rotate:7deg; }
   padding:5px 10px;
 }
 .toolkit-card .panel-toggle {
-  margin-inline:var(--gutter);
-  min-height:60px;
+  padding-inline:var(--gutter);
+  min-height:56px;
   font-weight:800;
   font-size:14px;
+  background:color-mix(in srgb,var(--panel) 42%,var(--sheet));
+  border-radius:0 0 22px 22px;
 }
+.dark .toolkit-card .panel-toggle { background:color-mix(in srgb,var(--panel) 13%,var(--sheet)); }
+.toolkit-card .panel-toggle:focus-visible { outline-offset:-5px; outline-color:currentColor; }
+.toolkit-card .panel-toggle::after { background:var(--panel); }
+.toolkit-card .panel-toggle:is(:hover,:focus-visible,[aria-expanded=true])::after { background:var(--sun); }
 @media(max-width:1080px) {
   .toolkit-grid { grid-template-columns:repeat(2,minmax(0,1fr)); }
-  .toolkit-card:nth-of-type(n+3) { margin-top:72px; }
+  .toolkit-card:nth-of-type(n+3) { margin-top:28px; }
 }
 @media(max-width:700px) {
-  .toolkit-grid { grid-template-columns:minmax(0,1fr); padding-top:4px; }
-  .toolkit-card:nth-of-type(n+2) { margin-top:32px; }
-  .toolkit-grid .toolkit-card { text-align:left; rotate:-.7deg; }
-  .toolkit-grid .toolkit-card:nth-of-type(even) { rotate:.85deg; }
-  .toolkit-card header { display:flex; align-items:center; gap:16px; margin:-12px var(--gutter) 0; }
-  .toolkit-card .tool-sticker { width:clamp(68px,20vw,94px); margin:0; }
-  .toolkit-card h3 { padding-top:18px; }
-  .toolkit-card > p { text-wrap:pretty; margin-bottom:16px; }
+  .toolkit-grid { grid-template-columns:minmax(0,1fr); }
+  .toolkit-card:nth-of-type(n+2) { margin-top:22px; }
+  .toolkit-grid .toolkit-card { rotate:-.6deg; }
+  .toolkit-grid .toolkit-card:nth-of-type(even) { rotate:.6deg; }
   .toolkit-card h3 { font-size:clamp(24px,6.6vw,32px); }
 }
 .toolkit-grid .toolkit-card:has([aria-expanded=true]) { rotate:0deg; }

@@ -4,7 +4,6 @@ import { Fragment, useState } from "react"
 import { flushSync } from "react-dom"
 import { Github } from "lucide-react"
 import { ChapterHeading } from "@/components/sections/section-heading"
-import { ToolSticker } from "@/components/ui/tool-sticker"
 import { scrollToPosition } from "@/lib/scroll-utils"
 import skillsData from "@/public/data/skills.json"
 
@@ -33,16 +32,13 @@ export default function SkillsSection() {
           </a>
         </ChapterHeading>
         <div className="toolkit-grid">
-          {skillsData.skillCategories.map(({ name, icon, summary, skills }, index) => {
+          {skillsData.skillCategories.map(({ name, summary, skills }, index) => {
             const isExpanded = expanded === name
             const panelId = `skill-tools-${index}`
             return (
               <Fragment key={name}>
                 <article className="toolkit-card">
-                  <header>
-                    <ToolSticker icon={icon} />
-                    <h3>{name}</h3>
-                  </header>
+                  <h3>{name}</h3>
                   <p>{summary}</p>
                   <span className="ticket-divider" aria-hidden="true" />
                   <button
