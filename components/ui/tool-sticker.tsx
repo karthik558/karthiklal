@@ -1,9 +1,30 @@
-/** Small, ink-outlined illustrations shared by services and toolkit categories. */
+/** Ink-outlined illustrations shared by the About, Services and Toolkit cards. */
 const stickers = {
+  Bell: (
+    <>
+      <path d="M48 23v10M14 20l7 6m-1-16 8 11m54-1-7 6m1-16-8 11" />
+      <rect x="38" y="14" width="20" height="9" rx="4" fill="var(--icon-coral)" />
+      <path d="M13 66a35 35 0 0 1 70 0Z" fill="var(--sun)" />
+      <path d="M23 58q4-15 18-18" stroke="white" strokeWidth="6" />
+      <path d="M74 53q2 6 2 12H51q17-3 23-12Z" fill="#e88e26" stroke="none" />
+      <rect x="9" y="65" width="78" height="10" rx="5" fill="var(--icon-cream)" />
+      <rect x="5" y="74" width="86" height="11" rx="5" fill="var(--tomato)" />
+    </>
+  ),
+  Terminal: (
+    <>
+      <rect x="6" y="12" width="82" height="68" rx="9" fill="var(--icon-blue)" />
+      <rect x="6" y="12" width="82" height="60" rx="9" fill="var(--icon-cream)" />
+      <path d="M6 30h82M16 21h1m8 0h1m8 0h1" strokeWidth="4.5" />
+      <path d="m21 40 11 10-11 10m17 0h13" strokeWidth="6" />
+      <path d="m59 49 32 17-13 4 8 13-9 5-8-14-8 10Z" fill="var(--sun)" />
+    </>
+  ),
   Code2: (
     <>
       <rect x="9" y="13" width="80" height="60" rx="9" fill="var(--icon-coral)" />
       <rect x="17" y="21" width="64" height="43" rx="4" fill="#253256" />
+      <path d="M16 18h20m43 0h2" stroke="white" strokeWidth="2.5" />
       <path d="m35 35-9 8 9 7m28-15 9 8-9 7M53 31l-8 23" stroke="#92f2e1" strokeWidth="5" />
       <path d="M5 72h88q-1 11-11 11H16Q6 83 5 72Z" fill="var(--sun)" />
       <path d="M40 73h18" strokeWidth="5" />
@@ -43,6 +64,7 @@ const stickers = {
       <circle cx="48" cy="14" r="8" fill="var(--icon-coral)" />
       <rect x="5" y="42" width="86" height="25" rx="6" fill="var(--sun)" />
       <rect x="14" y="29" width="68" height="52" rx="14" fill="var(--icon-blue)" />
+      <path d="M21 37q2-4 10-4h8" stroke="white" strokeWidth="3" />
       <rect x="22" y="38" width="52" height="32" rx="12" fill="#202b4b" />
       <path d="M35 50v7m26-7v7" stroke="var(--sun)" strokeWidth="6" />
       <path d="M44 59q4 5 8 0" stroke="white" />
@@ -53,7 +75,7 @@ const stickers = {
       <path d="M28 8v80M48 8v80M68 8v80M8 28h80M8 48h80M8 68h80" strokeWidth="7" />
       <rect x="16" y="16" width="64" height="64" rx="10" fill="#48cbaf" />
       <rect x="28" y="28" width="40" height="40" rx="5" fill="#26345a" />
-      <path d="M37 51V37h14m7 22h1" stroke="#a4eaff" strokeWidth="5" />
+      <path d="m51 34-14 17h10l-3 11 15-18H49Z" stroke="none" fill="var(--sun)" />
     </>
   ),
   Wrench: (

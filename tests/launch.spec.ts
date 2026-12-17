@@ -100,6 +100,26 @@ test("Back to top skips the flight with reduced motion", async ({ page }) => {
   expect(await page.evaluate(() => scrollY)).toBe(0)
 })
 
+test("Back to top has the same visible hover treatment in both themes", async ({ page }) => {
+  await page.addInitScript(() => localStorage.setItem("theme", "light"))
+  await visit(page, "/")
+  const label = page.locator(".landing-return-label")
+  const colors = () => label.evaluate(el => {
+    const style = getComputedStyle(el)
+    return [style.color, style.backgroundColor]
+  })
+  const light = await colors()
+  await label.hover()
+  const hover = await colors()
+  expect(hover).not.toEqual(light)
+  const theme = page.getByRole("switch", { name: "Dark mode" })
+  await theme.click()
+  await expect(theme).toBeChecked()
+  expect(await colors()).not.toEqual(hover)
+  await label.hover()
+  await expect.poll(colors).toEqual(hover)
+})
+
 test("keyboard chapter navigation, preview focus and archive history", async ({ page, browserName }) => {
   await visit(page, "/")
   // macOS WebKit uses Option+Tab to include links in keyboard navigation.
@@ -169,9 +189,18 @@ test("homepage project picker and toolkit lists work across breakpoints", async 
     await expect(panel.getByRole("listitem")).toHaveCount(toolCount)
     const tools = (await panel.boundingBox())!
     expect(tools.y + tools.height).toBeLessThanOrEqual((await cards.nth(columns).boundingBox())!.y)
-    await toggle.press("Enter")
+    const next = cards.nth(columns).getByRole("button")
+    await next.evaluate(el => el.scrollIntoView({ block: "center", behavior: "instant" }))
+    const before = (await next.boundingBox())!.y
+    await next.press("Enter")
     await expect(panel).toHaveAttribute("inert", "")
-    await expect(toggle).toBeFocused()
+    await expect(toggle).toHaveAttribute("aria-expanded", "false")
+    await expect(next).toHaveAttribute("aria-expanded", "true")
+    await expect(page.locator("#skills .panel-fold:not([inert])")).toHaveCount(1)
+    expect(Math.abs((await next.boundingBox())!.y - before)).toBeLessThan(6)
+    await next.press("Enter")
+    await expect(page.locator("#skills .panel-fold:not([inert])")).toHaveCount(0)
+    await expect(next).toBeFocused()
   }
 })
 

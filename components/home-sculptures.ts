@@ -1,6 +1,6 @@
 import {
-  AmbientLight, BackSide, ConeGeometry, CylinderGeometry, DirectionalLight, ExtrudeGeometry, Group, Mesh, MeshBasicMaterial,
-  MeshPhongMaterial, PerspectiveCamera, Scene, Shape, SphereGeometry, TorusGeometry, Vector2, WebGLRenderer,
+  AmbientLight, BackSide, CatmullRomCurve3, ConeGeometry, CylinderGeometry, DirectionalLight, ExtrudeGeometry, Group, LatheGeometry, Mesh, MeshBasicMaterial,
+  MeshPhongMaterial, PerspectiveCamera, Scene, Shape, SphereGeometry, TorusGeometry, TubeGeometry, Vector2, Vector3, WebGLRenderer,
 } from "three"
 import { RoundedBoxGeometry } from "three/examples/jsm/geometries/RoundedBoxGeometry.js"
 
@@ -23,6 +23,23 @@ function gearGeometry(teeth: number) {
   return new ExtrudeGeometry(new Shape(points), {
     depth:.18, bevelThickness:.018, bevelSize:.013, bevelSegments:3,
   }).translate(0, 0, -.09)
+}
+
+// Revolve each silhouette from the base to the tip around the model's Y axis.
+function profile(points: [number, number][]) {
+  return new LatheGeometry(points.map(([radius, y]) => new Vector2(radius, y)), 48)
+}
+
+function sweptFin() {
+  const fin = new Shape()
+  fin.moveTo(.23, .09)
+  fin.bezierCurveTo(.51, .01, .68, -.32, .64, -.61)
+  fin.quadraticCurveTo(.63, -.68, .57, -.61)
+  fin.quadraticCurveTo(.4, -.43, .21, -.44)
+  fin.closePath()
+  return new ExtrudeGeometry(fin, {
+    depth: .095, bevelThickness: .035, bevelSize: .025, bevelSegments: 3,
+  }).translate(0, 0, -.0475)
 }
 
 function createSculptures() {
@@ -48,6 +65,19 @@ function createSculptures() {
     block: new RoundedBoxGeometry(2, 2, 2, 2, .32),
     ring: new TorusGeometry(.8, .2, 10, 32),
     cone: new ConeGeometry(1, 2, 28),
+    glass: profile([
+      [0,-.49],[.26,-.49],[.29,-.38],[.34,-.3],[.49,-.14],[.56,-.02],[.6,.12],
+      [.6,.28],[.56,.42],[.49,.55],[.39,.65],[.26,.72],[.13,.76],[0,.77],
+    ]),
+    filament: new TubeGeometry(new CatmullRomCurve3([
+      new Vector3(-.09,-.45,.29), new Vector3(-.15,-.22,.46), new Vector3(-.24,.1,.56),
+      new Vector3(-.14,.16,.59), new Vector3(0,.03,.61), new Vector3(.14,.16,.59),
+      new Vector3(.24,.1,.56), new Vector3(.15,-.22,.46), new Vector3(.09,-.45,.29),
+    ]), 48, .027, 8),
+    hull: profile([[0,-.48],[.26,-.48],[.36,-.24],[.4,0],[.4,.2],[.35,.47],[0,.47]]),
+    nose: profile([[0,.46],[.36,.46],[.32,.59],[.24,.74],[.13,.89],[.04,.98],[0,.99]]),
+    fin: sweptFin(),
+    exhaust: profile([[0,-.42],[.09,-.32],[.18,-.16],[.19,-.06],[.15,0],[0,0]]),
   }
   // A slightly larger reverse-facing shell inks each part's silhouette.
   function part(parent: Group, shape: keyof typeof shapes, color: keyof typeof colors,
@@ -104,15 +134,20 @@ function createSculptures() {
   part(prop, "oval", "red", .06, 0, 0, .12, .115, .115)
 
   const bulb = new Group()
-  part(bulb, "oval", "gold", 0, .21, 0, .63, .67, .63)
-  part(bulb, "oval", "cream", -.29, .52, .45, .09, .17, .06).rotation.z = -.45
-  part(bulb, "block", "gold", 0, -.35, 0, .31, .22, .27)
+  part(bulb, "glass", "gold", 0, 0, 0, 1, 1, 1)
+  part(bulb, "filament", "ink", 0, 0, 0, 1, 1, 1)
+  part(bulb, "oval", "cream", -.21, .47, .491, .055, .12, .05).rotation.z = -.57
+  part(bulb, "oval", "cream", -.31, .28, .52, .044, .045, .034)
+  part(bulb, "oval", "ink", 0, -.82, 0, .17, .105, .17)
   for (let i = 0; i < 3; i++) {
-    part(bulb, "oval", "blue", 0, -.56 - i * .12, 0, .35 - i * .04, .1, .3)
+    const radius = .32 - i * .027
+    part(bulb, "drum", "blue", 0, -.51 - i * .125, 0, .064, radius, radius).rotation.z = Math.PI / 2
   }
-  for (const side of [-1, 1]) {
-    part(bulb, "block", "ink", .12 * side, -.13, .603, .018, .2, .02).rotation.z = -.42 * side
-    part(bulb, "oval", "gold", .89 * side, .46, 0, .14, .045, .045).rotation.z = .33 * side
+  // Leave a gap between the glass and the five comic light rays.
+  for (let i = -2; i <= 2; i++) {
+    const angle = i * .76
+    part(bulb, "wing", "gold", .89 * Math.sin(angle), .19 + .81 * Math.cos(angle), 0,
+      .044, .107, .044).rotation.z = -angle
   }
 
   const lock = new Group()
@@ -123,15 +158,22 @@ function createSculptures() {
   part(lock, "cone", "ink", 0, -.32, .34, .08, .11, .02)
 
   const rocket = new Group()
-  part(rocket, "oval", "cream", 0, .12, 0, .36, .72, .36)
-  part(rocket, "oval", "red", 0, .55, 0, .296, .375, .296)
-  part(rocket, "oval", "gold", 0, .19, .33, .205, .205, .052)
-  part(rocket, "oval", "blue", 0, .19, .38, .143, .143, .04)
+  part(rocket, "hull", "cream", 0, 0, 0, 1, 1, 1)
+  part(rocket, "nose", "red", 0, 0, 0, 1, 1, 1)
+  part(rocket, "oval", "cream", -.12, .67, .25, .035, .1, .024).rotation.z = -.48
+  part(rocket, "ring", "gold", 0, .12, .385, .229, .229, .23)
+  part(rocket, "oval", "blue", 0, .12, .393, .163, .163, .075)
+  part(rocket, "oval", "cream", -.05, .18, .46, .043, .03, .012).rotation.z = .55
   for (const side of [-1, 1]) {
-    part(rocket, "oval", "red", side * .34, -.37, 0, .12, .32, .09).rotation.z = side * .54
+    part(rocket, "fin", "red", 0, 0, 0, 1, 1, 1).rotation.y = side > 0 ? 0 : Math.PI
   }
-  const flame = part(rocket, "oval", "gold", 0, -.71, 0, .15, .24, .13)
-  part(rocket, "oval", "ink", 0, -.51, 0, .24, .08, .24)
+  part(rocket, "drum", "red", 0, -.377, 0, .058, .323, .323).rotation.z = Math.PI / 2
+  part(rocket, "drum", "ink", 0, -.5, 0, .076, .26, .26).rotation.z = Math.PI / 2
+  const flame = new Group()
+  flame.position.y = -.57
+  rocket.add(flame)
+  part(flame, "exhaust", "coral", 0, 0, 0, 1, 1, 1)
+  part(flame, "exhaust", "gold", 0, 0, .13, .55, .63, .5)
 
   const gears = new Group()
   function wheel(shape: "largeGear" | "smallGear", color: "gold" | "red", x: number, hub: number) {
@@ -226,7 +268,7 @@ function createSculptures() {
       return plane
     },
     bulb(p: number) {
-      bulb.rotation.set(.12, .6 * Math.cos(p * 6), -.45 + p)
+      bulb.rotation.set(.05, .32 * Math.cos(p * 6), -.32 + p * .65, "ZYX")
       return bulb
     },
     lock(p: number) {
@@ -235,8 +277,8 @@ function createSculptures() {
       return lock
     },
     rocket(p: number) {
-      rocket.rotation.set(.18, Math.sin(p * 6) * .42, -1 + p)
-      flame.scale.y = .24 + .09 * Math.sin(p * 50)
+      rocket.rotation.set(.08, Math.sin(p * 6) * .32, -.92 + p * .66, "ZYX")
+      flame.scale.y = 1 + .21 * Math.sin(p * 50)
       return rocket
     },
     dispose() {
