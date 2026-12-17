@@ -296,13 +296,14 @@ test("Journal artwork, arrows and dots switch stories without moving the archive
   await expect(page).toHaveURL(second!)
 })
 
-test("Teamwork wings and Journal camera hold their pose until the next scroll", async ({ page }) => {
+test("Services gears and Teamwork wings hold their pose until the next scroll", async ({ page }) => {
   await page.setViewportSize({ width: 1366, height: 860 })
   await page.emulateMedia({ reducedMotion: "no-preference" })
   await visit(page, "/")
+  await expect(page.locator(":is(#portfolio, #experience, #certifications, #journal) canvas[data-sculpture]")).toHaveCount(0)
   test.skip(!await page.evaluate(() => !!document.createElement("canvas").getContext("webgl2")), "Requires WebGL 2")
   await page.evaluate(() => document.fonts.ready)
-  for (const name of ["camera", "bird"]) {
+  for (const name of ["gears", "bird"]) {
     const model = page.locator(`canvas[data-sculpture="${name}"]`)
     await model.evaluate(el => el.scrollIntoView({ block: "center", behavior: "instant" }))
     await expect(model).toHaveClass(/rendered/)

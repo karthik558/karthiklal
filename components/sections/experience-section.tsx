@@ -110,7 +110,7 @@ export default function ExperienceSection() {
   return (
     <section id="experience" tabIndex={-1} className="section-shell overflow-hidden border-t border-border">
       <div className="section-container">
-        <ChapterHeading title="Experience" accent="& education" model="planet" />
+        <ChapterHeading title="Experience" accent="& education" />
 
         <RegistryFilters label="Career track" options={trackOptions} value={track} onChange={selectTrack} years={years} selectedYear={selectedYear} onYearChange={selectYear} />
 

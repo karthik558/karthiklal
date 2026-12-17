@@ -38,20 +38,9 @@ function createSculptures() {
   }
   const paint = new Map<string, MeshPhongMaterial>()
   const outline = new MeshBasicMaterial({ color: colors.ink, side: BackSide })
-  // One continuous bevel keeps the tick joined as the medal turns.
-  const check = new Shape()
-  check.moveTo(-.29, .005)
-  check.lineTo(-.21, .09)
-  check.lineTo(-.07, -.05)
-  check.lineTo(.21, .23)
-  check.lineTo(.29, .145)
-  check.lineTo(-.07, -.22)
-  check.closePath()
   const shapes = {
     largeGear: gearGeometry(largeTeeth),
     smallGear: gearGeometry(smallTeeth),
-    check: new ExtrudeGeometry(check, { depth:.05, bevelThickness:.012, bevelSize:.012, bevelSegments:3 }),
-    orbit: new TorusGeometry(.92, .125, 16, 80),
     gore: new SphereGeometry(1, 5, 16, 0, Math.PI / 5),
     oval: new SphereGeometry(1, 36, 24),
     drum: new CylinderGeometry(1, 1, 2, 48).rotateZ(Math.PI / 2),
@@ -144,21 +133,6 @@ function createSculptures() {
   const flame = part(rocket, "oval", "gold", 0, -.71, 0, .15, .24, .13)
   part(rocket, "oval", "ink", 0, -.51, 0, .24, .08, .24)
 
-  const computer = new Group()
-  part(computer, "block", "cream", 0, .1, 0, .68, .54, .42)
-  part(computer, "block", "ink", 0, .14, .4, .59, .42, .09)
-  part(computer, "block", "blue", 0, .14, .47, .54, .37, .06)
-  for (const side of [-1, 1]) {
-    part(computer, "oval", "ink", side * .17, .19, .54, .044, .09, .02)
-    part(computer, "oval", "red", side * .69, .06, 0, .13, .25, .22)
-  }
-  const smile = part(computer, "oval", "ink", 0, -.02, .54, .11, .064, .02)
-  part(computer, "block", "cream", 0, -.51, 0, .5, .08, .33)
-  part(computer, "block", "gold", 0, -.65, .49, .64, .055, .24)
-  for (let i = -3; i <= 3; i++) {
-    part(computer, "block", "cream", i * .16, -.58, .49, .065, .035, .16)
-  }
-
   const gears = new Group()
   function wheel(shape: "largeGear" | "smallGear", color: "gold" | "red", x: number, hub: number) {
     const wheel = new Group()
@@ -172,11 +146,6 @@ function createSculptures() {
   }
   const largeGear = wheel("largeGear", "gold", -smallTeeth * toothRadius, .29)
   const smallGear = wheel("smallGear", "red", largeTeeth * toothRadius, .2)
-
-  const planet = new Group()
-  part(planet, "oval", "gold", 0, 0, 0, .63, .63, .63)
-  part(planet, "orbit", "red", 0, 0, 0, 1, 1, .36).rotation.x = Math.PI / 2
-  const moon = part(planet, "oval", "blue", .74, .53, 0, .14, .14, .14)
 
   // Individual gores keep the stripes on the curved surface as the balloon turns.
   const balloon = new Group()
@@ -194,15 +163,6 @@ function createSculptures() {
   for (const x of [-.16,.16]) {
     for (const z of [-.12,.12]) part(balloon, "block", "ink", x, -.47, z, .016, .17, .016)
   }
-
-  const medal = new Group()
-  for (const side of [-1, 1]) {
-    part(medal, "block", "red", side * .26, -.4, 0, .19, .45, .055).rotation.z = side * .33
-  }
-  part(medal, "drum", "gold", 0, .18, .1, .105, .66, .66).rotation.y = Math.PI / 2
-  part(medal, "orbit", "cream", 0, .18, .21, .55, .55, .36)
-  part(medal, "drum", "blue", 0, .18, .20, .03, .46, .46).rotation.y = Math.PI / 2
-  part(medal, "check", "cream", 0, .18, .23, 1, 1, 1)
 
   // The messenger carries the letter by its top edge. Each wing turns at the shoulder.
   const bird = new Group()
@@ -237,17 +197,6 @@ function createSculptures() {
   }
   part(letter, "oval", "red", 0, -.195, .045, .05, .05, .022)
 
-  const camera = new Group()
-  // Recess the body under the top plate so their side faces never share a plane.
-  part(camera, "block", "blue", 0, -.12, 0, .765, .43, .27)
-  part(camera, "block", "cream", 0, .35, 0, .79, .15, .29)
-  part(camera, "block", "ink", 0, .54, 0, .26, .13, .16)
-  part(camera, "block", "red", -.53, .54, 0, .11, .08, .12)
-  part(camera, "block", "gold", .51, .35, .29, .14, .075, .04)
-  part(camera, "oval", "ink", -.04, -.04, .33, .46, .46, .26)
-  part(camera, "ring", "gold", -.04, -.04, .49, .37, .37, .46)
-  const glint = part(camera, "oval", "cream", -.14, .06, .58, .075, .075, .018)
-
   return {
     bird(p: number, distance: number) {
       // One wingbeat per 360px of travel, even while the heading is pinned.
@@ -269,25 +218,6 @@ function createSculptures() {
     balloon(p: number) {
       balloon.rotation.set(.13, p * 2.6, .19 * Math.cos(p * 7))
       return balloon
-    },
-    medal(p: number) {
-      medal.rotation.set(.08, 1.65 * (p - .55), -.2 + p * .46)
-      return medal
-    },
-    camera(p: number) {
-      camera.rotation.set(.22, 1.8 * (p - .5), .32 * Math.cos(p * 6))
-      glint.position.x = -.04 + .12 * Math.sin(p * 8)
-      return camera
-    },
-    computer(p: number) {
-      computer.rotation.set(.22, -1.1 + p * 2.1, .1 * Math.cos(7 * p))
-      smile.scale.y = .045 + .04 * Math.sin(p * Math.PI)
-      return computer
-    },
-    planet(p: number) {
-      planet.rotation.set(.32, 0, -.65 + p * 1.3, "ZXY")
-      moon.position.set(.65 * Math.cos(7 * p), .76, .48 * Math.sin(7 * p))
-      return planet
     },
     plane(bank: number, propAngle = 0, turn = 0) {
       // Roll the wings around the fuselage while CSS steers the nose.

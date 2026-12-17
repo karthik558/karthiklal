@@ -89,7 +89,7 @@ export default function CertificationsSection() {
     <section id="certifications" tabIndex={-1} className="section-shell overflow-hidden border-t border-border">
       <div className="section-container">
         {/* Section Header */}
-        <ChapterHeading title="Certifications" accent="& credentials" model="medal" />
+        <ChapterHeading title="Certifications" accent="& credentials" />
 
         <RegistryFilters label="Credential status" options={filterOptions} value={filter} onChange={selectFilter} years={years} selectedYear={selectedYear} onYearChange={selectYear} />
 

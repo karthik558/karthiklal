@@ -271,12 +271,11 @@ canvas[data-sculpture]:not(.rendered) {
   background-image:url("/art/models.webp");
   background-size:400% 100%;
 }
-canvas:is([data-sculpture=balloon],[data-sculpture=planet],[data-sculpture=medal],[data-sculpture=camera]):not(.rendered) {
+canvas[data-sculpture=balloon]:not(.rendered) {
   background-image:url("/art/sky-models.webp");
 }
-canvas:is([data-sculpture=lock],[data-sculpture=planet]) { background-position:33.333% 0; }
-canvas:is([data-sculpture=rocket],[data-sculpture=medal]) { background-position:66.667% 0; }
-canvas:is([data-sculpture=computer],[data-sculpture=camera]) { background-position:100% 0; }
+canvas[data-sculpture=lock] { background-position:33.333% 0; }
+canvas[data-sculpture=rocket] { background-position:66.667% 0; }
 canvas[data-sculpture=gears]:not(.rendered) { background:url("/art/gears.webp") center / contain no-repeat; }
 canvas[data-sculpture=bird]:not(.rendered) { background:url("/art/messenger-bird.webp") center / contain no-repeat; }
 .chapter-deck {
@@ -2810,7 +2809,6 @@ article:nth-child(even) .tool-sticker { rotate:7deg; }
   .home-experience .section-title { font-size:clamp(36px,11.6vw,60px); }
   .home-experience .section-title .studio-serif { font-size:.86em; }
   #certifications .section-title { font-size:min(11vw - 5px,54px); }
-  #certifications .illustrated-heading canvas { width:21%; }
 }
 /* On phones one flying model uses the illustration space beside each title. */
 @media(width < 768px) {

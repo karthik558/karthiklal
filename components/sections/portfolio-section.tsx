@@ -24,7 +24,7 @@ export default function PortfolioSection() {
   return (
     <section id="portfolio" tabIndex={-1} className="section-shell border-t border-border">
       <div className="section-container">
-        <ChapterHeading title="Selected projects" accent="Systems & tools" model="computer" />
+        <ChapterHeading title="Selected projects" accent="Systems & tools" />
         <ProjectFilters includeFeatured value={filter} onChange={setFilter} />
         <ProjectGallery key={filter} entries={projects.slice(0, STACK_SIZE)} stacked />
         <CollectionAction href="/projects" onNavigate={clearArchiveFilters}>View all projects</CollectionAction>
