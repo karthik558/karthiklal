@@ -1,5 +1,6 @@
 "use client"
 
+import { ReturnFlightLink } from "@/components/back-to-top"
 import SmoothLink from "@/components/smooth-link"
 import { type RefObject, useEffect, useRef } from "react"
 
@@ -66,7 +67,7 @@ export default function PortfolioScrollbar({ home = false, scrollRef }: {
   useEffect(() => {
     const container = scrollRef?.current
     const scroller = container ?? window
-    const links = Array.from(root.current!.querySelectorAll<HTMLAnchorElement>(".journey-stop"))
+    const links = Array.from(root.current!.querySelectorAll<HTMLAnchorElement>("a.journey-stop"))
     let frame = 0
     let width = 0
     let height = 0
@@ -196,14 +197,28 @@ export default function PortfolioScrollbar({ home = false, scrollRef }: {
           <span ref={readout} className="stop-label" />
         </span>
       </div>
-      {home && <nav aria-label="Portfolio chapters">
-        {homeStops.map(([id, label]) => (
-          <SmoothLink key={id} href={`/#${id}`} className="journey-stop" aria-label={label}>
-            <span aria-hidden="true" className="journey-dot" />
-            <span className="stop-label">{label}</span>
-          </SmoothLink>
-        ))}
-      </nav>}
+      {home ? (
+        <nav aria-label="Portfolio chapters">
+          {homeStops.map(([id, label]) => {
+            const marker = (
+              <>
+                <span aria-hidden="true" className="journey-dot" />
+                <span className="stop-label">{label}</span>
+              </>
+            )
+            return id === "home" ? (
+              <ReturnFlightLink key={id} className="journey-stop" aria-label={label}>{marker}</ReturnFlightLink>
+            ) : (
+              <SmoothLink key={id} href={`/#${id}`} className="journey-stop" aria-label={label}>{marker}</SmoothLink>
+            )
+          })}
+        </nav>
+      ) : (
+        <button type="button" className="journey-stop" aria-label="Scroll to top" onClick={() => go(0)}>
+          <span aria-hidden="true" className="journey-dot" />
+          <span className="stop-label">Top</span>
+        </button>
+      )}
     </div>
   </aside>
 }

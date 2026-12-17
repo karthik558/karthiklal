@@ -66,10 +66,10 @@ test("the flight passes over the Journal without intercepting clicks", async ({ 
 
 test("Back to top keeps navigation clear of the flight until landing", async ({ page }) => {
   await page.emulateMedia({ reducedMotion: "no-preference" })
-  for (const [width, path] of [[1366, "/#journal"], [390, "/contact"]] as const) {
+  for (const width of [1366, 390]) {
     await page.setViewportSize({ width, height: 860 })
-    await visit(page, path)
-    if (path === "/#journal") await expectChapter(page, "journal")
+    await visit(page, "/#journal")
+    await expectChapter(page, "journal")
     const header = page.locator(".comic-header")
     const sky = page.locator(".return-sky")
     await page.getByRole("link", { name: "Back to top" }).click()
@@ -91,8 +91,67 @@ test("Back to top keeps navigation clear of the flight until landing", async ({ 
   }
 })
 
+test("only Hello launches the return flight from a chapter or the footer", async ({ page }) => {
+  await page.setViewportSize({ width: 1366, height: 860 })
+  await page.emulateMedia({ reducedMotion: "no-preference" })
+  await visit(page, "/")
+  const rail = page.getByRole("navigation", { name: "Portfolio chapters" })
+  const hello = rail.getByRole("link", { name: "Hello" })
+  const sky = page.locator(".return-sky")
+  const plane = page.locator(".tour-plane.flying")
+  for (const [label, id] of [["Testimonials", "testimonials"], ["Contact", "landing"]]) {
+    await rail.getByRole("link", { name: label }).click()
+    await expect(page.locator(`#${id}`)).toBeFocused()
+    await expect(page.locator(`#${id}`)).toBeInViewport()
+    await expect(sky).toBeHidden()
+    await expect.poll(() => page.evaluate(() => !window.lenis?.isScrolling)).toBe(true)
+    await expect(plane).toBeInViewport()
+    if (id === "landing") {
+      await hello.hover()
+      await hello.getByText("Hello").click()
+    } else {
+      await hello.click()
+    }
+    await expect(sky).toBeVisible()
+    await expect(plane).toBeInViewport()
+    await expect(page.locator(".comic-header")).toBeHidden()
+    await expect(page).toHaveURL(/\/$/)
+    await expect.poll(() => page.evaluate(() => scrollY)).toBe(0)
+    await expect(sky).toBeHidden()
+    await expect(page.locator("main")).toBeFocused()
+    await expect(hello).toHaveAttribute("aria-current", "location")
+  }
+})
+
+test("inner pages omit the footer flight and the rail scrolls the current page", async ({ page }) => {
+  await page.setViewportSize({ width: 1366, height: 860 })
+  await page.emulateMedia({ reducedMotion: "no-preference" })
+  await visit(page, "/")
+  await page.locator(".comic-header").getByRole("link", { name: "Contact" }).click()
+  await expect(page).toHaveURL(/\/contact$/)
+  for (const path of ["/contact", "/projects", "/blog", "/terms"]) {
+    if (path !== "/contact") await visit(page, path)
+    await expect(page.locator("footer#landing")).toBeAttached()
+    await expect(page.locator(".landing-return, .return-sky, .landing-plane")).toHaveCount(0)
+    const rail = page.locator(".portfolio-journey")
+    await rail.getByRole("slider").press("End")
+    await expect.poll(() => page.evaluate(() => scrollY)).toBeGreaterThan(0)
+    await rail.getByRole("button", { name: "Scroll to top" }).click()
+    await expect.poll(() => page.evaluate(() => scrollY)).toBe(0)
+    expect(new URL(page.url()).pathname).toBe(path)
+  }
+  await page.setViewportSize({ width: 390, height: 844 })
+  await visit(page, "/contact")
+  await expect(page.locator(".landing-return")).toHaveCount(0)
+  await expect(page.locator(".portfolio-journey")).toBeHidden()
+})
+
 test("Back to top skips the flight with reduced motion", async ({ page }) => {
   await visit(page, "/")
+  await page.locator(".journey-scrubber").press("End")
+  await page.getByRole("link", { name: "Hello", exact: true }).press("Enter")
+  await expect(page.locator(".return-sky")).toBeHidden()
+  expect(await page.evaluate(() => scrollY)).toBe(0)
   await page.locator(".landing-return").press("Enter")
   await expect(page.locator("main")).toBeFocused()
   await expect(page.locator(".return-sky")).toBeHidden()
