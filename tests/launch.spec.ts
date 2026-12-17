@@ -369,38 +369,66 @@ for (const theme of ["light", "dark"]) {
   })
 }
 
-test("service choices update one ticket without scrolling or moving the contact link", async ({ page }) => {
+test("service tickets show one list at a time without moving the contact link", async ({ page }) => {
   await visit(page, "/#services")
   await page.evaluate(() => document.fonts.ready)
-  const card = page.locator(".service-card")
-  const choices = card.getByRole("radio")
-  const contact = card.getByRole("link", { name: "Let’s talk" })
+  const section = page.locator("#services")
+  const cards = section.getByRole("article")
+  const contact = section.getByRole("link", { name: "Let’s talk" })
   await expect(contact).toHaveAttribute("href", "/contact")
-  await expect(choices).toHaveCount(4)
-  for (const width of [1366, 390]) {
-    await page.setViewportSize({ width, height: 900 })
-    await card.scrollIntoViewIfNeeded()
-    await card.evaluate(el => el.scrollIntoView({ block: "center", behavior: "instant" }))
+  await expect(cards).toHaveCount(4)
+  const position = () => contact.evaluate(el => [window.scrollY, el.getBoundingClientRect().top])
+  for (const width of [1366, 768, 390, 320]) {
+    await page.setViewportSize({ width, height: 1100 })
+    const grid = section.locator(".service-grid")
+    await grid.scrollIntoViewIfNeeded()
+    await grid.evaluate(el => el.scrollIntoView({ block: "center", behavior: "instant" }))
     await expect(contact).toBeInViewport()
-    await choices.first().focus()
-    const position = () => contact.evaluate(el => [window.scrollY, el.getBoundingClientRect().top])
+    const first = cards.first()
+    const second = cards.nth(1)
+    expect((await first.boundingBox())!.y === (await second.boundingBox())!.y).toBe(width >= 768)
+    expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(width)
     const before = await position()
-    for (const service of ["Web development", "Cloud & infrastructure", "Design & branding", "Security & penetration testing"]) {
-      await page.keyboard.press("ArrowRight")
-      await expect(card.getByRole("heading")).toHaveText(service)
+    const toggles = section.getByRole("button")
+    for (const [index, title] of ["Security", "Web development", "Cloud hosting", "Design & branding"].entries()) {
+      const card = cards.nth(index)
+      const button = card.getByRole("button", { name: `${title} details` })
+      await expect(button).toHaveAttribute("aria-expanded", "false")
+      await button.press("Enter")
+      await expect(button).toBeFocused()
+      await expect(button).toHaveAttribute("aria-expanded", "true")
       await expect(card.getByRole("listitem")).toHaveCount(3)
+      await expect(section.getByRole("list")).toHaveCount(1)
       expect(await position()).toEqual(before)
     }
-    await expect(choices.first()).toBeChecked()
-    // Both holes should pass hit tests through to the page, with solid paper beside them.
-    await expect.poll(() => card.evaluate((el, vertical) => {
+    await toggles.last().press("Space")
+    await expect(section.getByRole("list")).toHaveCount(0)
+    expect(await position()).toEqual(before)
+    // The vertical perforation should cut both edges, leaving solid paper beside it.
+    await expect.poll(() => first.evaluate(el => {
       const box = el.getBoundingClientRect()
       const seam = el.querySelector(".ticket-divider")!.getBoundingClientRect()
       const hits = (x: number, y: number) => document.elementsFromPoint(x, y).includes(el)
-      return vertical
-        ? [box.top + 4, box.bottom - 4].map(y => [hits(seam.left + 1, y), hits(seam.left + 16, y)])
-        : [box.left + 4, box.right - 4].map(x => [hits(x, seam.top + 1), hits(x, seam.top + 16)])
-    }, width === 1366)).toEqual([[false, true], [false, true]])
+      return [box.top + 4, box.bottom - 4].map(y => [hits(seam.left + 1, y), hits(seam.left + 16, y)])
+    })).toEqual([[false, true], [false, true]])
+    const toggle = toggles.first()
+    const shadow = await first.evaluate(el => getComputedStyle(el).boxShadow)
+    const fill = () => toggle.evaluate(el => getComputedStyle(el, "::after").backgroundColor)
+    await first.locator(".sticker-panel").click()
+    await expect(toggle).toHaveAttribute("aria-expanded", "false")
+    await first.locator("p").click()
+    await expect(toggle).toHaveAttribute("aria-expanded", "false")
+    const idle = await fill()
+    await toggle.hover()
+    await expect.poll(fill).not.toBe(idle)
+    await expect(first).toHaveCSS("box-shadow", shadow)
+    await toggle.click()
+    await expect(toggle).toHaveAttribute("aria-expanded", "true")
+    await expect(first).toHaveCSS("box-shadow", shadow)
+    await first.getByRole("listitem").first().click()
+    await expect(toggle).toHaveAttribute("aria-expanded", "true")
+    await toggle.click()
+    await expect(section.getByRole("list")).toHaveCount(0)
   }
 })
 
