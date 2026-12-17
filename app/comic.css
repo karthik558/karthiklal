@@ -2070,16 +2070,28 @@ main:has(.tour-plane.flying) + .landing .landing-plane { background:none; }
 
 .return-sky {
   position:fixed;
-  z-index:41;
+  z-index:47;
   inset:0;
-  transform:translateY(-135%);
-  pointer-events:none;
+  overflow:clip;
+  visibility:hidden;
 }
 .tour-plane { display:none; width:256px; height:256px; }
 .flight-origin,canvas[data-sculpture=plane]:not(.rendered) {
   background:url("/art/biplane.webp") center / contain no-repeat;
 }
 @media(prefers-reduced-motion:no-preference) {
+  /* Give the return flight the whole viewport until the plane is parked. */
+  .return-sky[data-returning] { visibility:visible; }
+  .return-sky[data-returning] + .tour-plane.flying { z-index:48; }
+  .public-page-frame > :is(header,.portfolio-journey) {
+    transition:opacity .24s ease-out,transform .32s cubic-bezier(.2,.8,.3,1);
+  }
+  .public-page-frame:has(.return-sky[data-returning]) > :is(header,.portfolio-journey) {
+    opacity:0;
+    visibility:hidden;
+    transform:translateY(-12px);
+    transition:opacity .12s ease-out,visibility 0s .12s,transform .16s ease-in;
+  }
   .tour-plane.flying {
     position:fixed;
     display:block;

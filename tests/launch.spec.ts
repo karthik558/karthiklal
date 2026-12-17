@@ -64,6 +64,42 @@ test("the flight passes over the Journal without intercepting clicks", async ({ 
   }
 })
 
+test("Back to top keeps navigation clear of the flight until landing", async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: "no-preference" })
+  for (const [width, path] of [[1366, "/#journal"], [390, "/contact"]] as const) {
+    await page.setViewportSize({ width, height: 860 })
+    await visit(page, path)
+    if (path === "/#journal") await expectChapter(page, "journal")
+    const header = page.locator(".comic-header")
+    const sky = page.locator(".return-sky")
+    await page.getByRole("link", { name: "Back to top" }).click()
+    await expect(sky).toBeVisible()
+    await expect(header).toBeHidden()
+    await expect(page.locator(".portfolio-journey")).toBeHidden()
+    await expect(page.locator(".tour-plane.flying")).toBeVisible()
+    await expect(page).toHaveURL(/\/$/)
+    await expect.poll(() => page.evaluate(() => scrollY)).toBe(0)
+    await expect(sky).toBeHidden()
+    await expect(header).toBeVisible()
+    await expect(page.locator("main")).toBeFocused()
+    await expect.poll(() => page.locator(".tour-plane").evaluate(el => {
+      const plane = el.getBoundingClientRect()
+      const home = document.querySelector(".flight-origin")!.getBoundingClientRect()
+      return Math.hypot(plane.left - home.left, plane.top - home.top)
+    })).toBeLessThan(6)
+    await header.locator(".comic-logo").click({ trial: true })
+  }
+})
+
+test("Back to top skips the flight with reduced motion", async ({ page }) => {
+  await visit(page, "/")
+  await page.locator(".landing-return").press("Enter")
+  await expect(page.locator("main")).toBeFocused()
+  await expect(page.locator(".return-sky")).toBeHidden()
+  await expect(page.locator(".comic-header")).toBeVisible()
+  expect(await page.evaluate(() => scrollY)).toBe(0)
+})
+
 test("keyboard chapter navigation, preview focus and archive history", async ({ page, browserName }) => {
   await visit(page, "/")
   // macOS WebKit uses Option+Tab to include links in keyboard navigation.
