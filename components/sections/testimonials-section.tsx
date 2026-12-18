@@ -30,9 +30,14 @@ export default function TestimonialsSection() {
             } as CSSProperties}>
               <div className="review-detail" aria-hidden="true">
                 <span>“</span>
-                {String(index + 1).padStart(2, "0")} / {reviews.length}
+                <span>{String(index + 1).padStart(2, "0")} / {reviews.length}</span>
               </div>
-              <blockquote>{review.content}</blockquote>
+              <blockquote>
+                {review.content}
+                <svg className="review-tail" viewBox="0 0 48 26" aria-hidden="true">
+                  <path d="M-2 -1V3H4c5 0 4 9-2 17-1 2 0 4 3 3C21 20 29 3 41 3H50V-1" />
+                </svg>
+              </blockquote>
               <figcaption className="ticket-divider">
                 <span className="letter-monogram" aria-hidden="true">{review.name.split(" ").slice(0, 2).map(word => word[0]).join("")}</span>
                 <div><strong>{review.name}</strong><p>{review.position} · {review.company}</p></div>

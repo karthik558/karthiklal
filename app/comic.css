@@ -1000,7 +1000,7 @@ canvas[data-sculpture=bird]:not(.rendered) { background:url("/art/messenger-bird
   box-shadow:var(--button-shadow);
 }
 .about-practice-grid article:nth-child(even) header span { rotate:7deg; }
-#about .about-practice-grid header span, .review-card .letter-monogram {
+#about .about-practice-grid header span {
   display:inline-grid;
   place-items:center;
   border:var(--outline);
@@ -2306,7 +2306,7 @@ main:has(.tour-plane.flying) + .landing .landing-plane { background:none; }
 .home-experience :is(.principle-grid, .about-practice-grid, .profile-facts, .review-cards) > :nth-child(4n+2) { --panel:var(--aqua); }
 .home-experience :is(.principle-grid, .about-practice-grid, .profile-facts, .review-cards) > :nth-child(4n+3) { --panel:var(--rose); }
 .home-experience :is(.principle-grid, .about-practice-grid, .profile-facts, .review-cards) > :nth-child(4n) { --panel:var(--lime); }
-#main-content :is(.principle-grid article,.review-card, .about-practice-grid article) {
+#main-content :is(.principle-grid article, .about-practice-grid article) {
   --foreground:232 43% 11%;
   --muted-foreground:232 26% 22%;
   --primary:6 74% 39%;
@@ -2913,18 +2913,20 @@ article:nth-of-type(even) .tool-sticker { rotate:7deg; }
   .career-copy h3 { font-size:clamp(26px,7.7vw,36px); }
 }
 #main-content .registry-kicker,.home-experience .studio-label { letter-spacing:.02em; font:700 13px/1.5 var(--font-sans),sans-serif; }
-#main-content .review-card {
-  --inset:clamp(16px,2.4vw,38px);
-  background:radial-gradient(#10122518 .9px,transparent 1.2px) 0 0 / 6px 6px,var(--panel);
+#main-content .review-cards > .review-card {
+  --inset:clamp(16px,2vw,30px);
+  background:radial-gradient(#10122526 1px,transparent 1.3px) 0 0 / 6px 6px,var(--panel);
 }
 .review-detail {
+  position:relative;
+  z-index:1;
   display:flex;
   align-items:center;
   justify-content:space-between;
-  margin:var(--inset) var(--inset) 12px;
-  font:400 18px/1 var(--headline);
+  margin:16px calc(var(--inset) + 18px) -14px;
+  pointer-events:none;
 }
-.review-detail span {
+.review-detail span:first-child {
   height:36px;
   font:900 88px/.94 Georgia,serif;
   color:var(--sun);
@@ -2932,32 +2934,49 @@ article:nth-of-type(even) .tool-sticker { rotate:7deg; }
   text-shadow:-2px 3px var(--ink);
   rotate:-8deg;
 }
+.review-detail span:last-child {
+  padding:5px 12px;
+  border:var(--outline);
+  border-radius:999px;
+  background:var(--icon-cream);
+  color:var(--ink);
+  font:400 16px/1 var(--headline);
+  box-shadow:var(--button-shadow);
+  rotate:3deg;
+}
 .review-card blockquote {
   position:relative;
-  margin:0 var(--inset) 24px;
-  padding:clamp(14px,1.6vw,24px);
+  flex:1;
+  align-content:center;
+  margin:0 var(--inset) 34px;
+  padding:28px clamp(15px,1.6vw,24px) 18px;
   border:var(--outline);
   border-radius:22px;
-  box-shadow:var(--button-shadow);
+  filter:drop-shadow(-2px 3px var(--ink));
   background:var(--sheet);
   color:var(--sheet-ink);
   font:600 clamp(16px,1.4vw,22px)/1.48 var(--font-sans),sans-serif;
   letter-spacing:-.015em;
 }
-.review-card blockquote::after {
-  content:"";
+/* The tail overlaps the 2px outline so its fill and shadow form one silhouette. */
+.review-tail {
   position:absolute;
-  bottom:-12px;
-  left:24px;
-  width:22px;
-  height:22px;
-  rotate:45deg;
-  background:inherit;
-  border-right:var(--outline);
-  border-bottom:var(--outline);
-  box-shadow:2px 2px var(--ink);
+  top:calc(100% - 2px);
+  left:28px;
+  width:48px;
+  height:26px;
+  fill:var(--sheet);
+  stroke:var(--ink);
+  stroke-width:2;
+  pointer-events:none;
 }
-.review-card figcaption { padding-block:clamp(14px,1.4vw,22px); margin-top:auto; }
+.review-card figcaption {
+  margin:0;
+  padding:clamp(14px,1.4vw,22px) var(--inset);
+  border-radius:0 0 22px 22px;
+  background:var(--sheet);
+  color:var(--sheet-ink);
+}
 .review-card figcaption strong { font:400 clamp(19px,1.65vw,26px)/1.12 var(--headline); }
 .review-card .letter-monogram,.review-card figcaption a {
   display:grid;
@@ -2969,8 +2988,14 @@ article:nth-of-type(even) .tool-sticker { rotate:7deg; }
   border-radius:50%;
   box-shadow:var(--button-shadow);
 }
-.review-card figcaption a { background:white; }
-.review-card figcaption a:is(:hover,:focus-visible) { background:var(--sun); }
+.review-card .letter-monogram {
+  background:var(--panel);
+  color:var(--ink);
+  font:400 18px/1 var(--headline);
+  rotate:-5deg;
+}
+.review-card figcaption a { background:var(--sun); }
+.review-card figcaption a:is(:hover,:focus-visible) { background:var(--aqua); }
 @media(max-width:370px) {
   .review-card .letter-monogram { display:none; }
 }
@@ -3404,7 +3429,7 @@ article:nth-of-type(even) .tool-sticker { rotate:7deg; }
   border-color:var(--sheet-edge);
 }
 .dark .project-stack .project-issue,
-.dark #main-content :is(.principle-grid article,.about-practice-grid article,.review-card) {
+.dark #main-content :is(.principle-grid article,.about-practice-grid article) {
   --foreground:42 100% 97%;
   --muted-foreground:220 35% 84%;
   --primary:45 100% 61%;
@@ -3419,6 +3444,10 @@ article:nth-of-type(even) .tool-sticker { rotate:7deg; }
   background:color-mix(in srgb,var(--panel) 14%,var(--sheet));
   border:1px solid var(--sheet-rule);
   color:var(--sheet-ink);
+}
+.dark #main-content .review-card {
+  background-color:color-mix(in srgb,var(--panel) 25%,var(--sheet));
+  border-color:var(--sheet-edge);
 }
 .dark :is(.service-card,.toolkit-card,.career-card,.credential-ticket,.profile-poster) { border-color:var(--sheet-edge); }
 .dark #main-content :is(.credential-dialog,.contact-confirmation,.contact-channels,.legal-note) {
