@@ -1,7 +1,7 @@
 import { PROFILE_DATA } from "@/lib/static-data"
 import { Clouds } from "@/components/ui/sky-art"
 import Image from "next/image"
-import { ArrowDownRight, ArrowUpRight, Cake, GraduationCap, Hotel, MapPin } from "lucide-react"
+import { ArrowDownRight, ArrowUpRight, Cake, CodeXml, ConciergeBell, GraduationCap, Hotel, MapPin, ShieldCheck } from "lucide-react"
 import SmoothLink from "@/components/smooth-link"
 
 const profileFacts = [
@@ -12,9 +12,9 @@ const profileFacts = [
 ]
 
 const practices = [
-  { title: "Operate", text: "From guest Wi-Fi to the front desk, I keep the systems behind a hotel stay running." },
-  { title: "Secure", text: "I help teams protect their networks and respond when something goes wrong." },
-  { title: "Build", text: "I turn daily tasks like tracking devices and searching documents into tools my colleagues can use." },
+  { title: "Operate", icon: ConciergeBell, text: "From guest Wi-Fi to the front desk, I keep the systems behind a hotel stay running." },
+  { title: "Secure", icon: ShieldCheck, text: "I help teams protect their networks and respond when something goes wrong." },
+  { title: "Build", icon: CodeXml, text: "I turn daily tasks like tracking devices and searching documents into tools my colleagues can use." },
 ]
 
 export default function AboutSection() {
@@ -50,7 +50,7 @@ export default function AboutSection() {
         </div>
       </div>
       <div className="section-container">
-        <dl className="profile-facts">
+        <dl className="about-ticket profile-facts">
           {profileFacts.map(({ label, value, icon: Icon }) => (
             <div key={label}>
               <dt><Icon aria-hidden="true" />{label}</dt>
@@ -58,14 +58,14 @@ export default function AboutSection() {
             </div>
           ))}
         </dl>
-        <div className="about-practice-grid">
-          {practices.map((practice, index) => (
-            <article key={practice.title}>
+        <div className="about-ticket about-practice-grid">
+          {practices.map(({ title, icon: Icon, text }) => (
+            <article key={title}>
               <header>
-                <span aria-hidden="true">0{index + 1}</span>
-                <h3>{practice.title}</h3>
+                <Icon aria-hidden="true" />
+                <h3>{title}</h3>
               </header>
-              <p className="ticket-divider">{practice.text}</p>
+              <p>{text}</p>
             </article>
           ))}
         </div>
