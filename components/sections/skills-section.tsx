@@ -2,10 +2,40 @@
 
 import { Fragment, useState } from "react"
 import { flushSync } from "react-dom"
-import { Github } from "lucide-react"
+import {
+  Atom, BrainCircuit, Cloud, Container, Database, Github, Hotel, Monitor,
+  Radar, ScanSearch, Terminal, Utensils, type LucideIcon,
+} from "lucide-react"
 import { ChapterHeading } from "@/components/sections/section-heading"
 import { scrollToPosition } from "@/lib/scroll-utils"
 import skillsData from "@/public/data/skills.json"
+
+// Use the full inventory names as keys so the preview and expanded list agree.
+const featuredTools: Record<string, { icon: LucideIcon; short?: string }> = {
+  Python: { icon: Terminal },
+  React: { icon: Atom },
+  "Local LLMs": { icon: BrainCircuit },
+  "Dense Vector Search": { icon: Database, short: "Vector search" },
+  Wireshark: { icon: ScanSearch },
+  Nmap: { icon: Radar },
+  AWS: { icon: Cloud },
+  Docker: { icon: Container },
+  "Linux Administration": { icon: Terminal, short: "Linux" },
+  "Windows Server": { icon: Monitor, short: "Windows" },
+  "Oracle OPERA PMS": { icon: Hotel, short: "OPERA" },
+  "MICROS Simphony POS": { icon: Utensils, short: "Simphony" },
+}
+
+function ToolBadge({ skill, compact = false }: { skill: string; compact?: boolean }) {
+  const tool = featuredTools[skill]
+  const Icon = tool?.icon
+  return (
+    <li>
+      {Icon && <Icon aria-hidden="true" />}
+      {compact ? tool?.short ?? skill : skill}
+    </li>
+  )
+}
 
 export default function SkillsSection() {
   const [expanded, setExpanded] = useState<string | null>(null)
@@ -35,11 +65,14 @@ export default function SkillsSection() {
           {skillsData.skillCategories.map(({ name, summary, skills }, index) => {
             const isExpanded = expanded === name
             const panelId = `skill-tools-${index}`
+            const featured = Object.keys(featuredTools).filter(skill => skills.includes(skill))
             return (
               <Fragment key={name}>
                 <article className="toolkit-card">
                   <h3>{name}</h3>
-                  <p>{summary}</p>
+                  <ul className="tool-badges" aria-label={`${name} highlights`}>
+                    {featured.map(skill => <ToolBadge key={skill} skill={skill} compact />)}
+                  </ul>
                   <span className="ticket-divider" aria-hidden="true" />
                   <button
                     type="button"
@@ -55,8 +88,9 @@ export default function SkillsSection() {
                   <div>
                     <div className="toolkit-list">
                       <h4>{name}</h4>
-                      <ul className="ticket-divider" aria-label={`${name} tools`}>
-                        {skills.map(skill => <li key={skill}>{skill}</li>)}
+                      <p>{summary}</p>
+                      <ul className="tool-badges ticket-divider" aria-label={`${name} tools`}>
+                        {skills.map(skill => <ToolBadge key={skill} skill={skill} />)}
                       </ul>
                     </div>
                   </div>
