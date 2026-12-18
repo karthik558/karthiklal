@@ -21,8 +21,8 @@ export function ContactSuccessModal({ onClose, name }: { onClose: () => void; na
           <X size={20} />
         </button>
         <div className="receipt-sky" aria-hidden="true" />
-        <h2 id="contact-confirmation">Thanks{name ? `, ${name}` : ""}!</h2>
-        <p id="contact-receipt">Your message has been received.</p>
+        <h2 id="contact-confirmation">Got it{name ? `, ${name}` : ""}!</h2>
+        <p id="contact-receipt">Your message has been received. Thanks for reaching out!</p>
         <button type="button" className="collection-button" onClick={() => dialog.current?.close()}>
           Back to contact <ArrowRight aria-hidden="true" size={32} strokeWidth={2.8} />
         </button>

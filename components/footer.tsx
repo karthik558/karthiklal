@@ -1,6 +1,7 @@
 import { Clouds, Wordmark } from "@/components/ui/sky-art"
 import Link from "next/link"
 import { ArrowRight } from "lucide-react"
+import CopyEmailButton from "@/components/ui/copy-email-button"
 import BackToTop from "@/components/back-to-top"
 import WorkPreview from "@/components/projects/work-preview"
 import SmoothLink from "@/components/smooth-link"
@@ -13,6 +14,7 @@ const footerLinks = [
 ] as const
 
 export default function Footer() {
+  const { email } = PROFILE_DATA.personalInfo
   return (
     <footer id="landing" tabIndex={-1} className="landing">
       <div className="landing-sky">
@@ -27,10 +29,19 @@ export default function Footer() {
               {footerLinks.map(([label, href]) => <SmoothLink key={href} href={href}>{label}</SmoothLink>)}
             </nav>
             <div className="landing-contact">
-              <Link href="/contact">Let’s work together</Link>
-              <a href={`mailto:${PROFILE_DATA.personalInfo.email}`}>
-                {PROFILE_DATA.personalInfo.email}<ArrowRight aria-hidden="true" />
-              </a>
+              <Link href="/contact">
+                Let’s work together
+                <svg className="mail-plane" viewBox="0 0 102 80" stroke="currentColor" fill="none" strokeWidth="3.5" strokeLinejoin="round" strokeLinecap="round" aria-hidden="true">
+                  <path d="M3 65c27 25 36-17 18-13S20 85 57 44" strokeDasharray="4 7" strokeWidth="2.5" />
+                  <path d="M13 27 96 5 68 67 49 43Z" fill="white" />
+                  <path d="m49 43-3 20 14-11 8 15 28-62Z" fill="var(--aqua)" />
+                  <path d="M46 63 38 38 96 5 49 43Z" fill="var(--icon-coral)" />
+                </svg>
+              </Link>
+              <div className="landing-mail">
+                <a href={`mailto:${email}`}>{email}<ArrowRight size={17} aria-hidden="true" /></a>
+                <CopyEmailButton email={email} />
+              </div>
             </div>
             <div className="landing-signature">From Keralam, India
               <span>

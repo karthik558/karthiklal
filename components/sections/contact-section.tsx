@@ -3,8 +3,8 @@
 import PageIntro from "@/components/ui/page-intro"
 import { useEffect, useRef, useState } from "react"
 import { ContactSuccessModal } from "@/components/ui/contact-success-modal"
-import { Send, Check, Copy, LoaderCircle } from "lucide-react"
-import { toast } from "sonner"
+import { Send, Check, LoaderCircle } from "lucide-react"
+import CopyEmailButton from "@/components/ui/copy-email-button"
 import SocialLinks from "@/components/ui/social-links"
 import SiteSelect from "@/components/ui/site-select"
 import { contactSchema } from "@/lib/contact"
@@ -49,7 +49,6 @@ export default function ContactSection() {
   const [isLoading, setIsLoading] = useState(false)
   const [showSuccessModal, setShowSuccessModal] = useState(false)
   const [senderName, setSenderName] = useState("")
-  const [copied, setCopied] = useState(false)
   const [selectedSubject, setSelectedSubject] = useState("")
   const [error, setError] = useState<FieldError | null>(null)
   const [sendError, setSendError] = useState("")
@@ -77,16 +76,6 @@ export default function ContactSection() {
   })
 
   const email = PROFILE_DATA.personalInfo.email || "contact@karthiklal.in"
-
-  const copyEmail = async () => {
-    try {
-      await navigator.clipboard.writeText(email)
-      setCopied(true)
-      setTimeout(() => setCopied(false), 2000)
-    } catch {
-      toast.error("Copy unavailable", { description: `Select and copy ${email} instead.` })
-    }
-  }
 
   const handleSubmit = async (event: React.FormEvent<HTMLFormElement>) => {
     event.preventDefault()
@@ -162,13 +151,7 @@ export default function ContactSection() {
                   <div className="contact-channel">
                     <div className="text-muted-foreground uppercase">Email me</div>
                     <a href={`mailto:${email}`} className="block font-bold text-foreground text-sm hover:underline">{email}</a>
-                    <button
-                      onClick={copyEmail}
-                      className="inline-flex items-center gap-1.5 pt-2 text-foreground hover:underline font-bold uppercase"
-                    >
-                      {copied ? <Check className="w-3.5 h-3.5 text-emerald-500" /> : <Copy className="w-3.5 h-3.5" />}
-                      <span aria-live="polite">{copied ? "COPIED TO CLIPBOARD" : "COPY EMAIL"}</span>
-                    </button>
+                    <CopyEmailButton email={email} />
                   </div>
 
                   <div className="contact-channel">

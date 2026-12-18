@@ -7,11 +7,10 @@ export default function JournalSection() {
   const posts = [...data.blogs]
     .sort((a, b) => Date.parse(b.date) - Date.parse(a.date))
     .slice(0, 3)
-    .map(({ id, title, excerpt, image, author, journal }) => ({
-      id, image, author,
+    .map(({ id, title, excerpt, image, author, category, journal }) => ({
+      id, image, author, category,
       title: journal?.title ?? title,
       summary: journal?.summary ?? excerpt,
-      icon: journal?.icon ?? "Code2",
     }))
 
   return (

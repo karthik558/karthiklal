@@ -60,7 +60,7 @@ export default function StoriesClient({ initialStories }: StoriesClientProps) {
       <p className="archive-entry-description" lang="ml">{story.excerpt}</p>
       <div className="archive-entry-footer ticket-divider"><span>{formatDate(story.date)} / {story.totalPages} PAGES</span><Link href={`/stories/${story.id}`} className="studio-text-link">READ STORY <ArrowUpRight size={16} /></Link></div>
     </article>)}</div>
-    {!filteredStories.length && <div className="archive-empty"><h2>No stories found.</h2><p>Try another word or explore the full collection.</p><button className="studio-text-link" onClick={() => {setSearchQuery("");setSelectedCategory("All")}}>RESET FILTERS <ArrowUpRight size={16} /></button></div>}
+    {!filteredStories.length && <div className="archive-empty"><h2>No stories found.</h2><p>Try a different keyword or browse all the stories.</p><button className="studio-text-link" onClick={() => {setSearchQuery("");setSelectedCategory("All")}}>Show all stories <ArrowUpRight size={16} /></button></div>}
     <div className="page-endnote"><p>Some stories start with a conversation.</p><Link href="/contact" className="studio-text-link">SAY HELLO <ArrowUpRight size={18} /></Link></div>
   </div></div>
 }

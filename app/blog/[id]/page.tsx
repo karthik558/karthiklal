@@ -1,3 +1,4 @@
+import JournalCover from "@/components/blog/journal-cover"
 import PageIntro from "@/components/ui/page-intro"
 import { ArrowLeft, ArrowUpRight, Github } from "lucide-react"
 import { notFound } from "next/navigation"
@@ -160,7 +161,7 @@ export default async function BlogPostPage({ params }: { params: Promise<{ id: s
       }} />
       <PageIntro title={blog.title} />
       <div className="article-meta"><Link href="/#about" rel="author">{blog.author}</Link><time dateTime={blog.date}>{new Date(blog.date).toLocaleDateString('en-US', { year:'numeric',month:'short',day:'numeric',timeZone:'UTC' })}</time><span>{blog.readTime}</span>{blog.repository && <a href={blog.repository} target="_blank" rel="noopener noreferrer" className="studio-text-link"><Github size={15} /> View source repository</a>}</div>
-      <div className="article-cover"><Image src={blog.image} alt={blog.title} fill sizes="(min-width:1280px) 1200px, 100vw" className="object-cover" priority /></div>
+      <div className="article-cover"><JournalCover post={blog} /></div>
       <div className="article-reading-layout">
         <div className="article-contents"><p className="studio-label">IN THIS ARTICLE</p><nav aria-label="Table of contents">{headings.map(block => <a key={block.index} href={`#section-${block.index}`}>{block.text}</a>)}</nav><p className="studio-label">WRITTEN BY<br />{blog.author}</p></div>
         <div className="article-prose"><div className="article-body">{blog.content.map((block,index) => renderContentBlock(block,index))}</div><div className="article-tags">{blog.tags.map(tag => <span key={tag}>#{tag}</span>)}</div></div>

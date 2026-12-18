@@ -86,7 +86,7 @@ export default function ProjectsPage() {
     </div>
     <div className="archive-results"><p className="studio-label" aria-live="polite">{filteredProjects.length} {filteredProjects.length === 1 ? "project" : "projects"} found</p>{isFiltered && <button onClick={resetFilters} className="studio-text-link">Clear filters</button>}</div>
     <ProjectGallery entries={filteredProjects} />
-    {!filteredProjects.length && <div className="archive-empty"><h2>No projects found.</h2><p>Try another name, technology, or category.</p><button onClick={resetFilters} className="studio-text-link">RESET FILTERS <ArrowUpRight size={16} /></button></div>}
+    {!filteredProjects.length && <div className="archive-empty"><h2>No projects found.</h2><p>Try a shorter name, or search for a tool like Rust.</p><button onClick={resetFilters} className="studio-text-link">Show all projects <ArrowUpRight size={16} /></button></div>}
     </>}
     <div className="page-endnote"><p>Have something in mind?</p><Link href="/contact" className="studio-text-link">LET’S BUILD IT <ArrowUpRight size={18} /></Link></div>
   </div></div>

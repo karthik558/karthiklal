@@ -294,6 +294,33 @@ test("an unavailable project image leaves its case study accessible", async ({ p
   await expect(page.getByRole("heading", { name: "Clario", level: 1 })).toBeVisible()
 })
 
+test("email copy feedback follows clipboard success on Contact and in the footer", async ({ page }) => {
+  await page.addInitScript(() => {
+    Object.defineProperty(navigator, "clipboard", {
+      value: {
+        writeText: async (text: string) => {
+          if (sessionStorage.getItem("denyCopy")) throw new Error("Clipboard permission denied")
+          sessionStorage.setItem("clipboard", text)
+        },
+      },
+    })
+  })
+  await visit(page, "/contact")
+  for (const parent of [".contact-channel", ".landing-contact"]) {
+    const area = page.locator(parent).first()
+    const button = area.getByRole("button", { name: "Copy email" })
+    const email = await area.locator('a[href^="mailto:"]').getAttribute("href")
+    await button.press("Enter")
+    await expect(area.getByRole("button", { name: "Copied!" })).toBeVisible()
+    expect(await page.evaluate(() => sessionStorage.getItem("clipboard"))).toBe(email?.slice(7))
+    await page.evaluate(() => sessionStorage.removeItem("clipboard"))
+  }
+  await page.evaluate(() => sessionStorage.setItem("denyCopy", "yes"))
+  await page.locator(".landing-contact button").press("Enter")
+  await expect(page.getByText("Couldn’t copy the address")).toBeVisible()
+  await expect(page.locator(".landing-contact button")).toHaveAccessibleName("Copy email")
+})
+
 for (const theme of ["light", "dark"]) {
   test(`contact keyboard validation and retry in ${theme} mode`, async ({ page }) => {
     await page.addInitScript(value => localStorage.setItem("theme", value), theme)
