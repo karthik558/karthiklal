@@ -40,6 +40,41 @@ test("fixed navigation stays clickable over the landing cards and journal", asyn
   }
 })
 
+test("the plane settles beside a heading after approaching from either direction", async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: "no-preference" })
+  await visit(page, "/")
+  const plane = page.locator(".tour-plane.flying")
+  const accents = page.locator(".flight-accents")
+  await expect(plane).toBeVisible()
+  await expect(accents).toHaveCSS("pointer-events", "none")
+  await page.evaluate(() => document.fonts.ready)
+  for (const width of [1366, 390]) {
+    await page.setViewportSize({ width, height: 860 })
+    const slot = page.locator("#about .flight-stop")
+    for (const offset of [-600, 600]) {
+      await slot.evaluate((el, offset) => {
+        const rect = el.getBoundingClientRect()
+        window.scrollBy({ top: rect.top + rect.height / 2 - 260 + offset, behavior: "instant" })
+      }, offset)
+      await expect(accents).toHaveAttribute("data-cruising", "")
+      await slot.evaluate(el => {
+        const rect = el.getBoundingClientRect()
+        window.scrollBy({ top: rect.top + rect.height / 2 - 260, behavior: "instant" })
+      })
+      await expect(accents).toHaveAttribute("data-arriving", "")
+      await expect(accents).not.toHaveAttribute("data-arriving", "")
+      await expect.poll(async () => {
+        const home = (await slot.boundingBox())!
+        const pose = (await plane.boundingBox())!
+        return Math.max(Math.abs(pose.width - home.width), Math.hypot(pose.x - home.x, pose.y - home.y))
+      }).toBeLessThan(6)
+    }
+  }
+  await page.emulateMedia({ reducedMotion: "reduce" })
+  await expect(accents).toBeHidden()
+  await expect(page.locator(".tour-plane")).toBeHidden()
+})
+
 test("the flight passes over the Journal without intercepting clicks", async ({ page }) => {
   await page.emulateMedia({ reducedMotion: "no-preference" })
   await visit(page, "/")

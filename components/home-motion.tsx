@@ -32,14 +32,15 @@ function waypoint(node: Element) {
   // last leg still spans the section, even when the reviews are expanded.
   const intro = node.closest(".review-intro")
   if (intro?.parentElement) y += intro.parentElement.getBoundingClientRect().top - intro.getBoundingClientRect().top
-  return { x: rect.left + rect.width / 2, y, size: rect.width }
+  return { x: rect.left + rect.width / 2, y, size: rect.width, stop: node }
 }
 
 // Follow each title, then bank into a shallow arc below the header.
 function followChapters(onPose: (bank: number, dt: number) => void) {
   const plane = document.querySelector<HTMLCanvasElement>(".tour-plane")
+  const accents = document.querySelector<SVGSVGElement>(".flight-accents")
   const origin = document.querySelector<HTMLElement>(".flight-origin")
-  if (!plane || !origin) return
+  if (!plane || !origin || !accents) return
   // Enable the phone's heading slots before measuring a restored scroll position.
   plane.classList.add("flying")
   const stops = document.querySelectorAll<HTMLElement>(".flight-stop")
@@ -65,12 +66,12 @@ function followChapters(onPose: (bank: number, dt: number) => void) {
     const leave = Math.max(Math.min(arrival, phone ? 165 : 192), 90 + from.size * .57)
     const passed = Math.max(0, leave - from.y)
     const ahead = Math.max(0, to ? to.y - arrival : end.y + end.size / 2 - h)
-    if (!to && !ahead) return { ...end, bank: 0 }
-    if (!passed) return { ...from, bank: 0 }
+    if (!to && !ahead) return { ...end, bank: 0, travel: 0 }
+    if (!passed) return { ...from, bank: 0, travel: 0 }
 
     const length = Math.max(1, passed + ahead)
-    const cruiseSize = Math.min(phone ? 54 : 70, from.size, end.size)
-    const altitude = phone ? 126 : 142
+    const cruiseSize = phone ? 59 : 76
+    const altitude = phone ? 137 : 152
     const climb = Math.min(length * .42, (leave - altitude) * 3.5)
     const descent = Math.min(length - climb, h * (to ? .58 : .85))
     const u = Math.min(1, passed / climb)
@@ -80,26 +81,35 @@ function followChapters(onPose: (bank: number, dt: number) => void) {
     const drop = ((to ? arrival : end.y - ahead) - altitude) * ease(v)
       + (to ? descent * v * v * (1 - v) : 0)
     const progress = passed / length
-    // A gentle S-turn between headings. Fade both ends so reversing the
-    // scroll retraces the same curve and meets each title without a jolt.
-    const arc = Math.sin(Math.PI * progress) ** 2
-    const turn = 2 * Math.PI * progress
-    const drift = arc * Math.sin(turn)
-    const size = mix(mix(from.size, cruiseSize + arc * (phone ? 6 : 14), ease(u)), end.size, ease(v))
-    const course = phone ? w - 41 + drift * 13
-      : Math.min(w - 128, mix(from.x, end.x, ease(progress)) + arc * w * .105)
+    // Longer stacks get more than one swoop. Drive it by distance, not time,
+    // so a pause holds the same position and a reversal retraces the turn.
+    const arc = Math.sin(Math.PI * progress)
+    const turn = 2 * Math.PI * passed / Math.min(length, 1120)
+    const travel = ease(u) * (1 - ease(v))
+    const sweep = Math.sin(turn) * arc
+    const size = mix(mix(from.size, cruiseSize + arc ** 2 * (phone ? 6 : 14), ease(u)), end.size, ease(v))
+    const course = phone ? w - 55 + sweep * 13
+      : Math.min(w - 128, mix(from.x, end.x, ease(progress)) + w * (.105 * arc ** 2 + .054 * sweep))
     const x = mix(mix(from.x, course, ease(u)), end.x, ease(v))
-    const y = Math.max(86 + size * .55, altitude + lift + drop + arc * 18 + drift * (phone ? 32 : 48))
-    const bank = -14 * Math.sin(Math.PI * u) + 19 * Math.sin(Math.PI * v) + 10 * arc * Math.cos(turn)
-    return { x, y, size, bank }
+    const dip = (phone ? 22 : 32) * (1 - Math.cos(turn)) * travel
+    const y = Math.max(86 + size * .55, altitude + lift + drop + dip)
+    const bank = -18 * Math.sin(Math.PI * u) + 21 * Math.sin(Math.PI * v) + 14 * sweep * travel
+    const stop = u < .15 ? from.stop : v > .92 && ahead < end.size * .3 ? end.stop : null
+    return { x, y, size, bank, stop, travel }
   }
 
   let target = destination()
   const pose = { ...target }
+  let lastStop = target.stop
+  let touchdown = -Infinity
+  let lastScroll = window.scrollY
   let frame = 0
   let dirty = false
   let previous = 0
   const fly = (now: number) => {
+    const scroll = window.scrollY
+    const scrolling = scroll !== lastScroll
+    lastScroll = scroll
     if (dirty) {
       target = destination()
       dirty = false
@@ -110,14 +120,33 @@ function followChapters(onPose: (bank: number, dt: number) => void) {
     previous = now
     const distance = Math.hypot(target.x - pose.x, target.y - pose.y, target.size - pose.size, target.bank - pose.bank)
     const speed = Math.max(1.8, window.innerHeight * .003)
-    const step = distance < .35 ? 1 : Math.min(1 - Math.exp(-dt / 46), speed * dt / distance)
+    const response = mix(23, 48, target.travel)
+    const step = distance < .35 ? 1 : Math.min(1 - Math.exp(-dt / response), speed * dt / distance)
     pose.x = mix(pose.x, target.x, step)
     pose.y = mix(pose.y, target.y, step)
     pose.size = mix(pose.size, target.size, step)
     pose.bank = mix(pose.bank, target.bank, step)
-    onPose(pose.bank, dt)
-    plane.style.transform = `translate3d(${pose.x}px,${pose.y}px,0) translate(-50%,-50%) scale(${pose.size / 256}) rotate(${pose.bank}deg)`
-    frame = step < 1 ? requestAnimationFrame(fly) : 0
+    // Re-arm only after leaving the title, so small scroll reversals don't
+    // repeatedly fire the landing effect. Wait for the canvas on fast jumps.
+    if (target.travel > .35) {
+      lastStop = null
+      touchdown = -Infinity
+    }
+    if (target.stop && target.stop !== lastStop && distance * (1 - step) < pose.size * .24) {
+      lastStop = target.stop
+      if (lastStop !== origin) touchdown = now
+    }
+    const t = Math.min(1, (now - touchdown) / 480)
+    const bounce = Math.sin(t * Math.PI * 3) * (1 - t) ** 2
+    const bank = pose.bank - bounce * 10
+    const y = pose.y + bounce * pose.size * .075
+    onPose(bank, dt)
+    const transform = `translate3d(${pose.x}px,${y}px,0) translate(-50%,-50%) scale(${pose.size / 256}) rotate(${bank}deg)`
+    plane.style.transform = transform
+    accents.style.transform = transform
+    accents.toggleAttribute("data-arriving", t < 1)
+    accents.toggleAttribute("data-cruising", target.travel > .25 && (scrolling || distance > 2))
+    frame = step < 1 || t < 1 || scrolling ? requestAnimationFrame(fly) : 0
   }
   const schedule = () => {
     dirty = true
@@ -140,6 +169,9 @@ function followChapters(onPose: (bank: number, dt: number) => void) {
     cancelAnimationFrame(frame)
     plane.classList.remove("flying")
     plane.style.removeProperty("transform")
+    accents.removeAttribute("data-arriving")
+    accents.removeAttribute("data-cruising")
+    accents.style.removeProperty("transform")
   }
 }
 

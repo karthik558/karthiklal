@@ -12,6 +12,9 @@ export const PUBLIC_SOCIAL_LINKS = SOCIALS_DATA.socials
   .map((social) => ({
     name: social.name === "X" ? "X / TWITTER" : social.name.toUpperCase(),
     href: social.url,
+    active: social.active,
+    priority: social.priority,
+    label: `${social.name} (${social.username})`,
   }))
 
 export type ProfileData = typeof PROFILE_DATA

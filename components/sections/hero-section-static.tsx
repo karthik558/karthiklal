@@ -1,11 +1,8 @@
-import Sculpture from "@/components/ui/sculpture"
 import ChapterDeck from "@/components/sections/chapter-deck"
-import { Clouds } from "@/components/ui/sky-art"
-import { ArrowDownRight, ArrowUpRight, Facebook, Github, Instagram, Linkedin } from "lucide-react"
+import { Balloon, Clouds } from "@/components/ui/sky-art"
+import { ArrowDownRight, ArrowUpRight } from "lucide-react"
+import SocialLinks from "@/components/ui/social-links"
 import SmoothLink from "@/components/smooth-link"
-import { SOCIALS_DATA } from "@/lib/static-data"
-
-const icons = { Github, Linkedin, Instagram, Facebook }
 
 // Keep the cloud edge independent of the illustration so the two can move at different speeds.
 function CloudBank() {
@@ -53,7 +50,7 @@ export default function HeroSectionStatic() {
       <div className="cover-stage">
         <CoverPortrait />
         <CloudBank />
-        <Sculpture name="balloon" className="cover-balloon" />
+        <Balloon className="cover-balloon" />
         <Clouds className="cover-clouds" />
         <div className="cover-copy">
           <p className="cover-script">Hey, I’m</p>
@@ -65,26 +62,7 @@ export default function HeroSectionStatic() {
               View CV <ArrowUpRight aria-hidden="true" />
             </a>
           </div>
-          <div className="cover-socials">
-            {SOCIALS_DATA.socials.filter(s => s.active).sort((a, b) => a.priority - b.priority).map(s => {
-              const Icon = icons[s.icon as keyof typeof icons];
-              return Icon ? (
-                <a
-                  key={s.id}
-                  href={s.url}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  aria-label={`${s.name} (${s.username})`}
-                  className="cover-social"
-                >
-                  <Icon size={19} />
-                  <span className="sr-only" aria-hidden="true">
-                    {s.username}
-                  </span>
-                </a>
-              ) : null
-            })}
-          </div>
+          <SocialLinks cover />
           <svg className="mobile-cloud-edge" viewBox="0 0 390 46" aria-hidden="true">
             <defs>
               <path id="cloud-edge" d="M-8 -12H398V23Q364 44 336 18C323 31 296 36 275 21C257 44 220 41 206 22C181 45 139 40 124 16C102 32 82 30 65 20Q31 47 -8 23Z" />

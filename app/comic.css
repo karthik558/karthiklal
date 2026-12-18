@@ -131,9 +131,7 @@ body {
 }
 .cover-contact svg { fill:var(--sun); }
 .cover-controls > .cover-contact:is(:hover,:focus-visible) { background:var(--aqua); }
-.cover-socials { display:flex; margin:1.1em 0 0 -9px; gap:5px; }
-.cover-social { display:grid; place-items:center; width:40px; height:40px; border-radius:50%; }
-.cover-social:hover,.cover-social:focus-visible { color:var(--ink); background:var(--sun); rotate:-9deg; }
+.cover-socials { margin-top:1.1em; }
 .comic-cover {
   position:relative;
   overflow:clip;
@@ -275,10 +273,6 @@ canvas[data-sculpture]:not(.rendered) {
   background-image:url("/art/models.webp");
   background-size:300% 100%;
 }
-canvas[data-sculpture=balloon]:not(.rendered) {
-  background-image:url("/art/sky-models.webp");
-  background-size:400% 100%;
-}
 canvas[data-sculpture=lock] { background-position:50% 0; }
 canvas[data-sculpture=rocket] { background-position:100% 0; }
 canvas[data-sculpture=gears]:not(.rendered) { background:url("/art/gears.webp") center / contain no-repeat; }
@@ -389,9 +383,8 @@ canvas[data-sculpture=bird]:not(.rendered) { background:url("/art/messenger-bird
   position:absolute;
   top:9%;
   left:47%;
-  width:clamp(80px,11vw,185px);
+  width:clamp(54px,6.6vw,114px);
   pointer-events:none;
-  filter:drop-shadow(-2px 3px 0 white) drop-shadow(-2px 3px 0 #10122536);
 }
 .cover-clouds .sky-cloud:nth-child(1) { width:13%; top:62%; left:47%; }
 .cover-clouds .sky-cloud:nth-child(2) { width:8%; top:67%; left:58%; }
@@ -427,13 +420,13 @@ canvas[data-sculpture=bird]:not(.rendered) { background:url("/art/messenger-bird
   to { transform:translateX(6%) rotate(5deg); }
 }
 @media(min-width:621px) and (max-width:767px) {
-  .cover-balloon { width:9vw; }
+  .cover-balloon { width:6vw; }
 }
 @media(max-width:620px) and (prefers-reduced-motion:reduce) {
   .cover-balloon { bottom:35vw; }
 }
 @media(max-width:620px) {
-  .cover-balloon { left:2%; top:auto; width:21vw; }
+  .cover-balloon { left:5%; top:auto; width:13vw; }
   .cover-clouds .sky-cloud:nth-child(1) { width:29%; top:auto; left:-6%; bottom:9vw; }
   .cover-clouds .sky-cloud:nth-child(2) { width:14%; top:auto; left:15%; bottom:8vw; }
   .cover-clouds .sky-cloud:nth-child(3) { width:26%; top:auto; right:-5%; bottom:7vw; }
@@ -1264,17 +1257,16 @@ canvas[data-sculpture=bird]:not(.rendered) { background:url("/art/messenger-bird
   -webkit-text-stroke-width:.16em;
   filter:drop-shadow(-.05em .08em var(--ink));
 }
-.intro-light,.intro-balloon { position:absolute; aspect-ratio:1; }
-.intro-light { width:19%; right:5%; top:4%; rotate:10deg; }
+.intro-light { position:absolute; aspect-ratio:1; width:19%; right:5%; top:4%; rotate:10deg; }
 .intro-light .sky-light { filter:drop-shadow(-2px 3px var(--ink)); }
 .intro-light .sky-light:last-child,.dark .intro-light .sky-light:first-child { display:none; }
 .dark .intro-light .sky-light:last-child { display:block; }
 .intro-balloon {
+  position:absolute;
   top:10%;
-  left:5%;
-  width:20%;
+  left:9%;
+  width:12%;
   rotate:-12deg;
-  background:url("/art/sky-models.webp") 0 0/400% 100% no-repeat;
 }
 .intro-clouds .sky-cloud:first-child { width:21%; left:-1%; top:37%; }
 .intro-clouds .sky-cloud:last-child { width:18%; right:7%; top:29%; }
@@ -1314,7 +1306,7 @@ canvas[data-sculpture=bird]:not(.rendered) { background:url("/art/messenger-bird
   :is(.editorial-preloader,.route-loading) .sky-border .sky-cloud { width:65vw; }
   .intro-flight .comic-logo { font-size:14cqw; }
   .intro-light { top:-21%; right:8%; width:25%; }
-  .intro-balloon { top:-14%; width:24%; }
+  .intro-balloon { top:-14%; width:15%; }
   .intro-clouds .sky-cloud:first-child { top:15%; width:23%; }
   .intro-clouds .sky-cloud:last-child { top:9%; width:22%; }
 }
@@ -2005,14 +1997,14 @@ main:has(.page-shell) + .landing .landing-sky { padding-top:16px; }
   border-radius:50%;
   box-shadow:var(--button-shadow);
 }
-.dark .social-links a { background:var(--sheet); color:var(--sheet-ink); border-color:var(--sheet-edge); }
+.dark .social-links:not(.cover-socials) a { background:var(--sheet); color:var(--sheet-ink); border-color:var(--sheet-edge); }
 .landing .social-links a { box-shadow:-2px 3px #02040e; }
 .social-links [data-network="GITHUB"] { --brand:#6e40c9; }
-.social-links [data-network="LINKEDIN"] { --brand:#0a66c2; }
-.social-links [data-network="INSTAGRAM"] { --brand:linear-gradient(140deg,#6528b8,#cb135c 60%,#ef771b); }
+.social-links [data-network="LINKEDIN"] { --brand:#0a66c2; --tilt:9deg; }
+.social-links [data-network="INSTAGRAM"] { --brand:linear-gradient(140deg,#6528b8,#cb135c 60%,#ef771b); --tilt:9deg; }
 .social-links [data-network="FACEBOOK"] { --brand:#1459dc; }
 .social-links [data-network="X / TWITTER"] { --brand:#050505; }
-.social-links [data-network="BEHANCE"] { --brand:#0051ed; }
+.social-links [data-network="BEHANCE"] { --brand:#0051ed; --tilt:9deg; }
 .social-links a[data-network]:is(:hover,:focus-visible,:active) {
   background:var(--brand,var(--ink));
   color:white;
@@ -2020,8 +2012,7 @@ main:has(.page-shell) + .landing .landing-sky { padding-top:16px; }
 }
 @media(prefers-reduced-motion:no-preference) {
   .social-links a { transition:transform .26s cubic-bezier(.2,1.75,.5,1),box-shadow .2s; }
-  .social-links a:is(:hover,:focus-visible) { transform:translateY(-5px) rotate(-9deg) scale(1.09); }
-  .social-links a:nth-child(even):is(:hover,:focus-visible) { transform:translateY(-5px) rotate(9deg) scale(1.09); }
+  .social-links a:is(:hover,:focus-visible) { transform:translateY(-5px) rotate(var(--tilt,-9deg)) scale(1.09); }
   .social-links a:active { transform:scale(.93); }
   .landing nav a { transition:translate .2s,color .2s; }
   .landing nav a:is(:hover,:focus-visible) { translate:3px -2px; }
@@ -2251,7 +2242,7 @@ main:has(.tour-plane.flying) + .landing .landing-plane { background:none; }
   overflow:clip;
   visibility:hidden;
 }
-.tour-plane { display:none; width:256px; height:256px; }
+.tour-plane,.flight-accents { display:none; width:256px; height:256px; }
 .flight-origin,canvas[data-sculpture=plane]:not(.rendered) {
   background:url("/art/biplane.webp") center / contain no-repeat;
 }
@@ -2268,7 +2259,7 @@ main:has(.tour-plane.flying) + .landing .landing-plane { background:none; }
     transform:translateY(-12px);
     transition:opacity .12s ease-out,visibility 0s .12s,transform .16s ease-in;
   }
-  .tour-plane.flying {
+  .tour-plane.flying,.flight-accents {
     position:fixed;
     display:block;
     left:0;
@@ -2276,8 +2267,30 @@ main:has(.tour-plane.flying) + .landing .landing-plane { background:none; }
     z-index:42;
     pointer-events:none;
     will-change:transform;
-    filter:drop-shadow(-2px 5px 1px #03061745);
     animation:plane-bob 2.2s ease-in-out infinite alternate;
+  }
+  .tour-plane.flying { filter:drop-shadow(-2px 5px 1px #03061745); }
+  .flight-accents { overflow:visible; }
+  .flight-accents:has(+ .return-sky[data-returning]) { visibility:hidden; }
+  .flight-accents g { opacity:0; }
+  .flight-streaks {
+    transform-origin:22px 140px;
+    transform:scaleX(.25);
+    transition:transform .22s ease-out,opacity .16s;
+  }
+  .flight-accents[data-cruising] .flight-streaks { opacity:.9; transform:scaleX(1); }
+  .flight-accents[data-arriving] .flight-rays {
+    transform-origin:120px 45px;
+    animation:flight-emphasis .44s ease-out;
+  }
+  .flight-accents[data-arriving] .flight-smoke path {
+    transform-origin:154px 202px;
+    animation:flight-smoke .46s ease-out both;
+  }
+  .flight-accents[data-arriving] .flight-smoke { opacity:1; }
+  .flight-accents[data-arriving] .flight-smoke path + path {
+    animation-duration:.38s;
+    animation-delay:.08s;
   }
   .tour-plane.flying + .comic-cover .flight-origin { background:none; }
   .flight-path path { animation:contrail 4s linear infinite; }
@@ -2285,6 +2298,18 @@ main:has(.tour-plane.flying) + .landing .landing-plane { background:none; }
   body:not(:has(.editorial-preloader)) .cover-intro { animation:ink-in .54s .08s both; }
   body:not(:has(.editorial-preloader)) .cover-actions { animation:ink-in .55s .15s both; }
   body:not(:has(.editorial-preloader)) .cover-socials { animation:ink-in .55s .24s both; }
+}
+@keyframes flight-emphasis {
+  0% { opacity:0; transform:scale(.35); }
+  28% { opacity:1; transform:scale(1.08); }
+  60% { opacity:1; transform:scale(1); }
+  100% { opacity:0; transform:translateY(-14px); }
+}
+@keyframes flight-smoke {
+  0% { opacity:0; transform:scale(.12,.35); }
+  28% { opacity:.95; transform:scale(.82,.85); }
+  54% { opacity:.8; transform:translate(-8px,-2px) scale(1,1.12); }
+  100% { opacity:0; transform:translate(-42px,-23px) rotate(9deg) scale(1.15,1.45); }
 }
 @keyframes plane-bob { from { translate:0 -4px; } to { translate:0 4px; } }
 @keyframes contrail { to { stroke-dashoffset:-68; } }
@@ -2321,14 +2346,13 @@ main:has(.tour-plane.flying) + .landing .landing-plane { background:none; }
 /* Follow the curve continuously while the rocket turns around its own axis. */
 .journey-rocket {
   position:absolute;
-  width:37px;
+  width:32px;
   height:auto;
   top:50%;
   translate:0 -62%;
   transform-origin:50% 62%;
   rotate:var(--heading,0deg);
   transform:rotate(0deg);
-  filter:drop-shadow(1px 1px white) drop-shadow(-1px -1px white) drop-shadow(-1px 2px var(--ink));
 }
 .journey-handle[data-ascending] .journey-rocket { transform:rotate(-180deg); }
 .stop-label {
@@ -3348,8 +3372,7 @@ article:nth-of-type(even) .tool-sticker { rotate:7deg; }
   .archive-search input,.journal-search input { font-size:16px; }
   .contact-form-panel :is(input,select,textarea) { min-width:0; }
   .archive-entry-heading h2,.article-prose,.review-card { overflow-wrap:anywhere; }
-  .landing-legal nav a,.cover-social { min-height:44px; min-width:44px; }
-  .landing-legal nav a { text-align:center; }
+  .landing-legal nav a { min-height:44px; min-width:44px; text-align:center; }
 }
 @media(max-width:440px) {
   #main-content .registry-tabs { gap:5px; }

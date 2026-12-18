@@ -58,7 +58,6 @@ function createSculptures() {
   const shapes = {
     largeGear: gearGeometry(largeTeeth),
     smallGear: gearGeometry(smallTeeth),
-    gore: new SphereGeometry(1, 5, 16, 0, Math.PI / 5),
     oval: new SphereGeometry(1, 36, 24),
     drum: new CylinderGeometry(1, 1, 2, 48).rotateZ(Math.PI / 2),
     wing: new RoundedBoxGeometry(2, 2, 2, 5, .68),
@@ -189,23 +188,6 @@ function createSculptures() {
   const largeGear = wheel("largeGear", "gold", -smallTeeth * toothRadius, .29)
   const smallGear = wheel("smallGear", "red", largeTeeth * toothRadius, .2)
 
-  // Individual gores keep the stripes on the curved surface as the balloon turns.
-  const balloon = new Group()
-  const envelope = new Group()
-  balloon.add(envelope)
-  envelope.position.y = .34
-  envelope.scale.set(.58, .66, .58)
-  for (let i = 0; i < 10; i++) {
-    const panel = part(envelope, "gore", i % 2 ? "red" : "cream", 0, 0, 0, 1, 1, 1)
-    panel.rotation.y = i * Math.PI / 5
-  }
-  part(balloon, "block", "gold", 0, -.32, 0, .21, .065, .21)
-  part(balloon, "block", "gold", 0, -.74, 0, .2, .15, .17)
-  part(balloon, "block", "blue", 0, -.63, 0, .23, .055, .2)
-  for (const x of [-.16,.16]) {
-    for (const z of [-.12,.12]) part(balloon, "block", "ink", x, -.47, z, .016, .17, .016)
-  }
-
   // The messenger carries the letter by its top edge. Each wing turns at the shoulder.
   const bird = new Group()
   part(bird, "oval", "coral", -.16, -.02, 0, .55, .38, .36).rotation.z = .15
@@ -256,10 +238,6 @@ function createSculptures() {
       largeGear.rotation.z = p * Math.PI
       smallGear.rotation.z = Math.PI + (Math.PI - largeGear.rotation.z * largeTeeth) / smallTeeth
       return gears
-    },
-    balloon(p: number) {
-      balloon.rotation.set(.13, p * 2.6, .19 * Math.cos(p * 7))
-      return balloon
     },
     plane(bank: number, propAngle = 0, turn = 0) {
       // Roll the wings around the fuselage while CSS steers the nose.
@@ -312,6 +290,7 @@ export function mountSculptures() {
   const canvases = document.querySelectorAll<HTMLCanvasElement>("canvas[data-sculpture]")
   const reviews = document.getElementById("testimonials")
   let frame = 0
+  let sceneChanged = true
   let bank = 0
   let propAngle = 0
 
@@ -323,20 +302,23 @@ export function mountSculptures() {
     const turn = flight.id === "return-turn"
       ? Math.max(0, Math.min(1, (t - .14) / .18, (.87 - t) / .2))
       : 0
-    schedule()
+    schedulePlane()
     return models.plane(bank, propAngle + t * Math.PI * 10, turn)
   }
 
   function draw() {
     frame = 0
     if (context?.isContextLost()) return
+    const updateAll = sceneChanged
+    sceneChanged = false
     for (const canvas of canvases) {
       if (canvas.hidden || !visible.has(canvas)) continue
       const name = canvas.dataset.sculpture as SculptureName
+      if (!updateAll && name !== "plane") continue
       const target = canvas.getContext("2d")
       if (!target) continue
-      // Use section bounds for the rising balloon and the sticky review heading.
-      const bounds = name === "balloon" ? canvas.parentElement : name === "bird" ? reviews : canvas
+      // The review heading stays pinned while the bird tracks the section.
+      const bounds = name === "bird" ? reviews : canvas
       const { top, height, width } = (bounds ?? canvas).getBoundingClientRect()
       const distance = window.innerHeight - top
       const progress = Math.min(1, Math.max(0, distance / (window.innerHeight + height)))
@@ -356,8 +338,14 @@ export function mountSculptures() {
     }
   }
 
-  function schedule() {
+  // A landing or return flight can continue after the document stops moving.
+  // Only the plane needs fresh frames during that time.
+  function schedulePlane() {
     if (!frame) frame = requestAnimationFrame(draw)
+  }
+  function schedule() {
+    sceneChanged = true
+    schedulePlane()
   }
   const observer = new IntersectionObserver(entries => {
     for (const entry of entries) {
@@ -393,7 +381,7 @@ export function mountSculptures() {
       bank = degrees
       // Keep the prop turning forward on scroll reversal. Stop rendering at rest.
       propAngle += dt * .027
-      schedule()
+      schedulePlane()
     },
   }
 }

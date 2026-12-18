@@ -13,11 +13,13 @@ function SocialIcon({ name }: { name: string }) {
   )
 }
 
-export default function SocialLinks() {
+const coverLinks = PUBLIC_SOCIAL_LINKS.filter(link => link.active).sort((a, b) => a.priority - b.priority)
+
+export default function SocialLinks({ cover = false }: { cover?: boolean }) {
   return (
-    <div className="social-links">
-      {PUBLIC_SOCIAL_LINKS.map(({ href, name }) => (
-        <a key={name} data-network={name} href={href} aria-label={name} title={name} target="_blank" rel="noopener noreferrer">
+    <div className={cover ? "social-links cover-socials" : "social-links"}>
+      {(cover ? coverLinks : PUBLIC_SOCIAL_LINKS).map(({ href, name, label }) => (
+        <a key={name} data-network={name} href={href} aria-label={cover ? label : name} title={name} target="_blank" rel="noopener noreferrer">
           <SocialIcon name={name} />
         </a>
       ))}
