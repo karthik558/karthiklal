@@ -25,7 +25,7 @@ export default function AboutSection() {
         <div className="section-container profile-spread">
           <div>
             <div className="section-heading-copy">
-              <h2 className="profile-title">I keep complex <strong>systems</strong> <span className="studio-serif">calm.</span></h2>
+              <h2 className="profile-title">Hacking <strong>systems,</strong> <span className="studio-serif">not relationships.</span></h2>
               <span className="flight-stop" aria-hidden="true" />
             </div>
             <div className="profile-summary">

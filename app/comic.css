@@ -855,17 +855,19 @@ canvas[data-sculpture=bird]:not(.rendered) { background:url("/art/messenger-bird
 .cloud-sky .sky-cloud:nth-child(5) { width:10%; left:41%; top:3%; }
 .cloud-sky .sky-cloud:nth-child(6) { width:15%; right:37%; bottom:9%; }
 .profile-spread { display:grid; grid-template-columns:1.07fr 1fr; gap:6%; align-items:center; }
+.profile-spread > div { container-type:inline-size; }
 #main-content .profile-title {
-  font:400 clamp(40px,4.4vw,76px)/.96 var(--headline);
+  font:400 min(9cqi,60px)/1 var(--headline);
   letter-spacing:-.02em;
   text-transform:uppercase;
 }
-.profile-title strong { display:block; color:#d43322; font-size:1.45em; font-weight:400; }
-.profile-title .studio-serif {
+.profile-title strong { color:#d43322; font-weight:400; }
+#main-content .profile-title .studio-serif {
   display:block;
   width:fit-content;
-  transform:rotate(-6deg);
-  font:400 1.28em/.9 var(--script);
+  transform:rotate(-2deg);
+  font:400 1.1em/1 var(--script);
+  letter-spacing:0;
   color:inherit;
   text-decoration:underline;
   text-decoration-thickness:.05em;
@@ -3267,7 +3269,8 @@ article:nth-of-type(even) .tool-sticker { rotate:7deg; }
 .home-experience .studio-serif { display:inline-block; }
 .flight-stop { flex:none; width:clamp(92px,11vw,168px); aspect-ratio:1; }
 .review-intro .section-title { font-size:clamp(36px,4vw,60px); }
-.review-intro .flight-stop, .profile-spread .flight-stop { width:clamp(72px,8.5vw,132px); }
+.review-intro .flight-stop { width:clamp(72px,8.5vw,132px); }
+.profile-spread .flight-stop { width:min(20cqi,110px); }
 @media(width < 768px) {
   .home-experience .section-title { font-size:clamp(36px,11.6vw,60px); }
   .home-experience .section-title .studio-serif { font-size:.86em; }
@@ -3278,10 +3281,8 @@ article:nth-of-type(even) .tool-sticker { rotate:7deg; }
   .home-experience .flight-stop { display:none; }
   .tour-plane.flying ~ section .section-heading-copy { width:100%; justify-content:space-between; }
   .tour-plane.flying ~ section .flight-stop { display:block; width:min(27%,124px); }
-  .tour-plane.flying ~ #certifications .flight-stop { width:min(21%,110px); }
+  .tour-plane.flying ~ :is(#about,#certifications) .flight-stop { width:min(21%,110px); }
   .tour-plane.flying ~ section .illustrated-heading canvas { display:none; }
-  .profile-spread .section-heading-copy { position:relative; }
-  .profile-spread .flight-stop { position:absolute; right:0; bottom:-8%; }
 }
 @media(prefers-reduced-motion:reduce) {
   .flight-stop { display:none; }
@@ -3356,7 +3357,6 @@ article:nth-of-type(even) .tool-sticker { rotate:7deg; }
   .registry-toolbar { gap:12px; }
   .registry-year { width:100%; justify-content:flex-end; }
   #main-content .registry-year [role=combobox] { min-height:44px; }
-  #main-content .profile-title { font-size:11.6vw; }
   .project-gallery .project-issue:first-child .issue-copy { padding-inline:10px; }
   .issue-links a:first-child { font-size:13px; padding-inline:11px; }
   .profile-poster span { gap:2px; }
