@@ -29,29 +29,13 @@ export function FlightAccents() {
   )
 }
 
-export function Balloon({ className }: { className: string }) {
-  return (
-    <svg aria-hidden="true" className={className} viewBox="0 0 96 128" stroke="var(--ink)" strokeWidth="2.6" strokeLinejoin="round" strokeLinecap="round">
-      <path fill="none" d="M34 89L39 107M62 89L57 107" />
-      <path fill="var(--tomato)" d="M48 4C23 4 6 21 6 44C6 64 22 77 34 92H62C74 77 90 64 90 44C90 21 73 4 48 4Z" />
-      <path fill="var(--sun)" d="M48 4C19 9 14 50 41 92H55C82 50 77 9 48 4Z" />
-      <path fill="var(--tomato)" d="M48 4C38 18 36 57 45 92H51C60 57 58 18 48 4Z" />
-      <path d="M17 33Q19 25 26 20" fill="none" stroke="var(--icon-cream)" strokeWidth="4" />
-      <path fill="var(--icon-blue)" d="M32 88H64L61 96H35Z" />
-      <path fill="var(--sun)" d="M34 107H62L59 122Q48 126 37 122Z" />
-      <rect x="32" y="104" width="32" height="6" rx="2" fill="var(--icon-coral)" />
-      <path d="M44 114V119M52 114V119" strokeWidth="2" />
-    </svg>
-  )
-}
-
 export function LoadingFlight() {
   const route = "M36 197 C145 153 169 278 289 225 S407 235 490 153"
   return (
     <>
       <Clouds className="sky-border" />
       <div className="intro-flight" aria-hidden="true">
-        <Balloon className="intro-balloon" />
+        <div className="intro-balloon" />
         <div className="intro-light">
           <Luminary night={false} />
           <Luminary night />

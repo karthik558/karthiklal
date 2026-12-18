@@ -1,5 +1,6 @@
 import ChapterDeck from "@/components/sections/chapter-deck"
-import { Balloon, Clouds } from "@/components/ui/sky-art"
+import { Clouds } from "@/components/ui/sky-art"
+import Sculpture from "@/components/ui/sculpture"
 import { ArrowDownRight, ArrowUpRight } from "lucide-react"
 import SocialLinks from "@/components/ui/social-links"
 import SmoothLink from "@/components/smooth-link"
@@ -50,7 +51,7 @@ export default function HeroSectionStatic() {
       <div className="cover-stage">
         <CoverPortrait />
         <CloudBank />
-        <Balloon className="cover-balloon" />
+        <Sculpture name="balloon" className="cover-balloon" />
         <Clouds className="cover-clouds" />
         <div className="cover-copy">
           <p className="cover-script">Hey, I’m</p>

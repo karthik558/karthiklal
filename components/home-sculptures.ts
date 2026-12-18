@@ -30,6 +30,26 @@ function profile(points: [number, number][]) {
   return new LatheGeometry(points.map(([radius, y]) => new Vector2(radius, y)), 48)
 }
 
+// One curved fabric panel. Repeating it around the axis keeps the stripes
+// attached to the envelope as the balloon turns.
+const panelAngle = Math.PI / 5
+function balloonPanel() {
+  const profile = [
+    [.2,-.38],[.25,-.28],[.38,-.13],[.52,.04],[.62,.21],[.66,.37],
+    [.65,.53],[.6,.68],[.5,.82],[.36,.93],[.2,1],[0,1.03],
+  ]
+  const panel = new LatheGeometry(profile.map(([r, y]) => new Vector2(r, y)), 10, 0, panelAngle)
+  const vertices = panel.getAttribute("position")
+  for (let i = 0; i < vertices.count; i++) {
+    const u = panel.getAttribute("uv").getX(i)
+    const bulge = 1 + .045 * Math.sin(Math.PI * u)
+    vertices.setX(i, vertices.getX(i) * bulge)
+    vertices.setZ(i, vertices.getZ(i) * bulge)
+  }
+  panel.computeVertexNormals()
+  return panel
+}
+
 function sweptFin() {
   const fin = new Shape()
   fin.moveTo(.23, .09)
@@ -58,6 +78,7 @@ function createSculptures() {
   const shapes = {
     largeGear: gearGeometry(largeTeeth),
     smallGear: gearGeometry(smallTeeth),
+    panel: balloonPanel(),
     oval: new SphereGeometry(1, 36, 24),
     drum: new CylinderGeometry(1, 1, 2, 48).rotateZ(Math.PI / 2),
     wing: new RoundedBoxGeometry(2, 2, 2, 5, .68),
@@ -188,6 +209,18 @@ function createSculptures() {
   const largeGear = wheel("largeGear", "gold", -smallTeeth * toothRadius, .29)
   const smallGear = wheel("smallGear", "red", largeTeeth * toothRadius, .2)
 
+  const balloon = new Group()
+  for (let i = 0; i < 10; i++) {
+    const panel = part(balloon, "panel", i % 2 ? "gold" : "red", 0, 0, 0, 1, 1, 1)
+    panel.rotation.y = i * panelAngle
+  }
+  part(balloon, "drum", "blue", 0, -.36, 0, .065, .23, .23).rotation.z = Math.PI / 2
+  for (const x of [-.15, .15]) {
+    for (const z of [-.15, .15]) part(balloon, "block", "ink", x, -.55, z, .016, .15, .016)
+  }
+  part(balloon, "block", "gold", 0, -.81, 0, .19, .15, .19)
+  part(balloon, "block", "coral", 0, -.69, 0, .22, .045, .22)
+
   // The messenger carries the letter by its top edge. Each wing turns at the shoulder.
   const bird = new Group()
   part(bird, "oval", "coral", -.16, -.02, 0, .55, .38, .36).rotation.z = .15
@@ -238,6 +271,10 @@ function createSculptures() {
       largeGear.rotation.z = p * Math.PI
       smallGear.rotation.z = Math.PI + (Math.PI - largeGear.rotation.z * largeTeeth) / smallTeeth
       return gears
+    },
+    balloon(p: number) {
+      balloon.rotation.set(.12, .32 + (p - .5) * 2.4, .08 * Math.cos(p * 7), "ZYX")
+      return balloon
     },
     plane(bank: number, propAngle = 0, turn = 0) {
       // Roll the wings around the fuselage while CSS steers the nose.
@@ -317,8 +354,8 @@ export function mountSculptures() {
       if (!updateAll && name !== "plane") continue
       const target = canvas.getContext("2d")
       if (!target) continue
-      // The review heading stays pinned while the bird tracks the section.
-      const bounds = name === "bird" ? reviews : canvas
+      // Use the section for the pinned bird and the cover for the rising balloon.
+      const bounds = name === "bird" ? reviews : name === "balloon" ? canvas.parentElement : canvas
       const { top, height, width } = (bounds ?? canvas).getBoundingClientRect()
       const distance = window.innerHeight - top
       const progress = Math.min(1, Math.max(0, distance / (window.innerHeight + height)))

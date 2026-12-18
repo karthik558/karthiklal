@@ -2,7 +2,7 @@
 
 import { ReturnFlightLink } from "@/components/back-to-top"
 import SmoothLink from "@/components/smooth-link"
-import { type RefObject, useEffect, useRef } from "react"
+import { type RefObject, useEffect, useId, useRef } from "react"
 
 const homeStops = [
   ["home", "Hello"],
@@ -27,19 +27,31 @@ const route = Array.from({ length: 121 }, (_, i) => {
 }).join(" ")
 
 function Rocket() {
+  const hull = useId()
   return (
     <svg className="journey-rocket" viewBox="0 0 44 64" stroke="var(--ink)" strokeWidth="2" strokeLinejoin="round">
+      <defs>
+        <linearGradient id={hull} x1="0" x2="1" y1="0" y2=".12">
+          <stop stopColor="var(--icon-coral)" />
+          <stop offset=".24" stopColor="#ffe992" />
+          <stop offset=".55" stopColor="var(--sun)" />
+          <stop offset="1" stopColor="#ee8723" />
+        </linearGradient>
+      </defs>
       <g className="rocket-fire">
         <path fill="var(--icon-coral)" d="M15 20Q14 10 22 2Q30 10 29 20Z" />
         <path fill="#fff499" stroke="none" d="M19 20Q19 15 22 11Q25 15 25 20Z" />
       </g>
-      <path fill="#4a87b5" d="M15 18H29L31 26H13Z" />
+      <path fill="var(--icon-blue)" d="M15 18H29L31 26H13Z" />
       <path fill="var(--tomato)" d="M14 24Q0 18 3 42L13 36H31L41 42Q44 18 30 24Z" />
-      <path fill="var(--sun)" d="M13 23H31Q39 44 22 61Q5 44 13 23Z" />
-      <path fill="var(--tomato)" d="M13 48Q22 51 31 48Q29 54 22 61Q15 54 13 48Z" />
-      <circle cx="22" cy="35" r="6.5" fill="var(--icon-blue)" />
-      <path d="M19 35L22 32" stroke="white" strokeLinecap="round" />
-      <path d="M12 23H32" strokeWidth="2.5" />
+      <path fill="var(--ink)" opacity=".26" stroke="none" d="M30 24Q39 30 40 40L30 35Z" />
+      <path fill={`url(#${hull})`} d="M13 23H31Q39 44 22 61Q5 44 13 23Z" />
+      <path fill="var(--tomato)" d="M13.5 48Q22 51 30.5 48Q28 55 22 61Q16 55 13.5 48Z" />
+      <path fill="var(--ink)" opacity=".26" stroke="none" d="M26 50L29 49Q27 54 22 59Z" />
+      <circle cx="22" cy="35" r="7" fill="var(--icon-blue)" />
+      <path fill="var(--ink)" opacity=".3" stroke="none" d="M16 35A6 6 0 0 1 28 35Q22 29 16 35" />
+      <path d="M19 35L22 33M15 28L14 31M17 51L19 54" stroke="var(--icon-cream)" strokeLinecap="round" />
+      <path d="M12 23Q22 26 32 23" strokeWidth="2.5" fill="none" />
     </svg>
   )
 }

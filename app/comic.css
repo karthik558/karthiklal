@@ -275,6 +275,7 @@ canvas[data-sculpture]:not(.rendered) {
 }
 canvas[data-sculpture=lock] { background-position:50% 0; }
 canvas[data-sculpture=rocket] { background-position:100% 0; }
+canvas[data-sculpture=balloon]:not(.rendered),.intro-balloon { background:url("/art/balloon.webp") center / contain no-repeat; }
 canvas[data-sculpture=gears]:not(.rendered) { background:url("/art/gears.webp") center / contain no-repeat; }
 canvas[data-sculpture=bird]:not(.rendered) { background:url("/art/messenger-bird.webp") center / contain no-repeat; }
 .chapter-deck {
@@ -383,7 +384,7 @@ canvas[data-sculpture=bird]:not(.rendered) { background:url("/art/messenger-bird
   position:absolute;
   top:9%;
   left:47%;
-  width:clamp(54px,6.6vw,114px);
+  width:clamp(82px,10.5vw,180px);
   pointer-events:none;
 }
 .cover-clouds .sky-cloud:nth-child(1) { width:13%; top:62%; left:47%; }
@@ -420,13 +421,13 @@ canvas[data-sculpture=bird]:not(.rendered) { background:url("/art/messenger-bird
   to { transform:translateX(6%) rotate(5deg); }
 }
 @media(min-width:621px) and (max-width:767px) {
-  .cover-balloon { width:6vw; }
+  .cover-balloon { width:9vw; }
 }
 @media(max-width:620px) and (prefers-reduced-motion:reduce) {
   .cover-balloon { bottom:35vw; }
 }
 @media(max-width:620px) {
-  .cover-balloon { left:5%; top:auto; width:13vw; }
+  .cover-balloon { left:2%; top:auto; width:20vw; }
   .cover-clouds .sky-cloud:nth-child(1) { width:29%; top:auto; left:-6%; bottom:9vw; }
   .cover-clouds .sky-cloud:nth-child(2) { width:14%; top:auto; left:15%; bottom:8vw; }
   .cover-clouds .sky-cloud:nth-child(3) { width:26%; top:auto; right:-5%; bottom:7vw; }
@@ -1264,8 +1265,9 @@ canvas[data-sculpture=bird]:not(.rendered) { background:url("/art/messenger-bird
 .intro-balloon {
   position:absolute;
   top:10%;
-  left:9%;
-  width:12%;
+  left:5%;
+  width:20%;
+  aspect-ratio:1;
   rotate:-12deg;
 }
 .intro-clouds .sky-cloud:first-child { width:21%; left:-1%; top:37%; }
@@ -1306,7 +1308,7 @@ canvas[data-sculpture=bird]:not(.rendered) { background:url("/art/messenger-bird
   :is(.editorial-preloader,.route-loading) .sky-border .sky-cloud { width:65vw; }
   .intro-flight .comic-logo { font-size:14cqw; }
   .intro-light { top:-21%; right:8%; width:25%; }
-  .intro-balloon { top:-14%; width:15%; }
+  .intro-balloon { top:-14%; width:24%; }
   .intro-clouds .sky-cloud:first-child { top:15%; width:23%; }
   .intro-clouds .sky-cloud:last-child { top:9%; width:22%; }
 }
