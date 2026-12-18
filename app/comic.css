@@ -3296,7 +3296,8 @@ article:nth-of-type(even) .tool-sticker { rotate:7deg; }
 .flight-stop { flex:none; width:clamp(92px,11vw,168px); aspect-ratio:1; }
 .review-intro .section-title { font-size:clamp(36px,4vw,60px); }
 .review-intro .flight-stop { width:clamp(72px,8.5vw,132px); }
-.profile-spread .flight-stop { width:min(20cqi,110px); }
+/* The plane follows the measured bounds. Use the gap beside About without rewrapping its title. */
+.profile-spread .flight-stop { width:min(20cqi,110px); scale:1.22; }
 @media(width < 768px) {
   .home-experience .section-title { font-size:clamp(36px,11.6vw,60px); }
   .home-experience .section-title .studio-serif { font-size:.86em; }

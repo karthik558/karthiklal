@@ -70,7 +70,7 @@ function followChapters(onPose: (bank: number, dt: number) => void) {
     if (!passed) return { ...from, bank: 0, travel: 0 }
 
     const length = Math.max(1, passed + ahead)
-    const cruiseSize = phone ? 59 : 76
+    const cruiseSize = phone ? 67 : Math.min(92, w * .11)
     const altitude = phone ? 137 : 152
     const climb = Math.min(length * .42, (leave - altitude) * 3.5)
     const descent = Math.min(length - climb, h * (to ? .58 : .85))
