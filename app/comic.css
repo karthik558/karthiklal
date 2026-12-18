@@ -402,16 +402,14 @@ canvas[data-sculpture=bird]:not(.rendered) { background:url("/art/messenger-bird
   }
   .cover-portrait { animation:portrait-drift 5s ease-in-out infinite alternate; }
   .cover-portrait g { transform-origin:620px 268px; animation:comic-bounce 2.8s ease-in-out infinite; }
-  .profile-poster .crew, .credential-seal {
+  .profile-poster .crew, .credential-seal, .record-art {
     animation:float-art 3.6s ease-in-out infinite alternate;
   }
-  .record-art { animation:record-float 3.6s ease-in-out infinite alternate; }
   .record-grid article:nth-child(even) :is(.record-art,.credential-seal) { animation-delay:-2.4s; }
   .record-grid article:nth-child(3n) .credential-seal { animation-delay:-4s; }
 }
 @keyframes portrait-drift { to { transform:translateY(-.75%) rotate(1.2deg); } }
 @keyframes comic-bounce { 75%,100% { scale:1; } 84% { scale:1.09; } 92% { scale:.96; } }
-@keyframes record-float { to { translate:0 -54%; } }
 @keyframes float-art { from { translate:0 2%; } to { translate:0 -4%; } }
 /* Fade before wrapping so the basket never travels down through the cover. */
 @keyframes balloon-rise {
@@ -2303,7 +2301,7 @@ main:has(.tour-plane.flying) + .landing .landing-plane { background:none; }
   border-radius:24px;
   box-shadow:var(--cutout);
 }
-.sticker-panel,.panel-toggle::after,.career-card summary::after,.record-grid header,
+.sticker-panel,.panel-toggle::after,.record-grid header,
 .review-card figcaption a,.issue-art::after { color:var(--ink); }
 .sticker-panel {
   display:flex;
@@ -2341,7 +2339,7 @@ article:nth-of-type(even) .tool-sticker { rotate:7deg; }
   outline:3px solid #2456c4;
   outline-offset:3px;
 }
-.panel-toggle::after,.career-card summary::after {
+.panel-toggle::after {
   content:"+";
   display:grid;
   place-items:center;
@@ -2353,7 +2351,7 @@ article:nth-of-type(even) .tool-sticker { rotate:7deg; }
   background:var(--sun);
   font:400 24px/1 var(--headline);
 }
-.panel-toggle[aria-expanded=true]::after,.career-card details[open] summary::after {
+.panel-toggle[aria-expanded=true]::after {
   content:"−";
   background:var(--panel);
 }
@@ -2614,8 +2612,8 @@ article:nth-of-type(even) .tool-sticker { rotate:7deg; }
   position:relative;
   padding:8px;
   display:grid;
-  grid-template-columns:max(32%,270px) auto minmax(0,1fr);
-  gap:var(--inset);
+  grid-template-columns:26% auto minmax(0,1fr);
+  gap:clamp(14px,1.6vw,24px);
   align-items:center;
 }
 .career-card .ticket-divider { writing-mode:vertical-lr; margin-inline:12px; }
@@ -2645,40 +2643,40 @@ article:nth-of-type(even) .tool-sticker { rotate:7deg; }
 }
 .career-card[data-track=education] { --panel:var(--peach); }
 .career-card header {
-  position:relative;
-  display:grid;
-  align-content:center;
-  gap:10px;
-  isolation:isolate;
-  min-height:clamp(144px,12vw,190px);
-  padding:20px 36% 20px var(--inset);
-  background:var(--panel);
   align-self:stretch;
-  border:var(--outline);
-  border-radius:17px;
-  background-image:repeating-conic-gradient(from -15deg at 81% 50%,#ffffff48 0deg 10deg,transparent 10deg 23deg);
+  min-height:clamp(134px,11.5vw,176px);
 }
-.career-card header span {
-  width:fit-content;
-  font:400 clamp(28px,2.6vw,42px)/1 var(--script);
-  rotate:-4deg;
-}
-.career-card header p,.credential-ticket header span {
+.credential-ticket header span {
   font:800 clamp(12px,1vw,15px)/1.5 var(--font-sans),sans-serif;
 }
 .record-art {
-  position:absolute;
-  right:3%;
-  width:30%;
-  max-height:90%;
-  top:50%;
-  translate:0 -50%;
+  width:min(75%,clamp(126px,12vw,182px));
   filter:drop-shadow(-3px 4px 0 white) drop-shadow(-2px 3px 0 var(--ink));
 }
-.career-copy { padding:16px var(--inset) 0 0; }
-.career-copy h3 { font-size:clamp(27px,2.4vw,40px); }
-.career-card details { margin-top:6px; }
-.career-copy > p { margin-top:7px; font-size:clamp(15px,1.15vw,18px); font-weight:600; line-height:1.6; }
+.career-copy {
+  display:grid;
+  container-type:inline-size;
+  grid-template-columns:minmax(0,1fr);
+  padding:12px var(--inset) 12px 0;
+}
+.career-copy h3 { font-size:clamp(27px,2.55vw,40px); text-wrap:pretty; }
+.career-copy > p { margin-top:6px; font-size:clamp(16px,1.3vw,20px); font-weight:550; line-height:1.45; }
+.career-meta {
+  display:flex;
+  align-items:center;
+  flex-wrap:wrap;
+  gap:8px clamp(12px,1.5vw,22px);
+  min-height:44px;
+  margin-top:14px;
+}
+.career-date {
+  padding:6px 14px;
+  border:var(--outline);
+  border-radius:999px;
+  color:var(--ink);
+  background:color-mix(in srgb,var(--panel) 65%,white);
+  font:800 clamp(13px,1.05vw,16px)/1.4 var(--font-sans),sans-serif;
+}
 .record-status {
   display:inline-flex;
   width:fit-content;
@@ -2688,18 +2686,41 @@ article:nth-of-type(even) .tool-sticker { rotate:7deg; }
 }
 .record-status::before { content:""; width:11px; height:11px; border-radius:50%; background:#67dc9d; border:var(--outline); }
 .record-status[data-archived]::before { background:#ff835b; }
-.career-card :is(summary,footer) {
+.career-card .record-status { font-size:clamp(13px,1.05vw,16px); }
+.career-card details { margin-top:14px; }
+.career-card summary {
   display:flex;
   align-items:center;
-  gap:8px;
-  min-height:60px;
-  font-size:14px;
-  font-weight:800;
+  justify-content:center;
+  gap:14px;
+  width:fit-content;
+  min-height:44px;
+  padding:6px 16px;
+  border:var(--outline);
+  border-radius:999px;
+  background:var(--sun);
+  color:var(--ink);
+  box-shadow:-3px 4px var(--ink);
+  font:400 19px/1.2 var(--headline);
   list-style:none;
 }
-.career-card .record-status { margin-right:auto; }
 .career-card summary::-webkit-details-marker { display:none; }
-.career-card ul { padding:0 0 16px 18px; display:grid; gap:12px; list-style:disc; font-size:15px; line-height:1.65; }
+.career-card summary::after { content:"+"; font:400 24px/1 var(--headline); }
+.career-card details[open] summary::after { content:"−"; }
+.career-card summary:is(:hover,:focus-visible) { background:var(--aqua); }
+.career-card ul { margin-top:18px; padding:16px 0 0 20px; border-top:2px dashed var(--sheet-rule); display:grid; gap:12px; list-style:disc; font-size:15px; line-height:1.6; }
+@container (min-width:500px) {
+  /* Share the metadata row while keeping the expanded list full width. */
+  .career-meta,.career-card details { grid-area:3/1; }
+  .career-meta { place-self:start; z-index:1; }
+  .career-card summary { margin-left:auto; }
+  .career-card .record-status { padding-left:18px; border-left:2px solid var(--sheet-rule); }
+}
+@media(prefers-reduced-motion:no-preference) {
+  .career-card summary { transition:translate .22s,background-color .22s,box-shadow .22s; }
+  .career-card summary:is(:hover,:focus-visible) { translate:0 -2px; box-shadow:-3px 6px var(--ink); }
+  .career-card summary:active { translate:0 2px; box-shadow:-2px 2px var(--ink); }
+}
 #certifications .record-grid { grid-template-columns:repeat(3,minmax(0,1fr)); }
 .record-grid .credential-ticket {
   position:relative;
@@ -2748,15 +2769,23 @@ article:nth-of-type(even) .tool-sticker { rotate:7deg; }
 @media(max-width:950px) {
   #certifications .record-grid { grid-template-columns:repeat(2,minmax(0,1fr)); }
   .record-grid { --inset:16px; }
-  .career-card header { padding-left:12px; }
 }
 @media(max-width:740px) {
   .record-grid,#certifications .record-grid { grid-template-columns:minmax(0,1fr); }
   .record-grid { gap:26px; }
   .record-grid .career-card { grid-template-columns:minmax(0,1fr); gap:14px; }
   .career-card .ticket-divider { writing-mode:horizontal-tb; }
-  .career-card header { padding-left:14px; min-height:100px; }
-  .career-copy { padding:0 12px; }
+  .career-card header {
+    min-height:94px;
+    justify-content:space-between;
+    padding:6px 6%;
+    background-image:repeating-conic-gradient(from -15deg at 80% 50%,#ffffff50 0deg 10deg,transparent 10deg 23deg);
+  }
+  .career-card header span { font:400 clamp(26px,7vw,36px)/1 var(--script); rotate:-4deg; }
+  .record-art { width:min(37%,122px); }
+  .career-copy { padding:0 10px 12px; }
+  .career-meta { margin-top:10px; gap:8px; }
+  .career-date { padding-inline:8px; }
   .career-copy h3 { font-size:clamp(26px,7.7vw,36px); }
   .credential-ticket header { min-height:88px; }
 }

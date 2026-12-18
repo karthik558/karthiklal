@@ -123,27 +123,27 @@ export default function ExperienceSection() {
         >
           {item => (
             <article key={item.id} className="career-card" data-track={item.type}>
-              <header>
-                <span>{item.type === "work" ? "Professional" : "Education"}</span>
-                <p>{item.duration.replace(" (Pursuing)", "").replace(" - ", " – ")}</p>
+              <header className="sticker-panel">
+                <span className="min-[741px]:sr-only">{item.type === "work" ? "Professional" : "Education"}</span>
                 <RecordArt track={item.type} />
               </header>
               <span className="ticket-divider" aria-hidden="true" />
               <div className="career-copy">
                 <h3>{item.title}</h3>
                 <p>{item.organization}</p>
-                {item.highlights?.length ? (
+                <div className="career-meta">
+                  <span className="career-date">{item.duration.replace(" (Pursuing)", "").replace(" - ", " – ")}</span>
+                  <CareerStatus item={item} />
+                </div>
+                {!!item.highlights?.length && (
                   <details>
                     <summary>
-                      <CareerStatus item={item} />
-                      <span>Highlights<span className="sr-only"> for {item.title} at {item.organization}</span></span>
+                      Highlights<span className="sr-only"> for {item.title} at {item.organization}</span>
                     </summary>
                     <ul>
                       {item.highlights.map(highlight => <li key={highlight}>{highlight}</li>)}
                     </ul>
                   </details>
-                ) : (
-                  <footer><CareerStatus item={item} /></footer>
                 )}
               </div>
             </article>
