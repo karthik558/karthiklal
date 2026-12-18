@@ -1,5 +1,3 @@
-import { Bug, Check, Cloud, Code2, Fingerprint, GitBranch, Network, Palette, Radar, Search, ShieldCheck, Terminal } from "lucide-react"
-
 /** The artwork is decorative. Track, date, and status are printed separately. */
 export function RecordArt({ track }: { track: "work" | "education" }) {
   return (
@@ -35,26 +33,6 @@ export function RecordArt({ track }: { track: "work" | "education" }) {
           <path d="m109 97 12-3v22l-6-4-6 8Z" fill="var(--sun)" strokeWidth="2.5" />
         </g>
       )}
-    </svg>
-  )
-}
-
-const emblems = {
-  search: Search, radar: Radar, cloud: Cloud, network: Network, shield: ShieldCheck, privacy: Fingerprint,
-  branch: GitBranch, terminal: Terminal, design: Palette, code: Code2, bug: Bug,
-}
-
-export function CredentialSeal({ emblem }: { emblem?: string }) {
-  const Mark = emblems[emblem as keyof typeof emblems] ?? Check
-  return (
-    <svg className="credential-seal" viewBox="0 0 96 114" stroke="var(--ink)" strokeWidth="3" strokeLinejoin="round" aria-hidden="true">
-      <path d="m28 58-14 50 17-8 10 11 9-51m18-2 14 50-17-8-10 11-9-51" fill="var(--tomato)" />
-      <path d="m33 78-4 14m34-14 4 14" stroke="var(--icon-coral)" strokeWidth="5" />
-      <path d="m48 2 10 6 12-1 6 10 11 5v12l6 11-6 10v12l-11 6-6 10-12-1-10 6-10-6-12 1-6-10-11-6V55L3 45l6-11V22l11-5 6-10 12 1Z" fill="var(--sun)" />
-      <circle cx="48" cy="45" r="32" fill="var(--icon-cream)" />
-      <circle cx="48" cy="45" r="27" fill="#234573" strokeWidth="2" />
-      <path d="M23 18Q32 9 47 8" fill="none" stroke="white" strokeLinecap="round" />
-      <Mark x="30" y="27" size={36} color="white" strokeWidth={2.5} />
     </svg>
   )
 }

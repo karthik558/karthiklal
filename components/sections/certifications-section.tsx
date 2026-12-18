@@ -3,7 +3,7 @@
 import { ChapterHeading } from "@/components/sections/section-heading"
 import { useRef, useMemo, useState } from "react"
 import { flushSync } from "react-dom"
-import { CredentialSeal } from "@/components/ui/record-art"
+import { CredentialSticker } from "@/components/ui/tool-sticker"
 import RecordGrid from "@/components/ui/record-grid"
 import {
   ArrowUpRight,
@@ -102,16 +102,14 @@ export default function CertificationsSection() {
         >
           {item => (
             <article key={item.id} className="credential-ticket">
-              <header>
-                <div>
-                  <p>{item.issuer}</p>
-                  <span>Issued {item.date}</span>
-                </div>
-                <CredentialSeal emblem={item.emblem} />
+              <header className="sticker-panel">
+                <p data-issuer={item.issuer}>{item.issuer}</p>
+                <CredentialSticker emblem={item.emblem} />
               </header>
               <h3>{item.title}</h3>
               {item.expiryDate !== "No Expiry" && <p>{item.status === "expired" ? "Expired" : "Expires"} {item.expiryDate}</p>}
               <footer className="ticket-divider">
+                <p>Issued <strong>{item.date}</strong></p>
                 <span className="record-status" data-archived={item.status !== "active" || undefined}>
                   {item.status === "active" ? "Active" : "Archived"}
                 </span>
@@ -150,7 +148,7 @@ export default function CertificationsSection() {
                 <X className="h-4 w-4" />
               </button>
 
-              <p className="credential-label"><CredentialSeal emblem={inspectedCredential.emblem} />Credential details</p>
+              <p className="credential-label"><CredentialSticker emblem={inspectedCredential.emblem} />Credential details</p>
 
               <h3
                 id="credential-modal-title"

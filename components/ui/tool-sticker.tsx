@@ -1,5 +1,78 @@
-/** Ink-outlined illustrations for Services and the Journal. */
+/** Ink-outlined illustrations shared by Services, Certifications and the Journal. */
 const stickers = {
+  Search: (
+    <>
+      <g transform="rotate(-38 36 36)">
+        <rect x="29" y="55" width="14" height="38" rx="6" fill="var(--tomato)" />
+        <path d="M33 68v16" stroke="var(--icon-coral)" strokeWidth="4" />
+        <rect x="27" y="57" width="18" height="10" rx="3" fill="var(--icon-cream)" />
+        <circle cx="36" cy="36" r="30" fill="var(--sun)" />
+        <circle cx="36" cy="36" r="22" fill="var(--icon-blue)" />
+        <path d="M17 36a19 19 0 0 1 38 0q-19-7-33 12a19 19 0 0 1-5-12" stroke="none" fill="var(--aqua)" />
+        <path d="M28 24q7-5 15 0m5 6 1 2" stroke="white" strokeWidth="5" />
+      </g>
+    </>
+  ),
+  Target: (
+    <>
+      <circle cx="40" cy="55" r="36" fill="#a02d29" />
+      <circle cx="43" cy="51" r="36" fill="var(--tomato)" />
+      <circle cx="43" cy="51" r="26" fill="white" />
+      <circle cx="43" cy="51" r="16" fill="var(--icon-coral)" />
+      <circle cx="43" cy="51" r="6" fill="white" />
+      <path d="M43 51 84 10" strokeWidth="8" />
+      <path d="M43 51 84 10" stroke="var(--aqua)" />
+      <path d="M67 27V15L80 2v11l11 1-13 13Z" fill="var(--sun)" />
+      <path d="m68 26 13-13" />
+    </>
+  ),
+  Network: (
+    <>
+      <path d="M48 29v19M17 69V48h62v21" strokeWidth="6" />
+      <rect x="23" y="6" width="50" height="30" rx="6" fill="var(--icon-blue)" />
+      <path d="M32 16h16m-16 9h6" stroke="white" />
+      <circle cx="61" cy="22" r="5" fill="var(--sun)" />
+      <rect x="4" y="62" width="26" height="24" rx="6" fill="var(--icon-coral)" />
+      <rect x="66" y="62" width="26" height="24" rx="6" fill="var(--sun)" />
+      <path d="M11 69h8m54 0h8" stroke="white" />
+    </>
+  ),
+  Lock: (
+    <>
+      <path d="M23 46V30a25 25 0 0 1 50 0v16H62V30a14 14 0 0 0-28 0v16Z" fill="var(--aqua)" />
+      <rect x="11" y="36" width="74" height="53" rx="12" fill="var(--sun)" />
+      <path d="M20 53v-3q0-6 7-6h10" stroke="white" strokeWidth="5" />
+      <path d="M44 65a8 8 0 1 1 8 0l2 10H42Z" fill="#253256" />
+    </>
+  ),
+  GitBranch: (
+    <>
+      <path d="M26 22v52m0-6q0-19 22-19t22-22" strokeWidth="13" />
+      <path d="M26 22v52m0-6q0-19 22-19t22-22" stroke="var(--icon-cream)" strokeWidth="6" />
+      <circle cx="26" cy="18" r="13" fill="var(--sun)" />
+      <circle cx="70" cy="22" r="13" fill="var(--icon-coral)" />
+      <circle cx="26" cy="78" r="13" fill="var(--icon-blue)" />
+      <path d="m20 16 4-4m40 8 4-4M20 76l4-4" stroke="white" />
+    </>
+  ),
+  Terminal: (
+    <>
+      <rect x="5" y="12" width="86" height="72" rx="9" fill="#253256" />
+      <path d="M5 30v-9q0-9 9-9h68q9 0 9 9v9Z" fill="var(--sun)" />
+      <path d="M15 21h1m8 0h1m8 0h1" strokeWidth="5" />
+      <path d="m24 44 14 12-14 12m24 0h21" stroke="#92f2e1" strokeWidth="6" />
+    </>
+  ),
+  Bug: (
+    <>
+      <path d="m37 22-9-12m31 12 9-12M23 45 9 36m64 9 14-9M21 58H6m69 0h15M23 71 10 81m63-10 13 10" strokeWidth="6" />
+      <circle cx="48" cy="34" r="20" fill="#253256" />
+      <rect x="19" y="35" width="58" height="54" rx="25" fill="var(--tomato)" />
+      <path d="M48 36v51" />
+      <path d="M29 52q2-6 8-7" stroke="white" />
+      <path d="M35 66h1m24-14h1m-1 20h1" strokeWidth="9" />
+    </>
+  ),
   Code2: (
     <>
       <rect x="9" y="13" width="80" height="60" rx="9" fill="var(--icon-coral)" />
@@ -58,6 +131,15 @@ const stickers = {
       <path d="m51 34-14 17h10l-3 11 15-18H49Z" stroke="none" fill="var(--sun)" />
     </>
   ),
+}
+
+const credentialIcons: Record<string, keyof typeof stickers> = {
+  search: "Search", radar: "Target", cloud: "Cloud", network: "Network", shield: "Shield",
+  privacy: "Lock", branch: "GitBranch", terminal: "Terminal", design: "Palette", code: "Code2", bug: "Bug",
+}
+
+export function CredentialSticker({ emblem }: { emblem?: string }) {
+  return <ToolSticker icon={credentialIcons[emblem ?? ""] ?? "Shield"} />
 }
 
 export function ToolSticker({ icon }: { icon: string }) {
