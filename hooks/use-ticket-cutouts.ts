@@ -17,14 +17,19 @@ function cutTicket(card: HTMLElement, divider: HTMLElement) {
     node = parent
   }
 
-  const radius = card.matches(".legal-note") ? 8 : 10
   const width = card.offsetWidth
   const height = card.offsetHeight
+  // Leave a lip of ink inside each 10px punch. The bottom cut goes through
+  // the 5px shadow too, so the shadow follows the curve of the paper.
   const holes = vertical
-    ? circle(seam, 0, radius) + circle(seam, height, radius)
-    : circle(0, seam, radius) + circle(width, seam, radius)
+    ? circle(seam, 0, 8) + circle(seam, height + 5, 10)
+    : circle(0, seam + 2, 8) + circle(width, seam + 2, 8)
 
-  // Subtract only the two holes. Leave space for raised artwork, shadows and focus rings.
+  // Use the same border-box coordinates for the ink and the transparent holes.
+  card.style.setProperty("--ticket-seam", `${seam}px`)
+  card.style.setProperty("--ticket-inset", `${-card.clientTop}px ${-card.clientLeft}px`)
+  card.classList.toggle("ticket-vertical", vertical)
+  // Leave space for raised artwork, shadows and focus rings.
   card.style.clipPath = `path(evenodd, "M-100 -100H${width + 100}V${height + 100}H-100Z${holes}")`
 }
 
@@ -61,7 +66,9 @@ export function useTicketCutouts() {
       size.observe(divider, { box: "border-box" })
       tickets.set(divider, () => {
         size.disconnect()
-        card.classList.remove("ticket-cutout")
+        card.classList.remove("ticket-cutout", "ticket-vertical")
+        card.style.removeProperty("--ticket-seam")
+        card.style.removeProperty("--ticket-inset")
         card.style.removeProperty("clip-path")
       })
     }

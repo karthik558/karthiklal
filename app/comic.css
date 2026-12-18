@@ -29,6 +29,8 @@ body {
   --gold-paper:44 100% 75%;
   --outline:2px solid var(--ink);
   --cutout:-5px 6px 0 var(--ink);
+  --ticket-shadow:0 5px 0 var(--ink);
+  --ticket-seam-line:2px dashed var(--sheet-rule);
   --button-shadow:-2px 3px 0 var(--ink);
   --spring:cubic-bezier(.2,.95,.32,1.38);
   --sheet:white;
@@ -305,11 +307,11 @@ canvas[data-sculpture=bird]:not(.rendered) { background:url("/art/messenger-bird
 }
 .chapter-caption {
   position:absolute;
-  inset:82% 0 1%;
+  inset:85% 0 1%;
   display:grid;
   place-items:center;
 }
-.chapter-shadow { fill:var(--ink); translate:-6px 7px; }
+.chapter-shadow { fill:var(--ink); translate:0 6px; }
 .chapter-face { fill:white; stroke:var(--ink); stroke-width:2.2; }
 /* Let the transparent tops extend past the frame, and keep the caption clear. */
 .chapter-art {
@@ -324,7 +326,7 @@ canvas[data-sculpture=bird]:not(.rendered) { background:url("/art/messenger-bird
   .chapter-card,.chapter-shadow { transition:translate .3s cubic-bezier(.22,.85,.35,1.12); }
   .chapter-art { transition:transform .35s ease-out; }
   .chapter-link:is(:hover,:focus-visible) .chapter-card { translate:0 -2.7%; }
-  .chapter-link:is(:hover,:focus-visible) .chapter-shadow { translate:-9px 10px; }
+  .chapter-link:is(:hover,:focus-visible) .chapter-shadow { translate:0 9px; }
   .chapter-link:is(:hover,:focus-visible) .chapter-art { transform:scale(1.018); }
 }
 .crew {
@@ -929,12 +931,11 @@ canvas[data-sculpture=bird]:not(.rendered) { background:url("/art/messenger-bird
 #about > .section-container { padding-top:max(4vw,30px); }
 .about-ticket {
   --punch:transparent 9px,black 10px;
-  --seam:2px dashed var(--sheet-rule);
   --ticket-edge:var(--ink);
   position:relative;
   display:grid;
   color:var(--sheet-ink);
-  filter:drop-shadow(0 5px 0 var(--ink));
+  filter:drop-shadow(var(--ticket-shadow));
 }
 .dark .about-ticket { --ticket-edge:var(--sheet-edge); }
 /* Cut only the paper, keeping the badges and text clear of the mask. */
@@ -954,7 +955,7 @@ canvas[data-sculpture=bird]:not(.rendered) { background:url("/art/messenger-bird
   content:"";
   position:absolute;
   inset:10px auto 14px -1px;
-  border-left:var(--seam);
+  border-left:var(--ticket-seam-line);
 }
 .about-ticket svg {
   width:var(--badge);
@@ -1013,7 +1014,7 @@ canvas[data-sculpture=bird]:not(.rendered) { background:url("/art/messenger-bird
   font-size:clamp(29px,3vw,42px);
   line-height:1;
   transform:skewX(-6deg);
-  border-bottom:var(--seam);
+  border-bottom:var(--ticket-seam-line);
   padding-bottom:9px;
 }
 @media(max-width:960px) {
@@ -1034,7 +1035,7 @@ canvas[data-sculpture=bird]:not(.rendered) { background:url("/art/messenger-bird
     content:"";
     position:absolute;
     inset:-1px 14px auto;
-    border-top:var(--seam);
+    border-top:var(--ticket-seam-line);
   }
   .profile-facts dd { font-size:clamp(17px,4.8vw,23px); }
 }
@@ -1069,7 +1070,7 @@ canvas[data-sculpture=bird]:not(.rendered) { background:url("/art/messenger-bird
   .about-practice-grid article + article::before {
     inset:0 12px auto;
     border:0;
-    border-top:var(--seam);
+    border-top:var(--ticket-seam-line);
   }
   .about-practice-grid header { margin-bottom:10px; }
 }
@@ -2554,7 +2555,7 @@ article:nth-of-type(even) .tool-sticker { rotate:7deg; }
   min-height:clamp(124px,10.5vw,162px);
 }
 .service-card .tool-sticker { width:min(72%,clamp(92px,8vw,126px)); }
-.service-card .ticket-divider { writing-mode:vertical-lr; }
+.service-card .ticket-divider { writing-mode:vertical-lr; --inset:4px; }
 .service-copy {
   display:grid;
   grid-template-columns:minmax(0,1fr) auto;
@@ -2636,8 +2637,8 @@ article:nth-of-type(even) .tool-sticker { rotate:7deg; }
   box-shadow:var(--cutout);
 }
 .toolkit-list h4 { font:400 23px/1.1 var(--headline); margin-bottom:14px; }
-.toolkit-card:has([aria-expanded=true]) { box-shadow:0 0 0 3px var(--ink),-5px 7px var(--ink); }
-.dark .toolkit-card:has([aria-expanded=true]) { box-shadow:0 0 0 3px var(--panel),-5px 7px var(--ink); }
+.toolkit-card:has([aria-expanded=true]) { outline:var(--outline); outline-offset:-4px; }
+.dark .toolkit-card:has([aria-expanded=true]) { outline-color:var(--panel); }
 .toolkit-card h3 {
   margin:var(--gutter) var(--gutter) 0;
   font:400 clamp(25px,2.1vw,34px)/1.08 var(--headline);
@@ -2649,7 +2650,7 @@ article:nth-of-type(even) .tool-sticker { rotate:7deg; }
   font:550 clamp(16px,1.16vw,18px)/1.5 var(--font-sans),sans-serif;
   text-wrap:pretty;
 }
-.toolkit-list ul { display:flex; flex-wrap:wrap; gap:8px; }
+.toolkit-list ul { display:flex; flex-wrap:wrap; gap:8px; padding-top:14px; }
 .toolkit-list li {
   max-width:100%;
   overflow-wrap:anywhere;
@@ -2685,12 +2686,29 @@ article:nth-of-type(even) .tool-sticker { rotate:7deg; }
   .toolkit-card h3 { font-size:clamp(24px,6.6vw,32px); }
 }
 .toolkit-grid .toolkit-card:has([aria-expanded=true]) { rotate:0deg; }
-/* Give the divider a local coordinate system without overriding sticky cards. */
-:where(.ticket-cutout) { position:relative; }
+/* The shared cutout hook measures the divider before any tilt or stack scale. */
+:where(.ticket-cutout) {
+  position:relative;
+  --cutout:var(--ticket-shadow);
+}
+.ticket-cutout::after {
+  content:"";
+  position:absolute;
+  inset:var(--ticket-inset);
+  pointer-events:none;
+  z-index:1;
+  --lip:var(--ink) 9px,transparent 10px;
+  background:radial-gradient(circle at 0 var(--ticket-seam),var(--lip)),
+             radial-gradient(circle at 100% var(--ticket-seam),var(--lip));
+}
+.ticket-vertical::after {
+  background:radial-gradient(circle at var(--ticket-seam) 0,var(--lip)),
+             radial-gradient(circle at var(--ticket-seam) 100%,var(--lip));
+}
 .ticket-divider {
   position:relative;
   margin-inline:var(--inset,0px);
-  border-block-start:2px dashed var(--sheet-rule);
+  border-block-start:var(--ticket-seam-line);
 }
 .ticket-divider:empty { display:block; align-self:stretch; pointer-events:none; }
 .principle-grid .ticket-divider { margin-top:14px; padding-top:14px; }
@@ -3107,6 +3125,9 @@ article:nth-of-type(even) .tool-sticker { rotate:7deg; }
 .story-clouds i:last-child { width:clamp(110px,16vw,240px); right:-6%; top:-16%; scale:-1 1; }
 .story-stage {
   --gutter:clamp(28px,3.5vw,56px);
+  --frame:clamp(6px,.65vw,10px);
+  --corner:clamp(24px,2.7vw,40px);
+  --inside:calc(var(--corner) - var(--frame));
   position:relative;
   isolation:isolate;
   display:grid;
@@ -3115,16 +3136,17 @@ article:nth-of-type(even) .tool-sticker { rotate:7deg; }
   min-height:clamp(350px,32vw,460px);
   color:white;
   background:#0b1028;
-  border:clamp(6px,.65vw,10px) solid white;
-  border-radius:clamp(24px,2.7vw,40px);
+  border:var(--frame) solid white;
+  border-radius:var(--corner);
   outline:var(--outline);
   box-shadow:var(--cutout);
-  overflow:clip;
 }
+/* Clip the artwork only, keeping the punched edges visible over the white frame. */
 #journal .story-poster {
   position:absolute;
   inset:0 0 0 auto;
   width:69%;
+  border-radius:0 var(--inside) var(--inside) 0;
   overflow:hidden;
 }
 .story-poster > span {
@@ -3160,7 +3182,14 @@ article:nth-of-type(even) .tool-sticker { rotate:7deg; }
   box-shadow:var(--button-shadow);
 }
 .story-link span { display:flex; align-items:center; gap:4px; font:400 17px/1.1 var(--headline); }
-.story-controls { position:relative; display:flex; align-items:center; margin:0 0 calc(var(--gutter) * .5) calc(var(--gutter) - 10px); }
+.story-controls {
+  position:relative;
+  display:flex;
+  align-items:center;
+  margin:0 0 calc(var(--gutter) * .5) calc(var(--gutter) - 10px);
+  border-color:#ffffff70;
+  padding-top:10px;
+}
 .story-controls button { width:44px; height:44px; display:grid; place-items:center; border-radius:50%; }
 .story-controls button:empty { width:32px; }
 .story-controls button:empty::after { content:""; width:13px; height:13px; border:2px solid white; border-radius:50%; }
@@ -3183,7 +3212,7 @@ article:nth-of-type(even) .tool-sticker { rotate:7deg; }
 @media(max-width:767px) {
   #journal .section-title { font-size:min(9.7vw,54px); }
   .story-stage { --gutter:clamp(18px,5vw,32px); grid-template-columns:100%; grid-template-rows:auto 1fr auto; }
-  #journal .story-poster { position:relative; grid-area:1/1; width:100%; aspect-ratio:1.55; }
+  #journal .story-poster { position:relative; grid-area:1/1; width:100%; aspect-ratio:1.55; border-radius:var(--inside) var(--inside) 0 0; }
   .story-poster > span { mask-image:linear-gradient(black 68%,transparent); }
   .story-poster .journal-cover > svg { width:100%; height:72%; top:1%; }
   .story-link { grid-area:1/1; display:grid; padding:10px 12px; margin:0 12px 7%; min-height:44px; }
@@ -3192,7 +3221,7 @@ article:nth-of-type(even) .tool-sticker { rotate:7deg; }
   .story-copy h3 { font-size:clamp(27px,7.8vw,38px); }
   .story-copy p { margin:10px 0 14px; max-width:44ch; }
   .story-copy span { font-size:28px; }
-  .story-controls { margin-top:8px; }
+  .story-controls { margin:14px var(--gutter) 8px; }
   .story-clouds i:first-child { bottom:-9%; }
   .story-clouds i:last-child { top:-6%; }
 }

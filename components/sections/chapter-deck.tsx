@@ -13,7 +13,7 @@ const chapters = [
 ]
 
 // Mirror the paper only. The captions and illustrations stay upright.
-const frame = "M2 244L6 73Q6 48 32 45L244 26Q269 24 270 50L274 244Q275 270 249 270H27Q2 270 2 244Z"
+const frame = "M2 244A10 10 0 0 0 2.5 224L6 73Q6 48 32 45L244 26Q269 24 270 50L273.5 224A10 10 0 0 0 274 244Q275 270 249 270H27Q2 270 2 244Z"
 const panel = "M14 211L17 74Q18 57 34 56L241 37Q258 35 259 52L262 211Q262 227 247 227H29Q14 227 14 211Z"
 
 export default function ChapterDeck() {
@@ -29,6 +29,7 @@ export default function ChapterDeck() {
                 <g transform={mirror}>
                   <path className="chapter-face" d={frame} />
                   <path fill={color} d={panel} />
+                  <path d="M16 234H260" stroke="var(--sheet-rule)" strokeWidth="2" strokeDasharray="6 4" />
                 </g>
               </svg>
               <Image

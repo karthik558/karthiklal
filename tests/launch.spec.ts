@@ -1,4 +1,4 @@
-import { expect, test, type Page } from "@playwright/test"
+import { expect, test, type Locator, type Page } from "@playwright/test"
 
 test.use({
   baseURL: process.env.PLAYWRIGHT_BASE_URL || "http://127.0.0.1:3000",
@@ -396,6 +396,33 @@ for (const theme of ["light", "dark"]) {
   })
 }
 
+// Check both the punched opening and the paper immediately beside it.
+async function expectTicketCuts(card: Locator) {
+  await expect.poll(() => card.evaluate(el => {
+    const box = el.getBoundingClientRect()
+    const divider = el.querySelector(".ticket-divider")!
+    const seam = divider.getBoundingClientRect()
+    const hits = (x: number, y: number) => document.elementsFromPoint(x, y).includes(el)
+    if (getComputedStyle(divider).writingMode === "vertical-lr") {
+      return [box.top + 3, box.bottom - 3].map(y => [hits(seam.left + 1, y), hits(seam.left + 16, y)])
+    }
+    return [box.left + 3, box.right - 3].map(x => [hits(x, seam.top + 1), hits(x, seam.top + 16)])
+  }), { message: card.toString() }).toEqual([[false, true], [false, true]])
+}
+
+test("ticket cuts follow the divider when cards switch from columns to rows", async ({ page }) => {
+  await visit(page, "/#experience")
+  await page.evaluate(() => document.fonts.ready)
+  for (const width of [1366, 390, 768]) {
+    await page.setViewportSize({ width, height: 1100 })
+    for (const selector of [".career-card", ".project-issue", ".credential-ticket", ".review-card", ".story-stage"]) {
+      const card = page.locator(selector).first()
+      await card.evaluate(el => el.scrollIntoView({ block: "center", behavior: "instant" }))
+      await expectTicketCuts(card)
+    }
+  }
+})
+
 test("service tickets show one list at a time without moving the contact link", async ({ page }) => {
   await visit(page, "/#services")
   await page.evaluate(() => document.fonts.ready)
@@ -431,13 +458,7 @@ test("service tickets show one list at a time without moving the contact link", 
     await toggles.last().press("Space")
     await expect(section.getByRole("list")).toHaveCount(0)
     expect(await position()).toEqual(before)
-    // The vertical perforation should cut both edges, leaving solid paper beside it.
-    await expect.poll(() => first.evaluate(el => {
-      const box = el.getBoundingClientRect()
-      const seam = el.querySelector(".ticket-divider")!.getBoundingClientRect()
-      const hits = (x: number, y: number) => document.elementsFromPoint(x, y).includes(el)
-      return [box.top + 4, box.bottom - 4].map(y => [hits(seam.left + 1, y), hits(seam.left + 16, y)])
-    })).toEqual([[false, true], [false, true]])
+    await expectTicketCuts(first)
     const toggle = toggles.first()
     const shadow = await first.evaluate(el => getComputedStyle(el).boxShadow)
     const fill = () => toggle.evaluate(el => getComputedStyle(el, "::after").backgroundColor)

@@ -49,7 +49,7 @@ export default function JournalShowcase({ posts }: { posts: Story[] }) {
           <span>Read story <ArrowUpRight size={16} strokeWidth={3} aria-hidden="true" /></span>
         </Link>
         {count > 1 && (
-          <div className="story-controls">
+          <div className="story-controls ticket-divider">
             <button type="button" aria-label="Previous article" onClick={() => setActive(index => (index + count - 1) % count)}>
               <ArrowLeft aria-hidden="true" />
             </button>

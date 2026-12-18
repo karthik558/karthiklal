@@ -55,7 +55,7 @@ export default function SkillsSection() {
                   <div>
                     <div className="toolkit-list">
                       <h4>{name}</h4>
-                      <ul aria-label={`${name} tools`}>
+                      <ul className="ticket-divider" aria-label={`${name} tools`}>
                         {skills.map(skill => <li key={skill}>{skill}</li>)}
                       </ul>
                     </div>
