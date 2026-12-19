@@ -481,7 +481,13 @@ test("service tickets show one list at a time without moving the contact link", 
     const second = cards.nth(1)
     expect((await first.boundingBox())!.y === (await second.boundingBox())!.y).toBe(width >= 768)
     expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(width)
-    const before = await position()
+    // Wait for the sections above Services to finish reflowing after a resize.
+    let before: number[] = []
+    await expect.poll(async () => {
+      const previous = before
+      before = await position()
+      return before.every((value, index) => value === previous[index])
+    }).toBe(true)
     const toggles = section.getByRole("button")
     for (const [index, title] of ["Security", "Web development", "Cloud hosting", "Design & branding"].entries()) {
       const card = cards.nth(index)

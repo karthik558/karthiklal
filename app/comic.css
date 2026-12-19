@@ -28,15 +28,18 @@ body {
   --blue-paper:193 88% 90%;
   --gold-paper:44 100% 75%;
   --outline:2px solid var(--ink);
-  --cutout:-5px 6px 0 var(--ink);
-  --ticket-shadow:0 5px 0 var(--ink);
+  --sheet-outline:2px solid var(--sheet-edge);
+  --sheet-shadow:var(--ink);
+  --cutout:-5px 6px 0 var(--sheet-shadow);
+  --ticket-shadow:0 5px 0 var(--sheet-shadow);
   --ticket-seam-line:2px dashed var(--sheet-rule);
   --button-shadow:-2px 3px 0 var(--ink);
   --spring:cubic-bezier(.2,.95,.32,1.38);
   --sheet:white;
   --sheet-ink:var(--ink);
   --sheet-rule:#10122555;
-  --sheet-edge:white;
+  --sheet-edge:var(--ink);
+  --sheet-frame:white;
   background:hsl(var(--background));
 }
 .dark body {
@@ -53,11 +56,12 @@ body {
   --border:227 22% 49%;
   --blue-paper:212 57% 15%;
   --gold-paper:235 34% 22%;
-  --cutout:-5px 6px 0 #030617;
+  --sheet-shadow:#030617;
   --sheet:#1c284d;
   --sheet-ink:#fffaf0;
-  --sheet-rule:#91acd766;
-  --sheet-edge:#344576;
+  --sheet-rule:#91acd799;
+  --sheet-edge:#6277a6;
+  --sheet-frame:#344576;
   --destructive:5 99% 73%;
 }
 .paper-noise-canvas { display:none; }
@@ -612,8 +616,8 @@ canvas[data-sculpture=bird]:not(.rendered) { background:url("/art/messenger-bird
   grid-template-columns:minmax(0,1.28fr) auto minmax(0,1fr);
   align-items:center;
   background:radial-gradient(#10122518 1px,transparent 1.3px) 0 0/7px 7px,var(--panel);
-  border:var(--outline);
-  box-shadow:inset 0 0 0 7px var(--sheet-edge),var(--cutout);
+  border:var(--sheet-outline);
+  box-shadow:inset 0 0 0 7px var(--sheet-frame),var(--cutout);
   padding:var(--ticket-pad);
   gap:clamp(16px,2vw,32px);
 }
@@ -625,7 +629,7 @@ canvas[data-sculpture=bird]:not(.rendered) { background:url("/art/messenger-bird
 .project-issue:nth-child(even) .issue-art { rotate:2deg; }
 #main-content .issue-art .work-preview {
   aspect-ratio:1.6;
-  border:6px solid var(--sheet-edge);
+  border:6px solid var(--sheet-frame);
   border-radius:12px;
   outline:var(--outline);
   box-shadow:-5px 7px var(--ink);
@@ -725,7 +729,7 @@ canvas[data-sculpture=bird]:not(.rendered) { background:url("/art/messenger-bird
   display:flex;
   flex-direction:column;
   min-width:0;
-  border:9px solid var(--sheet-edge);
+  border:9px solid var(--sheet-frame);
   background:var(--sheet);
   border-radius:26px;
   box-shadow:var(--cutout);
@@ -736,12 +740,8 @@ canvas[data-sculpture=bird]:not(.rendered) { background:url("/art/messenger-bird
 .project-issue:nth-child(4n) { --panel:var(--rose); }
 .project-gallery .project-issue:not(:first-child) {
   background:color-mix(in srgb,var(--panel) 32%,var(--sheet));
-  border:var(--outline);
+  border:var(--sheet-outline);
   padding:12px;
-}
-.dark .project-gallery .project-issue:not(:first-child) {
-  background:color-mix(in srgb,var(--panel) 8%,var(--sheet));
-  border-color:var(--sheet-edge);
 }
 .project-gallery .project-issue:not(:first-child) .issue-copy { padding:20px 6px 8px; }
 .project-gallery .project-issue:first-child {
@@ -824,8 +824,8 @@ canvas[data-sculpture=bird]:not(.rendered) { background:url("/art/messenger-bird
 }
 #main-content :is(.principle-grid article,
   .review-card, .archive-entry, .journal-card, .contact-form-panel) {
-  background:hsl(var(--card));
-  border:var(--outline);
+  background:var(--sheet);
+  border:var(--sheet-outline);
   border-radius:24px;
   box-shadow:var(--cutout);
 }
@@ -880,8 +880,8 @@ canvas[data-sculpture=bird]:not(.rendered) { background:url("/art/messenger-bird
   padding:3% 3% 0;
   background:var(--sheet);
   color:var(--sheet-ink);
-  border:var(--outline);
-  box-shadow:-8px 10px var(--ink);
+  border:var(--sheet-outline);
+  box-shadow:-8px 10px var(--sheet-shadow);
   rotate:6deg;
 }
 .poster-print { position:relative; aspect-ratio:4/5; border:var(--outline); }
@@ -932,20 +932,18 @@ canvas[data-sculpture=bird]:not(.rendered) { background:url("/art/messenger-bird
 #about > .section-container { padding-top:max(4vw,30px); }
 .about-ticket {
   --punch:transparent 9px,black 10px;
-  --ticket-edge:var(--ink);
   position:relative;
   display:grid;
   color:var(--sheet-ink);
   filter:drop-shadow(var(--ticket-shadow));
 }
-.dark .about-ticket { --ticket-edge:var(--sheet-edge); }
 /* Cut only the paper, keeping the badges and text clear of the mask. */
 .about-ticket::before {
   content:"";
   position:absolute;
   inset:0;
   z-index:-1;
-  border:2px solid var(--ticket-edge);
+  border:var(--sheet-outline);
   border-radius:20px;
   background:var(--sheet);
   mask:var(--cuts);
@@ -1054,17 +1052,17 @@ canvas[data-sculpture=bird]:not(.rendered) { background:url("/art/messenger-bird
   .about-practice-grid::before { content:none; }
   .about-practice-grid article {
     background:var(--sheet);
-    border-inline:2px solid var(--ticket-edge);
+    border-inline:var(--sheet-outline);
     mask-image:var(--top-cuts),var(--bottom-cuts);
     mask-composite:intersect;
   }
   .about-practice-grid article:first-child {
-    border-top:2px solid var(--ticket-edge);
+    border-top:var(--sheet-outline);
     border-radius:20px 20px 0 0;
     mask-image:var(--bottom-cuts);
   }
   .about-practice-grid article:last-child {
-    border-bottom:2px solid var(--ticket-edge);
+    border-bottom:var(--sheet-outline);
     border-radius:0 0 20px 20px;
     mask-image:var(--top-cuts);
   }
@@ -1133,7 +1131,7 @@ canvas[data-sculpture=bird]:not(.rendered) { background:url("/art/messenger-bird
 }
 #main-content .contact-form-panel { --ticket-pad:clamp(18px,3vw,42px); padding:var(--ticket-pad); }
 #main-content .contact-page :is(input:not([name=website]),select,textarea) {
-  border:var(--outline);
+  border:var(--sheet-outline);
   border-radius:14px;
   background:hsl(var(--background));
   padding:14px;
@@ -1209,7 +1207,7 @@ canvas[data-sculpture=bird]:not(.rendered) { background:url("/art/messenger-bird
   opacity:0;
   pointer-events:none;
 }
-.dark .cover-nav::before { border-color:#51638d; }
+.dark .cover-nav::before { border-color:var(--sheet-edge); }
 .comic-header[data-floating] .cover-nav::before { opacity:1; }
 @media(prefers-reduced-motion:no-preference) {
   .cover-nav::before { transition:opacity .28s ease-out; }
@@ -1338,8 +1336,8 @@ canvas[data-sculpture=bird]:not(.rendered) { background:url("/art/messenger-bird
 /* The shared masthead sits behind the navigation and the printed page below. */
 .page-shell { overflow:clip; }
 .page-shell :is(.design-gallery figure,.article-related a,.case-pagination-link) {
-  background:hsl(var(--card));
-  border:var(--outline);
+  background:var(--sheet);
+  border:var(--sheet-outline);
   border-radius:20px;
   box-shadow:var(--cutout);
   --ticket-pad:clamp(14px,1.6vw,26px); padding:var(--ticket-pad);
@@ -1599,7 +1597,7 @@ canvas[data-sculpture=bird]:not(.rendered) { background:url("/art/messenger-bird
 }
 .article-code {
   margin-block:28px;
-  border:var(--outline);
+  border:var(--sheet-outline);
   border-radius:18px;
   background:#141a38;
   color:#f8fafc;
@@ -1640,8 +1638,7 @@ canvas[data-sculpture=bird]:not(.rendered) { background:url("/art/messenger-bird
 .article-body ul li { position:relative; padding-left:26px; }
 .article-body ul li::before { position:absolute; left:0; top:.55em; box-shadow:-1px 2px var(--ink); }
 .article-body ul li:nth-child(even)::before { background:var(--aqua); }
-.dark .article-code { border-color:var(--sheet-edge); }
-.page-shell .article-cover { box-shadow:var(--cutout); }
+#main-content .article-cover { border:var(--sheet-outline); box-shadow:var(--cutout); }
 .page-shell :is(.case-prose h2,.case-technologies h2,.article-prose h2,.article-related h2,.legal-section h2,.journal-browse h2,.design-gallery h2) {
   font-family:var(--headline);
   font-weight:400;
@@ -1649,7 +1646,7 @@ canvas[data-sculpture=bird]:not(.rendered) { background:url("/art/messenger-bird
 }
 .page-shell .page-endnote p { font:400 clamp(30px,3vw,52px)/1.1 var(--script); color:var(--page-accent-ink); }
 .page-shell .studio-label, .page-shell .registry-kicker { font:800 12px/1.4 var(--font-sans),sans-serif; letter-spacing:.04em; }
-.page-shell .archive-search, .page-shell .journal-search { background:hsl(var(--card)); border:var(--outline); border-radius:26px; padding:12px 18px; }
+.page-shell .archive-search, .page-shell .journal-search { background:hsl(var(--card)); border:var(--sheet-outline); border-radius:26px; padding:12px 18px; }
 .page-shell :is(.archive-search,.journal-search) svg { color:var(--page-accent-ink); }
 .page-shell .journal-search button {
   display:grid;
@@ -1763,10 +1760,10 @@ canvas[data-sculpture=bird]:not(.rendered) { background:url("/art/messenger-bird
 }
 .contact-channels,.legal-section,.case-prose section,.case-technologies {
   --ticket-pad:clamp(20px,2.4vw,40px); padding:var(--ticket-pad);
-  border:var(--outline);
+  border:var(--sheet-outline);
   box-shadow:var(--cutout);
   border-radius:24px;
-  background:hsl(var(--card));
+  background:var(--sheet);
 }
 .contact-channels {
   --foreground:232 43% 11%;
@@ -1826,9 +1823,8 @@ canvas[data-sculpture=bird]:not(.rendered) { background:url("/art/messenger-bird
   overflow-wrap:anywhere;
   box-shadow:inset 0 6px var(--panel,var(--page-tint)),var(--cutout);
 }
-.dark :is(.legal-section,.case-prose section,.case-technologies) {
-  border-color:var(--sheet-edge);
-  box-shadow:var(--cutout);
+.dark :is(.legal-section,.case-prose section) {
+  box-shadow:inset 0 5px var(--panel,var(--page-accent)),var(--cutout);
 }
 .legal-section h2 { display:flex; align-items:center; gap:14px; font-size:clamp(26px,2.8vw,42px); line-height:1.08; }
 .legal-section h2 span {
@@ -1922,9 +1918,9 @@ canvas[data-sculpture=bird]:not(.rendered) { background:url("/art/messenger-bird
 .case-intro .issue-links { margin-top:24px; gap:20px; }
 .case-cover {
   position:relative;
-  background:var(--sheet-edge);
+  background:var(--sheet-frame);
   padding:clamp(6px,.85vw,12px);
-  border:var(--outline);
+  border:var(--sheet-outline);
   border-radius:18px;
   box-shadow:var(--cutout);
   rotate:1.5deg;
@@ -1962,13 +1958,12 @@ canvas[data-sculpture=bird]:not(.rendered) { background:url("/art/messenger-bird
   top:108px;
   align-self:start;
   padding:6px 18px;
-  border:var(--outline);
+  border:var(--sheet-outline);
   box-shadow:var(--cutout);
   border-radius:22px;
   background:var(--sheet);
   color:var(--sheet-ink);
 }
-.dark .reading-index { border-color:var(--sheet-edge); }
 .reading-index p {
   font:400 26px/1.15 var(--headline);
   padding:14px 18px;
@@ -2513,7 +2508,7 @@ main:has(.tour-plane.flying) + .landing .landing-plane { background:none; }
   --border:231 20% 50%;
   color:var(--ink);
   background:var(--panel,var(--sheet));
-  border:9px solid var(--sheet-edge);
+  border:9px solid var(--sheet-frame);
   border-radius:24px;
   box-shadow:var(--cutout);
 }
@@ -2579,7 +2574,7 @@ main:has(.tour-plane.flying) + .landing .landing-plane { background:none; }
   min-width:0;
   background:var(--sheet);
   color:var(--sheet-ink);
-  border:var(--outline);
+  border:var(--sheet-outline);
   border-radius:24px;
   box-shadow:var(--cutout);
 }
@@ -2854,7 +2849,7 @@ article:nth-of-type(even) .tool-sticker { rotate:7deg; }
 .toolkit-list {
   margin:20px 5px 8px;
   padding:var(--gutter);
-  border:var(--outline);
+  border:var(--sheet-outline);
   border-radius:24px;
   color:var(--sheet-ink);
   box-shadow:var(--cutout);
@@ -2896,7 +2891,7 @@ article:nth-of-type(even) .tool-sticker { rotate:7deg; }
   inset:var(--ticket-inset);
   pointer-events:none;
   z-index:1;
-  --lip:var(--ink) 9px,transparent 10px;
+  --lip:var(--sheet-edge) 9px,transparent 10px;
   background:radial-gradient(circle at 0 var(--ticket-seam),var(--lip)),
              radial-gradient(circle at 100% var(--ticket-seam),var(--lip));
 }
@@ -2955,7 +2950,7 @@ article:nth-of-type(even) .tool-sticker { rotate:7deg; }
   min-width:0;
   background:var(--sheet);
   color:var(--sheet-ink);
-  border:var(--outline);
+  border:var(--sheet-outline);
   border-radius:24px;
   box-shadow:var(--cutout);
   overflow-wrap:anywhere;
@@ -3341,6 +3336,7 @@ article:nth-of-type(even) .tool-sticker { rotate:7deg; }
 .story-clouds i:first-child { width:clamp(120px,19vw,280px); left:-9%; bottom:-14%; }
 .story-clouds i:last-child { width:clamp(110px,16vw,240px); right:-6%; top:-16%; scale:-1 1; }
 .story-stage {
+  --sheet-edge:var(--ink);
   --gutter:clamp(28px,3.5vw,56px);
   --frame:clamp(6px,.65vw,10px);
   --corner:clamp(24px,2.7vw,40px);
@@ -3731,7 +3727,15 @@ article:nth-of-type(even) .tool-sticker { rotate:7deg; }
   .credential-dialog dl { column-gap:14px; }
 }
 
-/* Night editions keep the illustrations in colour and print the copy on navy. */
+/* Bright section accents sit over a common midnight-blue paper. */
+.dark .reading-index p {
+  background:radial-gradient(#10122522 1px,transparent 1.2px) 0 0/7px 7px,var(--page-accent);
+  color:var(--ink);
+  border-bottom:var(--outline);
+}
+.dark #main-content .contact-page :is(input:not([name=website]),textarea),
+.dark .page-shell :is(.archive-search,.journal-search) { border-color:hsl(var(--border)); }
+.dark #main-content .contact-page :is(input,textarea)[aria-invalid=true] { border-color:hsl(var(--destructive)); }
 .dark .profile-sky { color:var(--sheet-ink); }
 .dark .profile-title strong { color:#ff896c; }
 .dark .profile-sky .cover-actions a:last-child,.dark .landing-return-label {
@@ -3739,7 +3743,6 @@ article:nth-of-type(even) .tool-sticker { rotate:7deg; }
   color:var(--sheet-ink);
   border-color:var(--sheet-edge);
 }
-.dark .profile-sky .cover-actions a:last-child { border-color:#8fa9e3; }
 .dark .profile-sky .cover-actions a:last-child:is(:hover,:focus-visible) {
   background:var(--sun);
   color:var(--ink);
@@ -3751,17 +3754,25 @@ article:nth-of-type(even) .tool-sticker { rotate:7deg; }
   --muted-foreground:220 35% 84%;
   --primary:45 100% 61%;
   color:var(--sheet-ink);
-  background-color:color-mix(in srgb,var(--panel) 8%,var(--sheet));
-  border-color:var(--sheet-edge);
+}
+.dark .project-stack .project-issue,
+.dark .project-gallery .project-issue:not(:first-child),
+.dark #main-content .principle-grid article {
+  background-color:color-mix(in srgb,var(--panel) 12%,var(--sheet));
+}
+.dark :is(.principle-grid article,.project-gallery .project-issue:first-child) {
+  outline:var(--sheet-outline);
+  outline-offset:-2px;
 }
 .dark .project-stack .issue-copy h3 { color:var(--panel); text-shadow:-2px 3px var(--ink); }
 .dark .project-stack .issue-copy > span { background:var(--panel); }
 .dark .project-stack .issue-links a[aria-label]:not(:first-child) { color:var(--aqua); background:var(--ink); }
 .dark #main-content .review-card {
-  background-color:color-mix(in srgb,var(--panel) 25%,var(--sheet));
-  border-color:var(--sheet-edge);
+  background-color:color-mix(in srgb,var(--panel) 80%,var(--sheet));
+  border-color:var(--panel);
+  --sheet-edge:var(--panel);
 }
-.dark :is(.service-card,.toolkit-card,.toolkit-list,.career-card,.credential-ticket,.profile-poster) { border-color:var(--sheet-edge); }
+.dark :is(.review-card figcaption strong,.toolkit-card h3,.toolkit-list h4) { color:var(--panel); }
 .dark #main-content :is(.credential-dialog,.contact-confirmation,.contact-channels,.legal-note) {
   --foreground:42 100% 97%;
   --muted-foreground:220 35% 84%;
@@ -3772,16 +3783,31 @@ article:nth-of-type(even) .tool-sticker { rotate:7deg; }
   color:var(--sheet-ink);
   border-color:var(--sheet-edge);
 }
-.dark .contact-channel > button:not([data-copied]),.dark #main-content .registry-year .select-trigger {
+.dark #main-content .contact-channels {
+  background:radial-gradient(#fff1 1px,transparent 1.2px) 0 0/8px 8px,
+    color-mix(in srgb,var(--page-accent) 14%,var(--sheet));
+  border-color:var(--page-accent);
+  --sheet-edge:var(--page-accent);
+}
+.dark #main-content .legal-note {
+  background:color-mix(in srgb,var(--page-accent) 9%,var(--sheet));
+}
+.dark .legal-note h3 { color:var(--page-accent-ink); }
+.dark .contact-channels :is(.contact-channel > div:first-child,.tracking-widest) { color:var(--sun); }
+.dark .contact-form-panel h2 { color:var(--page-accent-ink); }
+.dark .contact-channel > button:not([data-copied]),.dark #main-content .registry-year .select-trigger,.dark .site-select ul {
   background:var(--sheet);
   color:var(--sheet-ink);
-  border-color:var(--sheet-edge);
+  border-color:rgb(255 255 255 / 42%);
 }
-.dark .contact-channel > button:not([data-copied]):is(:hover,:focus-visible),.dark #main-content .registry-year .select-trigger:is(:hover,[aria-expanded=true]) {
+.dark .contact-channel > button:not([data-copied]):is(:hover,:focus-visible) {
   background:var(--aqua);
   color:var(--ink);
 }
-.dark .site-select ul { border-color:var(--sheet-edge); }
+.dark #main-content .registry-year .select-trigger:is(:hover,[aria-expanded=true]) {
+  background:var(--sheet);
+  border-color:rgb(255 255 255 / 72%);
+}
 .dark :is(.panel-toggle,.career-card summary,.issue-links a,.issue-copy :is(h2,h3) a):focus-visible {
   outline:3px solid var(--sun);
   outline-offset:3px;
@@ -3821,8 +3847,8 @@ dialog.modal-panel.panel-right[open] { inset:0 0 0 auto; margin:0; width:min(100
   --reader-shadow:var(--ink);
 }
 .dark #main-content .story-reader[data-reader-theme="site"] {
-  --reader-border:#6174ae;
-  --reader-shadow:#030617;
+  --reader-border:var(--sheet-edge);
+  --reader-shadow:var(--sheet-shadow);
 }
 #main-content .story-reader[data-reader-theme="midnight"] { --reader-border:#464655; --reader-shadow:#000000; }
 #main-content .story-reader[data-reader-theme="sepia"] { --reader-border:#8c7159; --reader-shadow:#4a3525; }
@@ -3965,7 +3991,7 @@ dialog.modal-panel.panel-right[open] { inset:0 0 0 auto; margin:0; width:min(100
   font-size:11px;
 }
 .dark #main-content .story-reader[data-reader-theme="site"] .reader-page-tag {
-  background:var(--sheet-edge);
+  background:var(--sheet-frame);
   color:var(--sheet-ink);
 }
 #main-content .story-reader[data-reader-theme="midnight"] .reader-page-tag,
