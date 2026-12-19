@@ -2540,8 +2540,8 @@ main:has(.tour-plane.flying) + .landing .landing-plane { background:none; }
   top:calc(-6% - 5px);
   left:-2%;
   padding:.15em .42em;
-  background:var(--sheet);
-  color:var(--sheet-ink);
+  background:var(--panel);
+  color:var(--ink);
   border-radius:8px;
   border:var(--outline);
   box-shadow:2px 3px 0 var(--ink);
@@ -2567,7 +2567,10 @@ main:has(.tour-plane.flying) + .landing .landing-plane { background:none; }
   margin:clamp(15px,4cqi,20px) 0 9px;
   font-size:clamp(24px,10cqi,40px);
   line-height:1.08;
-  color:var(--panel);
+  color:var(--ink);
+}
+.dark .principle-grid h3 {
+  color:white;
   -webkit-text-stroke:.115em var(--ink);
   paint-order:stroke fill;
   text-shadow:0 .075em var(--ink);
