@@ -2,7 +2,6 @@
 
 import { Share2 } from "lucide-react"
 import { toast } from "sonner"
-import { Button } from "@/components/ui/button"
 
 interface ShareButtonProps {
   title: string
@@ -34,12 +33,8 @@ export function ShareButton({ title, excerpt }: ShareButtonProps) {
   }
 
   return (
-    <Button
-      variant="outline"
-      className="border-2 border-border bg-card hover:border-foreground text-foreground font-bold px-6 py-3"
-      onClick={handleShare}
-    >
-      <Share2 className="h-4 w-4 mr-2" /> SHARE ARTICLE
-    </Button>
+    <button type="button" className="collection-button" onClick={handleShare}>
+      Share article <Share2 size={32} aria-hidden="true" />
+    </button>
   )
 }

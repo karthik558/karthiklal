@@ -65,7 +65,7 @@ export default function ProjectGallery({ entries, stacked = false }: { entries: 
             <span>{category}</span>
             <Heading><Link href={`/projects/${id}`}>{title}</Link></Heading>
             <p>{description}</p>
-            <ul aria-label="Technologies">
+            <ul className="tool-badges" aria-label="Technologies">
               {technologies.slice(0, 3).map(tech => <li key={tech}>{tech}</li>)}
             </ul>
             <div className="issue-links">

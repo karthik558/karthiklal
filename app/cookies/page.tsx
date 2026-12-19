@@ -4,10 +4,10 @@ import { ArrowUpRight } from "lucide-react"
 import { LegalCard, LegalContact, LegalGrid, LegalList, LegalPage, LegalSection } from "@/components/legal-page"
 
 const navItems = [
-  { number: "01", label: "Definition", href: "#definition" },
-  { number: "02", label: "Cookie types", href: "#types" },
-  { number: "03", label: "Management", href: "#management" },
-  { number: "04", label: "Third parties", href: "#third-parties" },
+  { id: "definition", label: "Definition" },
+  { id: "types", label: "Cookie types" },
+  { id: "management", label: "Management" },
+  { id: "third-parties", label: "Third parties" },
 ]
 
 const browserLinks = [

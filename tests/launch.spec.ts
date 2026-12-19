@@ -450,6 +450,8 @@ test("ticket cuts follow the divider when cards switch from columns to rows", as
   await page.evaluate(() => document.fonts.ready)
   for (const width of [1366, 390, 768]) {
     await page.setViewportSize({ width, height: 1100 })
+    // Let the responsive layout and scroll anchoring settle before centering the first ticket.
+    await page.evaluate(() => new Promise<void>(resolve => requestAnimationFrame(() => requestAnimationFrame(() => resolve()))))
     for (const selector of [".career-card", ".project-issue", ".credential-ticket", ".review-card", ".story-stage"]) {
       const card = page.locator(selector).first()
       await card.evaluate(el => el.scrollIntoView({ block: "center", behavior: "instant" }))

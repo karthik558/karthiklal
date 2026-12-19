@@ -3,11 +3,11 @@
 import { LegalCard, LegalContact, LegalGrid, LegalList, LegalPage, LegalSection } from "@/components/legal-page"
 
 const navItems = [
-  { number: "01", label: "Agreement", href: "#agreement" },
-  { number: "02", label: "Use license", href: "#license" },
-  { number: "03", label: "Responsibilities", href: "#responsibilities" },
-  { number: "04", label: "Liability", href: "#liability" },
-  { number: "05", label: "General terms", href: "#general" },
+  { id: "agreement", label: "Agreement" },
+  { id: "license", label: "Use license" },
+  { id: "responsibilities", label: "Responsibilities" },
+  { id: "liability", label: "Liability" },
+  { id: "general", label: "General terms" },
 ]
 
 export default function TermsPage() {

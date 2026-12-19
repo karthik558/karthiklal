@@ -33,19 +33,12 @@ export default function ErrorFallback({
             Reference: {error.digest}
           </p>
         )}
-        <div className="mt-9 flex flex-wrap gap-3">
-          <button
-            type="button"
-            onClick={reset}
-            className="inline-flex min-h-12 items-center gap-2 border-2 border-foreground bg-foreground px-5 font-mono text-[10px] font-bold uppercase tracking-widest text-background hover:bg-background hover:text-foreground"
-          >
-            <RotateCcw className="h-4 w-4" /> Try again
+        <div className="mt-9 flex flex-wrap gap-5">
+          <button type="button" onClick={reset} className="collection-button">
+            Try again <RotateCcw size={32} aria-hidden="true" />
           </button>
-          <Link
-            href="/"
-            className="inline-flex min-h-12 items-center gap-2 border-2 border-border px-5 font-mono text-[10px] font-bold uppercase tracking-widest text-foreground hover:border-foreground"
-          >
-            <ArrowLeft className="h-4 w-4" /> Return home
+          <Link href="/" className="collection-button secondary-action">
+            Return home <ArrowLeft size={32} aria-hidden="true" />
           </Link>
         </div>
       </section>

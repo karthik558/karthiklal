@@ -3,11 +3,11 @@
 import { LegalCard, LegalContact, LegalGrid, LegalList, LegalPage, LegalSection } from "@/components/legal-page"
 
 const navItems = [
-  { number: "01", label: "Overview", href: "#overview" },
-  { number: "02", label: "Collection", href: "#collection" },
-  { number: "03", label: "Usage", href: "#usage" },
-  { number: "04", label: "Protection", href: "#protection" },
-  { number: "05", label: "Rights", href: "#rights" },
+  { id: "overview", label: "Overview" },
+  { id: "collection", label: "Collection" },
+  { id: "usage", label: "Usage" },
+  { id: "protection", label: "Protection" },
+  { id: "rights", label: "Rights" },
 ]
 
 export default function PrivacyPolicyPage() {

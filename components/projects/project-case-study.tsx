@@ -5,7 +5,7 @@ import Link from "next/link"
 import { ArrowLeft, ArrowRight, ArrowUpRight, Github } from "lucide-react"
 import PageIntro from "@/components/ui/page-intro"
 import WorkPreview from "@/components/projects/work-preview"
-import { useActiveSection } from "@/hooks/use-active-section"
+import ReadingIndex from "@/components/ui/reading-index"
 import type { ProjectEvidence } from "@/lib/project-evidence"
 
 export interface CaseStudyProject {
@@ -34,19 +34,9 @@ const chapters = [
 ] as const
 
 function CaseChapters({ evidence }: { evidence: ProjectEvidence }) {
-  // Keep short chapters active after an anchor jump, even on tall displays.
-  const activeChapter = useActiveSection(chapters.map(({ id }) => id), 140)
-
   return (
     <div className="case-reading-layout">
-      <nav aria-label="Case study chapters" className="case-index">
-        <p>In this study</p>
-        {chapters.map(({ id, label }, index) => (
-          <a key={id} href={`#${id}`} aria-current={activeChapter === id ? "location" : undefined}>
-            <span aria-hidden="true">0{index + 1}</span>{label}
-          </a>
-        ))}
-      </nav>
+      <ReadingIndex title="In this study" label="Case study chapters" sections={chapters} />
       <div className="case-prose">
         {chapters.map(({ id, label, field }, index) => (
           <section key={id} id={id}>
@@ -101,7 +91,7 @@ export default function ProjectCaseStudy({ project, evidence, previousProject, n
         {evidence && <CaseChapters evidence={evidence} />}
         <section id="build" className="case-technologies">
           <h2>Built with</h2>
-          <ul>{project.technologies.map(tech => <li key={tech}>{tech}</li>)}</ul>
+          <ul className="tool-badges">{project.technologies.map(tech => <li key={tech}>{tech}</li>)}</ul>
         </section>
         <nav className="case-pagination" aria-label="More projects">
           <ProjectLink project={previousProject} />

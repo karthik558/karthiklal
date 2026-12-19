@@ -58,9 +58,9 @@ export default function StoriesClient({ initialStories }: StoriesClientProps) {
       <Link href={`/stories/${story.id}`} className="archive-entry-image story-cover" aria-label={`Read ${story.englishTitle || story.title}`}><Image src={story.coverImage} alt={story.title} fill priority={index < 2} sizes="(min-width: 768px) 50vw, 100vw" className="object-cover" /><span className="archive-image-action" aria-hidden="true"><ArrowUpRight size={22} /></span></Link>
       <div className="archive-entry-heading"><div><p className="studio-label">{story.category} / {story.readTime}</p><h2 lang="ml"><Link href={`/stories/${story.id}`}>{story.title}</Link></h2>{story.englishTitle && <p className="story-english-title">{story.englishTitle}</p>}</div></div>
       <p className="archive-entry-description" lang="ml">{story.excerpt}</p>
-      <div className="archive-entry-footer ticket-divider"><span>{formatDate(story.date)} / {story.totalPages} PAGES</span><Link href={`/stories/${story.id}`} className="studio-text-link">READ STORY <ArrowUpRight size={16} /></Link></div>
+      <div className="archive-entry-footer ticket-divider"><span>{formatDate(story.date)} / {story.totalPages} PAGES</span><Link href={`/stories/${story.id}`} className="studio-text-link">Read story <ArrowUpRight size={16} /></Link></div>
     </article>)}</div>
     {!filteredStories.length && <div className="archive-empty"><h2>No stories found.</h2><p>Try a different keyword or browse all the stories.</p><button className="studio-text-link" onClick={() => {setSearchQuery("");setSelectedCategory("All")}}>Show all stories <ArrowUpRight size={16} /></button></div>}
-    <div className="page-endnote"><p>Some stories start with a conversation.</p><Link href="/contact" className="studio-text-link">SAY HELLO <ArrowUpRight size={18} /></Link></div>
+    <div className="page-endnote"><p>Some stories start with a conversation.</p><Link href="/contact" className="collection-button">Say hello <ArrowUpRight size={32} aria-hidden="true" /></Link></div>
   </div></div>
 }

@@ -103,7 +103,12 @@ export default function CertificationsSection() {
           {item => (
             <article key={item.id} className="credential-ticket">
               <header className="sticker-panel">
-                <p data-issuer={item.issuer}>{item.issuer}</p>
+                <p>
+                  {item.issuer}
+                  <svg className="issuer-tail" viewBox="0 0 22 22" aria-hidden="true">
+                    <path d="M-1 -2H3V1C3 8 11 13 19 15Q22 17 18 18C10 19 3 15 3 21V24H-1" />
+                  </svg>
+                </p>
                 <CredentialSticker emblem={item.emblem} />
               </header>
               <h3>{item.title}</h3>

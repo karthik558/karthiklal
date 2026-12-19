@@ -1,5 +1,6 @@
 import JournalCover from "@/components/blog/journal-cover"
 import PageIntro from "@/components/ui/page-intro"
+import ReadingIndex from "@/components/ui/reading-index"
 import { ArrowLeft, ArrowUpRight, Github } from "lucide-react"
 import { notFound } from "next/navigation"
 import type { Metadata } from "next"
@@ -143,11 +144,13 @@ export default async function BlogPostPage({ params }: { params: Promise<{ id: s
   }
 
   if (!blog) notFound()
-  const headings = blog.content.map((block,index) => ({...block,index})).filter(block => block.type === "heading")
+  const headings = blog.content.flatMap((block, index) =>
+    block.type === "heading" && block.text ? [{ id: `section-${index}`, label: block.text }] : []
+  )
   const related = blogs.filter(post => post.id !== blog.id).sort((a,b) => Number(b.category === blog.category)-Number(a.category === blog.category) || Date.parse(b.date)-Date.parse(a.date)).slice(0,2)
 
   return <div className="article-page page-shell" data-page-tone="blog"><div className="section-container">
-    <Link href="/blog" className="studio-text-link page-back"><ArrowLeft size={15} /> BACK TO ALL ARTICLES</Link>
+    <Link href="/blog" className="studio-text-link page-back"><ArrowLeft size={16} /> Back to all articles</Link>
     <article>
       <StructuredData data={{
         "@type": "BlogPosting",
@@ -163,10 +166,20 @@ export default async function BlogPostPage({ params }: { params: Promise<{ id: s
       <div className="article-meta"><Link href="/#about" rel="author">{blog.author}</Link><time dateTime={blog.date}>{new Date(blog.date).toLocaleDateString('en-US', { year:'numeric',month:'short',day:'numeric',timeZone:'UTC' })}</time><span>{blog.readTime}</span>{blog.repository && <a href={blog.repository} target="_blank" rel="noopener noreferrer" className="studio-text-link"><Github size={15} /> View source repository</a>}</div>
       <div className="article-cover"><JournalCover post={blog} /></div>
       <div className="article-reading-layout">
-        <div className="article-contents"><p className="studio-label">IN THIS ARTICLE</p><nav aria-label="Table of contents">{headings.map(block => <a key={block.index} href={`#section-${block.index}`}>{block.text}</a>)}</nav><p className="studio-label">WRITTEN BY<br />{blog.author}</p></div>
-        <div className="article-prose"><div className="article-body">{blog.content.map((block,index) => renderContentBlock(block,index))}</div><div className="article-tags">{blog.tags.map(tag => <span key={tag}>#{tag}</span>)}</div></div>
+        {headings.length > 0 && <ReadingIndex title="In this article" label="Table of contents" sections={headings} />}
+        <div className="article-prose">
+          <div className="article-body">{blog.content.map((block,index) => renderContentBlock(block,index))}</div>
+          <ul className="tool-badges mt-10" aria-label="Article tags">
+            {blog.tags.map(tag => <li key={tag}>#{tag}</li>)}
+          </ul>
+        </div>
       </div>
-      <footer className="article-share"><ShareButton title={blog.title} excerpt={blog.excerpt} /><Link href="/blog" className="studio-text-link">VIEW ALL ARTICLES <ArrowUpRight size={16} /></Link></footer>
+      <footer className="article-share">
+        <ShareButton title={blog.title} excerpt={blog.excerpt} />
+        <Link href="/blog" className="collection-button secondary-action">
+          View all articles <ArrowUpRight size={32} aria-hidden="true" />
+        </Link>
+      </footer>
     </article>
     <section className="article-related"><h2>Another rabbit hole.</h2><div>{related.map(post => <Link key={post.id} href={`/blog/${post.id}`}><span className="studio-label">{post.category} / {post.readTime}</span><h3 className="ticket-divider">{post.title} ↗</h3></Link>)}</div></section>
   </div></div>

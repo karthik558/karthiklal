@@ -88,6 +88,6 @@ export default function ProjectsPage() {
     <ProjectGallery entries={filteredProjects} />
     {!filteredProjects.length && <div className="archive-empty"><h2>No projects found.</h2><p>Try a shorter name, or search for a tool like Rust.</p><button onClick={resetFilters} className="studio-text-link">Show all projects <ArrowUpRight size={16} /></button></div>}
     </>}
-    <div className="page-endnote"><p>Have something in mind?</p><Link href="/contact" className="studio-text-link">LET’S BUILD IT <ArrowUpRight size={18} /></Link></div>
+    <div className="page-endnote"><p>Have something in mind?</p><Link href="/contact" className="collection-button">Let’s build it <ArrowUpRight size={32} aria-hidden="true" /></Link></div>
   </div></div>
 }

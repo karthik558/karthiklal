@@ -37,6 +37,6 @@ export default function BlogPage() {
       ))}
     </div>
     {filtered.length===0 && <div className="journal-empty"><h2>No notes on that one yet.</h2><p>Try another topic or clear your filters to explore the journal.</p><button className="studio-text-link" onClick={() => {setQuery("");setCategory("All")}}>Show all articles <ArrowUpRight size={18}/></button></div>}
-    </section><div className="journal-endnote"><p>Always learning.<br /><em>Occasionally writing it down.</em></p><Link href="/contact" className="studio-text-link">LET’S EXCHANGE IDEAS <ArrowUpRight size={18}/></Link></div>
+    </section><div className="journal-endnote"><p>Always learning.<br /><em>Occasionally writing it down.</em></p><Link href="/contact" className="collection-button">Let’s exchange ideas <ArrowUpRight size={32} aria-hidden="true" /></Link></div>
   </div></div>
 }
