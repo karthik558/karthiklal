@@ -287,7 +287,8 @@ function createSculptures() {
       return bulb
     },
     lock(p: number) {
-      lock.rotation.set(.18, (p - .55) * 3, -.14)
+      // Keep the keyhole visible as the panel enters and leaves the viewport.
+      lock.rotation.set(.18, (p - .5) * 1.6, -.14)
       latch.position.y = .22 + .19 * Math.max(0, 1 - p * 2)
       return lock
     },
