@@ -84,8 +84,8 @@ function CustomTooltip({ active, payload, label }: CustomTooltipProps) {
   if (!active || !payload?.length) return null
 
   return (
-    <div className="bg-card/95 border border-border/80 p-3 shadow-xl font-mono text-xs uppercase space-y-1 z-50 text-foreground backdrop-blur-md">
-      <p className="font-bold border-b border-border/70 pb-1 text-primary">{label}</p>
+    <div className="studio-tooltip bg-card p-3 font-sans text-xs space-y-1 z-50 text-foreground">
+      <p className="font-bold border-b border-dashed border-border pb-1 text-primary">{label}</p>
       {payload.map((item, index) => (
         <p key={`${String(item.name)}-${index}`} className="flex items-center justify-between gap-4 font-mono text-[11px]">
           <span className="text-muted-foreground">{item.name}:</span>

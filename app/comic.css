@@ -1178,6 +1178,18 @@ canvas[data-sculpture=bird]:not(.rendered) { background:url("/art/messenger-bird
 .sky-toggle svg { width:17px; height:17px; stroke-width:2.4; }
 @media(max-width:1023px) {
   .comic-header { --control-height:42px; gap:clamp(6px,2.8vw,14px); }
+  header:has(.comic-header[data-floating]) {
+    padding-bottom:8px;
+    background:color-mix(in srgb,hsl(var(--card)) 94%,transparent);
+    backdrop-filter:blur(10px);
+    -webkit-backdrop-filter:blur(10px);
+    border-bottom:2px solid var(--ink);
+    box-shadow:0 4px 0 var(--ink);
+  }
+  .dark header:has(.comic-header[data-floating]) {
+    border-bottom-color:var(--sheet-edge);
+    box-shadow:0 4px 0 #030617;
+  }
   .cover-controls { gap:12px; }
   .sky-toggle { height:42px; }
   .mobile-nav-panel nav { padding-bottom:10px; }
@@ -1888,7 +1900,7 @@ canvas[data-sculpture=bird]:not(.rendered) { background:url("/art/messenger-bird
 }
 @media(prefers-reduced-motion:no-preference) {
   body:not(:has(.editorial-preloader)) .page-intro h1 { animation:ink-rise .36s ease-out backwards; }
-  body:not(:has(.editorial-preloader)) .page-intro .studio-serif { display:inline-block; animation:draw-line .45s backwards; }
+  body:not(:has(.editorial-preloader)) .page-intro .studio-serif { display:inline-block; animation:ink-rise .32s ease-out backwards; }
   body:not(:has(.editorial-preloader)) .page-stage-art {
     animation:page-in .6s backwards, float-art 3.6s .6s ease-in-out infinite alternate;
   }
@@ -3562,13 +3574,13 @@ article:nth-of-type(even) .tool-sticker { rotate:7deg; }
   #journal .story-poster { position:relative; grid-area:1/1; width:100%; aspect-ratio:1.55; border-radius:var(--inside) var(--inside) 0 0; }
   .story-poster > span { mask-image:linear-gradient(black 68%,transparent); }
   .story-poster .journal-cover > svg { width:100%; height:72%; top:1%; }
-  .story-link { grid-area:1/1; display:grid; padding:10px 12px; margin:0 12px 7%; min-height:44px; }
-  .story-link span { font-size:14px; gap:2px; }
+  .story-link { grid-area:3/1; justify-self:end; align-self:center; display:grid; padding:10px 14px; margin:10px var(--gutter) 16px; min-height:44px; }
+  .story-link span { font-size:14px; gap:3px; }
   .story-copy { margin-top:-7%; padding:0 var(--gutter); }
   .story-copy h3 { font-size:clamp(27px,7.8vw,38px); }
   .story-copy p { margin:10px 0 14px; max-width:44ch; }
   .story-copy span { font-size:28px; }
-  .story-controls { margin:14px var(--gutter) 8px; }
+  .story-controls { grid-area:3/1; justify-self:start; align-self:center; margin:10px 0 16px var(--gutter); padding-top:0; border-top:0; }
   .story-clouds i:first-child { bottom:-9%; }
   .story-clouds i:last-child { top:-6%; }
 }
@@ -3630,13 +3642,14 @@ article:nth-of-type(even) .tool-sticker { rotate:7deg; }
   .flight-stop { display:none; }
 }
 @media(prefers-reduced-motion:no-preference) {
-  .section-heading-copy.reveal-arrived h2 { animation:ink-in .68s cubic-bezier(.2,.9,.25,1.08) both; }
-  .section-heading-copy.reveal-arrived .studio-serif { animation:draw-line .48s .06s both; }
-  .reveal-arrived:not(.section-heading-copy,.profile-poster,.journal-card,.career-card,.credential-ticket,.review-card,:focus-within) {
-    animation:panel-in .65s cubic-bezier(.18,.86,.26,1.14) backwards;
+  .section-heading-copy.reveal-arrived h2 { animation:ink-in .45s cubic-bezier(.2,.9,.25,1.08) both; }
+  .section-heading-copy.reveal-arrived .studio-serif { animation:ink-rise .3s ease-out both; }
+  .reveal-arrived:not(.section-heading-copy,.profile-poster,.journal-card,.career-card,.credential-ticket,.review-card,.toolkit-card,:focus-within) {
+    animation:panel-in .42s cubic-bezier(.18,.86,.26,1.14) backwards;
   }
-  :is(.principle-grid,.landing-columns,.journal-grid) > .reveal-arrived:nth-child(3n+2), .toolkit-grid > .reveal-arrived:nth-of-type(3n+2) { animation-delay:.09s; }
-  :is(.principle-grid,.landing-columns,.journal-grid) > .reveal-arrived:nth-child(3n), .toolkit-grid > .reveal-arrived:nth-of-type(3n) { animation-delay:.17s; }
+  .toolkit-card.reveal-arrived { animation:deal-review .32s ease-out backwards; }
+  :is(.principle-grid,.landing-columns,.journal-grid) > .reveal-arrived:nth-child(3n+2) { animation-delay:.05s; }
+  :is(.principle-grid,.landing-columns,.journal-grid) > .reveal-arrived:nth-child(3n) { animation-delay:.1s; }
   :is(.profile-poster,.journal-card).reveal-arrived { animation:ink-rise .44s ease-out backwards; }
   /* The reviews overlap while pinned. Keep the paper opaque throughout. */
   .review-card.reveal-arrived { animation:deal-review .46s cubic-bezier(.2,.85,.3,1.12) backwards; }
