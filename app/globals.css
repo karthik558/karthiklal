@@ -50,8 +50,11 @@ a :where(p, h1, h2, h3, h4, h5, h6), button :where(p, h1, h2, h3, h4, h5, h6) {
 @media (pointer: fine) and (hover: hover) and (min-width: 901px) and (forced-colors: none) {
   body:has(#main-content,.admin-studio) {
     --site-cursor: url("/cursor/cursor.svg") 3 3, auto;
-    --site-text: url("/cursor/text.svg") 9 13, text;
+    --site-text: url("/cursor/text.svg") 8 12, text;
     --site-pointer: url("/cursor/pointer.svg") 10 3, pointer;
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .cursor-pop { display:block; }
   }
 }
 

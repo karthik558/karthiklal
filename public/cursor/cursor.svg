@@ -1,9 +1,13 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 32 32">
+  <defs>
+    <path id="plane" d="M3 3 29 12 19 17 20 25 14 22 10 29Z"/>
+  </defs>
   <g stroke-linejoin="round" stroke-linecap="round">
-    <path d="M3 3 29 12 19 17 20 25 14 22 10 29Z" fill="#fff" stroke="#fff" stroke-width="5"/>
-    <path d="M3 3 29 12 19 17 20 25 14 22 10 29Z" fill="#ffd040" stroke="#101225" stroke-width="2.2"/>
-    <path d="M3 3 19 17 20 25 14 22Z" fill="#ff6041" stroke="#101225" stroke-width="1.6"/>
-    <path d="m14 22 6 3-4-6Z" fill="#101225"/>
-    <path d="m12 8 10 3.4" fill="none" stroke="#fff6cc" stroke-width="1.6"/>
+    <use href="#plane" fill="#ffd040" stroke="white" stroke-width="5"/>
+    <path fill="#fff6d8" d="M3 3 14 22 10 29Z"/>
+    <path fill="#ff7043" stroke="#101225" stroke-width="1.6" d="M3 3 19 17 20 25 14 22Z"/>
+    <path fill="#101225" d="m14 22 6 3-4-6Z"/>
+    <path stroke="white" stroke-width="1.6" d="m13 8.5 9 3.1"/>
+    <use href="#plane" fill="none" stroke="#101225" stroke-width="2.1"/>
   </g>
 </svg>

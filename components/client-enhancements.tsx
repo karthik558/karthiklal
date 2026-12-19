@@ -1,7 +1,7 @@
 "use client"
 
 import dynamic from "next/dynamic"
-import { useEffect, useState } from "react"
+import { useEffect, useRef, useState } from "react"
 import { useTicketCutouts } from "@/hooks/use-ticket-cutouts"
 import {
   playClickSound,
@@ -18,6 +18,7 @@ const SmoothScroll = dynamic(() => import("@/components/smooth-scroll"), {
 
 export default function ClientEnhancements() {
   const [enabled, setEnabled] = useState(false)
+  const cursorPop = useRef<SVGSVGElement>(null)
   useTicketCutouts()
 
   useEffect(() => {
@@ -98,13 +99,13 @@ export default function ClientEnhancements() {
     return () => window.removeEventListener("keydown", handleKeyDown, { capture: true })
   }, [])
 
-  // Throttled hover audio on interactive elements (desktop only)
+  // One brief accent at the point of entry. The browser keeps moving the cursor.
   useEffect(() => {
     const finePointer = window.matchMedia("(hover: hover) and (pointer: fine)").matches
     if (!finePointer) return
 
     let lastHoverTime = 0
-    let lastHoverTarget: Element | null = null
+    const pop = cursorPop.current
 
     const handlePointerOver = (event: PointerEvent) => {
       const target = event.target as Element | null
@@ -113,8 +114,18 @@ export default function ClientEnhancements() {
       const interactive = target.closest(
         'a, button, [role="button"], input[type="button"], input[type="submit"], [data-cursor-type="button"], [data-cursor-type="link"]'
       )
-      if (!interactive || interactive === lastHoverTarget) return
-      lastHoverTarget = interactive
+      if (!interactive || (event.relatedTarget instanceof Node && interactive.contains(event.relatedTarget))) return
+      if (event.pointerType === "mouse" && !event.buttons && pop?.getClientRects().length &&
+          !interactive.matches(':disabled, [aria-disabled="true"]')) {
+        pop.getAnimations().forEach(animation => animation.cancel())
+        pop.style.left = `${event.clientX}px`
+        pop.style.top = `${event.clientY}px`
+        pop.animate([
+          { transform: "scale(.55)", opacity: 0 },
+          { transform: "scale(1)", opacity: 1, offset: .35 },
+          { transform: "scale(1.25)", opacity: 0 },
+        ], { duration: 240, easing: "ease-out" })
+      }
 
       const now = performance.now()
       if (now - lastHoverTime >= 180) {
@@ -156,6 +167,12 @@ export default function ClientEnhancements() {
 
   return (
     <>
+      <svg ref={cursorPop} aria-hidden="true" className="cursor-pop pointer-events-none fixed z-[100000] hidden opacity-0"
+        width="36" height="36" viewBox="-18 -18 36 36" style={{ translate: "-50% -50%" }}
+        strokeLinecap="round">
+        <path d="M-7 0H-12M-5-5L-9-9M2-7L4-12" stroke="var(--ink)" strokeWidth="4" />
+        <path d="M-7 0H-12M-5-5L-9-9M2-7L4-12" stroke="var(--sun)" strokeWidth="2" />
+      </svg>
       {enabled && <SmoothScroll />}
     </>
   )
