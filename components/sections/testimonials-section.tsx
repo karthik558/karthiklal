@@ -1,6 +1,6 @@
 "use client"
 
-import { type CSSProperties, useState } from "react"
+import { useState } from "react"
 import { ArrowUpRight } from "lucide-react"
 import CollectionAction from "@/components/ui/collection-action"
 import Sculpture from "@/components/ui/sculpture"
@@ -24,10 +24,7 @@ export default function TestimonialsSection() {
         </div>
         <div className="review-cards" id="client-reviews">
           {visibleReviews.map((review, index) => (
-            <figure className="review-card" key={review.id} style={{
-              "--deck-order": visibleReviews.length - index,
-              "--deck-edge": `${Math.max(0, 3 - index) * 8}px`,
-            } as CSSProperties}>
+            <figure className="review-card" key={review.id}>
               <div className="review-detail" aria-hidden="true">
                 <span>“</span>
                 <span>{String(index + 1).padStart(2, "0")} / {reviews.length}</span>

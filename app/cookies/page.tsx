@@ -40,20 +40,13 @@ export default function CookiePolicyPage() {
 
       <LegalSection number="02" id="types" title="Cookies used" intro="The site may use the following categories. Optional categories are used only where enabled and applicable.">
         <div className="space-y-6">
-          <div className="border border-border bg-card/60 p-5 sm:p-7">
-            <div className="flex flex-wrap items-start justify-between gap-4">
-              <div>
-                <p className="registry-kicker">Category 01</p>
-                <h3 className="mt-1.5 font-display text-xl font-semibold tracking-tight text-foreground sm:text-2xl">Essential cookies</h3>
-              </div>
-              <span className="registry-status">Required</span>
-            </div>
-            <p className="mt-3 text-sm leading-6 text-muted-foreground">Necessary for the website to function and generally cannot be disabled through the site.</p>
+          <LegalCard title="Essential cookies" tag="Required">
+            <p>Necessary for the website to function and generally cannot be disabled through the site.</p>
             <div className="mt-5"><LegalList items={[
               { title: "Theme preference", text: "Remembers whether you selected light or dark mode." },
               { title: "Security", text: "Supports protection against malicious requests and abuse." },
             ]} /></div>
-          </div>
+          </LegalCard>
 
           <LegalGrid>
             <LegalCard title="Analytics" tag="Optional">

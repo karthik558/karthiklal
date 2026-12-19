@@ -4,7 +4,7 @@ import PageIntro from "@/components/ui/page-intro"
 import { useMemo, useState } from "react"
 import JournalCover from "@/components/blog/journal-cover"
 import Link from "next/link"
-import { ArrowUpRight, Search, X } from "lucide-react"
+import { ArrowUpRight, CalendarDays, Clock3, Search, X } from "lucide-react"
 import data from "@/public/data/blogs.json"
 const posts = [...data.blogs].sort((a,b) => Date.parse(b.date)-Date.parse(a.date))
 const categories = ["All", ...new Set(posts.map(p => p.category))]
@@ -29,8 +29,8 @@ export default function BlogPage() {
           <h3><Link href={`/blog/${post.id}`}>{post.title}</Link></h3>
           <p className="journal-excerpt">{post.excerpt}</p>
           <Link href={`/blog/${post.id}`} className="journal-card-bottom ticket-divider">
-            <time dateTime={post.date}>{date(post.date)}</time>
-            <span>{post.readTime}</span>
+            <time className="meta-badge" dateTime={post.date}><CalendarDays aria-hidden="true" />{date(post.date)}</time>
+            <span className="meta-badge"><Clock3 aria-hidden="true" />{post.readTime}</span>
             <ArrowUpRight size={20} aria-hidden="true" /><span className="sr-only">Read {post.title}</span>
           </Link>
         </article>

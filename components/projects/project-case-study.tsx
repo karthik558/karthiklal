@@ -41,7 +41,7 @@ function CaseChapters({ evidence }: { evidence: ProjectEvidence }) {
         {chapters.map(({ id, label, field }, index) => (
           <section key={id} id={id}>
             <h2><span aria-hidden="true">0{index + 1}</span>{label}</h2>
-            <p>{evidence[field]}</p>
+            <p className="ticket-divider">{evidence[field]}</p>
           </section>
         ))}
       </div>

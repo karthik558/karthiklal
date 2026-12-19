@@ -14,16 +14,19 @@ export default function PageIntro({
   title,
   accent,
   tone,
+  eyebrow,
 }: {
   title: string
   accent?: string
   tone?: PageTone
+  eyebrow?: string
 }) {
   return (
     <header className="page-intro" data-page-tone={tone}>
       <div className="page-tint" aria-hidden="true">
         <Clouds className="page-clouds" count={2} />
       </div>
+      {eyebrow && <p className="page-eyebrow">{eyebrow}</p>}
       <EditorialHeading title={title} accent={accent} />
       {tone && (
         <div className="page-stage" aria-hidden="true">

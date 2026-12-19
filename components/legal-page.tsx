@@ -4,7 +4,7 @@ import PageIntro, { type PageTone } from "@/components/ui/page-intro"
 import ReadingIndex, { type ReadingSection } from "@/components/ui/reading-index"
 import type { ReactNode } from "react"
 import Link from "next/link"
-import { ArrowLeft, ArrowUpRight } from "lucide-react"
+import { ArrowLeft, ArrowUpRight, CalendarDays, Files } from "lucide-react"
 
 export function LegalPage({
   title,
@@ -31,8 +31,8 @@ export function LegalPage({
         <PageIntro tone={tone} title={title} accent={outlinedTitle} />
 
         <dl className="article-meta" aria-label="Document details">
-          <div className="flex gap-2"><dt>Version</dt><dd>01.00</dd></div>
-          <div className="flex gap-2"><dt>Updated</dt><dd>{lastUpdated}</dd></div>
+          <div className="meta-badge"><dt><Files aria-hidden="true" />Version</dt><dd>01.00</dd></div>
+          <div className="meta-badge"><dt><CalendarDays aria-hidden="true" />Updated</dt><dd>{lastUpdated}</dd></div>
         </dl>
         <div className="grid grid-cols-1 gap-8 lg:grid-cols-[minmax(215px,1fr)_3fr] lg:gap-10">
           <ReadingIndex title="On this page" label="On this page" sections={navItems} />

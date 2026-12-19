@@ -299,24 +299,26 @@ test("homepage project picker and toolkit lists work across breakpoints", async 
   }
 })
 
-test("mobile testimonials enter in reading order and stack below the header", async ({ page }) => {
-  await page.setViewportSize({ width: 390, height: 844 })
-  await page.emulateMedia({ reducedMotion: "no-preference" })
-  await visit(page, "/#testimonials")
-  await page.evaluate(() => document.fonts.ready)
-  const cards = page.locator(".review-card")
-  await expect(cards.first()).toHaveCSS("position", "sticky")
-  await expect.poll(() => cards.evaluateAll(([first, second]) =>
-    second.getBoundingClientRect().top >= first.getBoundingClientRect().bottom
-  )).toBe(true)
-  await cards.nth(1).evaluate(el => el.scrollIntoView({ block: "start", behavior: "instant" }))
-  await expect.poll(() => cards.evaluateAll(([first, second]) => {
-    const header = document.querySelector(".comic-header")!.getBoundingClientRect()
-    const rect = second.getBoundingClientRect()
-    return rect.top >= header.bottom && rect.top < first.getBoundingClientRect().bottom &&
-      second.contains(document.elementFromPoint(rect.left + rect.width / 2, rect.top + 40))
-  })).toBe(true)
-})
+for (const width of [390, 1366]) {
+  test(`testimonials enter in reading order and stack below the header at ${width}px`, async ({ page }) => {
+    await page.setViewportSize({ width, height: 844 })
+    await page.emulateMedia({ reducedMotion: "no-preference" })
+    await visit(page, "/#testimonials")
+    await page.evaluate(() => document.fonts.ready)
+    const cards = page.locator(".review-card")
+    await expect(cards.first()).toHaveCSS("position", "sticky")
+    await expect.poll(() => cards.evaluateAll(([first, second]) =>
+      second.getBoundingClientRect().top >= first.getBoundingClientRect().bottom
+    )).toBe(true)
+    await cards.nth(1).evaluate(el => el.scrollIntoView({ block: "start", behavior: "instant" }))
+    await expect.poll(() => cards.evaluateAll(([first, second]) => {
+      const header = document.querySelector(".comic-header")!.getBoundingClientRect()
+      const rect = second.getBoundingClientRect()
+      return rect.top >= header.bottom && rect.top < first.getBoundingClientRect().bottom &&
+        second.contains(document.elementFromPoint(rect.left + rect.width / 2, rect.top + 40))
+    })).toBe(true)
+  })
+}
 
 test("an unavailable project image leaves its case study accessible", async ({ page }) => {
   await page.route(/clario\.webp/i, route => route.abort())

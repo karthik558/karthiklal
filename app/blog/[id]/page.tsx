@@ -1,7 +1,7 @@
 import JournalCover from "@/components/blog/journal-cover"
 import PageIntro from "@/components/ui/page-intro"
 import ReadingIndex from "@/components/ui/reading-index"
-import { ArrowLeft, ArrowUpRight, Github } from "lucide-react"
+import { ArrowLeft, ArrowUpRight, CalendarDays, Feather, Github } from "lucide-react"
 import { notFound } from "next/navigation"
 import type { Metadata } from "next"
 import { pageMetadata, personId, siteUrl } from "@/lib/seo"
@@ -113,18 +113,15 @@ export default async function BlogPostPage({ params }: { params: Promise<{ id: s
 
       case 'code':
         return (
-          <div key={index} className="my-6">
-            <pre className="bg-muted rounded-lg p-4 overflow-x-auto">
-              <code className={`language-${block.language || 'text'} text-sm`}>
-                {block.code}
-              </code>
-            </pre>
-          </div>
+          <figure key={index} className="article-code">
+            <figcaption>{block.language || "Code"}</figcaption>
+            <pre tabIndex={0} aria-label={`${block.language || "Code"} example`}><code>{block.code}</code></pre>
+          </figure>
         )
 
       case 'list':
         return (
-          <ul key={index} className="list-disc list-inside space-y-2 mb-6 text-muted-foreground">
+          <ul key={index} role="list" className="space-y-2 mb-6 text-muted-foreground">
             {block.items?.map((item, itemIndex) => (
               <li key={itemIndex}>{item}</li>
             ))}
@@ -162,8 +159,17 @@ export default async function BlogPostPage({ params }: { params: Promise<{ id: s
         articleSection: blog.category,
         author: { "@type": "Person", "@id": personId, name: blog.author, url: siteUrl.href },
       }} />
-      <PageIntro title={blog.title} />
-      <div className="article-meta"><Link href="/#about" rel="author">{blog.author}</Link><time dateTime={blog.date}>{new Date(blog.date).toLocaleDateString('en-US', { year:'numeric',month:'short',day:'numeric',timeZone:'UTC' })}</time><span>{blog.readTime}</span>{blog.repository && <a href={blog.repository} target="_blank" rel="noopener noreferrer" className="studio-text-link"><Github size={15} /> View source repository</a>}</div>
+      <PageIntro title={blog.title} eyebrow={`${blog.category} · ${blog.readTime}`} />
+      <div className="article-meta">
+        <Link href="/#about" rel="author" className="meta-badge">
+          <Feather aria-hidden="true" />{blog.author}
+        </Link>
+        <time dateTime={blog.date} className="meta-badge">
+          <CalendarDays aria-hidden="true" />
+          {new Date(blog.date).toLocaleDateString('en-US', { year:'numeric',month:'short',day:'numeric',timeZone:'UTC' })}
+        </time>
+        {blog.repository && <a href={blog.repository} target="_blank" rel="noopener noreferrer" className="studio-text-link"><Github size={15} /> View source repository</a>}
+      </div>
       <div className="article-cover"><JournalCover post={blog} /></div>
       <div className="article-reading-layout">
         {headings.length > 0 && <ReadingIndex title="In this article" label="Table of contents" sections={headings} />}
