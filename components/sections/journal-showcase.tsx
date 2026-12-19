@@ -41,7 +41,7 @@ export default function JournalShowcase({ posts }: { posts: Story[] }) {
             <article key={item.id} inert={active !== index}>
               <h3>{item.title}</h3>
               <p>{item.summary}</p>
-              <span>{item.author}</span>
+              <span className="story-author">{item.author}</span>
             </article>
           ))}
         </div>
