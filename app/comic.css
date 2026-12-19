@@ -3912,9 +3912,13 @@ article:nth-of-type(even) .tool-sticker { rotate:7deg; }
   border-color:var(--sheet-edge);
 }
 .dark #main-content .legal-note {
-  background:color-mix(in srgb,var(--page-accent) 9%,var(--sheet));
+  --panel:var(--aqua);
+  background:color-mix(in srgb,var(--panel) 18%,var(--sheet));
+  border-color:color-mix(in srgb,var(--panel) 55%,var(--sheet-edge));
 }
-.dark .legal-note h3 { color:var(--page-accent-ink); }
+.dark #main-content .legal-note:nth-child(3n+2) { --panel:var(--peach); }
+.dark #main-content .legal-note:nth-child(3n+3) { --panel:var(--lime); }
+.dark .legal-note h3 { color:var(--panel); }
 .dark .contact-form-panel h2 { color:white; }
 .dark #main-content .contact-page button[type=submit] { background:white; color:var(--ink); }
 .dark #main-content .registry-year .select-trigger,.dark .site-select ul {
@@ -4215,19 +4219,19 @@ dialog.modal-panel.panel-right[open] { inset:0 0 0 auto; margin:0; width:min(100
   border-radius:999px;
 }
 
-#main-content .case-prose section {
-  border-top:7px solid var(--panel,var(--sun));
+#main-content .project-archive .archive-entry:nth-of-type(4n+1) { --panel:var(--peach); }
+#main-content .project-archive .archive-entry:nth-of-type(4n+2) { --panel:var(--aqua); }
+#main-content .project-archive .archive-entry:nth-of-type(4n+3) { --panel:var(--rose); }
+#main-content .project-archive .archive-entry:nth-of-type(4n) { --panel:var(--lime); }
+#main-content .project-archive .archive-entry {
+  box-shadow:inset 0 6px var(--panel),var(--cutout);
 }
 
-#main-content .project-archive .archive-entry:nth-of-type(4n+1) { border-top:7px solid var(--peach); }
-#main-content .project-archive .archive-entry:nth-of-type(4n+2) { border-top:7px solid var(--aqua); }
-#main-content .project-archive .archive-entry:nth-of-type(4n+3) { border-top:7px solid var(--rose); }
-#main-content .project-archive .archive-entry:nth-of-type(4n) { border-top:7px solid var(--lime); }
-
-#main-content .legal-section:nth-of-type(4n+1) { border-top:7px solid var(--aqua); }
-#main-content .legal-section:nth-of-type(4n+2) { border-top:7px solid var(--peach); }
-#main-content .legal-section:nth-of-type(4n+3) { border-top:7px solid var(--lime); }
-#main-content .legal-section:nth-of-type(4n) { border-top:7px solid var(--rose); }
+#main-content .legal-section:nth-of-type(4n+1) { --panel:var(--aqua); }
+#main-content .legal-section:nth-of-type(4n+2) { --panel:var(--peach); }
+#main-content .legal-section:nth-of-type(4n+3) { --panel:var(--lime); }
+#main-content .legal-section:nth-of-type(4n) { --panel:var(--rose); }
+#main-content .legal-section h2 span { background:var(--panel,var(--page-tint-2)); color:var(--ink); }
 #main-content .legal-page .reading-index {
   opacity:1;
 }
