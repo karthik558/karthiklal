@@ -1191,18 +1191,6 @@ canvas[data-sculpture=bird]:not(.rendered) { background:url("/art/messenger-bird
 .sky-toggle svg { width:17px; height:17px; stroke-width:2.4; }
 @media(max-width:1023px) {
   .comic-header { --control-height:42px; gap:clamp(6px,2.8vw,14px); }
-  header:has(.comic-header[data-floating]) {
-    padding-bottom:8px;
-    background:color-mix(in srgb,hsl(var(--card)) 94%,transparent);
-    backdrop-filter:blur(10px);
-    -webkit-backdrop-filter:blur(10px);
-    border-bottom:2px solid var(--ink);
-    box-shadow:0 4px 0 var(--ink);
-  }
-  .dark header:has(.comic-header[data-floating]) {
-    border-bottom-color:var(--sheet-edge);
-    box-shadow:0 4px 0 #030617;
-  }
   .cover-controls { gap:12px; }
   .sky-toggle { height:42px; }
   .mobile-nav-panel nav { padding-bottom:10px; }
