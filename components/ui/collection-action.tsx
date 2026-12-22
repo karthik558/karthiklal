@@ -5,7 +5,6 @@ import { ArrowDown, ArrowRight } from "lucide-react"
 import { useLayoutEffect } from "react"
 import { flushSync } from "react-dom"
 import { scrollToPosition } from "@/lib/scroll-utils"
-import { playClickSound } from "@/lib/sound-fx"
 
 const rays = (
   <svg className="collection-rays" aria-hidden="true" viewBox="0 0 32 44" fill="currentColor">
@@ -31,7 +30,6 @@ function toggleCollection(button: HTMLButtonElement, { expanded, controls, onExp
   const animations = grid.getAnimations()
   if (animations.some(animation => animation.id === "fold")) return
   animations.find(animation => animation.id === "settle")?.cancel()
-  playClickSound()
 
   if (expanded) {
     // Fold the last cards away, then swap in the preview at the same screen position.

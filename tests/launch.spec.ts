@@ -728,3 +728,89 @@ test("article contents collapse only on narrow screens and keep real chapter lin
   await expect(first).toBeVisible()
   await expect(page.locator(".article-related a .journal-cover")).toHaveCount(2)
 })
+
+test("background music is opt-in and the speaker pauses and resumes one track", async ({ page }) => {
+  await page.addInitScript(() => {
+    localStorage.setItem("portfolio_sound_profile", "retro")
+    localStorage.setItem("sound_enabled", "true")
+  })
+  const requests: string[] = []
+  page.on("request", request => {
+    if (request.resourceType() === "media") requests.push(request.url())
+  })
+  await visit(page, "/")
+  const speaker = page.getByRole("button", { name: "Background music" })
+  const track = page.locator("audio")
+  const position = () => track.evaluate((el: HTMLAudioElement) => el.currentTime)
+  await expect(speaker).toHaveAttribute("aria-pressed", "false")
+  await speaker.hover()
+  await page.getByRole("switch", { name: "Dark mode" }).click()
+  await expect(track).toHaveJSProperty("paused", true)
+  expect(requests).toHaveLength(0)
+
+  await speaker.click()
+  await expect(speaker).toHaveAttribute("aria-pressed", "true")
+  await expect(track).toHaveJSProperty("loop", true)
+  await expect.poll(position).toBeGreaterThan(0.2)
+  await speaker.press("Space")
+  await expect(track).toHaveJSProperty("paused", true)
+  const paused = await position()
+
+  await page.setViewportSize({ width: 360, height: 800 })
+  await speaker.press("Enter")
+  await expect.poll(position).toBeGreaterThan(paused)
+  await page.locator(".comic-header").getByRole("link", { name: "Contact" }).click()
+  await expect(page).toHaveURL(/\/contact$/)
+  await expect(track).toHaveJSProperty("paused", false)
+  await speaker.click()
+  await expect(speaker).toHaveAttribute("aria-pressed", "false")
+  expect(await position()).toBeGreaterThan(paused)
+  expect(new Set(requests).size).toBe(1)
+
+  await page.reload()
+  await expect(track).toHaveJSProperty("paused", true)
+  await expect(track).not.toHaveAttribute("src")
+})
+
+test("a failed music request leaves the speaker off and allows a retry", async ({ page }) => {
+  await page.route("**/audio/paper-skies.mp3", route => route.abort(), { times: 1 })
+  await visit(page, "/blog")
+  const speaker = page.getByRole("button", { name: "Background music" })
+  await speaker.click()
+  await expect(page.getByText("Couldn’t play the music. Try again.")).toBeVisible()
+  await expect(speaker).toHaveAttribute("aria-pressed", "false")
+  await speaker.click()
+  await expect.poll(() => page.locator("audio").evaluate((el: HTMLAudioElement) => el.currentTime)).toBeGreaterThan(0)
+  await speaker.click()
+  await expect(speaker).toHaveAttribute("aria-pressed", "false")
+})
+
+test("a second tap cancels pending music and the same recording loops on resume", async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 })
+  let release!: () => void
+  const pending = new Promise<void>(resolve => { release = resolve })
+  await page.route("**/audio/paper-skies.mp3", async route => {
+    await pending
+    await route.continue()
+  })
+  await visit(page, "/")
+  const speaker = page.getByRole("button", { name: "Background music" })
+  const track = page.locator("audio")
+  const requested = page.waitForRequest("**/audio/paper-skies.mp3")
+  try {
+    await speaker.click()
+    await requested
+    await speaker.click()
+  } finally {
+    release()
+  }
+  await expect(speaker).toHaveAttribute("aria-pressed", "false")
+  await expect(track).toHaveJSProperty("paused", true)
+  await expect(page.getByText("Couldn’t play the music. Try again.")).toHaveCount(0)
+  await speaker.click()
+  await expect.poll(() => track.evaluate((el: HTMLAudioElement) => el.currentTime)).toBeGreaterThan(0)
+  await track.evaluate((el: HTMLAudioElement) => { el.currentTime = el.duration - 0.3 })
+  await expect.poll(() => track.evaluate((el: HTMLAudioElement) => el.currentTime)).toBeLessThan(2)
+  await expect(track).toHaveJSProperty("paused", false)
+  await speaker.click()
+})

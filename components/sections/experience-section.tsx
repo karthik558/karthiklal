@@ -7,7 +7,6 @@ import RecordGrid from "@/components/ui/record-grid"
 import RegistryFilters from "@/components/ui/registry-filters"
 import experiencesData from "@/public/data/experiences.json"
 import educationData from "@/public/data/education.json"
-import { playClickSound } from "@/lib/sound-fx"
 
 type Track = "all" | "work" | "education"
 type TimelineItem = {
@@ -95,14 +94,12 @@ export default function ExperienceSection() {
   )
 
   const selectTrack = (nextTrack: Track) => {
-    playClickSound()
     setTrack(nextTrack)
     setSelectedYear(null)
     setShowAll(false)
   }
 
   const selectYear = (year: number | null) => {
-    playClickSound()
     setSelectedYear(year)
     setShowAll(false)
   }

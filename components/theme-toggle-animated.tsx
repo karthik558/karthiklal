@@ -4,7 +4,6 @@ import { useTheme } from "next-themes"
 import { useContext, useSyncExternalStore } from "react"
 import { Moon, Sun } from "lucide-react"
 import { ThemeTransition } from "@/components/theme-provider"
-import { playProfileThemeToggleSound } from "@/lib/sound-fx"
 
 const subscribeToClient = () => () => undefined
 
@@ -22,10 +21,7 @@ export function ThemeToggleAnimated() {
       aria-label="Dark mode"
       aria-checked={dark}
       title={dark ? "Switch to light mode" : "Switch to dark mode"}
-      onClick={() => {
-        playProfileThemeToggleSound()
-        switchTheme(dark ? "light" : "dark")
-      }}
+      onClick={() => switchTheme(dark ? "light" : "dark")}
     >
       <span aria-hidden="true">{dark ? <Moon fill="currentColor" /> : <Sun fill="#ffcf34" />}</span>
     </button>

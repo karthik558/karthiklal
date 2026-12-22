@@ -1,118 +1,70 @@
 "use client"
 
-import { useSyncExternalStore } from "react"
-import { Volume2, Volume1, VolumeX, Tv } from "lucide-react"
-import {
-  getSoundProfile,
-  setSoundProfile,
-  cycleSoundProfile,
-  playProfileActivationCue,
-  subscribeSoundProfileChange,
-  SOUND_PROFILES,
-  type SoundProfileId,
-} from "@/lib/sound-fx"
+import { useEffect, useRef, useState } from "react"
+import { Volume2, VolumeX } from "lucide-react"
+import { toast } from "sonner"
 
-const subscribeToClient = () => () => undefined
+export function SoundToggle() {
+  const audio = useRef<HTMLAudioElement>(null)
+  const [playing, setPlaying] = useState(false)
 
-import { cn } from "@/lib/utils"
-
-interface SoundToggleProps {
-  size?: "default" | "sm"
-  className?: string
-}
-
-export function SoundToggle({ size = "default", className }: SoundToggleProps = {}) {
-  const mounted = useSyncExternalStore(subscribeToClient, () => true, () => false)
-  const profile = useSyncExternalStore(subscribeSoundProfileChange, getSoundProfile, () => "muted" as SoundProfileId)
-
-  const isSm = size === "sm"
-
-  if (!mounted) {
-    return (
-      <div
-        className={cn(
-          isSm ? "h-[30px] w-[30px] border border-border bg-card" : "w-11 h-11 border border-border bg-card",
-          className
-        )}
-        aria-hidden="true"
-      />
-    )
-  }
-
-  const handleDoubleClick = (event: React.MouseEvent<HTMLButtonElement>) => {
-    event.preventDefault()
-    if (profile !== "muted") {
-      setSoundProfile("muted")
+  useEffect(() => {
+    const track = audio.current!
+    function pauseWhenHidden() {
+      if (document.hidden) track.pause()
     }
+
+    document.addEventListener("visibilitychange", pauseWhenHidden)
+    return () => {
+      document.removeEventListener("visibilitychange", pauseWhenHidden)
+      track.pause()
+    }
+  }, [])
+
+  function playbackFailed() {
+    setPlaying(false)
+    toast.error("Couldn’t play the music. Try again.", { id: "music-error" })
   }
 
-  const handleClick = (event: React.MouseEvent<HTMLButtonElement>) => {
-    // Alt+Click to instantly mute
-    if (event.altKey) {
-      event.preventDefault()
-      setSoundProfile("muted")
+  function toggleMusic() {
+    const track = audio.current
+    if (!track) return
+    if (!track.paused && !track.error) {
+      track.pause()
       return
     }
 
-    const next = cycleSoundProfile()
-
-    if (next !== "muted") {
-      setTimeout(() => playProfileActivationCue(next), 40)
-    }
+    // Assign the source during the gesture so even a preload request requires opt-in.
+    if (!track.src || track.error) track.src = "/audio/paper-skies.mp3"
+    track.play().catch(error => {
+      // A second tap can cancel play() while the first notes are loading.
+      if (error.name !== "AbortError" && !track.error) playbackFailed()
+    })
   }
 
-  const renderIcon = () => {
-    const iconClass = isSm ? "h-3.5 w-3.5" : "h-4 w-4"
-    switch (profile) {
-      case "cyber":
-        return <Volume2 className={iconClass} />
-      case "clean":
-        return <Volume1 className={iconClass} />
-      case "retro":
-        return <Tv className={iconClass} />
-      case "muted":
-      default:
-        return <VolumeX className={iconClass} />
-    }
-  }
-
-  const getThemeClasses = () => {
-    switch (profile) {
-      case "cyber":
-        return "border-emerald-500/80 bg-card text-emerald-400 hover:border-emerald-400"
-      case "clean":
-        return isSm
-          ? "border-foreground bg-foreground text-background shadow-xs hover:opacity-90"
-          : "border-foreground bg-foreground text-background shadow-sm hover:opacity-90"
-      case "retro":
-        return "border-amber-500/80 bg-card text-amber-400 hover:border-amber-400"
-      case "muted":
-      default:
-        return isSm
-          ? "border-border/80 bg-background/50 text-muted-foreground hover:border-foreground hover:text-foreground hover:bg-card"
-          : "border-border bg-card text-muted-foreground hover:border-foreground hover:text-foreground"
-    }
-  }
-
-  const activeMeta = SOUND_PROFILES[profile]
-
+  const Icon = playing ? Volume2 : VolumeX
   return (
-    <button
-      type="button"
-      onClick={handleClick}
-      onDoubleClick={handleDoubleClick}
-      data-sound-profile={profile}
-      data-testid="sound-toggle-btn"
-      className={cn(
-        "relative flex items-center justify-center transition-all duration-200 cursor-pointer select-none",
-        isSm ? "h-[30px] w-[30px] shrink-0 border border-border" : "h-11 w-11 shrink-0 border border-border",
-        getThemeClasses(),
-        className
-      )}
-      title={`Sound FX: ${activeMeta.label} (Click to cycle, Alt+Click to mute)`}
-      aria-label={`Sound effects profile: ${activeMeta.label}. Click to cycle.`}
-    >
-      {renderIcon()}
-    </button>
+    <>
+      <button
+        type="button"
+        className="music-toggle"
+        data-testid="sound-toggle-btn"
+        aria-label="Background music"
+        aria-pressed={playing}
+        title={playing ? "Pause background music" : "Play background music"}
+        onClick={toggleMusic}
+      >
+        <Icon size={17} strokeWidth={2.5} aria-hidden="true" />
+      </button>
+      <audio
+        ref={audio}
+        preload="none"
+        loop
+        onPlay={() => setPlaying(true)}
+        onPlaying={() => toast.dismiss("music-error")}
+        onPause={() => setPlaying(false)}
+        onError={playbackFailed}
+      />
+    </>
   )
 }

@@ -121,8 +121,21 @@ body {
   border-radius:32px;
   box-shadow:-2px 2px var(--ink);
 }
-.cover-controls > button[data-sound-profile] { width:var(--control-height); }
-.cover-controls > button[data-sound-profile=muted] { background:hsl(var(--card)); color:hsl(var(--foreground)); }
+.music-toggle {
+  display:grid;
+  place-items:center;
+  flex:none;
+  width:var(--control-height);
+  color:hsl(var(--foreground));
+  background:hsl(var(--card));
+}
+.music-toggle[aria-pressed=true] { background:var(--sun); color:var(--ink); }
+.music-toggle:is(:hover,:focus-visible) { background:var(--aqua); color:var(--ink); }
+@media(prefers-reduced-motion:no-preference) {
+  .music-toggle { transition:background-color .2s,color .2s; }
+  .music-toggle svg { transition:transform .3s var(--spring); }
+  .music-toggle:is(:hover,:focus-visible) svg { transform:rotate(-9deg) scale(1.12); }
+}
 .cover-controls > .cover-contact {
   display:flex;
   gap:9px;

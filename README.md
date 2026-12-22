@@ -31,7 +31,7 @@ I am **Karthik Lal** — an **IT Manager** at The Indian Hotels Company Limited 
 ### PANEL 00 — Takeoff Preloader & Sky Controls
 - **WHOOSH! Preloader**: Opens with an animated biplane (`LoadingFlight`) soaring across a halftone sky before lifting the curtain.
 - **Flight-Path Scrollbar**: Winding margin rail with chapter stops and a live reading percentage counter.
-- **Day Sky & Night Sky**: Switch effortlessly between bright sunny comic paper and starry midnight ink, complete with optional sound effects.
+- **Day Sky & Night Sky**: Switch between sunny comic paper and starry midnight ink. The speaker button plays or pauses *Paper Skies*, an original instrumental loop. Music starts off on every page load.
 
 ### PANEL 01 — The Cover Page (`#home`)
 - **Halftone Hero Portrait**: Monochrome cutout portrait framed in a bold `#101225` ink border with cream backing, halftone dots, and yellow starburst accents.

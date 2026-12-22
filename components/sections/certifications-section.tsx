@@ -13,7 +13,6 @@ import {
 } from "lucide-react"
 import RegistryFilters from "@/components/ui/registry-filters"
 import { CERTIFICATIONS_DATA } from "@/lib/static-data"
-import { playClickSound, playModalOpenSound, playSuccessSound } from "@/lib/sound-fx"
 
 interface Certification {
   id: number
@@ -71,14 +70,12 @@ export default function CertificationsSection() {
   )
 
   const selectFilter = (nextFilter: CredentialFilter) => {
-    playClickSound()
     setFilter(nextFilter)
     setShowAll(false)
     setSelectedYear(null)
   }
 
   const selectYear = (year: number | null) => {
-    playClickSound()
     setSelectedYear(year)
     setShowAll(false)
   }
@@ -87,7 +84,6 @@ export default function CertificationsSection() {
     try {
       await navigator.clipboard.writeText(text)
       setCopyStatus("copied")
-      playSuccessSound()
     } catch {
       setCopyStatus("failed")
     }
@@ -128,7 +124,6 @@ export default function CertificationsSection() {
                   type="button" className="credential-inspect"
                   aria-label={`Details for ${item.title}`} aria-haspopup="dialog"
                   onClick={() => {
-                    playModalOpenSound()
                     setCopyStatus("idle")
                     // Mount the title and close control before native dialog focus runs.
                     flushSync(() => setInspectedCredential(item))
@@ -149,10 +144,7 @@ export default function CertificationsSection() {
             <div className="relative w-full border border-border bg-card p-6 sm:p-8">
               <button
                 type="button"
-                onClick={() => {
-                  playClickSound()
-                  dialog.current?.close()
-                }}
+                onClick={() => dialog.current?.close()}
                 className="absolute right-5 top-5 grid h-11 w-11 place-items-center border border-border text-muted-foreground transition-colors hover:border-foreground hover:text-foreground"
                 aria-label="Close credential details"
               >

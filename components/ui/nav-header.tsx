@@ -135,7 +135,7 @@ export default function NavHeader() {
         ))}
       </nav>
       <div className="cover-controls pointer-events-auto ml-auto flex">
-        <SoundToggle size="sm" />
+        <SoundToggle />
         <ThemeToggleAnimated />
         <SmoothLink className="cover-contact" href="/contact">
           <span className="sr-only sm:not-sr-only">Contact</span>
