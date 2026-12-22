@@ -1,9 +1,10 @@
 "use client"
 
+import ArchiveToolbar from "@/components/ui/archive-toolbar"
 import PageIntro from "@/components/ui/page-intro"
 import { useEffect, useMemo, useState } from "react"
 import Link from "next/link"
-import { ArrowUpRight, Search } from "lucide-react"
+import { ArrowUpRight } from "lucide-react"
 import projectsData from "@/public/data/projects.json"
 import ProjectFilters, { categories, matchesCategory, PROJECT_FILTERS_STORAGE_KEY } from "@/components/projects/project-filters"
 import WorkPreview from "@/components/projects/work-preview"
@@ -40,11 +41,6 @@ export default function ProjectsPage() {
     }
   }, [filter, filtersReady, searchQuery])
 
-  const resetFilters = () => {
-    setSearchQuery("")
-    setFilter("All")
-  }
-
   const searchResults = useMemo(() => {
     const query = searchQuery.toLowerCase().trim()
 
@@ -59,8 +55,6 @@ export default function ProjectsPage() {
     })
   }, [searchQuery])
   const filteredProjects = searchResults.filter(project => matchesCategory(project, filter))
-
-  const isFiltered = searchQuery.trim() !== "" || filter !== "All"
 
   return <div className="page-shell project-archive" data-page-tone="projects"><div className="section-container">
     <PageIntro tone="projects" title="Projects" accent="The full collection" />
@@ -80,13 +74,11 @@ export default function ProjectsPage() {
         </figure>
       ))}
     </div> : <>
-    <div className="archive-toolbar">
+    <ArchiveToolbar archive="projects" count={filteredProjects.length}
+      query={searchQuery} onQuery={setSearchQuery} category={filter} onCategory={setFilter}>
       <ProjectFilters value={filter} onChange={setFilter} projects={searchResults} />
-      <div className="archive-search"><Search size={16} aria-hidden="true" /><input value={searchQuery} onChange={e => setSearchQuery(e.target.value)} placeholder="Search projects or technology" aria-label="Search projects by name or technology" /></div>
-    </div>
-    <div className="archive-results"><p className="studio-label" aria-live="polite">{filteredProjects.length} {filteredProjects.length === 1 ? "project" : "projects"} found</p>{isFiltered && <button onClick={resetFilters} className="studio-text-link">Clear filters</button>}</div>
+    </ArchiveToolbar>
     <ProjectGallery entries={filteredProjects} />
-    {!filteredProjects.length && <div className="archive-empty"><h2>No projects found.</h2><p>Try a shorter name, or search for a tool like Rust.</p><button onClick={resetFilters} className="studio-text-link">Show all projects <ArrowUpRight size={16} /></button></div>}
     </>}
     <div className="page-endnote"><p>Have something in mind?</p><Link href="/contact" className="collection-button">Let’s build it <ArrowUpRight size={32} aria-hidden="true" /></Link></div>
   </div></div>

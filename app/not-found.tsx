@@ -2,10 +2,8 @@
 
 import Link from "next/link"
 import { ArrowLeft, Home, Mail } from "lucide-react"
-import { Clouds, Luminary } from "@/components/ui/sky-art"
+import { Clouds, LostFlight, Luminary } from "@/components/ui/sky-art"
 import { PROFILE_DATA } from "@/lib/static-data"
-
-const flightPath = "M24 160 C76 219 106 139 66 144 C20 151 119 232 307 206 S507 203 564 127"
 
 export default function NotFoundPage() {
   return (
@@ -16,13 +14,7 @@ export default function NotFoundPage() {
         <Luminary night={false} />
         <Luminary night />
         <span>4</span>
-        <svg className="lost-flight" viewBox="0 0 600 240" fill="none" stroke="currentColor" strokeLinecap="round">
-          <path d={flightPath} strokeDasharray="5 8" strokeWidth="2.5" />
-          <circle cx="24" cy="160" r="5" fill="#ffd040" strokeWidth="3" />
-          <g style={{ offsetPath: `path("${flightPath}")` }}>
-            <image href="/art/biplane.webp" x="-72" y="-72" width="144" height="144" />
-          </g>
-        </svg>
+        <LostFlight />
       </div>
       <h1><span className="sr-only">404 — </span>Page not found</h1>
       <p>Looks like we flew off course.</p>

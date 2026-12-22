@@ -159,7 +159,9 @@ export default async function BlogPostPage({ params }: { params: Promise<{ id: s
         articleSection: blog.category,
         author: { "@type": "Person", "@id": personId, name: blog.author, url: siteUrl.href },
       }} />
-      <PageIntro title={blog.title} eyebrow={`${blog.category} · ${blog.readTime}`} />
+      <PageIntro title={blog.title} eyebrow={`${blog.category} · ${blog.readTime}`}>
+        <div className="article-cover"><JournalCover post={blog} /></div>
+      </PageIntro>
       <div className="article-meta">
         <Link href="/#about" rel="author" className="meta-badge">
           <Feather aria-hidden="true" />{blog.author}
@@ -170,9 +172,8 @@ export default async function BlogPostPage({ params }: { params: Promise<{ id: s
         </time>
         {blog.repository && <a href={blog.repository} target="_blank" rel="noopener noreferrer" className="studio-text-link"><Github size={15} /> View source repository</a>}
       </div>
-      <div className="article-cover"><JournalCover post={blog} /></div>
       <div className="article-reading-layout">
-        {headings.length > 0 && <ReadingIndex title="In this article" label="Table of contents" sections={headings} />}
+        {headings.length > 0 && <ReadingIndex collapsible title="In this article" label="Table of contents" sections={headings} />}
         <div className="article-prose">
           <div className="article-body">{blog.content.map((block,index) => renderContentBlock(block,index))}</div>
           <ul className="tool-badges mt-10" aria-label="Article tags">
@@ -187,6 +188,18 @@ export default async function BlogPostPage({ params }: { params: Promise<{ id: s
         </Link>
       </footer>
     </article>
-    <section className="article-related"><h2>Another rabbit hole.</h2><div>{related.map(post => <Link key={post.id} href={`/blog/${post.id}`}><span className="studio-label">{post.category} / {post.readTime}</span><h3 className="ticket-divider">{post.title} ↗</h3></Link>)}</div></section>
+    <section className="article-related">
+      <h2>Another rabbit hole.</h2>
+      <div>
+        {related.map(post => (
+          <Link key={post.id} href={`/blog/${post.id}`}>
+            <span className="related-cover"><JournalCover post={post} /></span>
+            <span className="studio-label">{post.category} / {post.readTime}</span>
+            <ArrowUpRight size={20} aria-hidden="true" />
+            <h3 className="ticket-divider">{post.title}</h3>
+          </Link>
+        ))}
+      </div>
+    </section>
   </div></div>
 }

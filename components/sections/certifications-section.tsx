@@ -45,6 +45,14 @@ const filterOptions: { label: string; value: CredentialFilter }[] = [
   { label: "Archived", value: "expired" },
 ]
 
+function CredentialStatus({ status }: Pick<Certification, "status">) {
+  return (
+    <span className="record-status" data-archived={status !== "active" || undefined}>
+      {status === "active" ? "Active" : "Archived"}
+    </span>
+  )
+}
+
 export default function CertificationsSection() {
   const [filter, setFilter] = useState<CredentialFilter>("all")
   const [selectedYear, setSelectedYear] = useState<number | null>(null)
@@ -115,9 +123,7 @@ export default function CertificationsSection() {
               {item.expiryDate !== "No Expiry" && <p>{item.status === "expired" ? "Expired" : "Expires"} {item.expiryDate}</p>}
               <footer className="ticket-divider">
                 <p>Issued <strong>{item.date}</strong></p>
-                <span className="record-status" data-archived={item.status !== "active" || undefined}>
-                  {item.status === "active" ? "Active" : "Archived"}
-                </span>
+                <CredentialStatus status={item.status} />
                 <button
                   type="button" className="credential-inspect"
                   aria-label={`Details for ${item.title}`} aria-haspopup="dialog"
@@ -175,48 +181,32 @@ export default function CertificationsSection() {
                   <dt className="registry-kicker">EXPIRATION</dt>
                   <dd className="mt-1 font-medium text-foreground">{inspectedCredential.expiryDate}</dd>
                 </div>
-                <div>
+                <div className="col-span-full">
                   <dt className="registry-kicker">STATUS</dt>
-                  <dd className="mt-1">
-                    <span className={`registry-status ${inspectedCredential.status === "active" ? "" : "registry-status-archived"}`}>
-                      {inspectedCredential.status === "active" ? "Active" : "Archived"}
-                    </span>
-                  </dd>
+                  <dd className="mt-1"><CredentialStatus status={inspectedCredential.status} /></dd>
                 </div>
-                <div>
+                <div className="col-span-full">
                   <dt className="registry-kicker">REGISTRY ID</dt>
-                  <dd className="mt-1 break-all font-mono text-xs text-foreground" title={inspectedCredential.credentialId}>
-                    {inspectedCredential.credentialId}
+                  <dd className="mt-1 flex flex-wrap items-center gap-3">
+                    <span className="min-w-0 font-mono text-xs text-foreground [overflow-wrap:anywhere] select-all">
+                      {inspectedCredential.credentialId || "Not Available"}
+                    </span>
+                    {inspectedCredential.credentialId && inspectedCredential.credentialId !== "Not Available" && (
+                      <button type="button" className="credential-action" onClick={() => handleCopy(inspectedCredential.credentialId)}>
+                        {copyStatus === "copied" ? <Check size={16} aria-hidden="true" /> : <Copy size={16} aria-hidden="true" />}
+                        <span aria-live="polite">{copyStatus === "copied" ? "Copied ID" : "Copy ID"}</span>
+                      </button>
+                    )}
                   </dd>
                 </div>
               </dl>
 
               {copyStatus === "failed" && <p role="status" className="mt-3">Select the registry ID above to copy it manually.</p>}
-              <div className="credential-links mt-6 flex flex-wrap items-center justify-between gap-4">
-                {inspectedCredential.credentialId && inspectedCredential.credentialId !== "Not Available" ? (
-                  <button
-                    type="button"
-                    onClick={() => handleCopy(inspectedCredential.credentialId)}
-                    className="inline-flex min-h-11 items-center gap-2 text-sm font-medium text-muted-foreground transition-colors hover:text-foreground"
-                  >
-                    {copyStatus === "copied" ? <Check className="h-4 w-4 text-primary" /> : <Copy className="h-4 w-4" />}
-                    <span aria-live="polite">{copyStatus === "copied" ? "Copied ID" : "Copy ID"}</span>
-                  </button>
-                ) : (
-                  <span />
-                )}
-
-                {inspectedCredential.link && (
-                  <a
-                    href={inspectedCredential.link}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="studio-text-link"
-                  >
-                    Verify credential <ArrowUpRight size={16} aria-hidden="true" />
-                  </a>
-                )}
-              </div>
+              {inspectedCredential.link && (
+                <a href={inspectedCredential.link} target="_blank" rel="noopener noreferrer" className="credential-action mt-6">
+                  Verify credential <ArrowUpRight size={16} aria-hidden="true" />
+                </a>
+              )}
             </div>
         )}
       </dialog>

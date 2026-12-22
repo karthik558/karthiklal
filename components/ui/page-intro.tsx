@@ -15,11 +15,13 @@ export default function PageIntro({
   accent,
   tone,
   eyebrow,
+  children,
 }: {
   title: string
   accent?: string
   tone?: PageTone
   eyebrow?: string
+  children?: React.ReactNode
 }) {
   return (
     <header className="page-intro" data-page-tone={tone}>
@@ -28,6 +30,7 @@ export default function PageIntro({
       </div>
       {eyebrow && <p className="page-eyebrow">{eyebrow}</p>}
       <EditorialHeading title={title} accent={accent} />
+      {children}
       {tone && (
         <div className="page-stage" aria-hidden="true">
           <Clouds className="stage-clouds" count={2} />

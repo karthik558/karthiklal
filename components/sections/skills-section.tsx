@@ -26,6 +26,39 @@ const featuredTools: Record<string, { icon: LucideIcon; short?: string }> = {
   "MICROS Simphony POS": { icon: Utensils, short: "Simphony" },
 }
 
+// Group the live inventory by name so editing or reordering it never drops a tool.
+const purposes: Record<string, string[]> = {
+  "Languages & scripting": ["Python", "Rust", "TypeScript", "JavaScript", "C", "C++", "Bash", "Shell Scripting", "PowerShell"],
+  "Web interfaces": ["React", "Next.js", "Vue.js", "Browser Extensions", "Responsive Design", "HTML5", "CSS3", "Tailwind CSS", "Vite", "TanStack Query", "Progressive Web Apps"],
+  "APIs & services": ["Multi-Tenant Architecture", "Authentication", "Audit Logging", "Zod", "Rocket", "Tokio", "REST APIs"],
+  "Databases": ["Supabase", "PostgreSQL", "SQLite"],
+  "Search & retrieval": ["Retrieval-Augmented Generation (RAG)", "Dense Vector Search", "Hybrid Retrieval", "Semantic Search", "Reciprocal Rank Fusion (RRF)"],
+  "Models & documents": ["Local LLMs", "Document Intelligence", "LLM Evaluation"],
+  "Incident response & monitoring": ["Incident Response", "Digital Forensics", "Wireshark", "SOC Operations", "Security Automation"],
+  "Testing & investigation": ["Penetration Testing", "Burp Suite", "Nmap", "Metasploit", "Acunetix", "Maltego", "Vulnerability Assessment", "OSINT"],
+  "Access & infrastructure": ["Network Security", "Web Application Security", "Identity & Access Management (IAM)", "Role-Based Access Control (RBAC)", "Cloud Security"],
+  "Privacy & cryptography": ["GRC & Data Privacy", "Applied Cryptography", "AES-256-GCM", "Argon2", "Browser Privacy"],
+  "Cloud & virtualization": ["AWS", "Cloudflare", "Docker", "VMware", "Virtualization"],
+  "Delivery & automation": ["GitHub Actions", "Git", "Cross-Platform Automation"],
+  "Servers & devices": ["Linux Administration", "Windows Server", "Active Directory", "Group Policy (GPO)", "Disaster Recovery", "macOS"],
+  "Networking": ["Network Monitoring", "VLANs", "Firewall Administration", "VPN"],
+  "Kernel & Android builds": ["Linux Kernel Development", "Clang / LLVM", "Make", "Android / AOSP Builds", "Android Device Trees"],
+  "Hotel systems": ["Oracle OPERA PMS", "MICROS Simphony POS", "ShawMan PMS", "Guest IT Portals"],
+  "Operations & support": ["Microsoft 365 Administration", "IT Operations", "Network Support", "Hardware Support", "cPanel"],
+  "Assets & backups": ["Asset Management", "QR-based Asset Tracking", "Database Backups"],
+}
+
+const categories = skillsData.skillCategories.map(category => {
+  const remaining = new Set(category.skills)
+  const groups = Object.entries(purposes).map(([purpose, names]) => ({
+    purpose,
+    tools: names.filter(name => remaining.delete(name)),
+  })).filter(group => group.tools.length > 0)
+
+  if (remaining.size) groups.push({ purpose: "Other tools", tools: [...remaining] })
+  return { ...category, groups }
+})
+
 function ToolBadge({ skill, compact = false }: { skill: string; compact?: boolean }) {
   const tool = featuredTools[skill]
   const Icon = tool?.icon
@@ -62,7 +95,7 @@ export default function SkillsSection() {
           </a>
         </ChapterHeading>
         <div className="toolkit-grid">
-          {skillsData.skillCategories.map(({ name, summary, skills }, index) => {
+          {categories.map(({ name, summary, skills, groups }, index) => {
             const isExpanded = expanded === name
             const panelId = `skill-tools-${index}`
             const featured = Object.keys(featuredTools).filter(skill => skills.includes(skill))
@@ -70,9 +103,11 @@ export default function SkillsSection() {
               <Fragment key={name}>
                 <article className="toolkit-card">
                   <h3>{name}</h3>
-                  <ul className="tool-badges" aria-label={`${name} highlights`}>
-                    {featured.map(skill => <ToolBadge key={skill} skill={skill} compact />)}
-                  </ul>
+                  {isExpanded ? <p>{summary}</p> : (
+                    <ul className="tool-badges" aria-label={`${name} highlights`}>
+                      {featured.map(skill => <ToolBadge key={skill} skill={skill} compact />)}
+                    </ul>
+                  )}
                   <span className="ticket-divider" aria-hidden="true" />
                   <button
                     type="button"
@@ -87,11 +122,14 @@ export default function SkillsSection() {
                 <div id={panelId} className="panel-fold" inert={!isExpanded}>
                   <div>
                     <div className="toolkit-list">
-                      <h4>{name}</h4>
-                      <p>{summary}</p>
-                      <ul className="tool-badges ticket-divider" aria-label={`${name} tools`}>
-                        {skills.map(skill => <ToolBadge key={skill} skill={skill} />)}
-                      </ul>
+                      {groups.map(({ purpose, tools }, groupIndex) => (
+                        <div key={purpose} className={groupIndex === 1 ? "ticket-divider" : undefined}>
+                          <h4>{purpose}</h4>
+                          <ul className="tool-badges" aria-label={purpose}>
+                            {tools.map(skill => <ToolBadge key={skill} skill={skill} />)}
+                          </ul>
+                        </div>
+                      ))}
                     </div>
                   </div>
                 </div>

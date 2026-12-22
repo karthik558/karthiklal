@@ -45,8 +45,8 @@ export default function JournalShowcase({ posts }: { posts: Story[] }) {
             </article>
           ))}
         </div>
-        <Link className="story-link" href={`/blog/${post.id}`} aria-label={`Read story: ${post.title}`}>
-          <span>Read story <ArrowUpRight size={16} strokeWidth={3} aria-hidden="true" /></span>
+        <Link className="story-link" href={`/blog/${post.id}`} aria-label={`Read article: ${post.title}`}>
+          <span>Read article <ArrowUpRight size={16} strokeWidth={3} aria-hidden="true" /></span>
         </Link>
         {count > 1 && (
           <div className="story-controls ticket-divider">

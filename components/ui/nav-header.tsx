@@ -36,7 +36,8 @@ export default function NavHeader() {
     { number: '03', label: 'Projects', href: '/#portfolio', sectionId: 'portfolio' },
     { number: '04', label: 'Services', href: '/#services', sectionId: 'services' },
     { number: '05', label: 'Blog', href: '/#journal', sectionId: 'journal' },
-    { number: '06', label: 'Contact', href: '/contact', sectionId: '' }
+    { number: '06', label: 'Stories', href: '/stories', sectionId: '' },
+    { number: '07', label: 'Contact', href: '/contact', sectionId: '' }
   ]
 
   const isItemActive = (item: typeof navItems[0]) => {
@@ -46,7 +47,8 @@ export default function NavHeader() {
       return false
     }
     if (item.sectionId === "portfolio") return /^\/projects(?:\/|$)/.test(pathname)
-    if (item.sectionId === "journal") return /^\/(blog|stories)(?:\/|$)/.test(pathname)
+    if (item.sectionId === "journal") return /^\/blog(?:\/|$)/.test(pathname)
+    if (item.href === "/stories") return /^\/stories(?:\/|$)/.test(pathname)
     return pathname === item.href
   }
 
@@ -180,7 +182,7 @@ export default function NavHeader() {
                 className="mobile-nav-panel ml-auto max-w-sm overflow-y-auto overscroll-contain"
               >
                 <div className="sticky top-0 z-10 flex items-center justify-between border-b border-border bg-card pl-4">
-                  <a href="mailto:contact@karthiklal.in" className="flex min-h-11 items-center normal-case tracking-normal hover:text-primary">
+                  <a href="mailto:contact@karthiklal.in" className="flex min-h-11 items-center font-sans text-sm normal-case tracking-normal hover:text-primary">
                     contact@karthiklal.in
                   </a>
                   <button type="button" aria-label="Close menu" onClick={() => setIsOpen(false)}
