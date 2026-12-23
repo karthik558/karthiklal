@@ -24,12 +24,12 @@ export default function BlogPage() {
     <div className="journal-grid archive-journal-grid">
       {filtered.map(post => (
         <article key={post.id} className="journal-card">
-          <Link href={`/blog/${post.id}`} className="journal-card-image" aria-label={`Read ${post.title}`}>
+          <Link href={`/blog/${post.id}`} prefetch={false} className="journal-card-image" aria-label={`Read ${post.title}`}>
             <JournalCover post={post} ribbon />
           </Link>
-          <h3><Link href={`/blog/${post.id}`}>{post.title}</Link></h3>
+          <h3><Link href={`/blog/${post.id}`} prefetch={false}>{post.title}</Link></h3>
           <p className="journal-excerpt">{post.excerpt}</p>
-          <Link href={`/blog/${post.id}`} className="journal-card-bottom ticket-divider">
+          <Link href={`/blog/${post.id}`} prefetch={false} className="journal-card-bottom ticket-divider">
             <time className="meta-badge" dateTime={post.date}><CalendarDays aria-hidden="true" />{date(post.date)}</time>
             <span className="meta-badge"><Clock3 aria-hidden="true" />{post.readTime}</span>
             <ArrowUpRight size={20} aria-hidden="true" /><span className="sr-only">Read {post.title}</span>

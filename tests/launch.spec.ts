@@ -814,3 +814,29 @@ test("a second tap cancels pending music and the same recording loops on resume"
   await expect(track).toHaveJSProperty("paused", false)
   await speaker.click()
 })
+
+test("detail links open without speculative segment requests", async ({ page }) => {
+  // Run against next start to exercise Link prefetching, which is disabled in development.
+  const prefetched: string[] = []
+  page.on("request", request => {
+    const { pathname } = new URL(request.url())
+    if (/^\/(projects|blog|stories)\/[^/]+$/.test(pathname) && request.headers()["next-router-prefetch"]) {
+      prefetched.push(pathname)
+    }
+  })
+
+  for (const [archive, detail] of [
+    ["/projects", ".project-case-study"],
+    ["/blog", ".article-page"],
+    ["/stories", ".story-reader"],
+  ]) {
+    await visit(page, archive)
+    const link = page.locator(`main a[href^="${archive}/"]`).first()
+    const href = await link.getAttribute("href")
+    await link.hover()
+    await link.click()
+    await expect(page).toHaveURL(href!)
+    await expect(page.locator(detail)).toBeVisible()
+    expect(prefetched).toEqual([])
+  }
+})

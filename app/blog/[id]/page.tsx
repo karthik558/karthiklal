@@ -192,7 +192,7 @@ export default async function BlogPostPage({ params }: { params: Promise<{ id: s
       <h2>Another rabbit hole.</h2>
       <div>
         {related.map(post => (
-          <Link key={post.id} href={`/blog/${post.id}`}>
+          <Link key={post.id} href={`/blog/${post.id}`} prefetch={false}>
             <span className="related-cover"><JournalCover post={post} /></span>
             <span className="studio-label">{post.category} / {post.readTime}</span>
             <ArrowUpRight size={20} aria-hidden="true" />

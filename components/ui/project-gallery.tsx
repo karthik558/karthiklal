@@ -51,7 +51,7 @@ export default function ProjectGallery({ entries, stacked = false }: { entries: 
       {entries.map(({ id, title, description, image, category, link, github, technologies }, index) => (
         <article className="project-issue" key={id}>
           {!stacked ? (
-            <Link href={`/projects/${id}`} className="work-preview" aria-label={`View ${title} case study`}>
+            <Link href={`/projects/${id}`} prefetch={false} className="work-preview" aria-label={`View ${title} case study`}>
               <Image src={image} alt={title} fill priority={index === 0} sizes="(min-width: 951px) 50vw, 100vw" />
               <span className="art-preview-label"><ArrowUpRight size={20} /></span>
             </Link>
@@ -63,13 +63,13 @@ export default function ProjectGallery({ entries, stacked = false }: { entries: 
           <span className="ticket-divider" aria-hidden="true" />
           <div className="issue-copy">
             <span>{category}</span>
-            <Heading><Link href={`/projects/${id}`}>{title}</Link></Heading>
+            <Heading><Link href={`/projects/${id}`} prefetch={false}>{title}</Link></Heading>
             <p>{description}</p>
             <ul className="tool-badges" aria-label="Technologies">
               {technologies.slice(0, 3).map(tech => <li key={tech}>{tech}</li>)}
             </ul>
             <div className="issue-links">
-              <Link href={`/projects/${id}`}>Case study <ArrowUpRight size={18} /></Link>
+              <Link href={`/projects/${id}`} prefetch={false}>Case study <ArrowUpRight size={18} /></Link>
               {link && <a href={link} target="_blank" rel="noopener noreferrer">Live <ArrowUpRight size={15} /></a>}
               {github && <a href={github} target="_blank" rel="noopener noreferrer" aria-label={`${title} source on GitHub`}><Github size={20} /></a>}
             </div>

@@ -51,7 +51,7 @@ function CaseChapters({ evidence }: { evidence: ProjectEvidence }) {
 
 function ProjectLink({ project, next = false }: { project: CaseStudyProject; next?: boolean }) {
   return (
-    <Link href={`/projects/${project.id}`} className="case-pagination-link">
+    <Link href={`/projects/${project.id}`} prefetch={false} className="case-pagination-link">
       <Image src={project.image} width={104} height={65} alt="" />
       <span className="ticket-divider" aria-hidden="true" />
       <span>
