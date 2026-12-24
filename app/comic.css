@@ -402,43 +402,55 @@ canvas[data-sculpture=bird]:not(.rendered) { background:url("/art/messenger-bird
   grid-template-columns:repeat(4,minmax(0,1fr));
   gap:2.5%;
 }
-.chapter-link { display:block; border-radius:10%; }
-.chapter-card {
+.chapter-link {
   display:block;
-  position:relative;
-  color:var(--ink);
-  text-align:center;
-  font:400 clamp(16px,1.65vw,29px)/1 var(--headline);
+  container-type:inline-size;
+  border-radius:8%;
 }
-.chapter-card > svg {
+.chapter-card {
+  position:relative;
+  display:block;
+  color:var(--ink);
+}
+.chapter-paper {
   display:block;
   width:100%;
   overflow:visible;
-  pointer-events:none;
+}
+.chapter-link:nth-child(even) .chapter-paper { scale:-1 1; }
+.chapter-art {
+  position:absolute;
+  width:94%;
+  height:auto;
+  left:3%;
+  bottom:30%;
+  transform-origin:50% 100%;
+  filter:drop-shadow(0 .7cqi 0 #10122540);
 }
 .chapter-caption {
   position:absolute;
-  inset:85% 0 1%;
-  display:grid;
-  place-items:center;
+  inset:74% 7% 1%;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  font:400 12cqi/1 var(--headline);
+  text-transform:uppercase;
+  letter-spacing:.015em;
 }
-.chapter-shadow { fill:var(--ink); translate:0 6px; }
-.chapter-face { fill:white; stroke:var(--ink); stroke-width:2.2; }
-/* Let the transparent tops extend past the frame, and keep the caption clear. */
-.chapter-art {
-  position:absolute;
-  left:5.1%;
-  bottom:18.4%;
-  width:89.8%;
-  height:auto;
-  transform-origin:50% 100%;
+.chapter-caption svg {
+  width:15cqi;
+  height:15cqi;
+  padding:1.8cqi;
+  background:var(--chapter-color);
+  border:var(--outline);
+  border-radius:50%;
 }
 @media(prefers-reduced-motion:no-preference) {
-  .chapter-card,.chapter-shadow { transition:translate .3s cubic-bezier(.22,.85,.35,1.12); }
+  .chapter-card,.chapter-caption svg { transition:translate .3s var(--spring); }
   .chapter-art { transition:transform .35s ease-out; }
   .chapter-link:is(:hover,:focus-visible) .chapter-card { translate:0 -2.7%; }
-  .chapter-link:is(:hover,:focus-visible) .chapter-shadow { translate:0 9px; }
-  .chapter-link:is(:hover,:focus-visible) .chapter-art { transform:scale(1.018); }
+  .chapter-link:is(:hover,:focus-visible) .chapter-caption svg { translate:4% 5%; }
+  .chapter-link:is(:hover,:focus-visible) .chapter-art { transform:scale(1.035); }
 }
 .crew {
   display:block;
@@ -495,7 +507,6 @@ canvas[data-sculpture=bird]:not(.rendered) { background:url("/art/messenger-bird
   .flight-origin { top:calc(85px + 22vw); left:61%; width:36%; z-index:2; }
   .flight-path { top:calc(85px + 34vw); left:45%; width:20%; z-index:1; }
   .chapter-deck { margin-top:-9vw; grid-template-columns:repeat(2,1fr); gap:11vw 4vw; }
-  .chapter-card { font-size:clamp(16px,4.5vw,23px); }
 }
 
 .cover-balloon {
@@ -1802,9 +1813,9 @@ canvas[data-sculpture=bird]:not(.rendered) { background:url("/art/messenger-bird
 [data-page-tone="contact"] .page-stage-art {
   background:url("/art/messenger-bird.webp") 50% 26% / 116% no-repeat;
 }
-[data-page-tone="projects"] .page-stage-art { background-image:url("/art/landing/land_1.webp"); }
-[data-page-tone="blog"] .page-stage-art { background-image:url("/art/landing/land_2.webp"); }
-[data-page-tone="stories"] .page-stage-art { background-image:url("/art/landing/land_3.webp"); }
+[data-page-tone="projects"] .page-stage-art { background-image:url("/art/landing/projects.webp"); }
+[data-page-tone="blog"] .page-stage-art { background-image:url("/art/landing/journal.webp"); }
+[data-page-tone="stories"] .page-stage-art { background-image:url("/art/landing/about.webp"); }
 [data-page-tone="privacy"] .page-stage-art { background-image:url("/art/padlock.svg"); }
 [data-page-tone="cookies"] .page-stage-art { background-image:url("/art/cookie.svg"); }
 [data-page-tone="terms"] .page-stage-art { background:url("/art/crew.webp") 100% 100% / 200% 200% no-repeat; }
