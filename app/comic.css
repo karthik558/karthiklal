@@ -544,7 +544,14 @@ canvas[data-sculpture=bird]:not(.rendered) { background:url("/art/messenger-bird
 :is([data-reader-theme="sepia"],[data-reader-theme="light"]) .camp { --sheet-ink:var(--ink); }
 :is([data-reader-theme="espresso"],[data-reader-theme="midnight"]) .camp { --sheet-ink:#fffaf0; }
 .landscape.viaduct { --flock:39%; --focus:39%; }
-.landscape.windfarm { --flock:62%; --focus:44%; }
+.landscape.windfarm {
+  --flock:62%;
+  --focus:44%;
+  margin-top:clamp(54px,6vw,102px);
+}
+/* Let the ground stroke bleed past the Toolkit's rounded edge. */
+.windfarm .landscape-stage { top:2%; }
+.windfarm .ripples { translate:0 -2%; }
 .landscape.railway { --flock:60%; }
 .landscape.summit { --flock:39%; --focus:58%; }
 .landscape.backwaters { --flock:54%; --focus:42%; }
