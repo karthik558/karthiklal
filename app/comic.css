@@ -475,6 +475,15 @@ canvas[data-sculpture=bird]:not(.rendered) { background:url("/art/messenger-bird
 .landscape.summit { --flock:39%; --focus:58%; }
 .landscape.backwaters { --flock:54%; --focus:42%; }
 .landscape.village { --flock:34%; }
+@media(max-width:767px) {
+  .landscape { height:clamp(100px,29vw,110px); }
+  .landscape.railway { --focus:48%; --rail-travel:115px; }
+}
+/* Fit both boats and their full travel inside the narrowest waterway. */
+@media(max-width:459px) {
+  .landscape.backwaters { --focus:47%; --boat-travel:52px; }
+  .sailboat { translate:-125px 0; }
+}
 .landscape-stage {
   position:absolute;
   height:100%;
@@ -520,13 +529,13 @@ canvas[data-sculpture=bird]:not(.rendered) { background:url("/art/messenger-bird
     @keyframes wing-beat { 50% { transform:rotate(var(--beat)); } }
     @keyframes mill-turn { to { transform:rotate(1turn); } }
     @keyframes rail-crossing {
-      from { transform:translateX(-138px); }
-      to { transform:translateX(138px); }
+      from { transform:translateX(calc(-1 * var(--rail-travel,138px))); }
+      to { transform:translateX(var(--rail-travel,138px)); }
     }
     @keyframes boat-crossing {
-      from { transform:translateX(-84px); }
+      from { transform:translateX(calc(-1 * var(--boat-travel,84px))); }
       50% { transform:translateY(-3px) rotate(1deg); }
-      to { transform:translateX(84px); }
+      to { transform:translateX(var(--boat-travel,84px)); }
     }
     @keyframes water-current { to { stroke-dashoffset:-352; } }
     @keyframes falling-water { to { stroke-dashoffset:-195; } }
@@ -955,9 +964,10 @@ canvas[data-sculpture=bird]:not(.rendered) { background:url("/art/messenger-bird
   height:var(--falls-height);
 }
 .about-waterfall .landscape-birds { top:28%; height:30%; }
-@media(max-width:720px) {
-  .landscape.about-waterfall { --flock:85%; }
-  .about-waterfall .landscape-birds { top:21%; }
+@media(max-width:767px) {
+  .profile-sky { --falls-height:122px; }
+  .landscape.about-waterfall { --focus:25%; --flock:79%; }
+  .about-waterfall .landscape-birds { top:0; height:27%; }
 }
 .dark .cloud-sky {
   background:
