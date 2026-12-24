@@ -1,3 +1,4 @@
+import Landscape from "@/components/sections/landscape"
 import { ChapterHeading } from "@/components/sections/section-heading"
 import JournalShowcase from "@/components/sections/journal-showcase"
 import CollectionAction from "@/components/ui/collection-action"
@@ -22,6 +23,7 @@ export default function JournalSection() {
         {posts.length > 0 && <JournalShowcase posts={posts} />}
         <CollectionAction href="/blog">Read all articles</CollectionAction>
       </div>
+      <Landscape scene="backwaters" />
     </section>
   )
 }

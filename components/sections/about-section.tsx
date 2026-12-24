@@ -1,3 +1,4 @@
+import Landscape from "@/components/sections/landscape"
 import { PROFILE_DATA } from "@/lib/static-data"
 import { Clouds } from "@/components/ui/sky-art"
 import Image from "next/image"
@@ -21,7 +22,9 @@ export default function AboutSection() {
   return (
     <section id="about" tabIndex={-1} className="section-shell">
       <div className="profile-sky">
-        <Clouds className="cloud-sky" count={6} />
+        <Clouds className="cloud-sky" count={6}>
+          <Landscape scene="about-waterfall" />
+        </Clouds>
         <div className="section-container profile-spread">
           <div>
             <div className="section-heading-copy">

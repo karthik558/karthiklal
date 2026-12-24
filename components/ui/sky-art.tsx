@@ -3,10 +3,11 @@ export function Wordmark() {
   return <><span>Karthik</span><span>Lal!</span></>
 }
 
-export function Clouds({ className, count = 4 }: { className: string; count?: number }) {
+export function Clouds({ className, count = 4, children }: { className: string; count?: number; children?: React.ReactNode }) {
   return (
     <div className={`clouds ${className}`} aria-hidden="true">
       {Array.from({ length: count }, (_, index) => <i key={index} className="sky-cloud" />)}
+      {children}
     </div>
   )
 }

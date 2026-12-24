@@ -1,5 +1,6 @@
 "use client"
 
+import Landscape from "@/components/sections/landscape"
 import { ChapterHeading } from "@/components/sections/section-heading"
 import { useMemo, useState } from "react"
 import { RecordArt } from "@/components/ui/record-art"
@@ -105,7 +106,7 @@ export default function ExperienceSection() {
   }
 
   return (
-    <section id="experience" tabIndex={-1} className="section-shell overflow-hidden border-t border-border">
+    <section id="experience" tabIndex={-1} className="section-shell overflow-clip border-t border-border">
       <div className="section-container">
         <ChapterHeading title="Experience" accent="& education" />
 
@@ -147,6 +148,7 @@ export default function ExperienceSection() {
           )}
         </RecordGrid>
       </div>
+      <Landscape scene="railway" />
     </section>
   )
 }

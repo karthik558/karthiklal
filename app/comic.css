@@ -458,29 +458,80 @@ canvas[data-sculpture=bird]:not(.rendered) { background:url("/art/messenger-bird
 }
 .public-page-frame > main { background-position-y:bottom; }
 
-/* Keep each panorama in flow as filters, accordions and review stacks resize. */
-.home-experience { --birds:url("/art/birds-day.webp"); }
-.dark .home-experience { --birds:url("/art/birds-night.webp"); }
-.home-experience #principles { --flock:39%; --scene:url("/art/viaduct.webp"); --focus:39%; }
-.home-experience #skills { --flock:62%; --scene:url("/art/windfarm.webp"); --focus:44%; }
-.home-experience #experience { --flock:60%; --scene:url("/art/railway.webp"); }
-.home-experience #certifications { --flock:39%; --scene:url("/art/summit.webp"); --focus:58%; }
-.home-experience #journal { --flock:54%; --scene:url("/art/backwaters.webp"); --focus:42%; }
-.home-experience #testimonials { --flock:34%; --scene:url("/art/village.webp"); }
-#main-content :is(#principles,#skills,#experience,#certifications,#journal,#testimonials) {
-  padding-bottom:0;
-}
-.home-experience :is(#principles,#skills,#experience,#certifications,#journal,#testimonials)::after {
-  content:"";
-  display:block;
+/* The scenery stays in flow as filters and accordions resize the page. */
+#main-content .section-shell:has(> .landscape) { padding-bottom:0; }
+.landscape {
+  position:relative;
+  overflow:clip;
   pointer-events:none;
   margin-top:clamp(44px,5vw,86px);
   height:max(84px,12.5vw);
-  background:
-    var(--birds) var(--flock) top / auto 33.333% no-repeat,
-    var(--scene) var(--focus,50%) bottom / auto 100% no-repeat;
+  border-radius:inherit;
+  view-timeline-name:--landscape;
 }
-.home-experience #skills::after { border-radius:inherit; }
+.landscape.viaduct { --flock:39%; --focus:39%; }
+.landscape.windfarm { --flock:62%; --focus:44%; }
+.landscape.railway { --flock:60%; }
+.landscape.summit { --flock:39%; --focus:58%; }
+.landscape.backwaters { --flock:54%; --focus:42%; }
+.landscape.village { --flock:34%; }
+.landscape-stage {
+  position:absolute;
+  height:100%;
+  width:auto;
+  max-width:none;
+  left:var(--focus,50%);
+  translate:calc(-1 * var(--focus,50%)) 0;
+  background-size:100% 100%;
+}
+.landscape-birds {
+  position:absolute;
+  height:33.333%;
+  left:var(--flock);
+  translate:calc(-1 * var(--flock)) 0;
+}
+@media(prefers-reduced-motion:no-preference) {
+  @supports(animation-timeline:view()) {
+    .landscape-birds { animation-name:flock-glide; }
+    .landscape-birds path {
+      --beat:-34deg;
+      animation-name:wing-beat;
+      animation-iteration-count:5;
+    }
+    .landscape-birds path:last-child { --beat:34deg; }
+    .landscape-birds g:nth-child(2) path { animation-iteration-count:6; }
+    .mill-rotor { animation-name:mill-turn; }
+    .rail-cars { animation-name:rail-crossing; }
+    .houseboat { animation-name:boat-crossing; }
+    .sailboat { animation-name:boat-crossing; animation-direction:reverse; }
+    .ripples { animation-name:water-current; }
+    .cascade { animation-name:falling-water; }
+    .landscape :is(.landscape-birds,.landscape-birds path,.mill-rotor,.rail-cars,.houseboat,.sailboat,.ripples,.cascade) {
+      animation-timing-function:linear;
+      animation-fill-mode:both;
+      animation-duration:auto;
+      animation-timeline:--landscape;
+    }
+    @keyframes flock-glide {
+      from { transform:translateX(-55%); }
+      50% { transform:translateY(8%); }
+      to { transform:translateX(55%); }
+    }
+    @keyframes wing-beat { 50% { transform:rotate(var(--beat)); } }
+    @keyframes mill-turn { to { transform:rotate(1turn); } }
+    @keyframes rail-crossing {
+      from { transform:translateX(-138px); }
+      to { transform:translateX(138px); }
+    }
+    @keyframes boat-crossing {
+      from { transform:translateX(-84px); }
+      50% { transform:translateY(-3px) rotate(1deg); }
+      to { transform:translateX(84px); }
+    }
+    @keyframes water-current { to { stroke-dashoffset:-352; } }
+    @keyframes falling-water { to { stroke-dashoffset:-195; } }
+  }
+}
 
 /* Chapter spreads and the public archives */
 :is(#main-content,.admin-studio) .editorial-heading {
@@ -894,18 +945,19 @@ canvas[data-sculpture=bird]:not(.rendered) { background:url("/art/messenger-bird
 }
 .profile-sky .cloud-sky { border-bottom:0; }
 /* Keep the falls between the corner clouds on narrow screens. */
-.profile-sky .cloud-sky::before {
-  content:"";
+.landscape.about-waterfall {
+  --focus:20%;
+  --flock:48%;
   position:absolute;
   inset:auto 0 0;
+  z-index:-1;
+  margin:0;
   height:var(--falls-height);
-  pointer-events:none;
-  background:
-    var(--birds) 48% 40% / auto 30% no-repeat,
-    url("/art/about-waterfall.webp") 20% bottom / auto 100% no-repeat;
 }
+.about-waterfall .landscape-birds { top:28%; height:30%; }
 @media(max-width:720px) {
-  .profile-sky .cloud-sky::before { background-position:85% 30%,20% bottom; }
+  .landscape.about-waterfall { --flock:85%; }
+  .about-waterfall .landscape-birds { top:21%; }
 }
 .dark .cloud-sky {
   background:
@@ -922,10 +974,10 @@ canvas[data-sculpture=bird]:not(.rendered) { background:url("/art/messenger-bird
   border-color:#7ba4d6;
 }
 .cloud-sky .sky-cloud { width:clamp(160px,30vw,600px); }
-.cloud-sky :nth-child(1) { left:-11%; top:0; translate:0 -53%; }
-.cloud-sky :nth-child(2) { right:-8%; top:0; translate:0 -52%; scale:-1 1; }
-.cloud-sky :nth-child(3) { left:-8%; bottom:0; translate:0 44%; }
-.cloud-sky :nth-child(4) { right:-11%; bottom:0; translate:0 44%; scale:-1 1; }
+.cloud-sky > .sky-cloud:nth-child(1) { left:-11%; top:0; translate:0 -53%; }
+.cloud-sky > .sky-cloud:nth-child(2) { right:-8%; top:0; translate:0 -52%; scale:-1 1; }
+.cloud-sky > .sky-cloud:nth-child(3) { left:-8%; bottom:0; translate:0 44%; }
+.cloud-sky > .sky-cloud:nth-child(4) { right:-11%; bottom:0; translate:0 44%; scale:-1 1; }
 .cloud-sky .sky-cloud:nth-child(5) { width:10%; left:41%; top:3%; }
 .cloud-sky .sky-cloud:nth-child(6) { width:10%; right:30%; bottom:8vw; }
 .profile-spread { display:grid; grid-template-columns:1.07fr 1fr; gap:6%; align-items:center; }

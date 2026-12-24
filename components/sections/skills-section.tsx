@@ -1,5 +1,6 @@
 "use client"
 
+import Landscape from "@/components/sections/landscape"
 import { Fragment, useState } from "react"
 import { flushSync } from "react-dom"
 import {
@@ -138,6 +139,7 @@ export default function SkillsSection() {
           })}
         </div>
       </div>
+      <Landscape scene="windfarm" />
     </section>
   )
 }

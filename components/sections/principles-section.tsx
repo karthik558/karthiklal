@@ -1,3 +1,4 @@
+import Landscape from "@/components/sections/landscape"
 import Sculpture from "@/components/ui/sculpture"
 import { ChapterHeading } from "@/components/sections/section-heading"
 
@@ -67,5 +68,6 @@ export default function PrinciplesSection() {
         ))}
       </div>
     </div>
+    <Landscape scene="viaduct" />
   </section>
 }

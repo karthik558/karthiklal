@@ -1,5 +1,6 @@
 "use client"
 
+import Landscape from "@/components/sections/landscape"
 import { useState } from "react"
 import { ArrowUpRight } from "lucide-react"
 import CollectionAction from "@/components/ui/collection-action"
@@ -53,6 +54,7 @@ export default function TestimonialsSection() {
           </CollectionAction>
         )}
       </div>
+      <Landscape scene="village" />
     </section>
   )
 }

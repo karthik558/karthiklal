@@ -1,5 +1,6 @@
 "use client"
 
+import Landscape from "@/components/sections/landscape"
 import { ChapterHeading } from "@/components/sections/section-heading"
 import { useRef, useMemo, useState } from "react"
 import { flushSync } from "react-dom"
@@ -90,7 +91,7 @@ export default function CertificationsSection() {
   }
 
   return (
-    <section id="certifications" tabIndex={-1} className="section-shell overflow-hidden border-t border-border">
+    <section id="certifications" tabIndex={-1} className="section-shell overflow-clip border-t border-border">
       <div className="section-container">
         {/* Section Header */}
         <ChapterHeading title="Certifications" accent="& credentials" />
@@ -202,6 +203,7 @@ export default function CertificationsSection() {
             </div>
         )}
       </dialog>
+      <Landscape scene="summit" />
     </section>
   )
 }
