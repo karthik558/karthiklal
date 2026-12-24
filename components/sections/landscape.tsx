@@ -35,11 +35,48 @@ function Train() {
   )
 }
 
+function Waterfall() {
+  return (
+    <g fill="none">
+      <path fill="var(--aqua)" stroke="none"
+        d="M421 65Q409 89 406 119Q420 86 421 65M448 80Q450 129 466 143Q453 116 448 80" />
+      <g className="cascade" stroke="var(--icon-blue)" strokeWidth="3.5" strokeDasharray="19 29">
+        <path d="M395 65C363 85 392 112 357 158M417 75Q406 107 400 151M438 92Q438 120 426 157M455 78Q457 111 481 146" />
+        <path stroke="white" strokeWidth="5" d="M401 97Q388 142 377 158M445 108L436 159M464 119L470 148" />
+      </g>
+      <g className="water-spray" fill="white" stroke="var(--icon-blue)" strokeWidth="2">
+        <circle cx="367" cy="157" r="4" />
+        <circle cx="387" cy="163" r="2.5" />
+        <circle cx="450" cy="154" r="3" />
+        <circle cx="472" cy="150" r="4" />
+      </g>
+    </g>
+  )
+}
+
+function River({ scene }: { scene: Scene }) {
+  const falls = scene === "about-waterfall"
+  // The railway piers leave space for only the lower current.
+  const start = falls ? 715 : 411
+  const wave = "q19 -5 38 0t38 0".repeat(falls ? 4 : 8)
+  return (
+    <g className="ripples" fill="none" transform={falls ? "translate(0 20)" : undefined}>
+      {scene !== "railway" && (
+        <path className="river-current river-current-far" d={`M${start} 164${wave}`} stroke="#319fc8" strokeOpacity=".65"
+          strokeWidth="2.5" strokeDasharray="24 52 8 76" />
+      )}
+      <path className="river-current" d={`M${start} 173${wave}`} stroke="white"
+        strokeWidth="3.5" strokeDasharray="32 47 12 69" />
+    </g>
+  )
+}
+
 function Boats() {
   return (
     <>
       <g transform="translate(610 159)">
         <g className="houseboat">
+          <path className="boat-wake" d="M-148 5q14-5 28 0t28 0M88 4q14-6 28 0t20 0" fill="none" stroke="white" />
           {/* Extend the cabin behind the curved hull so the water never shows through. */}
           <rect x="-110" y="-62" width="220" height="48" fill="var(--peach)" />
           {[-92, -60, -28, 4, 36, 68].map(x => (
@@ -57,6 +94,7 @@ function Boats() {
       </g>
       <g transform="translate(953 156) scale(.53)">
         <g className="sailboat">
+          <path className="boat-wake" d="M-59 6q12-5 24 0t24 0M20 6q12-5 24 0t24 0" fill="none" stroke="white" strokeWidth="5" />
           <path d="M-61-16H59L39 0H-37Z" fill="var(--tomato)" />
           <path d="M0-18V-111M-6-102L-49-25H-6Z" fill="white" />
           <path d="M7-90L47-26H7Z" fill="var(--sun)" />
@@ -196,10 +234,9 @@ export default function Landscape({ scene }: { scene: Scene }) {
         <PageDetail scene={scene} />
         {scene === "windfarm" && <Windfarm />}
         {scene === "railway" && <Train />}
+        <River scene={scene} />
         {scene === "backwaters" && <Boats />}
-        {falls && <path className="cascade" stroke="var(--icon-blue)" fill="none" strokeDasharray="17 22"
-          d="M411 72q-12 17-12 62M431 78l-7 57M461 100l13 43M376 122l-16 34" />}
-        <path className="ripples" stroke="white" strokeDasharray="36 54 14 72" d={falls ? "M685 189H1060" : "M395 173H1045"} />
+        {falls && <Waterfall />}
       </svg>
       <svg className="landscape-birds" viewBox="0 0 120 60" fill="none" stroke="var(--sheet-ink)" strokeWidth="5" strokeLinecap="round" strokeLinejoin="round">
         {["translate(32 35) rotate(-9)", "translate(94 17) scale(.8)", "translate(88 49) scale(.7)"].map(position => (

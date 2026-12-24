@@ -658,8 +658,13 @@ canvas[data-sculpture=bird]:not(.rendered) { background:url("/art/messenger-bird
     .rail-cars { animation-name:rail-crossing; }
     .houseboat { animation-name:boat-crossing; }
     .sailboat { animation-name:boat-crossing; animation-direction:reverse; }
-    .ripples { animation-name:water-current; }
-    .cascade { animation-name:falling-water; }
+    .river-current { animation-name:river-flow; animation-iteration-count:2; }
+    .river-current-far { animation-iteration-count:1; }
+    .cascade path { animation-name:falling-water; animation-iteration-count:4; }
+    .cascade path:last-child { animation-iteration-count:5; }
+    .water-spray circle { animation-name:water-spray; animation-iteration-count:3; }
+    .water-spray circle:nth-child(even) { animation-iteration-count:4; }
+    .boat-wake { animation-name:wake-swell; animation-iteration-count:4; animation-direction:alternate; }
     .landscape :where(svg, g, path, circle) {
       animation-timing-function:linear;
       animation-fill-mode:both;
@@ -707,8 +712,17 @@ canvas[data-sculpture=bird]:not(.rendered) { background:url("/art/messenger-bird
       50% { transform:translateY(-3px) rotate(1deg); }
       to { transform:translateX(var(--boat-travel,84px)); }
     }
-    @keyframes water-current { to { stroke-dashoffset:-352; } }
-    @keyframes falling-water { to { stroke-dashoffset:-195; } }
+    @keyframes river-flow { to { stroke-dashoffset:-160; } }
+    @keyframes falling-water { to { stroke-dashoffset:-48; } }
+    @keyframes water-spray {
+      from { translate:0 6px; opacity:0; }
+      35% { opacity:1; }
+      to { translate:-4px -10px; opacity:0; }
+    }
+    @keyframes wake-swell {
+      from { transform:scaleX(.94); opacity:.55; }
+      to { transform:scaleX(1.05); opacity:1; }
+    }
   }
 }
 
