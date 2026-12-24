@@ -45,6 +45,7 @@ function followChapters(onPose: (bank: number, dt: number) => void) {
   plane.classList.add("flying")
   const stops = document.querySelectorAll<HTMLElement>(".flight-stop")
   const landing = document.querySelector<HTMLElement>(".landing-plane")
+  const experience = document.getElementById("experience")
   const destination = () => {
     const { innerWidth: w, innerHeight: h } = window
     const phone = w < 768
@@ -87,12 +88,22 @@ function followChapters(onPose: (bank: number, dt: number) => void) {
     const turn = 2 * Math.PI * passed / Math.min(length, 1120)
     const travel = ease(u) * (1 - ease(v))
     const sweep = Math.sin(turn) * arc
-    const size = mix(mix(from.size, cruiseSize + arc ** 2 * (phone ? 6 : 14), ease(u)), end.size, ease(v))
+    let size = mix(mix(from.size, cruiseSize + arc ** 2 * (phone ? 6 : 14), ease(u)), end.size, ease(v))
     const course = phone ? w - 55 + sweep * 13
       : Math.min(w - 128, mix(from.x, end.x, ease(progress)) + w * (.105 * arc ** 2 + .054 * sweep))
-    const x = mix(mix(from.x, course, ease(u)), end.x, ease(v))
+    let x = mix(mix(from.x, course, ease(u)), end.x, ease(v))
     const dip = (phone ? 22 : 32) * (1 - Math.cos(turn)) * travel
     const y = Math.max(86 + size * .55, altitude + lift + drop + dip)
+    // Follow the timeline rail while the cards pass, even as filters or Highlights resize it.
+    const timeline = experience?.contains(from.stop) && experience.querySelector(".record-grid")
+    if (timeline) {
+      const bounds = timeline.getBoundingClientRect()
+      const clearance = Math.min(y - bounds.top, bounds.bottom - y)
+      const along = ease(Math.min(1, Math.max(0, (clearance + 160) / 125)))
+      const stacked = w <= 740
+      x = mix(x, stacked ? bounds.right : bounds.left + 14, along)
+      size = mix(size, stacked ? 32 : 56, along)
+    }
     const bank = -18 * Math.sin(Math.PI * u) + 21 * Math.sin(Math.PI * v) + 14 * sweep * travel
     const stop = u < .15 ? from.stop : v > .92 && ahead < end.size * .3 ? end.stop : null
     return { x, y, size, bank, stop, travel }

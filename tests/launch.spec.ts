@@ -454,6 +454,54 @@ async function expectTicketCuts(card: Locator) {
   }), { message: card.toString() }).toEqual([[false, true], [false, true]])
 }
 
+test("career illustrations follow the record across filters and respect reduced motion", async ({ page }) => {
+  await visit(page, "/#experience")
+  const section = page.locator("#experience")
+  await section.locator("button.collection-button").press("Enter")
+  const drawings = () => section.locator(".career-card").evaluateAll(cards => cards.map(card => ({
+    title: card.querySelector("h3")!.textContent,
+    art: card.querySelector(".record-art")!.innerHTML,
+  })))
+  const all = await drawings()
+  expect(new Set(all.map(item => item.art)).size).toBe(all.length)
+  for (const track of ["Education", "Professional"]) {
+    await section.getByRole("button", { name: track, exact: true }).press("Enter")
+    if (track === "Professional") {
+      await section.getByRole("combobox").press("Enter")
+      await page.keyboard.press("End")
+      await page.keyboard.press("Enter")
+      await expect(section.getByRole("combobox")).toHaveText("2019")
+    }
+    const filtered = await drawings()
+    expect(filtered.length).toBeGreaterThan(0)
+    expect(all).toEqual(expect.arrayContaining(filtered))
+  }
+  expect(await section.locator(".record-art").first().evaluate(el => el.getAnimations({ subtree: true }).length)).toBe(0)
+})
+
+test("the plane clears the expanded career timeline text", async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: "no-preference" })
+  await visit(page, "/#experience")
+  await page.locator("#experience button.collection-button").press("Enter")
+  const copy = page.locator(".career-copy").nth(4)
+  await expect.poll(() => page.locator("#experience .record-grid").evaluate(grid =>
+    !grid.getAnimations().length && !window.lenis?.isScrolling
+  )).toBe(true)
+  for (const width of [1280, 390]) {
+    await page.setViewportSize({ width, height: 850 })
+    await page.evaluate(() => new Promise<void>(resolve => requestAnimationFrame(() => requestAnimationFrame(() => resolve()))))
+    await copy.evaluate(el => window.scrollBy({ top: el.getBoundingClientRect().top - 115, behavior: "instant" }))
+    await expect.poll(() => copy.evaluate(el => {
+      const plane = document.querySelector(".tour-plane.flying")!.getBoundingClientRect()
+      const style = getComputedStyle(el)
+      const box = el.getBoundingClientRect()
+      const beside = plane.right < box.left + parseFloat(style.paddingLeft)
+        || plane.left > box.right - parseFloat(style.paddingRight)
+      return beside && plane.bottom > box.top && plane.top < box.bottom
+    })).toBe(true)
+  }
+})
+
 test("ticket cuts follow the divider when cards switch from columns to rows", async ({ page }) => {
   await visit(page, "/#experience")
   await page.evaluate(() => document.fonts.ready)

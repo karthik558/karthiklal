@@ -483,7 +483,7 @@ canvas[data-sculpture=bird]:not(.rendered) { background:url("/art/messenger-bird
   }
   .cover-portrait { animation:portrait-drift 5s ease-in-out infinite alternate; }
   .cover-portrait g { transform-origin:620px 268px; animation:comic-bounce 2.8s ease-in-out infinite; }
-  .profile-poster .crew, .credential-ticket .tool-sticker, .record-art {
+  .profile-poster .crew, .credential-ticket .tool-sticker, .career-card.reveal-arrived .record-art {
     animation:float-art 3.6s ease-in-out infinite alternate;
   }
   .record-grid article:nth-child(even) :is(.record-art,.tool-sticker) { animation-delay:-2.4s; }
@@ -3457,6 +3457,32 @@ article:nth-of-type(even) .tool-sticker { rotate:7deg; }
 .record-art {
   width:min(75%,clamp(126px,12vw,182px));
   filter:drop-shadow(-3px 4px 0 white) drop-shadow(-2px 3px 0 var(--ink));
+}
+/* Only run the detail loops while their ticket is in view. */
+@media(prefers-reduced-motion:no-preference) {
+  .career-card.reveal-arrived .record-art {
+    .record-blink { animation:record-blink 2.4s ease-in-out infinite; }
+    g:nth-last-child(2) > .record-blink { animation-delay:-.8s; }
+    g:nth-last-child(3) > .record-blink { animation-delay:-1.6s; }
+    .record-trace { stroke-dasharray:1; animation:record-trace 1.2s ease-out; }
+    .record-needle { animation:record-swing 2.4s ease-in-out infinite alternate; --swing:-60deg; }
+    .record-steam { stroke-dasharray:10 8; animation:record-flow 3s linear infinite; }
+    .record-pencil { transform-origin:101px 121px; animation:record-swing 2s ease-in-out infinite alternate; --swing:-8deg; }
+    .record-wave { animation:record-blink 2.8s ease-in-out infinite; }
+    .record-wave:nth-child(2) { animation-delay:-.35s; }
+    .record-wave:nth-child(3) { animation-delay:-.7s; }
+    .record-driver { animation:record-swing 2.6s ease-in-out infinite alternate; --swing:28deg; }
+    .cap-tassel { transform-origin:91px 33px; animation:record-swing 2s ease-in-out infinite alternate; --swing:-9deg; }
+    .record-page { animation:record-page 5s ease-in-out infinite alternate; }
+    .record-clapper { transform-origin:22px 39px; animation:record-clap 4s ease-in-out infinite; }
+    .record-packet { animation:record-flow 2s linear infinite; }
+  }
+  @keyframes record-blink { 0%,65%,100% { opacity:1; } 83% { opacity:.22; } }
+  @keyframes record-swing { to { transform:rotate(var(--swing)); } }
+  @keyframes record-trace { from { stroke-dashoffset:1; } to { stroke-dashoffset:0; } }
+  @keyframes record-flow { to { stroke-dashoffset:-36; } }
+  @keyframes record-page { 0%,20% { transform:scaleX(.2); } 60%,100% { transform:scaleX(-.85); } }
+  @keyframes record-clap { 0%,70%,100% { transform:none; } 89% { transform:rotate(-5deg); } }
 }
 .career-copy {
   display:grid;

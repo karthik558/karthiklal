@@ -123,7 +123,7 @@ export default function ExperienceSection() {
             <article key={item.id} className="career-card" data-track={item.type}>
               <header className="sticker-panel">
                 <span className="min-[741px]:sr-only">{item.type === "work" ? "Professional" : "Education"}</span>
-                <RecordArt track={item.type} />
+                <RecordArt id={item.id} />
               </header>
               <span className="ticket-divider" aria-hidden="true" />
               <div className="career-copy">
