@@ -58,24 +58,26 @@ export default function AboutSection() {
         </div>
       </div>
       <div className="section-container">
-        <dl className="about-ticket profile-facts">
-          {profileFacts.map(({ label, value, icon: Icon }) => (
-            <div key={label}>
-              <dt><Icon aria-hidden="true" />{label}</dt>
-              <dd>{value}</dd>
-            </div>
-          ))}
-        </dl>
-        <div className="about-ticket about-practice-grid">
-          {practices.map(({ title, icon: Icon, text }) => (
-            <article key={title}>
-              <header>
-                <Icon aria-hidden="true" />
-                <h3>{title}</h3>
-              </header>
-              <p>{text}</p>
-            </article>
-          ))}
+        <div className="profile-notebook">
+          <dl className="profile-facts">
+            {profileFacts.map(({ label, value, icon: Icon }) => (
+              <div key={label}>
+                <dt><Icon aria-hidden="true" />{label}</dt>
+                <dd>{value}</dd>
+              </div>
+            ))}
+          </dl>
+          <div className="about-practice-grid">
+            {practices.map(({ title, icon: Icon, text }) => (
+              <article key={title}>
+                <header>
+                  <Icon aria-hidden="true" />
+                  <h3>{title}</h3>
+                </header>
+                <p>{text}</p>
+              </article>
+            ))}
+          </div>
         </div>
       </div>
     </section>

@@ -7,7 +7,7 @@ const principles = [
     sculpture: "bulb",
     label: "Clarity",
     title: "Make it clear",
-    text: "Start with the person on the other side of the screen. Give every element a purpose, and every interaction a clear next step.",
+    text: "I use button labels like “Save changes” so people know what happens next.",
     accents: <>
       <path fill="var(--icon-cream)" d="M38 66l9-10 24 29zM30 91l2-6 24 9zM260 68l11-33 12 6-18 29z" />
       <circle cx="258" cy="79" r="4" fill="var(--icon-cream)" />
@@ -19,7 +19,7 @@ const principles = [
     sculpture: "lock",
     label: "Trust",
     title: "Build in trust",
-    text: "Think about what can go wrong before it does. Secure defaults and dependable foundations are part of the design from day one.",
+    text: "I give each person access only to the tools and data they need.",
     accents: <>
       <g transform="rotate(12 265 62)">
         <path fill="var(--icon-cream)" d="M265 34q10 9 24 9c0 23-7 37-24 46-17-9-24-23-24-46q14 0 24-9Z" />
@@ -34,7 +34,7 @@ const principles = [
     sculpture: "rocket",
     label: "Speed",
     title: "Keep it fast",
-    text: "Respect people’s time and devices. Build lean, test the real experience, and refine the details that make everyday use feel effortless.",
+    text: "I test pages on slow connections and load images as they come into view.",
     accents: <>
       <path d="M58 129q18-41 59-67M60 102l18-22m132 94q34-20 47-64m-16 52 9-14M62 161l19-15m29 53 14-21" />
       <path fill="#fffaf0" d="M86 171q-8-5-12 3-9 2-4 10 7 6 11-1 9 2 9-6l9-14zM104 198q-7-3-9 4-3 8 6 8 7 1 7-8l4-10z" />
@@ -51,7 +51,6 @@ export default function PrinciplesSection() {
       <div className="principle-grid">
         {principles.map(({ title, text, sculpture, label, accents }, i) => (
           <article key={title} data-principle={sculpture}>
-            <span className="ticket-divider" aria-hidden="true" />
             <div className="principle-art" aria-hidden="true">
               <svg viewBox="0 0 320 224" fill="none" stroke="currentColor" strokeWidth="2" strokeLinejoin="round" strokeLinecap="round">
                 {accents}

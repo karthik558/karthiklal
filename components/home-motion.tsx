@@ -8,7 +8,7 @@ const revealSelector = [
   ".profile-poster",
   ".profile-summary p",
   ".profile-spread .cover-actions",
-  ".about-ticket",
+  ".profile-notebook",
   ".registry-toolbar",
   ".collection-action",
   ".section-heading-row a",
