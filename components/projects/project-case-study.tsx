@@ -1,5 +1,6 @@
 "use client"
 
+import Landscape from "@/components/sections/landscape"
 import Image from "next/image"
 import Link from "next/link"
 import { ArrowLeft, ArrowRight, ArrowUpRight, Github } from "lucide-react"
@@ -98,6 +99,7 @@ export default function ProjectCaseStudy({ project, evidence, previousProject, n
           <ProjectLink project={nextProject} next />
         </nav>
       </div>
+      <Landscape scene="launch" />
     </article>
   )
 }

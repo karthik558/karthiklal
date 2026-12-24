@@ -1,5 +1,6 @@
 "use client"
 
+import Landscape from "@/components/sections/landscape"
 import ArchiveToolbar from "@/components/ui/archive-toolbar"
 import PageIntro from "@/components/ui/page-intro"
 import { useEffect, useMemo, useState } from "react"
@@ -81,5 +82,5 @@ export default function ProjectsPage() {
     <ProjectGallery entries={filteredProjects} />
     </>}
     <div className="page-endnote"><p>Have something in mind?</p><Link href="/contact" className="collection-button">Let’s build it <ArrowUpRight size={32} aria-hidden="true" /></Link></div>
-  </div></div>
+  </div><Landscape scene="construction" /></div>
 }

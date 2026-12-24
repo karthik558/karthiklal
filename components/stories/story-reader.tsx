@@ -1,5 +1,6 @@
 "use client"
 
+import Landscape from "@/components/sections/landscape"
 import React, { useState, useEffect, useRef, useCallback } from "react"
 import Image from "next/image"
 import PortfolioScrollbar from "@/components/portfolio-scrollbar"
@@ -1223,6 +1224,7 @@ export default function StoryReader({ story, onClose }: StoryReaderProps) {
             </AnimatePresence>
           )}
 
+          {(readingMode === "scroll" || currentPageIndex === totalPages - 1) && <Landscape scene="camp" />}
         </div>
       </div>
 

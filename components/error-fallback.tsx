@@ -1,5 +1,6 @@
 "use client"
 
+import Landscape from "@/components/sections/landscape"
 import Link from "next/link"
 import { Home, RotateCcw } from "lucide-react"
 import { Clouds, LostFlight, Luminary } from "@/components/ui/sky-art"
@@ -30,6 +31,7 @@ export default function ErrorFallback({
         <Link href="/"><Home aria-hidden="true" />Return home</Link>
       </div>
       {error.digest && <small>Reference {error.digest}</small>}
+      <Landscape scene="repairs" />
     </section>
   )
 }

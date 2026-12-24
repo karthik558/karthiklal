@@ -459,7 +459,7 @@ canvas[data-sculpture=bird]:not(.rendered) { background:url("/art/messenger-bird
 .public-page-frame > main { background-position-y:bottom; }
 
 /* The scenery stays in flow as filters and accordions resize the page. */
-#main-content .section-shell:has(> .landscape) { padding-bottom:0; }
+#main-content :is(.section-shell,.page-shell):has(> .landscape) { padding-bottom:0; }
 .landscape {
   position:relative;
   overflow:clip;
@@ -468,7 +468,15 @@ canvas[data-sculpture=bird]:not(.rendered) { background:url("/art/messenger-bird
   height:max(84px,12.5vw);
   border-radius:inherit;
   view-timeline-name:--landscape;
+  --flock:76%;
 }
+/* Inner pages retain their own sky and frame the main subject between the birds and sun. */
+.landscape:is(.castle,.court,.camp,.typewriter,.launch) { --flock:22%; }
+.landscape.post-office, .landscape.castle, .landscape.camp { --focus:53%; }
+.landscape.fort, .landscape.court { --focus:47%; }
+.story-reader .landscape.camp { height:clamp(88px,13vw,110px); border-radius:0 0 18px 18px; }
+:is([data-reader-theme="sepia"],[data-reader-theme="light"]) .camp { --sheet-ink:var(--ink); }
+:is([data-reader-theme="espresso"],[data-reader-theme="midnight"]) .camp { --sheet-ink:#fffaf0; }
 .landscape.viaduct { --flock:39%; --focus:39%; }
 .landscape.windfarm { --flock:62%; --focus:44%; }
 .landscape.railway { --flock:60%; }
@@ -476,7 +484,9 @@ canvas[data-sculpture=bird]:not(.rendered) { background:url("/art/messenger-bird
 .landscape.backwaters { --flock:54%; --focus:42%; }
 .landscape.village { --flock:34%; }
 @media(max-width:767px) {
-  .landscape { height:clamp(100px,29vw,110px); }
+  .landscape { height:clamp(100px,29vw,110px); --flock:85%; }
+  .landscape:is(.castle,.court,.camp,.typewriter,.launch) { --flock:15%; }
+  :is(.page-shell,.lost-page,.story-reader) .landscape-birds { height:25%; }
   .landscape.railway { --focus:48%; --rail-travel:115px; }
 }
 /* Fit both boats and their full travel inside the narrowest waterway. */
@@ -501,6 +511,15 @@ canvas[data-sculpture=bird]:not(.rendered) { background:url("/art/messenger-bird
 }
 @media(prefers-reduced-motion:no-preference) {
   @supports(animation-timeline:view()) {
+    .landscape .airmail { animation-name:mail-delivery; }
+    .landscape .crane-load { animation-name:hoist; }
+    .landscape .quill { animation-name:write-note; }
+    .landscape .fireflies { animation-name:firefly-rise; }
+    .landscape .pennant { animation-name:flag-wave; animation-iteration-count:4; }
+    .landscape .oven-steam { animation-name:steam-rise; }
+    .landscape .rocket-launch { animation-name:lift-off; }
+    .landscape .typing { animation-name:type-line; animation-timing-function:steps(12); }
+    .landscape .signal { animation-name:flash; animation-iteration-count:4; }
     .landscape-birds { animation-name:flock-glide; }
     .landscape-birds path {
       --beat:-34deg;
@@ -515,12 +534,24 @@ canvas[data-sculpture=bird]:not(.rendered) { background:url("/art/messenger-bird
     .sailboat { animation-name:boat-crossing; animation-direction:reverse; }
     .ripples { animation-name:water-current; }
     .cascade { animation-name:falling-water; }
-    .landscape :is(.landscape-birds,.landscape-birds path,.mill-rotor,.rail-cars,.houseboat,.sailboat,.ripples,.cascade) {
+    .landscape :where(svg, g, path) {
       animation-timing-function:linear;
       animation-fill-mode:both;
       animation-duration:auto;
       animation-timeline:--landscape;
     }
+    @keyframes mail-delivery {
+      from { transform:translate(-50px,-14px); }
+      to { transform:translate(60px,38px) rotate(24deg); }
+    }
+    @keyframes hoist { from { transform:rotate(14deg); } to { transform:rotate(-12deg); } }
+    @keyframes write-note { from { transform:rotate(-9deg); } to { transform:rotate(17deg); } }
+    @keyframes firefly-rise { from { transform:translateY(22px); opacity:.45; } to { transform:translateY(-8px); } }
+    @keyframes flag-wave { 50% { transform:skewY(9deg) scaleX(.77); } }
+    @keyframes steam-rise { to { stroke-dashoffset:68; } }
+    @keyframes lift-off { to { transform:translateY(-24px); } }
+    @keyframes type-line { from { stroke-dashoffset:78; } }
+    @keyframes flash { 50% { opacity:.2; } }
     @keyframes flock-glide {
       from { transform:translateX(-55%); }
       50% { transform:translateY(8%); }
@@ -1815,11 +1846,13 @@ canvas[data-sculpture=bird]:not(.rendered) { background:url("/art/messenger-bird
   justify-content:center;
   min-height:100svh;
   background:var(--sky-pattern),var(--sky);
-  padding:clamp(100px,14svh,160px) 16px clamp(70px,10svh,120px);
+  padding:clamp(100px,14svh,160px) 16px 0;
   text-align:center;
   color:hsl(var(--foreground));
 }
-.lost-page .lost-sky { z-index:-1; inset:-5vw 0 1.4vw; transform:skewY(-1.5deg); }
+.lost-page > .landscape { flex:none; width:100vw; margin-top:auto; }
+.lost-page .lost-art { margin-top:auto; }
+.lost-page .lost-sky { z-index:-1; inset:-5vw 0 0; transform:skewY(-1.5deg); }
 .lost-sky::before {
   content:"";
   position:absolute;
@@ -2249,7 +2282,7 @@ canvas[data-sculpture=bird]:not(.rendered) { background:url("/art/messenger-bird
   box-shadow:0 12px 12px -7px #04061b38;
 }
 /* Inner pages already include space below the last card. */
-main:has(.page-shell) + .landing .landing-sky { padding-top:16px; }
+main:has(.page-shell) + .landing .landing-sky { padding-top:clamp(28px,3vw,48px); }
 .landing-columns { display:grid; grid-template-columns:1fr .65fr 1.75fr .8fr; gap:4%; }
 .landing-columns nav, .landing-brand { display:flex; flex-direction:column; align-items:start; }
 .landing-brand { gap:24px; max-width:156px; line-height:1.65; }

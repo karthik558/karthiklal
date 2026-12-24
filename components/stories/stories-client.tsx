@@ -1,5 +1,6 @@
 "use client"
 
+import Landscape from "@/components/sections/landscape"
 import CategoryFilter from "@/components/ui/category-filter"
 import ArchiveToolbar from "@/components/ui/archive-toolbar"
 import PageIntro from "@/components/ui/page-intro"
@@ -61,5 +62,5 @@ export default function StoriesClient({ initialStories }: StoriesClientProps) {
       <div className="archive-entry-footer ticket-divider"><span><time dateTime={story.date}>{formatDate(story.date)}</time> · {story.totalPages} pages</span><Link href={`/stories/${story.id}`} prefetch={false} className="studio-text-link">Read story <ArrowUpRight size={16} /></Link></div>
     </article>)}</div>
     <div className="page-endnote"><p>Some stories start with a conversation.</p><Link href="/contact" className="collection-button">Say hello <ArrowUpRight size={32} aria-hidden="true" /></Link></div>
-  </div></div>
+  </div><Landscape scene="castle" /></div>
 }

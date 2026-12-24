@@ -1,5 +1,6 @@
 "use client"
 
+import Landscape from "@/components/sections/landscape"
 import Link from "next/link"
 import { ArrowLeft, Home, Mail } from "lucide-react"
 import { Clouds, LostFlight, Luminary } from "@/components/ui/sky-art"
@@ -27,6 +28,7 @@ export default function NotFoundPage() {
       <a className="lost-report" href={`mailto:${PROFILE_DATA.personalInfo.email}?subject=Broken%20link`}>
         <Mail aria-hidden="true" size={17} />Report a broken link
       </a>
+      <Landscape scene="crossroads" />
     </section>
   )
 }

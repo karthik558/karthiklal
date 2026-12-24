@@ -1,4 +1,5 @@
 "use client"
+import Landscape from "@/components/sections/landscape"
 import CategoryFilter from "@/components/ui/category-filter"
 import ArchiveToolbar from "@/components/ui/archive-toolbar"
 import PageIntro from "@/components/ui/page-intro"
@@ -38,5 +39,5 @@ export default function BlogPage() {
       ))}
     </div>
     </section><div className="journal-endnote"><p>Always learning.<br />Occasionally writing it down.</p><Link href="/contact" className="collection-button">Let’s exchange ideas <ArrowUpRight size={32} aria-hidden="true" /></Link></div>
-  </div></div>
+  </div><Landscape scene="books" /></div>
 }

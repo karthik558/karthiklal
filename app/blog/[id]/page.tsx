@@ -1,3 +1,4 @@
+import Landscape from "@/components/sections/landscape"
 import JournalCover from "@/components/blog/journal-cover"
 import PageIntro from "@/components/ui/page-intro"
 import ReadingIndex from "@/components/ui/reading-index"
@@ -201,5 +202,5 @@ export default async function BlogPostPage({ params }: { params: Promise<{ id: s
         ))}
       </div>
     </section>
-  </div></div>
+  </div><Landscape scene="typewriter" /></div>
 }

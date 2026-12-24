@@ -1,10 +1,13 @@
 "use client"
 
+import Landscape from "@/components/sections/landscape"
 import PageIntro, { type PageTone } from "@/components/ui/page-intro"
 import ReadingIndex, { type ReadingSection } from "@/components/ui/reading-index"
 import type { ReactNode } from "react"
 import Link from "next/link"
 import { ArrowLeft, ArrowUpRight, CalendarDays, Files } from "lucide-react"
+
+const legalScenes = { privacy: "fort", cookies: "bakery", terms: "court" } as const
 
 export function LegalPage({
   title,
@@ -41,6 +44,7 @@ export function LegalPage({
           </div>
         </div>
       </div>
+      <Landscape scene={legalScenes[tone]} />
     </div>
   )
 }

@@ -1,5 +1,6 @@
 "use client"
 
+import Landscape from "@/components/sections/landscape"
 import PageIntro from "@/components/ui/page-intro"
 import { useEffect, useRef, useState } from "react"
 import { ContactSuccessModal } from "@/components/ui/contact-success-modal"
@@ -363,6 +364,7 @@ export default function ContactSection() {
           name={senderName}
         />}
       </div>
+      <Landscape scene="post-office" />
     </div>
   )
 }
