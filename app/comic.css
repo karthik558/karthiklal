@@ -122,6 +122,7 @@ body {
   box-shadow:-2px 2px var(--ink);
 }
 .music-toggle {
+  anchor-name:--speaker;
   display:grid;
   place-items:center;
   flex:none;
@@ -135,6 +136,71 @@ body {
   .music-toggle { transition:background-color .2s,color .2s; }
   .music-toggle svg { transition:transform .3s var(--spring); }
   .music-toggle:is(:hover,:focus-visible) svg { transform:rotate(-9deg) scale(1.12); }
+}
+.music-invite {
+  z-index:2;
+  position:fixed;
+  inset:82px 4vw auto auto;
+  margin:0;
+  width:min(272px,92vw);
+  padding:16px;
+  border:var(--outline);
+  border-radius:22px;
+  overflow:visible;
+  background:radial-gradient(#1012250c 1px,transparent 1.3px) 0 0/6px 6px,var(--icon-cream);
+  color:var(--ink);
+  box-shadow:-4px 5px var(--ink);
+  text-align:center;
+}
+@supports (position-anchor:--speaker) {
+  .music-invite {
+    --tip:clamp(80px,27vw,136px);
+    position-anchor:--speaker;
+    inset:calc(anchor(bottom) + 17px) auto auto calc(anchor(center) - var(--tip));
+  }
+  .music-invite::before {
+    content:"";
+    position:absolute;
+    top:-11px;
+    left:calc(var(--tip) - 12px);
+    width:18px;
+    height:18px;
+    rotate:45deg;
+    border-left:var(--outline);
+    border-top:var(--outline);
+    background:var(--icon-cream);
+  }
+}
+@media(max-width:767px) {
+  .music-invite {
+    inset:auto 0 calc(18px + env(safe-area-inset-bottom)) 0;
+    margin-inline:auto;
+  }
+  .music-invite::before { display:none; }
+}
+.music-invite p, .music-invite button, .music-invite > div {
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  gap:6px;
+}
+.music-invite p { font:400 25px/1 var(--headline); }
+.music-invite p svg { color:var(--tomato); rotate:-12deg; stroke-width:3; }
+.music-invite > div { gap:10px; margin-top:13px; }
+.music-invite button {
+  flex:1;
+  min-height:42px;
+  border:var(--outline);
+  border-radius:24px;
+  background:white;
+  box-shadow:-2px 3px var(--ink);
+  font:800 13px/1 var(--font-sans),sans-serif;
+}
+.music-invite button:first-child { background:var(--sun); }
+.music-invite button:is(:hover,:focus-visible) { background:var(--aqua); }
+@media(prefers-reduced-motion:no-preference) {
+  .music-invite { animation:invite-in .32s var(--spring); transform-origin:top center; }
+  @keyframes invite-in { from { opacity:0; transform:translateY(-6px) scale(.91); } }
 }
 .cover-controls > .cover-contact {
   display:flex;

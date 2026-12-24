@@ -729,6 +729,54 @@ test("article contents collapse only on narrow screens and keep real chapter lin
   await expect(page.locator(".article-related a .journal-cover")).toHaveCount(2)
 })
 
+test("the music invitation remembers an explicit choice and can be previewed again", async ({ page }) => {
+  await page.setViewportSize({ width: 360, height: 800 })
+  await visit(page, "/")
+  const prompt = page.getByRole("group", { name: "Start with music?" })
+  await expect(prompt).toBeVisible()
+  await expect(page.locator("audio")).not.toHaveAttribute("src")
+  await prompt.getByRole("button", { name: "No, thanks" }).click()
+  await expect(prompt).toBeHidden()
+  await expect(page.locator("audio")).not.toHaveAttribute("src")
+  await page.reload()
+  await expect(page.locator(".editorial-preloader")).toHaveCount(0)
+  await expect(prompt).toBeHidden()
+  await visit(page, "/?music=ask")
+  await expect(prompt).toBeVisible()
+})
+
+test("the music prompt stays available across screen sizes, scrolls and navigation", async ({ page }) => {
+  await visit(page, "/#about")
+  const prompt = page.getByRole("group", { name: "Start with music?" })
+  for (const width of [1366, 768, 390, 320]) {
+    await page.setViewportSize({ width, height: 800 })
+    await page.evaluate(() => window.scrollBy(0, 350))
+    await page.mouse.click(12, 300)
+    await page.keyboard.press("Escape")
+    await expect(prompt).toBeInViewport({ ratio: 1 })
+  }
+  await visit(page, "/contact")
+  await expect(prompt).toBeVisible()
+  await expect(page.locator("audio")).not.toHaveAttribute("src")
+  await prompt.getByRole("button", { name: "No, thanks" }).click()
+  await visit(page, "/")
+  await expect(prompt).toBeHidden()
+})
+
+test("the invitation starts the same track controlled by the header speaker", async ({ page }) => {
+  await visit(page, "/")
+  const prompt = page.getByRole("group", { name: "Start with music?" })
+  await prompt.getByRole("button", { name: "Play music" }).click()
+  await expect(prompt).toBeHidden()
+  const speaker = page.getByRole("button", { name: "Background music" })
+  await expect(speaker).toHaveAttribute("aria-pressed", "true")
+  await speaker.click()
+  await expect(page.locator("audio")).toHaveJSProperty("paused", true)
+  await expect(prompt).toBeHidden()
+  await page.reload()
+  await expect(prompt).toBeVisible()
+})
+
 test("background music is opt-in and the speaker pauses and resumes one track", async ({ page }) => {
   await page.addInitScript(() => {
     localStorage.setItem("portfolio_sound_profile", "retro")

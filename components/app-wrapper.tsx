@@ -71,7 +71,7 @@ export default function AppWrapper({ children }: AppWrapperProps) {
         children
       ) : (
         <ContentWrapper>
-          <NavBar />
+          <NavBar ready={!showPreloader} />
           {!pathname.startsWith("/stories/") && <PortfolioScrollbar key={pathname} home={pathname === "/"} />}
           <main id="main-content" tabIndex={-1}>{children}</main>
           <Footer />

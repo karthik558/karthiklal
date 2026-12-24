@@ -19,7 +19,7 @@ function subscribeToScroll(update: () => void) {
   return () => window.removeEventListener("scroll", update)
 }
 
-export default function NavHeader() {
+export default function NavHeader({ ready }: { ready: boolean }) {
   const floating = useSyncExternalStore(subscribeToScroll, () => window.scrollY > 12, () => false)
   const reduced = useReducedMotion()
   const [isOpen, setIsOpen] = useState(false)
@@ -135,7 +135,7 @@ export default function NavHeader() {
         ))}
       </nav>
       <div className="cover-controls pointer-events-auto ml-auto flex">
-        <SoundToggle />
+        <SoundToggle ready={ready} />
         <ThemeToggleAnimated />
         <SmoothLink className="cover-contact" href="/contact">
           <span className="sr-only sm:not-sr-only">Contact</span>
