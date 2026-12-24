@@ -1,11 +1,9 @@
 import ChapterDeck from "@/components/sections/chapter-deck"
-import { Clouds } from "@/components/ui/sky-art"
 import Sculpture from "@/components/ui/sculpture"
 import { ArrowDownRight, ArrowUpRight } from "lucide-react"
 import SocialLinks from "@/components/ui/social-links"
 import SmoothLink from "@/components/smooth-link"
 
-// Keep the cloud edge independent of the illustration so the two can move at different speeds.
 function CloudBank() {
   return (
     <svg aria-hidden="true" className="cloud-bank" preserveAspectRatio="none" viewBox="0 0 1440 760">
@@ -23,10 +21,20 @@ function CloudBank() {
 function CoverPortrait() {
   return (
     <div className="cover-scene">
-      <i className="sky-cloud" aria-hidden="true" />
+      <svg className="cover-stars" aria-hidden="true" viewBox="0 0 400 350" fill="var(--icon-cream)">
+        <path d="M97 55q1 10 8 11-7 1-8 11-1-10-8-11 7-1 8-11ZM339 139q1 9 7 10-6 1-7 10-1-9-7-10 6-1 7-10ZM58 204q1 8 6 9-5 1-6 9-1-8-6-9 5-1 6-9Z" />
+        <circle cx="115" cy="44" r="2" /><circle cx="356" cy="130" r="2" /><circle cx="79" cy="194" r="2" />
+      </svg>
+      <i className="sky-cloud cover-side-cloud" aria-hidden="true" />
+      <i className="sky-cloud cover-high-cloud" aria-hidden="true" />
       <svg className="cover-portrait" viewBox="0 0 1044 1478" role="img" aria-label="Karthik Lal looking up at the sky">
         <defs>
-          <path id="portrait-edge" d="M0 1296L75 1235L143 1247L215 1168Q197 1152 224 1142L246 1123L264 1074Q259 1004 294 946L306 915Q301 875 326 844Q329 796 351 786L417 740Q431 718 453 715L473 685L402 572L361 521Q329 530 323 462Q294 420 296 351Q312 310 352 274L404 220L474 201Q519 194 551 231Q598 264 610 307L609 325Q621 365 615 407L631 492L619 530L634 568L695 526Q742 475 793 481Q876 505 927 624L1044 630V1478H0Z" />
+          <path id="portrait-edge" d="M0 1296L75 1235L143 1247L215 1168Q197 1152 224 1142L246 1123L264 1074Q259 1004 294 946L306 915Q301 875 326 844Q329 796 351 786
+            Q375 762 420 740Q432 722 454 717Q459 699 472 685L402 572Q380 552 361 521
+            C342 528 320 495 324 462Q293 403 298 351Q302 321 352 275Q378 241 406 223
+            C425 216 434 224 460 211C488 201 527 217 550 234Q620 299 607 325Q621 363 615 407
+            Q621 425 626 474L631 491Q631 494 627 495Q627 516 620 532L634 568
+            Q651 556 664 555C705 522 723 486 769 485Q790 479 802 486C864 505 899 570 926 630Q972 727 1044 831V1478H0Z" />
           <clipPath id="portrait-mask"><use href="#portrait-edge" /></clipPath>
           <pattern id="portrait-dots" width="9" height="9" patternUnits="userSpaceOnUse">
             <circle cx="4" cy="4" r="1.8" fill="#101225" opacity=".14" />
@@ -35,12 +43,13 @@ function CoverPortrait() {
         <use href="#portrait-edge" stroke="#101225" strokeWidth="39" strokeLinejoin="round" />
         <use href="#portrait-edge" stroke="#fff8dd" strokeWidth="26" strokeLinejoin="round" />
         <image href="/user/hero.webp" width="1044" height="1478" clipPath="url(#portrait-mask)" />
-        <use href="#portrait-edge" fill="url(#portrait-dots)" />
+        {/* Follow the collar and sleeve cuff inside the shared silhouette. */}
+        <path clipPath="url(#portrait-mask)" fill="url(#portrait-dots)"
+          d="M180 680H469L479 712Q538 683 582 634Q617 598 636 568L671 463H1044V770L861 913L599 1065L294 1292L180 1120Z" />
         <g stroke="#101225" strokeWidth="6" strokeLinejoin="round" fill="#ffdc4b">
           <path d="M649 246L711 158L735 182Z M677 264L780 229L781 255Z M623 221L640 130L665 137Z" />
         </g>
       </svg>
-      <i className="sky-cloud" aria-hidden="true" />
     </div>
   )
 }
@@ -52,11 +61,11 @@ export default function HeroSectionStatic() {
         <CoverPortrait />
         <CloudBank />
         <Sculpture name="balloon" className="cover-balloon" />
-        <Clouds className="cover-clouds" />
+        <i className="sky-cloud cover-cloud" aria-hidden="true" />
         <div className="cover-copy">
           <p className="cover-script">Hey, I’m</p>
           <h1>Karthik <br/><span>Lal!</span></h1>
-          <p className="cover-intro"><strong>AI &amp; Full-Stack</strong> Developer.<br /><strong>Cybersecurity</strong> Expert.</p>
+          <p className="cover-intro"><strong>Linux Kernel, AI &amp; <span>Full-Stack</span></strong> Developer.<br /><strong>Cybersecurity</strong> Expert.</p>
           <div className="cover-actions">
             <SmoothLink href="/#portfolio">Explore work <ArrowDownRight /></SmoothLink>
             <a href="https://drive.google.com/file/d/1y1PklhkLbM9iFLGCOP4dFPj6DzDIzd7u/view?usp=drive_link" target="_blank" rel="noopener noreferrer">

@@ -214,7 +214,7 @@ body {
 }
 .cover-contact svg { fill:var(--sun); }
 .cover-controls > .cover-contact:is(:hover,:focus-visible) { background:var(--aqua); }
-.cover-socials { margin-top:1.1em; }
+.cover-socials { margin-top:clamp(22px,2vw,32px); }
 .comic-cover {
   position:relative;
   overflow:clip;
@@ -224,7 +224,8 @@ body {
 .cover-stage {
   position:relative;
   /* Limit the hero by viewport height so the first row peeks above the fold. */
-  --sky-height:clamp(610px,min(55.5vw,98svh),1050px);
+  --sky-height:clamp(610px,min(54vw,96svh),1050px);
+  --cloud-top:74%;
   height:var(--sky-height);
   isolation:isolate;
 }
@@ -239,10 +240,10 @@ body {
 }
 .cover-scene {
   position:absolute;
-  inset:0 0 2% 44%;
+  inset:0 0 0 44%;
   overflow:clip;
   background:
-    radial-gradient(#13438824 .95px,transparent 1.2px) 0 0 / 6px 6px,
+    radial-gradient(#1343881c .9px,transparent 1.1px) 0 0 / 7px 7px,
     repeating-conic-gradient(from 10deg at 56% 48%,#fff3 0deg 9deg,transparent 9deg 21deg),
     linear-gradient(#4bbaef,#a3ebfa 72%,#fff);
 }
@@ -251,7 +252,7 @@ body {
   position:absolute;
   left:56%;
   top:48%;
-  width:69%;
+  width:min(66%,76svh);
   aspect-ratio:1;
   translate:-50% -50%;
   border-radius:50%;
@@ -266,13 +267,19 @@ body {
   translate:-46% -27%;
   transform-origin:46% 27%;
 }
-.cover-scene .sky-cloud:first-child { top:15%; left:12%; width:29%; }
-.cover-scene .sky-cloud:last-child { right:-6%; top:51%; width:28%; }
-@media(prefers-reduced-motion:no-preference) {
-  .sky-cloud { animation:cloud-float 7s ease-in-out infinite alternate; }
-  .sky-cloud:nth-child(even),.cover-scene .sky-cloud:last-child { animation-delay:-5s; animation-duration:9s; }
+.cover-stars { display:none; }
+.dark .cover-scene {
+  background:var(--sky-pattern),repeating-conic-gradient(from 10deg at 56% 48%,#92abff0c 0deg 9deg,transparent 9deg 21deg),linear-gradient(#10183b,#304c87 72%,#7397bf);
 }
-@keyframes cloud-float { from { transform:translate(-9%,3%); } to { transform:translate(12%,-8%); } }
+.dark .cover-scene::before {
+  background:
+    radial-gradient(circle at 19% 64%,#e1d9bc 0 4%,transparent 4.3%),
+    radial-gradient(circle at 24% 72%,#e9dfc0 0 2%,transparent 2.3%),
+    radial-gradient(circle at 83% 37%,#e6debf 0 5%,transparent 5.3%),
+    radial-gradient(circle at 26% 22%,#fffdf0,var(--icon-cream) 60%,#ebdfb8);
+  box-shadow:inset -10px -8px #d9cda866,0 0 0 2px var(--ink),0 0 0 9px #fff6d830,0 0 54px #fff6d84d;
+}
+.dark .cover-stars { display:block; position:absolute; inset:0; width:100%; height:100%; }
 .cloud-bank {
   position:absolute;
   inset:0;
@@ -283,6 +290,31 @@ body {
   stroke-width:2.5;
   color:hsl(var(--card));
 }
+.mobile-cloud-edge { display:none; }
+.cover-copy::before {
+  content:"";
+  position:absolute;
+  pointer-events:none;
+  inset:-12% 0 -10% -16%;
+  background:radial-gradient(#2368a21c 1px,transparent 1.2px) 0 0 / 7px 7px;
+  mask-image:radial-gradient(ellipse 46% 55% at left center,black,transparent);
+  z-index:-1;
+}
+.cover-side-cloud { top:32%; right:-4%; width:18%; }
+.cover-high-cloud { top:5%; left:clamp(24%, 50% - 150px, 34%); width:16%; scale:-1 1; }
+.cover-cloud { width:min(13%,23svh); left:44%; top:var(--cloud-top); }
+@media(prefers-reduced-motion:no-preference) {
+  .sky-cloud { animation:cloud-float 7s ease-in-out infinite alternate; }
+  .sky-cloud:nth-child(even) { animation-delay:-5s; animation-duration:9s; }
+  .cover-stage .sky-cloud { animation:cover-drift 5s ease-in-out -2s infinite alternate; }
+  .cover-stage .cover-high-cloud { animation-duration:6s; animation-delay:-3s; }
+  .cover-stage .cover-cloud { animation-duration:5.5s; animation-delay:-.55s; --drift:12%; }
+}
+@keyframes cover-drift {
+  from { translate:calc(-1 * var(--drift, 24%)) 7%; }
+  to { translate:var(--drift, 24%) -10%; }
+}
+@keyframes cloud-float { from { transform:translate(-9%,3%); } to { transform:translate(12%,-8%); } }
 .cover-copy {
   position:absolute;
   left:4.5%;
@@ -321,6 +353,7 @@ body {
   text-wrap:balance;
 }
 .cover-intro strong { font-weight:800; }
+.cover-intro span { white-space:nowrap; }
 .cover-actions { display:flex; gap:16px; }
 .cover-actions :is(a,button) {
   display:inline-flex;
@@ -350,7 +383,7 @@ body {
   pointer-events:none;
   filter:drop-shadow(-3px 6px 0 #1a265127);
 }
-.flight-path { position:absolute; width:14%; left:22%; top:46%; }
+.flight-path { position:absolute; width:14%; left:23.5%; top:46%; }
 /* Use a still frame until WebGL paints, and retain it when motion is disabled. */
 canvas[data-sculpture]:not(.rendered) {
   background-image:url("/art/models.webp");
@@ -363,7 +396,7 @@ canvas[data-sculpture=gears]:not(.rendered) { background:url("/art/gears.webp") 
 canvas[data-sculpture=bird]:not(.rendered) { background:url("/art/messenger-bird.webp") center / contain no-repeat; }
 .chapter-deck {
   position:relative;
-  margin:max(-4%,-72px) auto 0;
+  margin:max(-3.2%,-6svh,-54px) auto 0;
   width:min(92%,1700px);
   display:grid;
   grid-template-columns:repeat(4,minmax(0,1fr));
@@ -414,7 +447,7 @@ canvas[data-sculpture=bird]:not(.rendered) { background:url("/art/messenger-bird
   pointer-events:none;
 }
 @media(min-width:621px) and (max-width:1000px) {
-  .cover-stage { --sky-height:630px; }
+  .cover-stage { --sky-height:600px; --cloud-top:73%; }
   .cover-copy { left:4%; width:46%; }
   .cover-copy h1 { font-size:9.5vw; }
   .flight-origin { top:35%; left:37%; width:17%; }
@@ -423,15 +456,18 @@ canvas[data-sculpture=bird]:not(.rendered) { background:url("/art/messenger-bird
   .cover-actions :is(a,button) { padding:.78em; font-size:13px; min-height:44px; }
   .cover-intro { font-size:clamp(16px,2.45vw,19px); }
   .cover-portrait { width:max(104%,480px); }
+  .dark .cover-scene::before { top:44%; }
+  .cover-high-cloud { top:13%; left:34%; width:18%; }
+  .cover-cloud { left:44%; width:11%; }
 }
-.mobile-cloud-edge { display:none; }
 @media(max-width:620px) {
   .comic-logo { font-size:21px; }
-  .cover-stage { --sky-height:94vw; height:auto; display:flex; flex-direction:column-reverse; }
+  .cover-stage { height:auto; display:flex; flex-direction:column-reverse; }
   .cover-scene { position:relative; inset:auto; aspect-ratio:1; margin-top:-8vw; }
   .cover-portrait { width:102%; left:50%; top:47%; }
-  .cover-scene::before { left:50%; top:54%; }
-  .cover-scene .sky-cloud:first-child { left:-4%; top:24%; }
+  .cover-scene::before { left:50%; top:54%; width:68%; }
+  .cover-side-cloud { right:-5%; top:36%; width:23%; }
+  .cover-high-cloud { top:20%; left:18%; width:20%; }
   .cloud-bank { display:none; }
   .cover-copy {
     position:relative;
@@ -453,33 +489,27 @@ canvas[data-sculpture=bird]:not(.rendered) { background:url("/art/messenger-bird
   }
   .cover-script { font-size:11vw; }
   .cover-copy h1 { font-size:20vw; }
-  .cover-intro { font-size:clamp(16px,4.6vw,22px); max-width:20em; }
+  .cover-intro { font-size:clamp(16px,4.45vw,22px); }
   .cover-actions { gap:10px; }
   .cover-actions :is(a,button) { font-size:clamp(12px,3.35vw,18px); padding:1em; min-height:44px; }
   .flight-origin { top:calc(85px + 22vw); left:61%; width:36%; z-index:2; }
   .flight-path { top:calc(85px + 34vw); left:45%; width:20%; z-index:1; }
-  .chapter-deck { grid-template-columns:repeat(2,1fr); gap:11vw 4vw; }
+  .chapter-deck { margin-top:-9vw; grid-template-columns:repeat(2,1fr); gap:11vw 4vw; }
   .chapter-card { font-size:clamp(16px,4.5vw,23px); }
-  .cover-socials { margin-top:9px; }
 }
 
 .cover-balloon {
   position:absolute;
-  top:9%;
-  left:47%;
-  width:clamp(82px,10.5vw,180px);
+  --rise:calc(-.67 * var(--sky-height));
+  --glide:clamp(-9vw, 112px - 25vw, -7vw);
+  bottom:calc(100% - var(--cloud-top));
+  left:clamp(57%, 75% - 112px, 60%);
+  width:clamp(80px,min(12vw,21svh),202px);
   pointer-events:none;
 }
-.cover-clouds .sky-cloud:nth-child(1) { width:13%; top:62%; left:47%; }
-.cover-clouds .sky-cloud:nth-child(2) { width:8%; top:67%; left:58%; }
-.cover-clouds .sky-cloud:nth-child(3) { width:14%; right:-3%; top:70%; }
-.cover-clouds .sky-cloud:nth-child(4) { width:8%; right:8%; top:76%; }
 @media(prefers-reduced-motion:no-preference) {
   .cover-balloon {
-    left:53.5%;
-    top:auto;
-    bottom:0;
-    animation:balloon-rise 9s linear infinite, balloon-sway 3.6s ease-in-out infinite alternate;
+    animation:balloon-rise 11s linear infinite, balloon-glide 11s ease-in-out infinite;
   }
   .cover-portrait { animation:portrait-drift 5s ease-in-out infinite alternate; }
   .cover-portrait g { transform-origin:620px 268px; animation:comic-bounce 2.8s ease-in-out infinite; }
@@ -492,29 +522,27 @@ canvas[data-sculpture=bird]:not(.rendered) { background:url("/art/messenger-bird
 @keyframes portrait-drift { to { transform:translateY(-.75%) rotate(1.2deg); } }
 @keyframes comic-bounce { 75%,100% { scale:1; } 84% { scale:1.09; } 92% { scale:.96; } }
 @keyframes float-art { from { translate:0 2%; } to { translate:0 -4%; } }
-/* Fade before wrapping so the basket never travels down through the cover. */
+/* Let the balloon turn above the cloud without interrupting its ascent. */
 @keyframes balloon-rise {
-  0% { translate:0 10%; opacity:0; }
-  16%,72% { opacity:1; }
-  94% { opacity:0; }
-  100% { translate:0 calc(-1 * var(--sky-height)); opacity:0; }
+  from { translate:-50% 36%; opacity:0; animation-timing-function:ease-out; }
+  10% { opacity:1; }
+  20% { translate:-50% 22%; animation-timing-function:cubic-bezier(.4,0,.7,.62); }
+  83% { opacity:1; }
+  to { translate:-50% var(--rise); opacity:0; }
 }
-@keyframes balloon-sway {
-  from { transform:translateX(-6%) rotate(-5deg); }
-  to { transform:translateX(6%) rotate(5deg); }
-}
-@media(min-width:621px) and (max-width:767px) {
-  .cover-balloon { width:9vw; }
-}
-@media(max-width:620px) and (prefers-reduced-motion:reduce) {
-  .cover-balloon { bottom:35vw; }
+@keyframes balloon-glide {
+  from { transform:translateX(0) rotate(5deg); }
+  20% { transform:translateX(var(--glide)) rotate(-6deg); }
+  39% { transform:translateX(0) rotate(4deg); }
+  65% { transform:translateX(.3vw) rotate(-4deg); }
+  to { transform:translateX(3vw) rotate(3deg); }
 }
 @media(max-width:620px) {
-  .cover-balloon { left:2%; top:auto; width:20vw; }
-  .cover-clouds .sky-cloud:nth-child(1) { width:29%; top:auto; left:-6%; bottom:9vw; }
-  .cover-clouds .sky-cloud:nth-child(2) { width:14%; top:auto; left:15%; bottom:8vw; }
-  .cover-clouds .sky-cloud:nth-child(3) { width:26%; top:auto; right:-5%; bottom:7vw; }
-  .cover-clouds .sky-cloud:nth-child(4) { width:12%; top:auto; right:13%; bottom:7vw; }
+  .cover-balloon { --rise:-54vw; --glide:-6vw; left:15%; width:27vw; bottom:27vw; }
+  .cover-cloud { width:26vw; left:-5%; top:auto; bottom:13vw; }
+}
+@media(prefers-reduced-motion:reduce) {
+  .cover-balloon { translate:-50% calc(var(--rise) * .45); }
 }
 
 /* Align the sky texture across the join between page content and footer. */
@@ -2739,6 +2767,9 @@ main:has(.tour-plane.flying) + .landing .landing-plane { background:none; }
   }
   .tour-plane.flying + .comic-cover .flight-origin { background:none; }
   .flight-path path { animation:contrail 4s linear infinite; }
+  body:not(:has(.editorial-preloader)) .cover-copy h1 { animation:cover-title .52s var(--spring); }
+  body:not(:has(.editorial-preloader)) .flight-path { animation:draw-line .8s .25s both; }
+  @keyframes cover-title { from { scale:.93; translate:0 8px; } }
   body:not(:has(.editorial-preloader)) .cover-script { animation:draw-line .6s both; }
   body:not(:has(.editorial-preloader)) .cover-intro { animation:ink-in .54s .08s both; }
   body:not(:has(.editorial-preloader)) .comic-cover .cover-actions { animation:ink-in .55s .15s both; }

@@ -45,12 +45,14 @@ function followChapters(onPose: (bank: number, dt: number) => void) {
   plane.classList.add("flying")
   const stops = document.querySelectorAll<HTMLElement>(".flight-stop")
   const landing = document.querySelector<HTMLElement>(".landing-plane")
+  const returnSky = document.querySelector(".return-sky")
   const experience = document.getElementById("experience")
   const destination = () => {
     const { innerWidth: w, innerHeight: h } = window
     const phone = w < 768
     const arrival = Math.min(Math.max(w >= 1200 ? 188 : 168, h * .38), 350)
     let from = waypoint(origin)
+    if (window.scrollY === 0) return { ...from, bank: 0, travel: 0 }
     let to = null
     for (const stop of stops) {
       const point = waypoint(stop)
@@ -132,7 +134,10 @@ function followChapters(onPose: (bank: number, dt: number) => void) {
     const distance = Math.hypot(target.x - pose.x, target.y - pose.y, target.size - pose.size, target.bank - pose.bank)
     const speed = Math.max(1.8, window.innerHeight * .003)
     const response = mix(23, 48, target.travel)
-    const step = distance < .35 ? 1 : Math.min(1 - Math.exp(-dt / response), speed * dt / distance)
+    // The return animation owns the visible plane while the page resets.
+    // Park the scroll pose underneath it before the animation hands back control.
+    const returning = scroll === 0 && returnSky?.hasAttribute("data-returning")
+    const step = returning || distance < .35 ? 1 : Math.min(1 - Math.exp(-dt / response), speed * dt / distance)
     pose.x = mix(pose.x, target.x, step)
     pose.y = mix(pose.y, target.y, step)
     pose.size = mix(pose.size, target.size, step)

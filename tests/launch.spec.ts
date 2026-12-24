@@ -101,7 +101,7 @@ test("the flight passes over the Journal without intercepting clicks", async ({ 
 
 test("Back to top keeps navigation clear of the flight until landing", async ({ page }) => {
   await page.emulateMedia({ reducedMotion: "no-preference" })
-  for (const width of [1366, 390]) {
+  for (const width of [1366, 768, 390]) {
     await page.setViewportSize({ width, height: 860 })
     await visit(page, "/#journal")
     await expectChapter(page, "journal")
@@ -120,7 +120,7 @@ test("Back to top keeps navigation clear of the flight until landing", async ({ 
     await expect.poll(() => page.locator(".tour-plane").evaluate(el => {
       const plane = el.getBoundingClientRect()
       const home = document.querySelector(".flight-origin")!.getBoundingClientRect()
-      return Math.hypot(plane.left - home.left, plane.top - home.top)
+      return Math.max(Math.abs(plane.width - home.width), Math.hypot(plane.left - home.left, plane.top - home.top))
     })).toBeLessThan(6)
     await header.locator(".comic-logo").click({ trial: true })
   }

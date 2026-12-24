@@ -31,28 +31,22 @@ function flyHome() {
   const startBank = Math.atan2(pose.b, pose.a) * 180 / Math.PI
   const endX = origin.left + origin.width / 2
   const endY = origin.top + window.scrollY + origin.height / 2
-  const turn = x > endX
-  const duration = 1400
-  const lift = Math.min(innerHeight * .18, endY * (turn ? .5 : .16))
-  const reach = turn ? Math.min(innerWidth * .28, endX * .65) : innerWidth * .09
-
-  // Sample one cubic arc so the plane banks through the turn without hard corners.
-  // Keep the same transform list as the scroll flight for a seamless handoff.
-  const path = Array.from({ length: 41 }, (_, index) => {
-    const t = index / 40
-    const u = 1 - t
-    const arc = (a: number, b: number, c: number, d: number) =>
-      u ** 3 * a + 3 * u * u * t * b + 3 * u * t * t * c + t ** 3 * d
-    const cx = arc(x, x + (turn ? reach * .25 : -reach), endX - reach, endX)
-    const cy = arc(y, y - lift, endY - lift, endY)
-    const size = startSize * u + origin.width * t + Math.sin(t * Math.PI) * Math.min(42, innerWidth * .09)
-    const bank = startBank * u ** 3 + (turn ? -20 * Math.sin(t * Math.PI * 2) : -32 * Math.sin(t * Math.PI) * u)
-    return { transform: `translate3d(${cx}px,${cy}px,0) translate(-50%,-50%) scale(${size / width}) rotate(${bank}deg)` }
+  // Bank along the direct route. Keep the centre and scale between their
+  // live start and home values, including when Hello is already near home.
+  const duration = 1150
+  const bank = Math.max(-18, Math.min(18, (x - endX) * .08))
+  const path = Array.from({ length: 25 }, (_, index) => {
+    const t = index / 24
+    const cx = x + (endX - x) * t
+    const cy = y + (endY - y) * t
+    const size = startSize + (origin.width - startSize) * t
+    const angle = startBank * (1 - t) + bank * Math.sin(t * Math.PI)
+    return { transform: `translate3d(${cx}px,${cy}px,0) translate(-50%,-50%) scale(${size / width}) rotate(${angle}deg)` }
   })
 
   sky.setAttribute("data-returning", "")
   const flight = plane.animate(path, { duration, easing: "cubic-bezier(.34,0,.26,1)" })
-  flight.id = turn ? "return-turn" : "return-climb"
+  flight.id = "return-home"
 
   const cover = sky.animate([
     { opacity: 0, transform: "scale(1.18)" },
