@@ -582,8 +582,22 @@ canvas[data-sculpture=bird]:not(.rendered) { background:url("/art/messenger-bird
   left:var(--flock);
   translate:calc(-1 * var(--flock)) 0;
 }
+.scope-stars { display:none; }
+.dark .scope-stars { display:block; }
+.window-light,.rail-stop { opacity:.16; }
+.dark .window-light { opacity:1; }
 @media(prefers-reduced-motion:no-preference) {
   @supports(animation-timeline:view()) {
+    .bridge-bus { animation-name:cross-bridge; }
+    .rail-spoke { animation-name:roll-wheel; }
+    .rail-stop { animation-name:clear-track; }
+    .rail-go { animation-name:clear-track; animation-direction:reverse; }
+    .scope-lens { animation-name:focus-lens; }
+    .scope-stars,.dark .window-light { animation-name:lamplight; }
+    .neighbor-wave { animation-name:wave-hello; animation-iteration-count:3; }
+    .drawbridge { animation-name:lower-bridge; }
+    .book-leaf { animation-name:turn-leaf; }
+    .fort-shackle { animation-name:close-lock; }
     .landscape .airmail { animation-name:mail-delivery; }
     .landscape .crane-load { animation-name:hoist; }
     .landscape .quill { animation-name:write-note; }
@@ -607,12 +621,25 @@ canvas[data-sculpture=bird]:not(.rendered) { background:url("/art/messenger-bird
     .sailboat { animation-name:boat-crossing; animation-direction:reverse; }
     .ripples { animation-name:water-current; }
     .cascade { animation-name:falling-water; }
-    .landscape :where(svg, g, path) {
+    .landscape :where(svg, g, path, circle) {
       animation-timing-function:linear;
       animation-fill-mode:both;
       animation-duration:auto;
       animation-timeline:--landscape;
     }
+    @keyframes cross-bridge { from { transform:translateX(-94px); } to { transform:translateX(98px); } }
+    @keyframes roll-wheel { to { transform:rotate(6turn); } }
+    @keyframes clear-track { 0%,44% { opacity:1; } 56%,100% { opacity:.14; } }
+    @keyframes focus-lens { from { transform:scaleX(.55); } to { transform:scaleX(1.3); } }
+    @keyframes lamplight { 0%,100% { opacity:.5; } 45%,65% { opacity:1; } }
+    @keyframes wave-hello { 50% { transform:rotate(-32deg); } }
+    @keyframes lower-bridge { 0%,10% { transform:scaleY(-.6); } 56%,100% { transform:scaleY(1); } }
+    @keyframes turn-leaf {
+      0%,16% { transform:scaleX(1); }
+      38% { transform:scale(.12,1.36); }
+      76%,100% { transform:scaleX(-1); }
+    }
+    @keyframes close-lock { 0%,26% { transform:translateY(-5px) rotate(-9deg); } 55%,100% { transform:none; } }
     @keyframes mail-delivery {
       from { transform:translate(-50px,-14px); }
       to { transform:translate(60px,38px) rotate(24deg); }
@@ -858,8 +885,8 @@ canvas[data-sculpture=bird]:not(.rendered) { background:url("/art/messenger-bird
   cursor:inherit;
 }
 .landing-poster .preview-unavailable { height:100%; }
-.issue-art::after {
-  content:attr(data-number);
+.issue-badge {
+  z-index:1;
   position:absolute;
   top:-8%;
   left:-3%;
@@ -874,6 +901,14 @@ canvas[data-sculpture=bird]:not(.rendered) { background:url("/art/messenger-bird
   font:400 clamp(26px,3vw,48px)/1 var(--headline);
   rotate:-10deg;
   pointer-events:none;
+}
+.issue-badge > * { grid-area:1/1; }
+.issue-badge svg { width:58%; height:58%; stroke-width:2.6; opacity:0; }
+@media(prefers-reduced-motion:no-preference) {
+  .issue-badge > * { transition:opacity .2s,transform .35s var(--spring); }
+  .issue-badge svg { transform:rotate(-35deg) scale(.6); }
+  .issue-art:is(:hover,:focus-within) .issue-badge span { opacity:0; transform:scale(.6); }
+  .issue-art:is(:hover,:focus-within) .issue-badge svg { opacity:1; transform:rotate(10deg); }
 }
 .project-stack .issue-copy { padding:0; }
 .project-stack .issue-copy > span { background:white; }
@@ -893,7 +928,7 @@ canvas[data-sculpture=bird]:not(.rendered) { background:url("/art/messenger-bird
   .project-stack .issue-copy p { font-size:16px; }
   .project-stack .issue-copy ul { margin:12px 0 18px; }
   .issue-art { margin:4px 3px 8px; }
-  .issue-art::after { width:48px; font-size:24px; }
+  .issue-badge { width:48px; font-size:24px; }
 }
 @media(prefers-reduced-motion:no-preference) {
   .project-stack {
@@ -1188,6 +1223,21 @@ canvas[data-sculpture=bird]:not(.rendered) { background:url("/art/messenger-bird
 }
 .dark :is(.profile-notebook,.principle-grid) { --highlight:24%; }
 .profile-notebook { padding-top:18px; }
+.profile-notebook::after {
+  content:"";
+  position:absolute;
+  top:10px;
+  right:5px;
+  width:25px;
+  height:48px;
+  background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 25 48'%3E%3Cpath d='M20 15V36a9 9 0 0 1-18 0V9a7 7 0 0 1 14 0v25a4 4 0 0 1-8 0V14' stroke='%23101225' stroke-width='5' fill='none' stroke-linecap='round'/%3E%3Cpath d='M20 15V36a9 9 0 0 1-18 0V9a7 7 0 0 1 14 0v25a4 4 0 0 1-8 0V14' stroke='%23ff7043' stroke-width='2' fill='none' stroke-linecap='round'/%3E%3C/svg%3E") center / contain no-repeat;
+  rotate:16deg;
+  transform-origin:top;
+}
+@media(prefers-reduced-motion:no-preference) {
+  .profile-notebook.reveal-arrived::after { animation:clip-swing .9s ease-out; }
+  @keyframes clip-swing { 30% { rotate:28deg; } 65% { rotate:10deg; } }
+}
 .profile-notebook::before {
   content:"";
   position:absolute;
@@ -2954,7 +3004,7 @@ main:has(.tour-plane.flying) + .landing .landing-plane { background:none; }
   box-shadow:var(--cutout);
 }
 .sticker-panel,.panel-toggle::after,.record-grid header,
-.review-card figcaption a,.issue-art::after { color:var(--ink); }
+.review-card figcaption a,.issue-badge { color:var(--ink); }
 .sticker-panel {
   display:flex;
   align-items:center;
@@ -3055,6 +3105,18 @@ article:nth-of-type(even) .tool-sticker { rotate:7deg; }
 .service-card .sticker-panel {
   align-self:stretch;
   min-height:clamp(124px,10.5vw,162px);
+}
+@media(prefers-reduced-motion:no-preference) {
+  .service-card .palette-brush { transform-origin:45px 75px; }
+  .service-card .code-line { stroke-dasharray:90; }
+  .service-card:is(:hover,:focus-within,:has([aria-expanded=true])) .code-line { animation:write-code .7s ease-out; }
+  .service-card:is(:hover,:focus-within,:has([aria-expanded=true])) .palette-brush { animation:paint-stroke .75s ease-in-out; }
+  .service-card:is(:hover,:focus-within,:has([aria-expanded=true])) .shield-lock { animation:latch .65s ease-in-out; }
+  .service-card:is(:hover,:focus-within,:has([aria-expanded=true])) .cloud-bolt { animation:bolt .65s ease-in-out; }
+  @keyframes write-code { from { stroke-dashoffset:90; } }
+  @keyframes paint-stroke { 45% { transform:rotate(-20deg); } }
+  @keyframes latch { 45% { transform:translateY(-7px); } }
+  @keyframes bolt { 40% { transform:translateY(-6px); fill:white; } }
 }
 .service-card .tool-sticker { width:min(72%,clamp(92px,8vw,126px)); }
 .service-card .ticket-divider { writing-mode:vertical-lr; --inset:4px; }
@@ -3802,6 +3864,12 @@ article:nth-of-type(even) .tool-sticker { rotate:7deg; }
 @media(prefers-reduced-motion:no-preference) {
   .story-poster > span { transition:opacity .5s,scale .7s ease-out; }
   .story-poster > span[data-active=false] { scale:1.04; }
+  .reveal-arrived .story-copy article:not([inert]) .story-author svg { animation:sign-note .95s ease-out both; }
+  @keyframes sign-note {
+    from { transform:translateX(-18px) rotate(-8deg); }
+    40% { transform:translateX(-10px) rotate(5deg); }
+    70% { transform:translate(-5px,-3px) rotate(-4deg); }
+  }
   .story-copy article:not([inert]) { animation:ink-rise .38s ease-out; }
   .story-link,.story-controls button { transition:rotate .25s,translate .2s,background-color .2s; }
   .story-controls button:empty::after { transition:scale .2s,background-color .2s; }
@@ -4057,17 +4125,18 @@ article:nth-of-type(even) .tool-sticker { rotate:7deg; }
     repeating-conic-gradient(from 5deg at 50% 65%,#ffffff59 0deg 10deg,transparent 10deg 24deg),var(--aqua);
   border-bottom:var(--outline);
 }
-.receipt-sky::before {
-  content:"";
-  display:block;
-  height:100%;
-  background:url("/art/biplane.webp") center / contain no-repeat;
-}
+.receipt-sky svg { margin:auto; max-width:100%; }
+.receipt-letter { transform:translate(-66px,-9px) rotate(-12deg); transform-origin:161px 47px; }
 .receipt-body h2 { margin:24px 20px 10px; }
 .receipt-body p { margin:0 24px 22px; line-height:1.55; }
 @media(prefers-reduced-motion:no-preference) {
-  .contact-confirmation[open] .receipt-sky::before { animation:receipt-arrival .65s cubic-bezier(.2,.9,.3,1.16) both; }
-  @keyframes receipt-arrival { from { transform:translate(-55%,24%) rotate(-12deg); opacity:0; } }
+  .contact-confirmation[open] .receipt-letter { animation:receipt-arrival 1.45s ease-in-out forwards; }
+  @keyframes receipt-arrival {
+    0% { transform:translate(-104px,24px) rotate(-20deg); }
+    37% { transform:translate(-76px,-21px) rotate(-10deg); }
+    65% { transform:translateY(-25px); }
+    100% { transform:translateY(21px); }
+  }
 }
 #main-content :is(.credential-dialog,.contact-confirmation) {
   --foreground:232 43% 11%;

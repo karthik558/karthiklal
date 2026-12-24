@@ -3,9 +3,26 @@
 import { type FocusEvent, useEffect, useRef } from "react"
 import Image from "next/image"
 import Link from "next/link"
-import { ArrowUpRight, Github } from "lucide-react"
+import { Activity, ArrowUpRight, ConciergeBell, FileSearch, Flame, Github } from "lucide-react"
 import WorkPreview from "@/components/projects/work-preview"
 import type { CaseStudyProject } from "@/components/projects/project-case-study"
+
+const projectMarks: Record<string, typeof ArrowUpRight> = {
+  Clario: FileSearch,
+  Vistora: ConciergeBell,
+  RustPing: Activity,
+  "Devi Project": Flame,
+}
+
+function IssueBadge({ title, id }: { title: string; id: number }) {
+  const Mark = projectMarks[title] ?? ArrowUpRight
+  return (
+    <span className="issue-badge" aria-hidden="true">
+      <span>{String(id).padStart(2, "0")}</span>
+      <Mark />
+    </span>
+  )
+}
 
 // When tabbing backwards, reveal the covered sheet in its original scroll
 // position. Raising a focused card would obscure the next one after a preview.
@@ -56,7 +73,8 @@ export default function ProjectGallery({ entries, stacked = false }: { entries: 
               <span className="art-preview-label"><ArrowUpRight size={20} /></span>
             </Link>
           ) : (
-            <div className="issue-art" data-number={String(id).padStart(2, "0")}>
+            <div className="issue-art">
+              <IssueBadge title={title} id={id} />
               <WorkPreview image={image} title={title} sizes="(min-width: 801px) 50vw, 100vw" />
             </div>
           )}

@@ -78,7 +78,7 @@ const stickers = {
       <rect x="9" y="13" width="80" height="60" rx="9" fill="var(--icon-coral)" />
       <rect x="17" y="21" width="64" height="43" rx="4" fill="#253256" />
       <path d="M16 18h20m43 0h2" stroke="white" strokeWidth="2.5" />
-      <path d="m35 35-9 8 9 7m28-15 9 8-9 7M53 31l-8 23" stroke="#92f2e1" strokeWidth="5" />
+      <path className="code-line" d="m35 35-9 8 9 7m28-15 9 8-9 7M53 31l-8 23" stroke="#92f2e1" strokeWidth="5" />
       <path d="M5 72h88q-1 11-11 11H16Q6 83 5 72Z" fill="var(--sun)" />
       <path d="M40 73h18" strokeWidth="5" />
     </>
@@ -88,7 +88,7 @@ const stickers = {
       <path d="M48 5Q31 18 10 19q0 53 38 72 38-19 38-72Q65 18 48 5Z" fill="var(--sun)" />
       <path d="M48 16q-15 10-28 11 1 34 28 53 27-19 28-53-13-1-28-11Z" fill="#398fce" />
       <path d="M48 19v57Q25 59 23 29q12-1 25-10Z" fill="#76dbff" stroke="none" />
-      <path d="M38 45v-6a10 10 0 0 1 20 0v6" strokeWidth="7" />
+      <path className="shield-lock" d="M38 45v-6a10 10 0 0 1 20 0v6" strokeWidth="7" />
       <rect x="32" y="43" width="32" height="23" rx="5" fill="var(--icon-cream)" />
       <path d="M48 52v5" strokeWidth="6" />
     </>
@@ -97,7 +97,7 @@ const stickers = {
     <>
       <path d="M25 70a20 20 0 0 1-2-40 25 25 0 0 1 49 4 18 18 0 0 1 0 36Z" fill="#7edafa" />
       <path d="M21 60a15 15 0 0 1 5-26 23 23 0 0 1 43 3q16 0 16 16-8-8-19-5-7-14-21-5-6 8-24 17Z" fill="white" stroke="none" />
-      <path d="M43 40h23L53 57h12L36 91l7-24H31Z" fill="var(--sun)" />
+      <path className="cloud-bolt" d="M43 40h23L53 57h12L36 91l7-24H31Z" fill="var(--sun)" />
     </>
   ),
   Palette: (
@@ -106,9 +106,11 @@ const stickers = {
       <circle cx="26" cy="58" r="7" fill="var(--icon-coral)" />
       <circle cx="30" cy="35" r="7" fill="var(--sun)" />
       <circle cx="53" cy="27" r="7" fill="#48ceb7" />
-      <path d="M45 75 77 29l10 9Z" fill="var(--tomato)" />
-      <path d="m69 39 9-13 11 10-11 10Z" fill="white" />
-      <path d="M78 26Q75 16 91 6q-4 8 0 15 4 10-5 12Z" fill="var(--icon-blue)" />
+      <g className="palette-brush">
+        <path d="M45 75 77 29l10 9Z" fill="var(--tomato)" />
+        <path d="m69 39 9-13 11 10-11 10Z" fill="white" />
+        <path d="M78 26Q75 16 91 6q-4 8 0 15 4 10-5 12Z" fill="var(--icon-blue)" />
+      </g>
     </>
   ),
   BrainCircuit: (
