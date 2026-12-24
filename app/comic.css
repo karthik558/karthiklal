@@ -2235,6 +2235,7 @@ canvas[data-sculpture=bird]:not(.rendered) { background:url("/art/messenger-bird
 /* The route ends at a full-bleed poster beneath the night sky. */
 .landing {
   --landing-radius:clamp(26px,4vw,72px);
+  --poster-overlap:var(--landing-radius);
   background:var(--sky);
   color:hsl(var(--muted-foreground));
   font-size:14px;
@@ -2243,7 +2244,7 @@ canvas[data-sculpture=bird]:not(.rendered) { background:url("/art/messenger-bird
   position:relative;
   z-index:1;
   border-radius:0 0 var(--landing-radius) var(--landing-radius);
-  margin-bottom:calc(-1 * var(--landing-radius));
+  margin-bottom:calc(-1 * var(--poster-overlap));
   padding:clamp(60px,8vw,132px) 0 28px;
   box-shadow:0 12px 12px -7px #04061b38;
 }
@@ -2374,7 +2375,7 @@ main:has(.page-shell) + .landing .landing-sky { padding-top:16px; }
 .landing-poster {
   --poster-height:clamp(145px,min(23svh,14.5vw),260px);
   position:relative;
-  height:calc(min(46svh,var(--poster-height)) + var(--landing-radius));
+  height:calc(min(46svh,var(--poster-height)) + var(--poster-overlap));
   /* The light layer uses the same 3:1 coordinate space as the cropped image. */
   --crop-x:57%;
   --crop-y:97%;
@@ -2491,6 +2492,9 @@ main:has(.tour-plane.flying) + .landing .landing-plane { background:none; }
   .landing-signature { align-self:center; justify-self:center; }
 }
 @media(max-width:767px) {
+  /* Tuck the sky behind the footer without shrinking the boats or lamp overlay. */
+  .landing { --poster-overlap:clamp(64px,18vw,90px); }
+  .landing-poster { --poster-height:clamp(96px,24vw,145px); }
   .landing-legal { grid-template-columns:1fr; justify-items:center; margin-top:20px; gap:4px; }
   .landing-return { margin-top:6px; }
 }
@@ -2511,7 +2515,6 @@ main:has(.tour-plane.flying) + .landing .landing-plane { background:none; }
   .landing-contact { max-width:390px; }
   .landing-signature { text-align:center; }
   .landing-return-label { padding:10px 15px; font-size:23px; }
-  .landing-poster { --poster-height:clamp(135px,38vw,180px); }
 }
 @media(max-width:650px) and (max-height:820px) {
   .landing-columns { gap:16px; }
