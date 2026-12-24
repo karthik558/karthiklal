@@ -46,6 +46,11 @@ export default function AboutSection() {
           <figure className="profile-poster">
             <div className="poster-print">
               <Image fill className="object-cover" src="/user/about.jpg" alt="Karthik Lal leaning over a white wall under a blue sky" loading="lazy" sizes="(min-width: 1280px) 440px, (min-width: 761px) 36vw, 80vw" />
+              <svg className="portrait-rays" viewBox="0 0 80 66" aria-hidden="true" stroke="var(--ink)" strokeWidth="2.5" strokeLinejoin="round">
+                <path d="M56 48L11 30 18 18Z" fill="var(--sun)" />
+                <path d="M70 37L49 7 61 3Z" fill="white" />
+                <path d="M46 59L4 62 5 51Z" fill="white" />
+              </svg>
             </div>
             <figcaption><strong>Karthik Lal</strong><span><MapPin aria-hidden="true" /> Keralam, India</span></figcaption>
             <i className="crew" aria-hidden="true" />

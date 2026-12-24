@@ -1073,10 +1073,17 @@ canvas[data-sculpture=bird]:not(.rendered) { background:url("/art/messenger-bird
   background:repeating-linear-gradient(115deg,#fff4 0 5px,transparent 5px 11px),#ffd040ed;
   clip-path:polygon(0 0,100% 0,98% 25%,100% 50%,98% 75%,100% 100%,0 100%,2% 75%,0 50%,2% 25%);
 }
-.profile-poster figcaption { display:flex; align-items:center; justify-content:space-between; padding:4% 11% 5% 1%; }
-.profile-poster strong { font:400 clamp(24px,3vw,48px)/1 var(--script); }
+.portrait-rays {
+  position:absolute;
+  left:25%;
+  top:15%;
+  width:19%;
+  pointer-events:none;
+}
+.profile-poster figcaption { container-type:inline-size; display:flex; align-items:center; justify-content:space-between; padding:4% 11% 5% 1%; }
+.profile-poster strong { font:400 min(11cqi,clamp(24px,3vw,48px))/1 var(--script); white-space:nowrap; }
 .profile-poster span { display:flex; align-items:center; gap:4px; font-weight:700; font-size:clamp(10px,1vw,16px); }
-.profile-poster svg { width:1.35em; color:var(--tomato); }
+.profile-poster figcaption svg { width:1.35em; color:var(--tomato); }
 .profile-poster::after {
   content:"";
   position:absolute;

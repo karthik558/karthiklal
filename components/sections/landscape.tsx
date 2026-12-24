@@ -36,11 +36,19 @@ function Boats() {
     <>
       <g transform="translate(610 159)">
         <g className="houseboat">
-          <path d="M-150-31Q0-15 150-37L109 0H-104Z" />
-          <path d="M-117-29V-48Q-110-88-58-88H60Q103-88 114-51V-29Z" fill="var(--sun)" />
-          <path d="M-110-60H108M-81-63Q-77-80-60-87M81-62Q77-82 60-87" fill="none" />
-          {[-92, -60, -28, 4, 36, 68].map(x => <rect key={x} x={x} y="-55" width="24" height="25" rx="3" fill="var(--icon-cream)" />)}
-          <path d="M-103-15H104" stroke="var(--icon-coral)" />
+          {/* Extend the cabin behind the curved hull so the water never shows through. */}
+          <rect x="-110" y="-62" width="220" height="48" fill="var(--peach)" />
+          {[-92, -60, -28, 4, 36, 68].map(x => (
+            <g key={x} transform={`translate(${x} -54)`}>
+              <rect width="24" height="28" rx="4" fill="var(--icon-cream)" />
+              <path d="M1 7H23" strokeWidth="2" />
+            </g>
+          ))}
+          <path d="M-119-58Q-110-90-62-90H62Q110-90 119-58Z" fill="var(--sun)" />
+          <path d="M-83-59Q-79-81-62-90M83-59Q79-81 62-90M-35-59L-30-90M35-59L30-90" fill="none" strokeWidth="2" />
+          <path d="M-116-63H116" stroke="var(--icon-coral)" />
+          <path d="M-150-35Q0-13 150-40L109 0H-104Z" />
+          <path d="M-116-19Q0-8 119-22" fill="none" stroke="var(--icon-coral)" />
         </g>
       </g>
       <g transform="translate(953 156) scale(.53)">
