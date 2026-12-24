@@ -458,6 +458,30 @@ canvas[data-sculpture=bird]:not(.rendered) { background:url("/art/messenger-bird
 }
 .public-page-frame > main { background-position-y:bottom; }
 
+/* Keep each panorama in flow as filters, accordions and review stacks resize. */
+.home-experience { --birds:url("/art/birds-day.webp"); }
+.dark .home-experience { --birds:url("/art/birds-night.webp"); }
+.home-experience #principles { --flock:39%; --scene:url("/art/viaduct.webp"); --focus:39%; }
+.home-experience #skills { --flock:62%; --scene:url("/art/windfarm.webp"); --focus:44%; }
+.home-experience #experience { --flock:60%; --scene:url("/art/railway.webp"); }
+.home-experience #certifications { --flock:39%; --scene:url("/art/summit.webp"); --focus:58%; }
+.home-experience #journal { --flock:54%; --scene:url("/art/backwaters.webp"); --focus:42%; }
+.home-experience #testimonials { --flock:34%; --scene:url("/art/village.webp"); }
+#main-content :is(#principles,#skills,#experience,#certifications,#journal,#testimonials) {
+  padding-bottom:0;
+}
+.home-experience :is(#principles,#skills,#experience,#certifications,#journal,#testimonials)::after {
+  content:"";
+  display:block;
+  pointer-events:none;
+  margin-top:clamp(44px,5vw,86px);
+  height:max(84px,12.5vw);
+  background:
+    var(--birds) var(--flock) top / auto 33.333% no-repeat,
+    var(--scene) var(--focus,50%) bottom / auto 100% no-repeat;
+}
+.home-experience #skills::after { border-radius:inherit; }
+
 /* Chapter spreads and the public archives */
 :is(#main-content,.admin-studio) .editorial-heading {
   font-family:var(--headline);
@@ -535,7 +559,6 @@ canvas[data-sculpture=bird]:not(.rendered) { background:url("/art/messenger-bird
 #main-content #services { border-radius:clamp(32px,7vw,130px) clamp(32px,7vw,130px) 0 0; }
 #main-content #skills {
   border-radius:0 0 clamp(32px,7vw,130px) clamp(32px,7vw,130px);
-  padding-bottom:clamp(76px,8vw,120px);
 }
 #main-content #portfolio { padding-bottom:104px; }
 #main-content #portfolio .book-filters { width:min(100%,278px); padding:0; margin:0; flex:none; }
@@ -857,7 +880,10 @@ canvas[data-sculpture=bird]:not(.rendered) { background:url("/art/messenger-bird
 #about { overflow:clip; }
 .profile-sky {
   position:relative;
-  padding-block:clamp(90px,9vw,180px);
+  padding-top:clamp(90px,9vw,180px);
+  /* Reserve the landscape height plus clearance for the tilted poster. */
+  --falls-height:calc(max(100vw,720px) / 7.2);
+  padding-bottom:calc(var(--falls-height) + 36px);
   margin-block:4vw 8vw;
   color:var(--ink);
 }
@@ -865,6 +891,21 @@ canvas[data-sculpture=bird]:not(.rendered) { background:url("/art/messenger-bird
   transform:skewY(-2deg);
   border-block:var(--outline);
   background:radial-gradient(#3d96be24 .9px,transparent 1.3px) 0 0/7px 7px,linear-gradient(#9addfc,#eafaff 82%);
+}
+.profile-sky .cloud-sky { border-bottom:0; }
+/* Keep the falls between the corner clouds on narrow screens. */
+.profile-sky .cloud-sky::before {
+  content:"";
+  position:absolute;
+  inset:auto 0 0;
+  height:var(--falls-height);
+  pointer-events:none;
+  background:
+    var(--birds) 48% 40% / auto 30% no-repeat,
+    url("/art/about-waterfall.webp") 20% bottom / auto 100% no-repeat;
+}
+@media(max-width:720px) {
+  .profile-sky .cloud-sky::before { background-position:85% 30%,20% bottom; }
 }
 .dark .cloud-sky {
   background:
@@ -886,7 +927,7 @@ canvas[data-sculpture=bird]:not(.rendered) { background:url("/art/messenger-bird
 .cloud-sky :nth-child(3) { left:-8%; bottom:0; translate:0 44%; }
 .cloud-sky :nth-child(4) { right:-11%; bottom:0; translate:0 44%; scale:-1 1; }
 .cloud-sky .sky-cloud:nth-child(5) { width:10%; left:41%; top:3%; }
-.cloud-sky .sky-cloud:nth-child(6) { width:15%; right:37%; bottom:9%; }
+.cloud-sky .sky-cloud:nth-child(6) { width:10%; right:30%; bottom:8vw; }
 .profile-spread { display:grid; grid-template-columns:1.07fr 1fr; gap:6%; align-items:center; }
 .profile-spread > div { container-type:inline-size; }
 #main-content .profile-title {
@@ -1076,6 +1117,7 @@ canvas[data-sculpture=bird]:not(.rendered) { background:url("/art/messenger-bird
   .profile-spread { grid-template-columns:1fr; gap:52px; }
   .profile-poster { width:min(74%,360px); }
   .profile-sky { margin-block:46px 56px; }
+  .profile-sky .sky-cloud:nth-child(3),.profile-sky .sky-cloud:nth-child(4) { width:30vw; }
   .cloud-sky .sky-cloud:nth-child(n+5) { display:none; }
   /* Each row owns half of the cut so it follows the seam as the copy wraps. */
   .about-practice-grid {
@@ -2271,8 +2313,43 @@ main:has(.page-shell) + .landing .landing-sky { padding-top:16px; }
   --poster-height:clamp(145px,min(23svh,14.5vw),260px);
   position:relative;
   height:calc(min(46svh,var(--poster-height)) + var(--landing-radius));
+  /* The light layer uses the same 3:1 coordinate space as the cropped image. */
+  --crop-x:57%;
+  --crop-y:97%;
+  container-type:size;
+  overflow:clip;
 }
-.landing-poster > img { object-fit:cover; object-position:57% 86%; }
+.landing-poster > img { object-fit:cover; object-position:var(--crop-x) var(--crop-y); }
+.lamp-lights { display:none; }
+@media(prefers-reduced-motion:no-preference) {
+  @supports (width:1cqh) {
+    .landing-poster:has(> img) .lamp-lights {
+      display:block;
+      pointer-events:none;
+      position:absolute;
+      left:var(--crop-x);
+      top:var(--crop-y);
+      translate:calc(-1 * var(--crop-x)) calc(-1 * var(--crop-y));
+      width:max(100%,300cqh);
+      height:auto;
+      mix-blend-mode:screen;
+    }
+    .lamp-lights g {
+      transform-box:fill-box;
+      transform-origin:50% 42%;
+      animation:lamp-flicker 4.8s ease-in-out infinite alternate;
+    }
+    .lamp-lights g:nth-of-type(even) { animation-delay:-2.8s; animation-duration:5.6s; }
+    .lamp-lights g:nth-of-type(3n) { animation-delay:-1.6s; animation-duration:4.2s; }
+    .lamp-lights g:nth-of-type(4n+1) { animation-direction:alternate-reverse; }
+  }
+}
+@keyframes lamp-flicker {
+  0% { opacity:.22; scale:.74; }
+  42% { opacity:.88; scale:1.26; }
+  64% { opacity:.55; scale:1; }
+  100% { opacity:1; scale:1.48; }
+}
 .landing-poster .book-preview-panorama { width:min(95vw,1920px); padding:0; overflow:hidden; background:var(--ink); }
 .landing-poster .book-preview-panorama .book-preview-image {
   height:clamp(min(42svh,320px),32vw,76svh);
@@ -2299,7 +2376,6 @@ main:has(.page-shell) + .landing .landing-sky { padding-top:16px; }
   .landing-poster { position:sticky; bottom:0; }
 }
 /* The upper clouds straddle the footer boundary without clipping the page artwork. */
-#main-content #testimonials { padding-bottom:clamp(60px,8vw,126px); }
 .landing-edge { display:none; bottom:auto; height:0; }
 main:has(.home-experience,.lost-page) + .landing .landing-edge { display:block; }
 .landing-edge .sky-cloud { width:clamp(112px,19vw,300px); translate:0 -55%; }
@@ -3656,7 +3732,6 @@ article:nth-of-type(even) .tool-sticker { rotate:7deg; }
   #about .about-practice-grid p, .career-copy > p, .career-card ul { font-size:16px; }
   #main-content .home-experience .studio-text-link { font-size:15px; }
   #main-content .section-shell { padding-block:62px 24px; }
-  #main-content #skills { padding-bottom:60px; }
   #main-content #portfolio { padding-bottom:72px; }
 }
 

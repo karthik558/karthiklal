@@ -8,6 +8,12 @@ import SmoothLink from "@/components/smooth-link"
 import SocialLinks from "@/components/ui/social-links"
 import { PROFILE_DATA } from "@/lib/static-data"
 
+// Flame centres in panorama.webp, measured before object-fit cropping.
+const lamps = [
+  [182, 558], [396, 590], [419, 523, 12], [1219, 575], [1317, 582],
+  [1433, 569], [1479, 576], [1536, 595],
+]
+
 const footerLinks = [
   ["Home", "/"], ["About", "/#about"], ["Projects", "/projects"],
   ["Services", "/#services"], ["Blog", "/blog"], ["Stories", "/stories"], ["Contact", "/contact"],
@@ -63,6 +69,21 @@ export default function Footer() {
       </div>
       <div className="landing-poster">
         <WorkPreview image="/art/panorama.webp" title="Keralam at sunset" sizes="100vw" panorama />
+        <svg aria-hidden="true" className="lamp-lights" viewBox="0 0 1920 640">
+          <defs>
+            <radialGradient id="flame-glow">
+              <stop stopColor="var(--icon-cream)" />
+              <stop offset=".38" stopColor="var(--sun)" stopOpacity=".9" />
+              <stop offset="1" stopColor="var(--icon-coral)" stopOpacity="0" />
+            </radialGradient>
+          </defs>
+          {lamps.map(([x, y, radius = 33]) => (
+            <g key={x} fill="url(#flame-glow)">
+              <circle cx={x} cy={y} r={radius} />
+              <ellipse cx={x} cy={y + radius + 2} rx={radius / 2} ry="5" opacity=".7" />
+            </g>
+          ))}
+        </svg>
       </div>
     </footer>
   )
